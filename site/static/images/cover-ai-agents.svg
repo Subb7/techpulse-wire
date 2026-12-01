@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="68%"><stop offset="0%" stop-color="#115e59"/><stop offset="100%" stop-color="#060d12"/></radialGradient>
+    <linearGradient id="cube" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.45"/><stop offset="100%" stop-color="#0f766e" stop-opacity="0.15"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <g stroke="#2dd4bf" stroke-width="2" opacity="0.55" filter="url(#glow)">
+    <path d="M640 210 L820 310 L640 410 L460 310 Z" fill="url(#cube)"/>
+    <path d="M460 310 L460 440 L640 540 L640 410 Z" fill="#0d9488" fill-opacity="0.22"/>
+    <path d="M820 310 L820 440 L640 540 L640 410 Z" fill="#14b8a6" fill-opacity="0.32"/>
+  </g>
+  <g stroke="#5eead4" stroke-width="1.8" opacity="0.8">
+    <path d="M310 380 L460 380 M820 380 L970 380 M640 120 L640 210 M640 540 L640 620"/>
+    <rect x="230" y="340" width="80" height="80" rx="12" fill="#0f172a" stroke="#2dd4bf"/>
+    <rect x="970" y="340" width="80" height="80" rx="12" fill="#0f172a" stroke="#2dd4bf"/>
+  </g>
+  <circle cx="640" cy="310" r="10" fill="#ccfbf1" filter="url(#glow)"/>
+</svg>

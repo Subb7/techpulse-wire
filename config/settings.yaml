@@ -1,0 +1,64 @@
+site:
+  name: "TechPulse Wire"
+  tagline: "Daily AI Tools, Agents, Automation & Trending GitHub Repos"
+  description: "Autonomous ₹0 AI publication tracking frontier models, AI tools, agentic automation workflows, and high-demand open-source GitHub repositories — with Telugu TL;DR."
+  base_url: "https://Subb7.github.io/techpulse-wire"
+  author: "TechPulse AI Desk"
+  language: "en"
+  include_telugu_tldr: true
+  newsletter_url: ""
+
+categories:
+  - slug: "ai-models"
+    name: "AI & Models"
+    color: "#3b82f6"
+    default_image: "static/images/cover-ai-models.svg"
+    description: "Frontier LLM releases, open-weights models, benchmarks, and AI research."
+  - slug: "ai-tools"
+    name: "AI Tools"
+    color: "#8b5cf6"
+    default_image: "static/images/cover-ai-tools.svg"
+    description: "High-demand AI apps, coding assistants, productivity tools, and product launches."
+  - slug: "ai-agents"
+    name: "Agents & Automation"
+    color: "#14b8a6"
+    default_image: "static/images/cover-ai-agents.svg"
+    description: "Autonomous AI agents, MCP servers, n8n/Make workflows, and multi-agent pipelines."
+  - slug: "trending-repos"
+    name: "Trending Repos"
+    color: "#ef4444"
+    default_image: "static/images/cover-trending-repos.svg"
+    description: "Fast-rising open-source AI, agent, and automation GitHub repositories."
+
+pipeline:
+  max_posts_per_run: 4
+  max_articles_stored: 250
+  fetch_timeout_seconds: 15
+  enable_github_trending: true
+  llm_caps:
+    max_requests_per_run: 30
+    max_requests_per_day: 250
+  providers:
+    - name: "gemini"
+      env_key: "GEMINI_API_KEY"
+      model: "gemini-2.5-flash"
+    - name: "groq"
+      env_key: "GROQ_API_KEY"
+      model: "llama-3.3-70b-versatile"
+      base_url: "https://api.groq.com/openai/v1/chat/completions"
+    - name: "nvidia"
+      env_key: "NVIDIA_API_KEY"
+      model: "meta/llama-3.1-70b-instruct"
+      base_url: "https://integrate.api.nvidia.com/v1/chat/completions"
+    - name: "mistral"
+      env_key: "MISTRAL_API_KEY"
+      model: "mistral-small-latest"
+      base_url: "https://api.mistral.ai/v1/chat/completions"
+    - name: "openrouter"
+      env_key: "OPENROUTER_API_KEY"
+      model: "meta-llama/llama-3.3-70b-instruct:free"
+      base_url: "https://openrouter.ai/api/v1/chat/completions"
+    - name: "cerebras"
+      env_key: "CEREBRAS_API_KEY"
+      model: "llama3.1-8b"
+      base_url: "https://api.cerebras.ai/v1/chat/completions"

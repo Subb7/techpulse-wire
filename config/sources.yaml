@@ -1,0 +1,44 @@
+feeds:
+  ai-models:
+    - name: "OpenAI Blog"
+      type: "blog"
+      url: "https://openai.com/blog/rss.xml"
+    - name: "Hugging Face Blog"
+      type: "blog"
+      url: "https://huggingface.co/blog/feed.xml"
+    - name: "Simon Willison"
+      type: "blog"
+      url: "https://simonwillison.net/atom/everything/"
+    - name: "The AI Daily Brief (YouTube)"
+      type: "youtube"
+      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCKelCK4ZaO6HeEI1KQjqzWA"
+
+  ai-tools:
+    - name: "TechCrunch AI"
+      type: "blog"
+      url: "https://techcrunch.com/category/artificial-intelligence/feed/"
+    - name: "Product Hunt"
+      type: "blog"
+      url: "https://www.producthunt.com/feed"
+    - name: "Notebookcheck AI & Open Source"
+      type: "blog"
+      url: "https://www.notebookcheck.net/RSS-Feed-Notebook-Reviews.13156.0.html"
+
+  ai-agents:
+    - name: "LangChain Blog"
+      type: "blog"
+      url: "https://blog.langchain.dev/rss/"
+    - name: "GitHub Blog (AI & Copilot)"
+      type: "blog"
+      url: "https://github.blog/ai-and-ml/feed/"
+    - name: "Fireship (YouTube)"
+      type: "youtube"
+      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCsBjURrPoezykLs9EqgamOA"
+
+  trending-repos:
+    - name: "Hacker News Show HN"
+      type: "blog"
+      url: "https://hnrss.org/show?q=AI+OR+agent+OR+LLM+OR+MCP"
+    - name: "GitHub Trending AI (API)"
+      type: "github_trending"
+      url: "https://api.github.com/search/repositories?q=(ai+OR+agent+OR+llm+OR+mcp+OR+automation)+stars:>200&sort=updated&order=desc&per_page=8"

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}{{ site.name }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ site.description }}{% endblock %}" />
+  <link rel="alternate" type="application/rss+xml" title="{{ site.name }} RSS" href="{{ 'rss.xml' if asset_prefix == 'static' else '../rss.xml' }}" />
+  <link rel="stylesheet" href="{{ asset_prefix }}/style.css" />
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="{{ 'index.html' if asset_prefix == 'static' else '../index.html' }}">
+        <span class="brand-mark">TP</span>
+        <span>{{ site.name }}</span>
+      </a>
+      <div class="nav-actions">
+        <button id="tldr-toggle" class="pill-btn active" type="button">Telugu TL;DR: ON</button>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>{{ site.name }} · Automated ₹0 AI, Agents &amp; Trending Repos Publication</div>
+      <div>
+        <a href="{{ 'rss.xml' if asset_prefix == 'static' else '../rss.xml' }}">RSS Feed</a> ·
+        <a href="{{ 'api/v1/latest.json' if asset_prefix == 'static' else '../api/v1/latest.json' }}">JSON API</a> ·
+        Updated {{ built_at }}
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ asset_prefix }}/app.js"></script>
+</body>
+</html>
