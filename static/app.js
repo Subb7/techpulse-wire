@@ -30,19 +30,25 @@
   }
   const filterBtns = document.querySelectorAll("[data-filter]");
   const searchInput = document.getElementById("search-input");
+  const grid = document.getElementById("articles-grid");
   const cards = document.querySelectorAll(".filterable-story");
   const emptyState = document.getElementById("empty-state");
   let activeCategory = "all";
   function applyFilters() {
     const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
     let visible = 0;
+    let visibleGridCards = 0;
     cards.forEach((card) => {
       const cat = card.getAttribute("data-category") || "";
       const text = (card.textContent || "").toLowerCase();
       const show = (activeCategory === "all" || cat === activeCategory) && (!q || text.includes(q));
       card.classList.toggle("hidden", !show);
-      if (show) visible += 1;
+      if (show) {
+        visible += 1;
+        if (card.classList.contains("card")) visibleGridCards += 1;
+      }
     });
+    if (grid) grid.classList.toggle("single-result", visibleGridCards === 1);
     if (emptyState) emptyState.classList.toggle("hidden", visible > 0);
   }
   filterBtns.forEach((btn) => btn.addEventListener("click", () => {
