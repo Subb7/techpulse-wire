@@ -39,6 +39,14 @@ pipeline:
     max_requests_per_run: 10
     max_requests_per_day: 250
   providers:
+    - name: "github_models_gpt4o_mini"
+      env_key: "GITHUB_TOKEN"
+      model: "openai/gpt-4o-mini"
+      base_url: "https://models.github.ai/inference/chat/completions"
+    - name: "github_models_llama"
+      env_key: "GITHUB_TOKEN"
+      model: "meta/Llama-3.3-70B-Instruct"
+      base_url: "https://models.github.ai/inference/chat/completions"
     - name: "gemini"
       env_key: "GEMINI_API_KEY"
       model: "gemini-2.5-flash"
@@ -46,6 +54,10 @@ pipeline:
       env_key: "GROQ_API_KEY"
       model: "llama-3.3-70b-versatile"
       base_url: "https://api.groq.com/openai/v1/chat/completions"
+    - name: "cerebras"
+      env_key: "CEREBRAS_API_KEY"
+      model: "llama-3.3-70b"
+      base_url: "https://api.cerebras.ai/v1/chat/completions"
     - name: "nvidia"
       env_key: "NVIDIA_API_KEY"
       model: "meta/llama-3.1-70b-instruct"
@@ -58,7 +70,3 @@ pipeline:
       env_key: "OPENROUTER_API_KEY"
       model: "meta-llama/llama-3.3-70b-instruct:free"
       base_url: "https://openrouter.ai/api/v1/chat/completions"
-    - name: "cerebras"
-      env_key: "CEREBRAS_API_KEY"
-      model: "llama3.1-8b"
-      base_url: "https://api.cerebras.ai/v1/chat/completions"
