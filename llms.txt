@@ -1,13 +1,13 @@
 # TechPulse Wire
 
-> Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects. Verified primary-source briefings for AI engineers, founders, and automation builders.
+> Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.
 
 ## Editorial Standards & Feeds
-- [Home](https://Subb7.github.io/techpulse-wire/): Featured AI briefing and searchable archive.
-- [About & Editorial Standards](https://Subb7.github.io/techpulse-wire/about.html): Two-source fact-checking methodology and coverage scope.
-- [RSS Feed](https://Subb7.github.io/techpulse-wire/rss.xml): Latest briefings in RSS 2.0 format.
-- [Sitemap](https://Subb7.github.io/techpulse-wire/sitemap.xml): XML sitemap of all published pages.
-- [Latest JSON API](https://Subb7.github.io/techpulse-wire/api/v1/latest.json): Structured JSON feed of recent briefings.
+- [Home](https://subb7.github.io/techpulse-wire/): Featured AI briefing and searchable archive.
+- [About & Editorial Standards](https://subb7.github.io/techpulse-wire/about.html): Two-source fact-checking methodology and coverage scope.
+- [RSS Feed](https://subb7.github.io/techpulse-wire/rss.xml): Latest briefings in RSS 2.0 format.
+- [Sitemap](https://subb7.github.io/techpulse-wire/sitemap.xml): XML sitemap of all published pages.
+- [Latest JSON API](https://subb7.github.io/techpulse-wire/api/v1/latest.json): Structured JSON feed of recent briefings.
 
 ## Coverage Pillars
 - **AI & Models** (`ai-models`)
@@ -16,7 +16,7 @@
 - **Trending Repos** (`trending-repos`)
 
 ## Latest Verified Briefings
-- [How Builders Run Autonomous AI Newsrooms at Zero Cost Using Multi-LLM Fallback Chains](https://Subb7.github.io/techpulse-wire/posts/welcome-techpulse-wire-ai-agents-repos-desk.html) (Dec 01, 2026 · AI & Models): Combining free-tier inference from Gemini, Groq, Mistral, OpenRouter, and Cerebras with scheduled static builds lets solo developers ship always-on AI publications without server bills. [Primary Source: Frontier Wire](https://github.com/ajsims23/frontier-wire)
-- [AI Agents & MCP Automation: Connecting LLMs Directly to GitHub and Live Tools](https://Subb7.github.io/techpulse-wire/posts/ai-agents-mcp-automation-workflows-guide.html) (Dec 01, 2026 · Agents & Automation): Model Context Protocol (MCP) servers turn standalone chatbots into autonomous coding and workflow systems that read repos, open PRs, and ship updates. [Primary Source: GitHub MCP](https://github.com/github/github-mcp-server)
-- [Open-Source AI App Builders Surge on GitHub as Free Alternatives to Closed SaaS](https://Subb7.github.io/techpulse-wire/posts/trending-github-repos-open-source-ai-radar.html) (Dec 01, 2026 · Trending Repos): Local open-source builders like Dyad are gaining rapid traction among developers seeking full code ownership and support for Gemini, Claude, and local models. [Primary Source: dyad-sh/dyad](https://github.com/dyad-sh/dyad)
-- [Why Focused AI Tool Guides & Developer Briefs Outperform Broad Tech News](https://Subb7.github.io/techpulse-wire/posts/ai-tools-launches-builder-monetization.html) (Dec 01, 2026 · AI Tools): Small businesses and engineering teams are actively adopting generative AI tools, driving high-intent demand for concise comparisons and hands-on workflows. [Primary Source: Industry Report](https://lovable.dev/guides/profitable-blog-niches-2026)
+- [How Builders Run Autonomous AI Newsrooms at Zero Cost Using Multi-LLM Fallback Chains](https://subb7.github.io/techpulse-wire/posts/welcome-techpulse-wire-ai-agents-repos-desk.html) (Dec 01, 2026 · AI & Models): Combining free-tier inference from Gemini, Groq, Mistral, OpenRouter, and Cerebras with scheduled static builds lets solo developers ship always-on AI publications without server bills. [Primary Source: Frontier Wire](https://github.com/ajsims23/frontier-wire)
+- [AI Agents & MCP Automation: Connecting LLMs Directly to GitHub and Live Tools](https://subb7.github.io/techpulse-wire/posts/ai-agents-mcp-automation-workflows-guide.html) (Dec 01, 2026 · Agents & Automation): Model Context Protocol (MCP) servers turn standalone chatbots into autonomous coding and workflow systems that read repos, open PRs, and ship updates. [Primary Source: GitHub MCP](https://github.com/github/github-mcp-server)
+- [Open-Source AI App Builders Surge on GitHub as Free Alternatives to Closed SaaS](https://subb7.github.io/techpulse-wire/posts/trending-github-repos-open-source-ai-radar.html) (Dec 01, 2026 · Trending Repos): Local open-source builders like Dyad are gaining rapid traction among developers seeking full code ownership and support for Gemini, Claude, and local models. [Primary Source: dyad-sh/dyad](https://github.com/dyad-sh/dyad)
+- [Why Focused AI Tool Guides & Developer Briefs Outperform Broad Tech News](https://subb7.github.io/techpulse-wire/posts/ai-tools-launches-builder-monetization.html) (Dec 01, 2026 · AI Tools): Small businesses and engineering teams are actively adopting generative AI tools, driving high-intent demand for concise comparisons and hands-on workflows. [Primary Source: Industry Report](https://lovable.dev/guides/profitable-blog-niches-2026)

@@ -2,38 +2,38 @@
 <rss version="2.0">
   <channel>
     <title>TechPulse Wire</title>
-    <link>https://Subb7.github.io/techpulse-wire</link>
-    <description>Autonomous ₹0 AI publication tracking frontier models, AI tools, agentic automation workflows, and high-demand open-source GitHub repositories — with Telugu TL;DR.</description>
+    <link>https://subb7.github.io/techpulse-wire</link>
+    <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
-      <title>Welcome to TechPulse Wire: Autonomous Coverage of AI, Tools, Agents &amp; Trending Repos</title>
-      <link>https://Subb7.github.io/techpulse-wire/posts/welcome-techpulse-wire-ai-agents-repos-desk.html</link>
-      <guid>https://Subb7.github.io/techpulse-wire/posts/welcome-techpulse-wire-ai-agents-repos-desk.html</guid>
+      <title>How Builders Run Autonomous AI Newsrooms at Zero Cost Using Multi-LLM Fallback Chains</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/welcome-techpulse-wire-ai-agents-repos-desk.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/welcome-techpulse-wire-ai-agents-repos-desk.html</guid>
       <pubDate>2026-12-01T19:00:00Z</pubDate>
-      <description>A zero-cost automated AI publication tracking frontier models, AI productivity tools, agentic workflows, and rising GitHub repositories every 6 hours.</description>
+      <description>Combining free-tier inference from Gemini, Groq, Mistral, OpenRouter, and Cerebras with scheduled static builds lets solo developers ship always-on AI publications without server bills.</description>
       <category>ai-models</category>
     </item>
     <item>
       <title>AI Agents &amp; MCP Automation: Connecting LLMs Directly to GitHub and Live Tools</title>
-      <link>https://Subb7.github.io/techpulse-wire/posts/ai-agents-mcp-automation-workflows-guide.html</link>
-      <guid>https://Subb7.github.io/techpulse-wire/posts/ai-agents-mcp-automation-workflows-guide.html</guid>
+      <link>https://subb7.github.io/techpulse-wire/posts/ai-agents-mcp-automation-workflows-guide.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/ai-agents-mcp-automation-workflows-guide.html</guid>
       <pubDate>2026-12-01T18:00:00Z</pubDate>
-      <description>How Model Context Protocol (MCP) servers and agentic workflows turn standalone chatbots into autonomous coding and publishing systems.</description>
+      <description>Model Context Protocol (MCP) servers turn standalone chatbots into autonomous coding and workflow systems that read repos, open PRs, and ship updates.</description>
       <category>ai-agents</category>
     </item>
     <item>
-      <title>Trending GitHub Repos Radar: Auto-Tracking High-Demand Open-Source AI Projects</title>
-      <link>https://Subb7.github.io/techpulse-wire/posts/trending-github-repos-open-source-ai-radar.html</link>
-      <guid>https://Subb7.github.io/techpulse-wire/posts/trending-github-repos-open-source-ai-radar.html</guid>
+      <title>Open-Source AI App Builders Surge on GitHub as Free Alternatives to Closed SaaS</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/trending-github-repos-open-source-ai-radar.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/trending-github-repos-open-source-ai-radar.html</guid>
       <pubDate>2026-12-01T17:00:00Z</pubDate>
-      <description>Our pipeline queries GitHub&#x27;s Search API directly to spotlight fast-growing open-source AI builders, agent frameworks, and self-hosted tools.</description>
+      <description>Local open-source builders like Dyad are gaining rapid traction among developers seeking full code ownership and support for Gemini, Claude, and local models.</description>
       <category>trending-repos</category>
     </item>
     <item>
-      <title>AI Tools &amp; Product Launches: High-Intent Coverage for Creators and Developers</title>
-      <link>https://Subb7.github.io/techpulse-wire/posts/ai-tools-launches-builder-monetization.html</link>
-      <guid>https://Subb7.github.io/techpulse-wire/posts/ai-tools-launches-builder-monetization.html</guid>
+      <title>Why Focused AI Tool Guides &amp; Developer Briefs Outperform Broad Tech News</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/ai-tools-launches-builder-monetization.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/ai-tools-launches-builder-monetization.html</guid>
       <pubDate>2026-12-01T16:00:00Z</pubDate>
-      <description>Why focused AI tool reviews, workflow breakdowns, and SaaS launch briefs build stronger repeat readership and recurring affiliate revenue.</description>
+      <description>Small businesses and engineering teams are actively adopting generative AI tools, driving high-intent demand for concise comparisons and hands-on workflows.</description>
       <category>ai-tools</category>
     </item>
   </channel>
