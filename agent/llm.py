@@ -1,4 +1,4 @@
-"""Free-tier multi-provider LLM router with automatic fallback and daily caps."""
+"""Multi-tier free LLM router supporting FreeLLMAPI/OmniRoute + automatic multi-provider failover."""
 
 from __future__ import annotations
 
@@ -12,12 +12,12 @@ from typing import Any
 
 
 class LLMRouter:
-    """Routes prompts across free-tier LLM providers in priority order."""
+    """Routes prompts across FreeLLMAPI/OmniRoute and direct free-tier LLM providers with automatic failover."""
 
     def __init__(self, settings: dict[str, Any], usage_path: Path) -> None:
         self.providers = settings.get("pipeline", {}).get("providers", [])
         caps = settings.get("pipeline", {}).get("llm_caps", {})
-        self.max_per_run = int(caps.get("max_requests_per_run", 30))
+        self.max_per_run = int(caps.get("max_requests_per_run", 15))
         self.max_per_day = int(caps.get("max_requests_per_day", 250))
         self.usage_path = usage_path
         self.run_requests = 0
@@ -78,6 +78,9 @@ class LLMRouter:
         system_prompt: str,
         user_prompt: str,
     ) -> str:
+        endpoint = base_url.rstrip("/")
+        if not endpoint.endswith("/chat/completions"):
+            endpoint = f"{endpoint}/chat/completions"
         payload = {
             "model": model,
             "temperature": 0.3,
@@ -88,7 +91,7 @@ class LLMRouter:
             ],
         }
         req = urllib.request.Request(
-            base_url,
+            endpoint,
             data=json.dumps(payload).encode("utf-8"),
             headers={
                 "Content-Type": "application/json",
@@ -96,11 +99,12 @@ class LLMRouter:
             },
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=45) as resp:
+        with urllib.request.urlopen(req, timeout=50) as resp:
             body = json.loads(resp.read().decode("utf-8"))
         return body["choices"][0]["message"]["content"]
 
     def complete_json(self, system_prompt: str, user_prompt: str) -> dict[str, Any]:
+        """Try every configured provider/model tier in order; cascade immediately on 429/5xx/quota errors."""
         self._check_caps()
         errors: list[str] = []
 
@@ -109,30 +113,42 @@ class LLMRouter:
             api_key = os.getenv(provider["env_key"], "").strip()
             if not api_key:
                 continue
+
+            base_url = provider.get("base_url", "")
+            if provider.get("base_url_env"):
+                base_url = os.getenv(provider["base_url_env"], "").strip()
+                if not base_url:
+                    continue
+
+            model = provider.get("model", "auto")
+            if provider.get("model_env"):
+                model = os.getenv(provider["model_env"], "").strip() or model
+
             try:
-                if name == "gemini":
-                    raw = self._call_gemini(api_key, provider["model"], system_prompt, user_prompt)
+                if provider.get("protocol") == "gemini" or name.startswith("gemini"):
+                    raw = self._call_gemini(api_key, model, system_prompt, user_prompt)
                 else:
-                    raw = self._call_openai_compat(
-                        provider["base_url"],
-                        api_key,
-                        provider["model"],
-                        system_prompt,
-                        user_prompt,
-                    )
+                    raw = self._call_openai_compat(base_url, api_key, model, system_prompt, user_prompt)
+
                 cleaned = raw.strip()
                 if cleaned.startswith("```"):
                     cleaned = cleaned.split("\n", 1)[-1].rsplit("```", 1)[0].strip()
+
                 parsed = json.loads(cleaned)
                 self.run_requests += 1
                 self.usage["requests"] += 1
-                self.usage["by_provider"][name] = self.usage["by_provider"].get(name, 0) + 1
+                key_label = f"{name}:{model}"
+                self.usage["by_provider"][key_label] = self.usage["by_provider"].get(key_label, 0) + 1
                 self._save_usage()
+                print(f"[llm] Succeeded via {key_label}")
                 return parsed
             except (urllib.error.URLError, urllib.error.HTTPError, KeyError, json.JSONDecodeError, TimeoutError) as exc:
-                errors.append(f"{name}: {exc}")
+                print(f"[llm-failover] {name} ({model}) failed -> trying next backup: {exc}")
+                errors.append(f"{name}({model}): {exc}")
                 continue
 
         if not errors:
-            raise RuntimeError("No LLM API keys found. Set GEMINI_API_KEY (or GROQ_API_KEY, etc.).")
-        raise RuntimeError("All configured LLM providers failed: " + " | ".join(errors))
+            raise RuntimeError(
+                "No LLM API keys found. Set CUSTOM_LLM_API_KEY + CUSTOM_LLM_BASE_URL (FreeLLMAPI/OmniRoute) or GEMINI_API_KEY / GROQ_API_KEY / OPENROUTER_API_KEY."
+            )
+        raise RuntimeError("All configured LLM models failed: " + " | ".join(errors))

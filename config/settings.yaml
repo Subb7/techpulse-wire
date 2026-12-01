@@ -36,32 +36,80 @@ pipeline:
   fetch_timeout_seconds: 15
   enable_github_trending: true
   llm_caps:
-    max_requests_per_run: 10
+    max_requests_per_run: 15
     max_requests_per_day: 250
   providers:
-    - name: "gemini"
+    # Tier 0: FreeLLMAPI (87 providers / 1,313 models) or OmniRoute unified gateway
+    - name: "custom_gateway"
+      env_key: "CUSTOM_LLM_API_KEY"
+      base_url_env: "CUSTOM_LLM_BASE_URL"
+      model_env: "CUSTOM_LLM_MODEL"
+      model: "auto"
+
+    # Tier 1: Google Gemini (Primary + 3 Backups on same GEMINI_API_KEY)
+    - name: "gemini_3_8_flash"
+      protocol: "gemini"
+      env_key: "GEMINI_API_KEY"
+      model: "gemini-3.8-flash"
+    - name: "gemini_2_5_pro"
+      protocol: "gemini"
       env_key: "GEMINI_API_KEY"
       model: "gemini-2.5-pro"
-    - name: "gemini"
+    - name: "gemini_2_5_flash"
+      protocol: "gemini"
       env_key: "GEMINI_API_KEY"
       model: "gemini-2.5-flash"
+    - name: "gemini_gemma_4_31b"
+      protocol: "gemini"
+      env_key: "GEMINI_API_KEY"
+      model: "gemma-4-31b-it"
+
+    # Tier 2: Groq LPU (Primary + 2 Backups with separate per-model daily quotas)
     - name: "groq_gpt_oss_120b"
       env_key: "GROQ_API_KEY"
       model: "openai/gpt-oss-120b"
       base_url: "https://api.groq.com/openai/v1/chat/completions"
+    - name: "groq_qwen3_8_27b"
+      env_key: "GROQ_API_KEY"
+      model: "qwen/qwen3.8-27b"
+      base_url: "https://api.groq.com/openai/v1/chat/completions"
+    - name: "groq_gpt_oss_20b"
+      env_key: "GROQ_API_KEY"
+      model: "openai/gpt-oss-20b"
+      base_url: "https://api.groq.com/openai/v1/chat/completions"
+
+    # Tier 3: OpenRouter :free (Primary + 3 Backups including auto-router)
     - name: "openrouter_deepseek_r1"
       env_key: "OPENROUTER_API_KEY"
       model: "deepseek/deepseek-r1:free"
       base_url: "https://openrouter.ai/api/v1/chat/completions"
-    - name: "openrouter_gemma4"
+    - name: "openrouter_nemotron_550b"
+      env_key: "OPENROUTER_API_KEY"
+      model: "nvidia/nemotron-3-ultra-550b-a55b:free"
+      base_url: "https://openrouter.ai/api/v1/chat/completions"
+    - name: "openrouter_gemma4_31b"
       env_key: "OPENROUTER_API_KEY"
       model: "google/gemma-4-31b-it:free"
       base_url: "https://openrouter.ai/api/v1/chat/completions"
-    - name: "openrouter_nemotron"
+    - name: "openrouter_auto_free"
       env_key: "OPENROUTER_API_KEY"
-      model: "nvidia/nemotron-3-super-120b-a12b:free"
+      model: "openrouter/free"
       base_url: "https://openrouter.ai/api/v1/chat/completions"
+
+    # Tier 4: NVIDIA NIM & Mistral Free Mode (Independent Multi-Provider Backups)
     - name: "nvidia_deepseek_r1"
       env_key: "NVIDIA_API_KEY"
       model: "deepseek-ai/deepseek-r1"
       base_url: "https://integrate.api.nvidia.com/v1/chat/completions"
+    - name: "nvidia_nemotron_70b"
+      env_key: "NVIDIA_API_KEY"
+      model: "nvidia/llama-3.1-nemotron-70b-instruct"
+      base_url: "https://integrate.api.nvidia.com/v1/chat/completions"
+    - name: "mistral_magistral"
+      env_key: "MISTRAL_API_KEY"
+      model: "magistral-small-latest"
+      base_url: "https://api.mistral.ai/v1/chat/completions"
+    - name: "mistral_small"
+      env_key: "MISTRAL_API_KEY"
+      model: "mistral-small-latest"
+      base_url: "https://api.mistral.ai/v1/chat/completions"
