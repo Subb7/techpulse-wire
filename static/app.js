@@ -18,16 +18,6 @@
       bar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + "%" : "0%";
     }, { passive: true });
   }
-  const tldrBtn = document.getElementById("tldr-toggle");
-  let showTelugu = true;
-  if (tldrBtn) {
-    tldrBtn.addEventListener("click", () => {
-      showTelugu = !showTelugu;
-      tldrBtn.classList.toggle("active", showTelugu);
-      tldrBtn.textContent = showTelugu ? "Telugu TL;DR: ON" : "Telugu TL;DR: OFF";
-      document.querySelectorAll(".tldr-box").forEach((el) => el.classList.toggle("hidden", !showTelugu));
-    });
-  }
   const filterBtns = document.querySelectorAll("[data-filter]");
   const searchInput = document.getElementById("search-input");
   const grid = document.getElementById("articles-grid");
