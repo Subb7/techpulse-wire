@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <section class="hero-header">
-  <div class="kicker">Autonomous AI Desk · Models · Tools · Agents · Trending Repos</div>
+  <div class="kicker">Daily AI &amp; Open-Source Briefings</div>
   <h1>{{ site.tagline }}</h1>
   <p>{{ site.description }}</p>
 </section>
@@ -12,39 +12,28 @@
     <div class="badge-overlay">
       <span class="badge" style="background: {{ featured.category_color }}">{{ featured.category_name }}</span>
       {% if featured.source_type == 'youtube' %}<span class="badge video-badge">▶ Video Brief</span>{% endif %}
-      {% if featured.source_type == 'github' %}<span class="badge video-badge">★ Trending Repo</span>{% endif %}
+      {% if featured.source_type == 'github' %}<span class="badge video-badge">★ Open Source</span>{% endif %}
     </div>
     <img src="{{ featured.index_image }}" alt="{{ featured.title }}" loading="eager" onerror="this.src='{{ featured.fallback_image }}'" />
   </a>
   <div class="featured-body">
-    <div class="meta-row">
-      <span>Featured Briefing · {{ featured.display_date }}</span>
-      <span>{{ featured.read_minutes }} min read</span>
-    </div>
+    <div class="meta-row"><span>Featured · {{ featured.display_date }}</span><span>{{ featured.read_minutes }} min read</span></div>
     <h2><a href="posts/{{ featured.slug }}.html">{{ featured.title }}</a></h2>
     <p class="summary">{{ featured.summary }}</p>
-    {% if featured.telugu_tldr %}
-    <div class="tldr-box">
-      <strong>Telugu TL;DR</strong>
-      {{ featured.telugu_tldr }}
-    </div>
-    {% endif %}
-    <div class="card-footer">
-      <span>Source: <a href="{{ featured.source_url }}" target="_blank" rel="noopener">{{ featured.source_name }}</a></span>
-      <a href="posts/{{ featured.slug }}.html" style="font-weight:700;">Read full brief →</a>
-    </div>
+    {% if featured.telugu_tldr %}<div class="tldr-box"><strong>Telugu TL;DR</strong>{{ featured.telugu_tldr }}</div>{% endif %}
+    <div class="card-footer"><span>Source: <a href="{{ featured.source_url }}" target="_blank" rel="noopener">{{ featured.source_name }}</a></span><a href="posts/{{ featured.slug }}.html" style="font-weight:700;">Read article →</a></div>
   </div>
 </article>
 {% endif %}
 
 <section class="controls">
   <div class="filter-bar">
-    <button class="pill-btn active" data-filter="all" type="button">All Pillars ({{ all_count }})</button>
+    <button class="pill-btn active" data-filter="all" type="button">All ({{ all_count }})</button>
     {% for cat in categories %}
     <button class="pill-btn" data-filter="{{ cat.slug }}" type="button">{{ cat.name }}</button>
     {% endfor %}
   </div>
-  <input id="search-input" class="search-input" type="search" placeholder="Search AI models, tools, agents, repos..." />
+  <input id="search-input" class="search-input" type="search" placeholder="Search AI tools, agents, repos..." />
 </section>
 
 <section class="grid" id="articles-grid">
@@ -54,46 +43,26 @@
       <div class="badge-overlay">
         <span class="badge" style="background: {{ article.category_color }}">{{ article.category_name }}</span>
         {% if article.source_type == 'youtube' %}<span class="badge video-badge">▶ Video Brief</span>{% endif %}
-        {% if article.source_type == 'github' %}<span class="badge video-badge">★ Trending Repo</span>{% endif %}
+        {% if article.source_type == 'github' %}<span class="badge video-badge">★ Open Source</span>{% endif %}
       </div>
       <img src="{{ article.index_image }}" alt="{{ article.title }}" loading="lazy" onerror="this.src='{{ article.fallback_image }}'" />
     </a>
     <div class="card-body">
-      <div class="meta-row">
-        <span>{{ article.display_date }}</span>
-        <span>{{ article.read_minutes }} min read</span>
-      </div>
+      <div class="meta-row"><span>{{ article.display_date }}</span><span>{{ article.read_minutes }} min read</span></div>
       <h3><a href="posts/{{ article.slug }}.html">{{ article.title }}</a></h3>
       <p class="summary">{{ article.summary }}</p>
-      {% if article.telugu_tldr %}
-      <div class="tldr-box">
-        <strong>Telugu TL;DR</strong>
-        {{ article.telugu_tldr }}
-      </div>
-      {% endif %}
-      <div class="tags">
-        {% for tag in article.tags %}
-        <span class="tag">#{{ tag }}</span>
-        {% endfor %}
-      </div>
-      <div class="card-footer">
-        <span><a href="{{ article.source_url }}" target="_blank" rel="noopener">{{ article.source_name }}</a></span>
-        <a href="posts/{{ article.slug }}.html" style="font-weight:700;">Read →</a>
-      </div>
+      {% if article.telugu_tldr %}<div class="tldr-box"><strong>Telugu TL;DR</strong>{{ article.telugu_tldr }}</div>{% endif %}
+      <div class="tags">{% for tag in article.tags[:3] %}<span class="tag">#{{ tag }}</span>{% endfor %}</div>
+      <div class="card-footer"><span><a href="{{ article.source_url }}" target="_blank" rel="noopener">{{ article.source_name }}</a></span><a href="posts/{{ article.slug }}.html" style="font-weight:700;">Read →</a></div>
     </div>
   </article>
   {% endfor %}
 </section>
 
-<p id="empty-state" class="hidden" style="text-align:center; color:var(--muted); padding:32px 0;">
-  No articles match that filter yet.
-</p>
+<p id="empty-state" class="hidden" style="text-align:center; color:var(--muted); padding:32px 0;">No articles match your search.</p>
 
 <section class="newsletter-strip">
-  <div>
-    <h2>Daily 2-Minute AI &amp; Repo Digest</h2>
-    <p>Follow the RSS feed or connect your newsletter (Brevo / Substack) in <code>config/settings.yaml</code>.</p>
-  </div>
+  <div><h2>Stay Ahead of the AI Curve</h2><p>Follow daily briefings on new AI models, agent frameworks, and rising GitHub repositories.</p></div>
   <a class="cta-btn" href="{{ site.newsletter_url or 'rss.xml' }}">Subscribe via RSS →</a>
 </section>
 {% endblock %}

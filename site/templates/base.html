@@ -22,22 +22,13 @@
       </div>
     </div>
   </header>
-
-  <main class="container">
-    {% block content %}{% endblock %}
-  </main>
-
+  <main class="container">{% block content %}{% endblock %}</main>
   <footer class="footer">
     <div class="container footer-inner">
-      <div>{{ site.name }} · Automated ₹0 AI, Agents &amp; Trending Repos Publication</div>
-      <div>
-        <a href="{{ 'rss.xml' if asset_prefix == 'static' else '../rss.xml' }}">RSS Feed</a> ·
-        <a href="{{ 'api/v1/latest.json' if asset_prefix == 'static' else '../api/v1/latest.json' }}">JSON API</a> ·
-        Updated {{ built_at }}
-      </div>
+      <div>© 2026 {{ site.name }}</div>
+      <div><a href="{{ 'rss.xml' if asset_prefix == 'static' else '../rss.xml' }}">RSS</a> · <a href="{{ 'sitemap.xml' if asset_prefix == 'static' else '../sitemap.xml' }}">Sitemap</a></div>
     </div>
   </footer>
-
   <script src="{{ asset_prefix }}/app.js"></script>
 </body>
 </html>
