@@ -34,6 +34,7 @@
       const show = (activeCategory === "all" || cat === activeCategory) && (!q || text.includes(q));
       card.classList.toggle("hidden", !show);
       if (show) {
+        card.classList.add("in-view");
         visible += 1;
         if (card.classList.contains("card")) visibleGridCards += 1;
       }

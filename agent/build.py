@@ -87,7 +87,7 @@ def build_llms_txt(site: dict[str, Any], categories: list[dict[str, Any]], artic
     lines = [
         f"# {site['name']}",
         "",
-        f"> {site['description']} Verified primary-source briefings for AI engineers, founders, and automation builders.",
+        f"> {site['description']}",
         "",
         "## Editorial Standards & Feeds",
         f"- [Home]({base_url}/): Featured AI briefing and searchable archive.",

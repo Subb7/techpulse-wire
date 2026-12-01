@@ -2,7 +2,7 @@ site:
   name: "TechPulse Wire"
   tagline: "The Latest in AI Models, Tools, Agents & Trending Repos"
   description: "Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects."
-  base_url: "https://Subb7.github.io/techpulse-wire"
+  base_url: "https://subb7.github.io/techpulse-wire"
   author: "TechPulse Editorial"
   language: "en"
   include_telugu_tldr: false
