@@ -1,11 +1,11 @@
 site:
   name: "TechPulse Wire"
-  tagline: "Daily AI Tools, Agents, Automation & Trending GitHub Repos"
-  description: "Autonomous ₹0 AI publication tracking frontier models, AI tools, agentic automation workflows, and high-demand open-source GitHub repositories — with Telugu TL;DR."
+  tagline: "The Latest in AI Models, Tools, Agents & Trending Repos"
+  description: "Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects."
   base_url: "https://Subb7.github.io/techpulse-wire"
-  author: "TechPulse AI Desk"
+  author: "TechPulse Editorial"
   language: "en"
-  include_telugu_tldr: true
+  include_telugu_tldr: false
   newsletter_url: ""
 
 categories:
@@ -31,12 +31,12 @@ categories:
     description: "Fast-rising open-source AI, agent, and automation GitHub repositories."
 
 pipeline:
-  max_posts_per_run: 4
+  max_posts_per_run: 2
   max_articles_stored: 250
   fetch_timeout_seconds: 15
   enable_github_trending: true
   llm_caps:
-    max_requests_per_run: 30
+    max_requests_per_run: 10
     max_requests_per_day: 250
   providers:
     - name: "gemini"

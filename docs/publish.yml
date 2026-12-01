@@ -1,8 +1,8 @@
-name: Automated Tech Blog Pipeline & Deploy
+name: Hourly AI Blog Pipeline & Deploy
 
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
   push:
     branches: ["main"]
@@ -52,7 +52,7 @@ jobs:
           git config user.name "techpulse-bot"
           git config user.email "bot@users.noreply.github.com"
           git add data/articles.json data/usage.json || true
-          git diff --staged --quiet || git commit -m "chore: publish new automated AI briefs"
+          git diff --staged --quiet || git commit -m "chore: publish hourly AI briefs"
           git push || true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

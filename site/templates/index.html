@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <section class="hero-header">
-  <div class="kicker">Daily AI &amp; Open-Source Briefings</div>
+  <div class="kicker">Hourly AI &amp; Open-Source Briefings</div>
   <h1>{{ site.tagline }}</h1>
   <p>{{ site.description }}</p>
 </section>
@@ -20,7 +20,6 @@
     <div class="meta-row"><span>Featured · {{ featured.display_date }}</span><span>{{ featured.read_minutes }} min read</span></div>
     <h2><a href="posts/{{ featured.slug }}.html">{{ featured.title }}</a></h2>
     <p class="summary">{{ featured.summary }}</p>
-    {% if featured.telugu_tldr %}<div class="tldr-box"><strong>Telugu TL;DR</strong>{{ featured.telugu_tldr }}</div>{% endif %}
     <div class="card-footer"><span>Source: <a href="{{ featured.source_url }}" target="_blank" rel="noopener">{{ featured.source_name }}</a></span><a href="posts/{{ featured.slug }}.html" style="font-weight:700;">Read article →</a></div>
   </div>
 </article>
@@ -51,7 +50,6 @@
       <div class="meta-row"><span>{{ article.display_date }}</span><span>{{ article.read_minutes }} min read</span></div>
       <h3><a href="posts/{{ article.slug }}.html">{{ article.title }}</a></h3>
       <p class="summary">{{ article.summary }}</p>
-      {% if article.telugu_tldr %}<div class="tldr-box"><strong>Telugu TL;DR</strong>{{ article.telugu_tldr }}</div>{% endif %}
       <div class="tags">{% for tag in article.tags[:3] %}<span class="tag">#{{ tag }}</span>{% endfor %}</div>
       <div class="card-footer"><span><a href="{{ article.source_url }}" target="_blank" rel="noopener">{{ article.source_name }}</a></span><a href="posts/{{ article.slug }}.html" style="font-weight:700;">Read →</a></div>
     </div>
@@ -62,7 +60,7 @@
 <p id="empty-state" class="hidden" style="text-align:center; color:var(--muted); padding:32px 0;">No articles match your search.</p>
 
 <section class="newsletter-strip">
-  <div><h2>Stay Ahead of the AI Curve</h2><p>Follow daily briefings on new AI models, agent frameworks, and rising GitHub repositories.</p></div>
+  <div><h2>Stay Ahead of the AI Curve</h2><p>Follow hourly briefings on new AI models, agent frameworks, and rising GitHub repositories.</p></div>
   <a class="cta-btn" href="{{ site.newsletter_url or 'rss.xml' }}">Subscribe via RSS →</a>
 </section>
 {% endblock %}

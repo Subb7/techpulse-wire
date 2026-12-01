@@ -7,58 +7,20 @@
     <div class="badge-overlay">
       <span class="badge" style="background: {{ article.category_color }}">{{ article.category_name }}</span>
       {% if article.source_type == 'youtube' %}<span class="badge video-badge">▶ Video Brief</span>{% endif %}
-      {% if article.source_type == 'github' %}<span class="badge video-badge">★ Trending Repo</span>{% endif %}
+      {% if article.source_type == 'github' %}<span class="badge video-badge">★ Open Source</span>{% endif %}
     </div>
     <img src="{{ article.post_image }}" alt="{{ article.title }}" onerror="this.src='../{{ article.fallback_image }}'" />
   </div>
   <div class="article-content">
-    <div class="meta-row">
-      <span>{{ article.display_date }} · Source: {{ article.source_name }}</span>
-      <span>{{ article.read_minutes }} min read</span>
-    </div>
+    <div class="meta-row"><span>{{ article.display_date }} · Source: {{ article.source_name }}</span><span>{{ article.read_minutes }} min read</span></div>
     <h1>{{ article.title }}</h1>
     <p style="font-size:1.08rem; color:var(--muted);">{{ article.summary }}</p>
-
-    {% if article.youtube_id %}
-    <div class="yt-embed">
-      <iframe src="https://www.youtube.com/embed/{{ article.youtube_id }}" allowfullscreen loading="lazy" title="{{ article.title }}"></iframe>
-    </div>
-    {% endif %}
-
-    {% if article.telugu_tldr %}
-    <div class="tldr-box" style="margin: 22px 0;">
-      <strong>Telugu TL;DR</strong>
-      {{ article.telugu_tldr }}
-    </div>
-    {% endif %}
-
-    <div class="section-block">
-      <h2>What Happened</h2>
-      <p>{{ article.what_happened }}</p>
-    </div>
-
-    <div class="section-block">
-      <h2>Why It Matters</h2>
-      <p>{{ article.why_it_matters }}</p>
-    </div>
-
-    <div class="section-block">
-      <h2>How Builders Can Use It</h2>
-      <p>{{ article.builder_takeaway }}</p>
-    </div>
-
-    <div class="tags" style="margin-top:20px;">
-      {% for tag in article.tags %}
-      <span class="tag">#{{ tag }}</span>
-      {% endfor %}
-    </div>
-
-    <div class="fact-box">
-      <strong>Source &amp; Verification:</strong>
-      <a href="{{ article.source_url }}" target="_blank" rel="noopener">{{ article.source_name }}</a> —
-      {{ article.fact_check_note }}
-    </div>
-
+    {% if article.youtube_id %}<div class="yt-embed"><iframe src="https://www.youtube.com/embed/{{ article.youtube_id }}" allowfullscreen loading="lazy" title="{{ article.title }}"></iframe></div>{% endif %}
+    <div class="section-block"><h2>What Happened</h2><p>{{ article.what_happened }}</p></div>
+    <div class="section-block"><h2>Why It Matters</h2><p>{{ article.why_it_matters }}</p></div>
+    <div class="section-block"><h2>How Builders Can Use It</h2><p>{{ article.builder_takeaway }}</p></div>
+    <div class="tags" style="margin-top:20px;">{% for tag in article.tags[:4] %}<span class="tag">#{{ tag }}</span>{% endfor %}</div>
+    <div class="fact-box"><strong>Source:</strong> <a href="{{ article.source_url }}" target="_blank" rel="noopener">{{ article.source_name }}</a></div>
     <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
   </div>
 </article>
