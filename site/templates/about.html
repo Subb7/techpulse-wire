@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}About &amp; Editorial Standards — {{ site.name }}{% endblock %}
+{% block description %}How {{ site.name }} researches, fact-checks, and publishes concise AI, agent, and open-source developer briefings.{% endblock %}
+{% block canonical %}{{ site.base_url.rstrip('/') }}/about.html{% endblock %}
+{% block og_title %}About &amp; Editorial Standards — {{ site.name }}{% endblock %}
+{% block og_description %}Learn about {{ site.name }}'s four AI coverage pillars and two-source fact-checking standards.{% endblock %}
+{% block og_url %}{{ site.base_url.rstrip('/') }}/about.html{% endblock %}
+{% block json_ld %}
+<script type="application/ld+json">
+{{ about_json_ld | safe }}
+</script>
+{% endblock %}
+{% block content %}
+<article class="article-wrap">
+  <div class="article-content">
+    <div class="meta-row"><span>Editorial Standards &amp; Methodology</span><span>Updated {{ built_at }}</span></div>
+    <h1>About {{ site.name }}</h1>
+    <p class="article-lead">{{ site.name }} is an independent AI and developer briefing desk built for engineers, indie founders, and automation builders who want verified signal instead of hype.</p>
+
+    <div class="section-block">
+      <h2>What We Cover</h2>
+      <p>Every briefing focuses on four high-impact areas for builders:</p>
+      <ul class="editorial-list">
+        <li><strong>AI &amp; Models:</strong> Frontier and open-weights releases, inference benchmarks, routing strategies, and API pricing shifts.</li>
+        <li><strong>AI Tools:</strong> Practical coding assistants, developer platforms, and workflow tools evaluated on real builder use cases.</li>
+        <li><strong>Agents &amp; Automation:</strong> Model Context Protocol (MCP) integrations, autonomous coding pipelines, and production agent patterns.</li>
+        <li><strong>Trending Repos:</strong> Breakout open-source repositories on GitHub worth testing or self-hosting.</li>
+      </ul>
+    </div>
+
+    <div class="section-block">
+      <h2>Fact-Checking &amp; Primary-Source Verification</h2>
+      <p>We prioritize accuracy and depth over volume. Every briefing published on {{ site.name }} follows strict verification rules:</p>
+      <ul class="editorial-list">
+        <li><strong>Primary-Source Grounding:</strong> Claims are verified directly against official AI lab release notes, engineering blogs, live GitHub repositories, or at least two independent trusted publications.</li>
+        <li><strong>No Rumors or Invented Metrics:</strong> Unverified social leaks, clickbait claims, and fabricated benchmarks are excluded.</li>
+        <li><strong>Direct Attribution:</strong> Every briefing links directly to its verified primary source so readers can inspect the original release or repository.</li>
+      </ul>
+    </div>
+
+    <div class="section-block">
+      <h2>Machine-Readable Feeds &amp; AI Crawlers</h2>
+      <p>Readers, RSS clients, and AI search engines can access structured indexes directly:</p>
+      <ul class="editorial-list">
+        <li><a href="llms.txt">llms.txt</a> — Clean plain-text directory of our editorial scope and latest briefings for AI assistants and crawlers.</li>
+        <li><a href="rss.xml">RSS 2.0 Feed</a> — Subscribe to new briefings in any feed reader.</li>
+        <li><a href="sitemap.xml">XML Sitemap</a> — Complete index of published pages.</li>
+      </ul>
+    </div>
+
+    <div class="fact-box"><strong>Editorial Desk &amp; Corrections:</strong> Spot an error or outdated benchmark? Open an issue or pull request on our public <a href="https://github.com/Subb7/techpulse-wire" target="_blank" rel="noopener">GitHub repository</a> and we will review and update the briefing promptly.</div>
+    <p style="margin-top:26px;"><a href="index.html">← Back to all briefings</a></p>
+  </div>
+</article>
+{% endblock %}

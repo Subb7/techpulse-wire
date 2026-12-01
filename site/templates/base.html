@@ -5,8 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{% block title %}{{ site.name }}{% endblock %}</title>
   <meta name="description" content="{% block description %}{{ site.description }}{% endblock %}" />
+  <link rel="canonical" href="{% block canonical %}{{ site.base_url.rstrip('/') }}/{% endblock %}" />
+  <meta property="og:site_name" content="{{ site.name }}" />
+  <meta property="og:title" content="{% block og_title %}{{ site.name }}{% endblock %}" />
+  <meta property="og:description" content="{% block og_description %}{{ site.description }}{% endblock %}" />
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}" />
+  <meta property="og:url" content="{% block og_url %}{{ site.base_url.rstrip('/') }}/{% endblock %}" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="alternate" type="application/rss+xml" title="{{ site.name }} RSS" href="{{ 'rss.xml' if asset_prefix == 'static' else '../rss.xml' }}" />
   <link rel="stylesheet" href="{{ asset_prefix }}/style.css" />
+  {% block json_ld %}{% endblock %}
 </head>
 <body>
   <div id="progress-bar" class="progress-bar"></div>
@@ -16,16 +24,23 @@
         <span class="brand-mark">TP</span>
         <span>{{ site.name }}</span>
       </a>
-      <div class="nav-actions">
+      <nav class="nav-actions" aria-label="Primary navigation">
+        <a class="nav-link" href="{{ 'about.html' if asset_prefix == 'static' else '../about.html' }}">About</a>
+        <a class="nav-link" href="{{ 'llms.txt' if asset_prefix == 'static' else '../llms.txt' }}">llms.txt</a>
         <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
-      </div>
+      </nav>
     </div>
   </header>
   <main class="container">{% block content %}{% endblock %}</main>
   <footer class="footer">
     <div class="container footer-inner">
-      <div>© 2026 {{ site.name }}</div>
-      <div><a href="{{ 'rss.xml' if asset_prefix == 'static' else '../rss.xml' }}">RSS</a> · <a href="{{ 'sitemap.xml' if asset_prefix == 'static' else '../sitemap.xml' }}">Sitemap</a></div>
+      <div>© 2026 {{ site.name }} · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="{{ 'about.html' if asset_prefix == 'static' else '../about.html' }}">About &amp; Standards</a> ·
+        <a href="{{ 'llms.txt' if asset_prefix == 'static' else '../llms.txt' }}">llms.txt</a> ·
+        <a href="{{ 'rss.xml' if asset_prefix == 'static' else '../rss.xml' }}">RSS</a> ·
+        <a href="{{ 'sitemap.xml' if asset_prefix == 'static' else '../sitemap.xml' }}">Sitemap</a>
+      </div>
     </div>
   </footer>
   <script src="{{ asset_prefix }}/app.js"></script>

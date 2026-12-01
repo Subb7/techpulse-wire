@@ -9,13 +9,31 @@
     "what_happened": "Open-source projects like Frontier Wire have demonstrated that an automated publication can fetch curated RSS feeds, rank breaking AI announcements, verify claims against source excerpts, and compile static HTML on GitHub Pages with zero monthly hosting fees.",
     "why_it_matters": "Instead of relying on a single paid API endpoint that can hit rate limits or run up surprise bills, routing prompts across multiple free-tier providers with strict daily request caps keeps lightweight editorial pipelines resilient and predictable.",
     "builder_takeaway": "Start with a primary fast model like Gemini Flash, add OpenAI-compatible backup providers (Groq, OpenRouter, or Cerebras) in your router, and pair scheduled CI runs with static edge hosting for near-instant page loads.",
-    "tags": ["ai-models", "llm-routing", "automation"],
+    "tags": [
+      "ai-models",
+      "llm-routing",
+      "automation"
+    ],
     "image_url": "static/images/cover-ai-models.svg",
     "youtube_id": "",
     "source_name": "Frontier Wire",
     "source_url": "https://github.com/ajsims23/frontier-wire",
     "published_at": "2026-12-01T19:00:00Z",
-    "read_minutes": 2
+    "read_minutes": 2,
+    "faqs": [
+      {
+        "q": "How can developers run an automated AI blog at zero hosting cost?",
+        "a": "By combining scheduled CI or workflow runs with static HTML generation on GitHub Pages and routing drafting tasks across free-tier LLM APIs with automatic fallback."
+      },
+      {
+        "q": "Why use a multi-LLM fallback chain instead of one API provider?",
+        "a": "Single free-tier endpoints can hit rate limits or temporary outages. Routing across multiple OpenAI-compatible providers such as Gemini, Groq, OpenRouter, and Cerebras keeps publishing resilient."
+      },
+      {
+        "q": "What keeps an automated AI publication trustworthy?",
+        "a": "Grounding every briefing in verified primary sources, avoiding fabricated statistics, and pairing structured summaries with direct links to original releases."
+      }
+    ]
   },
   {
     "id": "seed-ai-002",
@@ -27,13 +45,31 @@
     "what_happened": "GitHub's official remote MCP server gives AI assistants like Gemini, Claude, and IDE agents standardized, permission-scoped access to repositories, issues, pull requests, and code search through a single endpoint.",
     "why_it_matters": "Builders no longer need brittle custom glue scripts for every SaaS integration—standardized MCP connectors let models inspect live codebases and commit changes directly inside natural-language workflows.",
     "builder_takeaway": "Connect your preferred AI client to GitHub's hosted MCP server using OAuth or a fine-grained Personal Access Token, and enable read-only mode when exploring unfamiliar repositories before granting write permissions.",
-    "tags": ["ai-agents", "mcp", "automation"],
+    "tags": [
+      "ai-agents",
+      "mcp",
+      "automation"
+    ],
     "image_url": "static/images/cover-ai-agents.svg",
     "youtube_id": "",
     "source_name": "GitHub MCP",
     "source_url": "https://github.com/github/github-mcp-server",
     "published_at": "2026-12-01T18:00:00Z",
-    "read_minutes": 2
+    "read_minutes": 2,
+    "faqs": [
+      {
+        "q": "What does GitHub's official MCP server enable for AI agents?",
+        "a": "It provides a standardized, permission-scoped endpoint so AI assistants and IDE agents can search code, inspect repositories, and manage issues or pull requests without custom glue scripts."
+      },
+      {
+        "q": "How should builders authenticate with GitHub's MCP server safely?",
+        "a": "Use OAuth or a fine-grained Personal Access Token scoped only to required repositories, and start in read-only mode when exploring unfamiliar codebases."
+      },
+      {
+        "q": "Why is Model Context Protocol (MCP) replacing custom SaaS connectors?",
+        "a": "MCP standardizes how models discover and call external tools, reducing brittle one-off integrations across coding assistants and workflow automations."
+      }
+    ]
   },
   {
     "id": "seed-ai-003",
@@ -45,13 +81,31 @@
     "what_happened": "Dyad (dyad-sh/dyad) has crossed 22,500 GitHub stars as a local, open-source alternative to hosted AI website and app builders like Lovable, v0, and Bolt—supporting bring-your-own API keys and local Ollama models.",
     "why_it_matters": "Running an AI app builder locally eliminates vendor lock-in and recurring credit limits while letting developers sync generated React and Next.js projects straight to their own GitHub repositories.",
     "builder_takeaway": "Test local open-source builders alongside static frameworks like Astro or Next.js to prototype landing pages and tools rapidly, then deploy the clean source code directly to GitHub Pages or Cloudflare Pages.",
-    "tags": ["open-source", "github", "ai-builders"],
+    "tags": [
+      "open-source",
+      "github",
+      "ai-builders"
+    ],
     "image_url": "static/images/cover-trending-repos.svg",
     "youtube_id": "",
     "source_name": "dyad-sh/dyad",
     "source_url": "https://github.com/dyad-sh/dyad",
     "published_at": "2026-12-01T17:00:00Z",
-    "read_minutes": 2
+    "read_minutes": 2,
+    "faqs": [
+      {
+        "q": "What is Dyad and why is it trending on GitHub?",
+        "a": "Dyad (dyad-sh/dyad) is a local, open-source AI app builder that has crossed 22,500 GitHub stars as a free alternative to hosted builders like Lovable, v0, and Bolt."
+      },
+      {
+        "q": "Which AI models work with local open-source app builders like Dyad?",
+        "a": "Builders can bring their own API keys for cloud models like Gemini and Claude or run local models through Ollama with no vendor lock-in."
+      },
+      {
+        "q": "How can developers deploy apps generated by local AI builders?",
+        "a": "Generated React, Next.js, or static projects can be pushed directly to GitHub and deployed to static edge hosts such as GitHub Pages or Cloudflare Pages."
+      }
+    ]
   },
   {
     "id": "seed-ai-004",
@@ -63,12 +117,30 @@
     "what_happened": "Recent 2026 publishing benchmarks show that 58% of small businesses now use generative AI tools (up from 40% the prior year), fueling rapid growth for focused AI tool and developer publications over broad consumer news portals.",
     "why_it_matters": "Readers evaluating coding assistants, automation platforms, and agent frameworks prefer tight, high-signal breakdowns of trade-offs and real workflows rather than lengthy press-release recaps.",
     "builder_takeaway": "Track curated primary sources—official model blogs, engineering postmortems, and open-source release notes—to spot practical AI tools early and evaluate them on real production tasks.",
-    "tags": ["ai-tools", "saas", "builders"],
+    "tags": [
+      "ai-tools",
+      "saas",
+      "builders"
+    ],
     "image_url": "static/images/cover-ai-tools.svg",
     "youtube_id": "",
     "source_name": "Industry Report",
     "source_url": "https://lovable.dev/guides/profitable-blog-niches-2026",
     "published_at": "2026-12-01T16:00:00Z",
-    "read_minutes": 2
+    "read_minutes": 2,
+    "faqs": [
+      {
+        "q": "Why do focused AI tool guides outperform broad tech news blogs?",
+        "a": "Builders and teams evaluating AI tools look for concise trade-offs, verified benchmarks, and practical workflows rather than generic press-release recaps."
+      },
+      {
+        "q": "How widespread is generative AI adoption among small businesses in 2026?",
+        "a": "Recent 2026 publishing benchmarks report that 58% of small businesses now use generative AI tools, up from 40% the previous year."
+      },
+      {
+        "q": "What sources produce the highest-signal AI tool coverage?",
+        "a": "Primary engineering blogs, official model release notes, open-source repositories, and hands-on workflow evaluations provide verifiable details that readers can act on immediately."
+      }
+    ]
   }
 ]

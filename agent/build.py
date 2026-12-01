@@ -1,4 +1,4 @@
-"""Static site generator for TechPulse Wire Premium (HTML, RSS 2.0, Sitemap, JSON API)."""
+"""Static site generator for TechPulse Wire Premium (HTML, GEO llms.txt, JSON-LD, RSS 2.0, Sitemap, JSON API)."""
 
 from __future__ import annotations
 
@@ -67,7 +67,11 @@ def build_rss(site: dict[str, Any], articles: list[dict[str, Any]]) -> str:
 
 def build_sitemap(site: dict[str, Any], articles: list[dict[str, Any]]) -> str:
     base_url = site["base_url"].rstrip("/")
-    urls = [f"  <url><loc>{html.escape(base_url)}/</loc></url>"]
+    urls = [
+        f"  <url><loc>{html.escape(base_url)}/</loc></url>",
+        f"  <url><loc>{html.escape(base_url)}/about.html</loc></url>",
+        f"  <url><loc>{html.escape(base_url)}/llms.txt</loc></url>",
+    ]
     for a in articles:
         urls.append(f"  <url><loc>{html.escape(base_url)}/posts/{html.escape(a['slug'])}.html</loc></url>")
     return (
@@ -78,9 +82,125 @@ def build_sitemap(site: dict[str, Any], articles: list[dict[str, Any]]) -> str:
     )
 
 
+def build_llms_txt(site: dict[str, Any], categories: list[dict[str, Any]], articles: list[dict[str, Any]]) -> str:
+    base_url = site["base_url"].rstrip("/")
+    lines = [
+        f"# {site['name']}",
+        "",
+        f"> {site['description']} Verified primary-source briefings for AI engineers, founders, and automation builders.",
+        "",
+        "## Editorial Standards & Feeds",
+        f"- [Home]({base_url}/): Featured AI briefing and searchable archive.",
+        f"- [About & Editorial Standards]({base_url}/about.html): Two-source fact-checking methodology and coverage scope.",
+        f"- [RSS Feed]({base_url}/rss.xml): Latest briefings in RSS 2.0 format.",
+        f"- [Sitemap]({base_url}/sitemap.xml): XML sitemap of all published pages.",
+        f"- [Latest JSON API]({base_url}/api/v1/latest.json): Structured JSON feed of recent briefings.",
+        "",
+        "## Coverage Pillars",
+    ]
+    for c in categories:
+        lines.append(f"- **{c['name']}** (`{c['slug']}`)")
+    lines.extend(["", "## Latest Verified Briefings"])
+    for a in articles[:50]:
+        url = f"{base_url}/posts/{a['slug']}.html"
+        lines.append(
+            f"- [{a['title']}]({url}) ({a['display_date']} · {a['category_name']}): {a['summary']} [Primary Source: {a['source_name']}]({a['source_url']})"
+        )
+    lines.append("")
+    return "\n".join(lines)
+
+
+def build_website_json_ld(site: dict[str, Any]) -> str:
+    base_url = site["base_url"].rstrip("/")
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": site["name"],
+        "url": f"{base_url}/",
+        "description": site["description"],
+        "publisher": {
+            "@type": "Organization",
+            "name": site["name"],
+            "url": f"{base_url}/",
+        },
+    }
+    return json.dumps(payload, indent=2, ensure_ascii=False)
+
+
+def build_about_json_ld(site: dict[str, Any]) -> str:
+    base_url = site["base_url"].rstrip("/")
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "name": f"About & Editorial Standards — {site['name']}",
+        "url": f"{base_url}/about.html",
+        "mainEntity": {
+            "@type": "Organization",
+            "name": site["name"],
+            "url": f"{base_url}/",
+            "description": site["description"],
+        },
+    }
+    return json.dumps(payload, indent=2, ensure_ascii=False)
+
+
+def build_article_json_ld(site: dict[str, Any], article: dict[str, Any]) -> str:
+    base_url = site["base_url"].rstrip("/")
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": article["title"],
+        "description": article["summary"],
+        "datePublished": article["published_at"],
+        "dateModified": article["published_at"],
+        "author": {
+            "@type": "Organization",
+            "name": f"{site['name']} Editorial Desk",
+            "url": f"{base_url}/about.html",
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": site["name"],
+            "url": f"{base_url}/",
+        },
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": article["canonical_url"],
+        },
+        "articleSection": article["category_name"],
+        "keywords": ", ".join(article.get("tags", [])),
+        "citation": article["source_url"],
+    }
+    return json.dumps(payload, indent=2, ensure_ascii=False)
+
+
+def build_faq_json_ld(article: dict[str, Any]) -> str:
+    faqs = article.get("faqs") or []
+    if not faqs:
+        return ""
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": item["q"],
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": item["a"],
+                },
+            }
+            for item in faqs
+            if item.get("q") and item.get("a")
+        ],
+    }
+    return json.dumps(payload, indent=2, ensure_ascii=False)
+
+
 def build_site() -> None:
     settings = load_yaml(CONFIG_DIR / "settings.yaml")
     site = settings["site"]
+    base_url = site["base_url"].rstrip("/")
     categories = settings["categories"]
     cat_map = {c["slug"]: c for c in categories}
 
@@ -99,6 +219,7 @@ def build_site() -> None:
         a["fallback_image"] = cat["default_image"]
         a["index_image"] = resolve_img(a.get("image_url", ""), cat["default_image"], False)
         a["post_image"] = resolve_img(a.get("image_url", ""), cat["default_image"], True)
+        a["canonical_url"] = f"{base_url}/posts/{a['slug']}.html"
 
     if DIST_DIR.exists():
         shutil.rmtree(DIST_DIR)
@@ -125,6 +246,19 @@ def build_site() -> None:
             all_count=len(articles),
             built_at=built_at,
             asset_prefix="static",
+            website_json_ld=build_website_json_ld(site),
+        ),
+        encoding="utf-8",
+    )
+
+    about_tpl = env.get_template("about.html")
+    (DIST_DIR / "about.html").write_text(
+        about_tpl.render(
+            site=site,
+            categories=categories,
+            built_at=built_at,
+            asset_prefix="static",
+            about_json_ld=build_about_json_ld(site),
         ),
         encoding="utf-8",
     )
@@ -140,10 +274,13 @@ def build_site() -> None:
                 related=related,
                 built_at=built_at,
                 asset_prefix="../static",
+                article_json_ld=build_article_json_ld(site, a),
+                faq_json_ld=build_faq_json_ld(a),
             ),
             encoding="utf-8",
         )
 
+    (DIST_DIR / "llms.txt").write_text(build_llms_txt(site, categories, articles), encoding="utf-8")
     (DIST_DIR / "rss.xml").write_text(build_rss(site, articles), encoding="utf-8")
     (DIST_DIR / "sitemap.xml").write_text(build_sitemap(site, articles), encoding="utf-8")
     (DIST_DIR / "api" / "v1" / "latest.json").write_text(
@@ -160,7 +297,7 @@ def build_site() -> None:
         encoding="utf-8",
     )
 
-    print(f"[build] Generated {len(articles)} posts + featured hero + RSS + sitemap + JSON API in {DIST_DIR}")
+    print(f"[build] Generated {len(articles)} posts + about.html + llms.txt + JSON-LD + RSS + sitemap + JSON API in {DIST_DIR}")
 
 
 if __name__ == "__main__":

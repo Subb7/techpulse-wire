@@ -1,6 +1,21 @@
 {% extends "base.html" %}
 {% block title %}{{ article.title }} — {{ site.name }}{% endblock %}
 {% block description %}{{ article.summary }}{% endblock %}
+{% block canonical %}{{ article.canonical_url }}{% endblock %}
+{% block og_title %}{{ article.title }}{% endblock %}
+{% block og_description %}{{ article.summary }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_url %}{{ article.canonical_url }}{% endblock %}
+{% block json_ld %}
+<script type="application/ld+json">
+{{ article_json_ld | safe }}
+</script>
+{% if faq_json_ld %}
+<script type="application/ld+json">
+{{ faq_json_ld | safe }}
+</script>
+{% endif %}
+{% endblock %}
 {% block content %}
 <article class="article-wrap">
   <div class="media-frame">
@@ -14,13 +29,45 @@
   <div class="article-content">
     <div class="meta-row"><span>{{ article.display_date }} · Source: {{ article.source_name }}</span><span>{{ article.read_minutes }} min read</span></div>
     <h1>{{ article.title }}</h1>
-    <p style="font-size:1.08rem; color:var(--muted);">{{ article.summary }}</p>
+    <div class="byline-row">
+      <span>By <strong>{{ site.name }} Editorial Desk</strong></span>
+      <span>·</span>
+      <a href="../about.html">Editorial &amp; Fact-Checking Standards</a>
+    </div>
+    <p class="article-lead">{{ article.summary }}</p>
     {% if article.youtube_id %}<div class="yt-embed"><iframe src="https://www.youtube.com/embed/{{ article.youtube_id }}" allowfullscreen loading="lazy" title="{{ article.title }}"></iframe></div>{% endif %}
     <div class="section-block"><h2>What Happened</h2><p>{{ article.what_happened }}</p></div>
     <div class="section-block"><h2>Why It Matters</h2><p>{{ article.why_it_matters }}</p></div>
     <div class="section-block"><h2>How Builders Can Use It</h2><p>{{ article.builder_takeaway }}</p></div>
+    {% if article.faqs %}
+    <section class="section-block faq-section" aria-label="Key Questions">
+      <h2>Key Questions</h2>
+      <div class="faq-list">
+        {% for item in article.faqs %}
+        <div class="faq-item">
+          <h3>{{ item.q }}</h3>
+          <p>{{ item.a }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
     <div class="tags" style="margin-top:20px;">{% for tag in article.tags[:4] %}<span class="tag">#{{ tag }}</span>{% endfor %}</div>
-    <div class="fact-box"><strong>Source:</strong> <a href="{{ article.source_url }}" target="_blank" rel="noopener">{{ article.source_name }}</a></div>
+    <div class="fact-box"><strong>Verified Primary Source:</strong> <a href="{{ article.source_url }}" target="_blank" rel="noopener">{{ article.source_name }}</a></div>
+    {% if related %}
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        {% for rel in related %}
+        <a class="related-card" href="{{ rel.slug }}.html">
+          <span class="related-cat" style="color: {{ rel.category_color }}">{{ rel.category_name }}</span>
+          <span class="related-title">{{ rel.title }}</span>
+          <span class="related-meta">{{ rel.display_date }} · {{ rel.read_minutes }} min read</span>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
     <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
   </div>
 </article>
