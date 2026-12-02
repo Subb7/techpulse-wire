@@ -1,112 +1,131 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-02 01:10 UTC",
-  "count": 5,
+  "generated_at": "2026-12-02 07:12 UTC",
+  "count": 6,
   "articles": [
     {
-      "id": "ai-agent-dr-tulu2-20261202",
-      "slug": "allenai-dr-tulu-2-open-deep-research-agent-simulated-rl",
-      "category": "ai-agents",
-      "source_type": "github",
-      "title": "AllenAI Releases DR Tulu 2: 4B Open Deep Research Agent Trained in Simulated Search Environments",
-      "summary": "Allen Institute for AI (Ai2) open-sourced DR-Tulu2-4B and the DR-Anything simulator, topping 9 of 10 open deep-research benchmarks at roughly $0.02 per query without distillation. Built on Qwen3.5-4B with reinforcement learning in simulated web environments, it cuts training search API bills from $4,548 down to $17.52 while delivering 5.25x faster rollout throughput.",
-      "what_happened": "On December 1, 2026, the Allen Institute for AI (Ai2) released DR Tulu 2 (DR-Tulu2-4B) alongside DR-Anything, an open framework that automatically generates simulated search environments for reinforcement learning. Built directly on Qwen3.5-4B using pure reinforcement learning without teacher distillation or an external 30B page summarizer, DR-Tulu2-4B achieved a 49.3% average accuracy across 10 deep-research benchmarks (including BrowseComp, FinSearchComp, FrontierScience-Research, and DeepResearch Bench II)—outperforming competing open deep-research agents on 9 of 10 benchmarks and landing within 0.9 percentage points of Qwen3.5-397B-A17B (50.2%) despite having roughly 100x fewer total parameters.",
-      "why_it_matters": "Training multi-hop web research agents against live search APIs is slow, expensive, and rate-limited. Ai2's benchmarks show that training in DR-Anything simulated environments cuts average rollout wait times from 186 seconds down to 0.8 seconds, boosts training throughput on 256 GPUs from 72 updates/hour to 378 updates/hour, and reduces search API costs per training run from $4,548 to $17.52. Crucially, policies trained in simulation transfer cleanly to the live web—scoring 38.2% on live-web evaluation versus 35.4% for live-trained baselines and 27.5% for the untrained Qwen3.5-4B base model.",
-      "builder_takeaway": "Developers building custom domain research agents (for legal, financial, scientific, or enterprise documentation) can use the open-source DR-Anything pipeline on GitHub (allenai/dr-tulu2) and Ai2's Hugging Face collection (allenai/dr-tulu-2, including web, science, and finance datasets) to synthesize offline corpora and train compact 4B agents at ~$0.02 per query instead of paying frontier model API rates. Watch out for BrowseComp-Plus fixed-corpus tasks where pairing an agent with a dedicated 30B page summarizer (such as Tongyi DeepResearch at 53.6% vs. DR-Tulu2-4B's 53.1%) still holds a slight edge on long-document compression.",
-      "tags": ["ai-agents", "reinforcement-learning", "open-source"],
-      "image_url": "static/images/cover-ai-agents.svg",
-      "youtube_id": "",
-      "source_name": "AllenAI / Hugging Face & GitHub",
-      "source_url": "https://huggingface.co/blog/allenai/dr-tulu2",
-      "published_at": "2026-12-02T01:00:00Z",
-      "read_minutes": 4,
-      "display_date": "Dec 02, 2026",
-      "category_name": "Agents & Automation",
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/allenai-dr-tulu-2-open-deep-research-agent-simulated-rl.html"
-    },
-    {
-      "id": "seed-ai-001",
-      "slug": "welcome-techpulse-wire-ai-agents-repos-desk",
+      "id": "ai-models-amazon-ergo-20261202",
+      "slug": "amazon-ergo-open-weights-1-1t-moe-coding-agent-model",
       "category": "ai-models",
-      "source_type": "blog",
-      "title": "How Builders Run Autonomous AI Newsrooms at Zero Cost Using Multi-LLM Fallback Chains",
-      "summary": "Combining free-tier inference from Gemini, Groq, Mistral, OpenRouter, and Cerebras with scheduled static builds lets solo developers ship always-on AI publications without server bills.",
-      "what_happened": "Open-source projects like Frontier Wire have demonstrated that an automated publication can fetch curated RSS feeds, rank breaking AI announcements, verify claims against source excerpts, and compile static HTML on GitHub Pages with zero monthly hosting fees.",
-      "why_it_matters": "Instead of relying on a single paid API endpoint that can hit rate limits or run up surprise bills, routing prompts across multiple free-tier providers with strict daily request caps keeps lightweight editorial pipelines resilient and predictable.",
-      "builder_takeaway": "Start with a primary fast model like Gemini Flash, add OpenAI-compatible backup providers (Groq, OpenRouter, or Cerebras) in your router, and pair scheduled CI runs with static edge hosting for near-instant page loads.",
-      "tags": ["ai-models", "llm-routing", "automation"],
+      "source_type": "github",
+      "title": "Amazon Releases Ergo: 1.1T Open-Weight MoE Model Built for Agentic Coding",
+      "summary": "Amazon Frontier Model Research (FMR) open-sourced Amazon Ergo, a 1.1-trillion-parameter Mixture-of-Experts (MoE) model with 55B active parameters per token and a 1M-token context window for software engineering and long-horizon agents. Served on AWS Trainium3 in Amazon Bedrock at $1/$3 per million input/output tokens (400+ tok/s, or 2,200 tok/s in Trainium3SR Turbo preview) and downloadable on Hugging Face with day-one vLLM and SGLang support, it ranks first among U.S. open-weight models across seven reported coding benchmarks.",
+      "what_happened": "Amazon Frontier Model Research (FMR) officially launched Amazon Ergo at AWS re:Invent, marking Amazon's first frontier-scale open-weight model built specifically for software engineering and long-running agentic workflows. Detailed across the AWS Ergo product page, the Amazon-FMR Hugging Face repository (Amazon-FMR/Ergo-mxfp8), and independent technical breakdowns from MarkTechPost and Constellation Research, Ergo is a 1.1-trillion-parameter Mixture-of-Experts (MoE) transformer that activates 55 billion parameters per token across 256 routed experts (8 active per token) plus 1 shared expert per layer. Built from scratch over 11 months using bitwise-deterministic pretraining infrastructure that achieved 96% goodput across GPU clusters and post-trained on AWS Trainium accelerators, Ergo supports a 1-million-token context window and up to 128,000 output tokens under the commercial-use Amazon Ergo Open-Weights License in three precisions: MXFP4 (626 GB), MXFP8 (1.17 TB), and BF16 (2.22 TB).",
+      "why_it_matters": "Agentic coding harnesses such as Claude Code, OpenAI Codex, OpenCode, and Kiro run dozens of iterative file-read, test, and shell-execution turns per task, making inference latency and cached input pricing just as critical as raw reasoning score. On Amazon Bedrock, Ergo runs on AWS Trainium3 at more than 400 output tokens per second—and reaches 2,200 output tokens per second in its limited-preview Turbo mode powered by SRAM-assisted Trainium3SR silicon. Priced at $1.00 per million input tokens, $3.00 per million output tokens, and $0.03 per million cached input tokens (with zero data retention and zero operator access on AWS Nitro), Ergo undercuts proprietary frontier APIs on high-volume repository loops. On benchmarks, Amazon reports that Ergo leads U.S. open-weight models across seven coding evaluations, scoring 74.2% pass@1 on DeepSWE and 65.4% on Amazon's internal FMR-Bench AI SWE (6.8 points ahead of Kimi K3.1 Pro), while Moonshot AI's Kimi K3.1 Pro remains ahead on several public tests including DeepSWE (77.9%) and Terminal-Bench 4.0 (63.3% vs. Ergo's 46.2%).",
+      "builder_takeaway": "For most engineering teams, the fastest path is consuming Ergo through Amazon Bedrock or routing coding harnesses (Claude Code via a LiteLLM proxy, Codex, Kiro, or OpenCode) with prompt caching enabled so repeated 1M-context repository reads drop to $0.03 per million tokens. Teams with dedicated multi-GPU server hardware (such as 4x NVIDIA GB300 in MXFP4 or 8x B200/GB200 nodes) or AWS SageMaker AI clusters can download the weights directly from Hugging Face to fine-tune on proprietary codebases or self-host via vLLM and SGLang. Pair Ergo with compact local models for lightweight autocomplete while reserving Ergo's always-reasoning 1M-context loop for multi-file refactoring, autonomous test fixing, and deep repository migrations.",
+      "tags": [
+        "ai-models",
+        "open-weights",
+        "agentic-coding"
+      ],
       "image_url": "static/images/cover-ai-models.svg",
       "youtube_id": "",
-      "source_name": "Frontier Wire",
-      "source_url": "https://github.com/ajsims23/frontier-wire",
-      "published_at": "2026-12-01T19:00:00Z",
-      "read_minutes": 2,
-      "display_date": "Dec 01, 2026",
+      "source_name": "Amazon / Hugging Face & MarkTechPost",
+      "source_url": "https://www.aboutamazon.com/amazon-ergo",
+      "published_at": "2026-12-02T07:10:00Z",
+      "read_minutes": 4,
+      "faqs": [
+        {
+          "q": "What are the exact specifications and weight sizes of Amazon Ergo?",
+          "a": "Amazon Ergo is a 1.1-trillion-parameter Mixture-of-Experts (MoE) transformer with 55 billion active parameters per token (256 routed experts, 8 active per token, plus 1 shared expert), a 1M-token context window, and a 128K-token maximum output. Published checkpoints measure 626 GB in MXFP4, 1.17 TB in MXFP8, and 2.22 TB in BF16."
+        },
+        {
+          "q": "How much does Amazon Ergo cost on Amazon Bedrock and how fast is it?",
+          "a": "On Amazon Bedrock, Ergo costs $1.00 per million input tokens, $3.00 per million output tokens, and $0.03 per million cached input tokens with zero data retention. It generates 400+ output tokens per second on AWS Trainium3 and up to 2,200 output tokens per second in Trainium3SR Turbo mode preview."
+        },
+        {
+          "q": "How does Amazon Ergo compare to Kimi K3.1 Pro on coding benchmarks?",
+          "a": "Ergo leads U.S. open-weight models across seven coding benchmarks reported by Amazon, scoring 74.2% on DeepSWE and beating Kimi K3.1 Pro on Amazon's FMR-Bench AI SWE (65.4% vs. 58.6%). However, Kimi K3.1 Pro still scores higher on several public tests, including DeepSWE (77.9%) and Terminal-Bench 4.0 (63.3% vs. Ergo's 46.2%)."
+        },
+        {
+          "q": "Can I self-host Amazon Ergo on a single GPU or laptop?",
+          "a": "No. Even at MXFP4 precision, the checkpoint is 626 GB and requires multi-GPU server hardware (such as 4x NVIDIA GB300 or 8x B200/GB200 nodes) running vLLM or SGLang, or cloud hosting via Amazon Bedrock and SageMaker AI."
+        }
+      ],
+      "tldr": [
+        {
+          "label": "Model Architecture",
+          "text": "1.1T total parameters with 55B active per token (256 routed experts per layer, 8 active + 1 shared), 1M-token context window, and 128K max output."
+        },
+        {
+          "label": "Bedrock Speed & Pricing",
+          "text": "Runs at 400+ output tok/s on AWS Trainium3 (and up to 2,200 tok/s in Trainium3SR Turbo preview) at $1.00 input / $3.00 output / $0.03 cached input per 1M tokens."
+        },
+        {
+          "label": "Coding Benchmarks",
+          "text": "Scores 74.2% pass@1 on DeepSWE, 65.4% on FMR-Bench AI SWE, and 46.2% on Terminal-Bench 4.0, leading U.S. open-weight models across 7 reported evaluations."
+        },
+        {
+          "label": "Tool & Self-Hosting Stack",
+          "text": "Commercial-use open weights on Hugging Face (MXFP4/MXFP8/BF16) with day-one vLLM and SGLang support plus Claude Code, Codex, OpenCode, and Kiro compatibility."
+        },
+        {
+          "label": "Watch Out For",
+          "text": "The smallest MXFP4 checkpoint is 626 GB (requiring multi-GPU server nodes like 4x GB300 or 8x B200/GB200), it is text-only with always-on reasoning, and Kimi K3.1 Pro still leads on DeepSWE (77.9%) and Terminal-Bench 4.0 (63.3%)."
+        }
+      ],
+      "comparison": {
+        "title": "Amazon Ergo 1.0 vs. Open-Weight Coding & Reasoning Alternatives",
+        "headers": [
+          "Model",
+          "Total / Active Params",
+          "Context / Max Output",
+          "Key Coding Benchmarks",
+          "Weight Footprint & Serving"
+        ],
+        "rows": [
+          [
+            "Amazon Ergo 1.0",
+            "1.1T MoE / 55B active",
+            "1M / 128K tokens",
+            "74.2% DeepSWE · 65.4% FMR-Bench AI SWE · 46.2% Terminal-Bench 4.0",
+            "626 GB (MXFP4) · Bedrock ($1/$3 per 1M, 400–2,200 tok/s), vLLM, SGLang"
+          ],
+          [
+            "Kimi K3.1 Pro",
+            "Open-weight frontier reference",
+            "Long-context coding suite",
+            "77.9% DeepSWE · 58.6% FMR-Bench AI SWE · 63.3% Terminal-Bench 4.0",
+            "Multi-GPU datacenter deployment / API endpoints"
+          ],
+          [
+            "MiniCPM5-2B",
+            "2.5B dense / 2.5B active",
+            "131K tokens",
+            "69.1% LiveCodeBench v6 · 46.4% SWE-bench Verified",
+            "~5 GB (BF16) · GGUF, MLX, GPTQ on single consumer GPU or laptop"
+          ]
+        ]
+      },
+      "quick_start": {
+        "label": "Serve with vLLM or Route Coding Agents via Amazon Bedrock",
+        "code": "# Option 1: Serve the open-weight checkpoint on a multi-GPU Blackwell node via vLLM\nvllm serve Amazon-FMR/Ergo-mxfp8 \\\n  --tensor-parallel-size 8 \\\n  --max-model-len 131072 \\\n  --trust-remote-code\n\n# Option 2: Connect Claude Code, Codex, Kiro, or OpenCode to Amazon Bedrock\n# ($1.00/1M input, $0.03/1M cached input, $3.00/1M output at 400+ tok/s)"
+      },
+      "resources": [
+        {
+          "label": "Amazon Ergo Launch Announcement",
+          "url": "https://www.aboutamazon.com/amazon-ergo"
+        },
+        {
+          "label": "AWS Amazon Ergo Product Page",
+          "url": "https://aws.amazon.com/products/ergo/"
+        },
+        {
+          "label": "Hugging Face Weights (Amazon-FMR/Ergo-mxfp8)",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo-mxfp8"
+        },
+        {
+          "label": "MarkTechPost Technical Breakdown",
+          "url": "https://www.marktechpost.com/2026/12/01/amazon-ergo-open-weight-coding-model/"
+        }
+      ],
+      "display_date": "Dec 02, 2026",
       "category_name": "AI & Models",
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/welcome-techpulse-wire-ai-agents-repos-desk.html"
-    },
-    {
-      "id": "seed-ai-002",
-      "slug": "ai-agents-mcp-automation-workflows-guide",
-      "category": "ai-agents",
-      "source_type": "github",
-      "title": "AI Agents & MCP Automation: Connecting LLMs Directly to GitHub and Live Tools",
-      "summary": "Model Context Protocol (MCP) servers turn standalone chatbots into autonomous coding and workflow systems that read repos, open PRs, and ship updates.",
-      "what_happened": "GitHub's official remote MCP server gives AI assistants like Gemini, Claude, and IDE agents standardized, permission-scoped access to repositories, issues, pull requests, and code search through a single endpoint.",
-      "why_it_matters": "Builders no longer need brittle custom glue scripts for every SaaS integration—standardized MCP connectors let models inspect live codebases and commit changes directly inside natural-language workflows.",
-      "builder_takeaway": "Connect your preferred AI client to GitHub's hosted MCP server using OAuth or a fine-grained Personal Access Token, and enable read-only mode when exploring unfamiliar repositories before granting write permissions.",
-      "tags": ["ai-agents", "mcp", "automation"],
-      "image_url": "static/images/cover-ai-agents.svg",
-      "youtube_id": "",
-      "source_name": "GitHub MCP",
-      "source_url": "https://github.com/github/github-mcp-server",
-      "published_at": "2026-12-01T18:00:00Z",
-      "read_minutes": 2,
-      "display_date": "Dec 01, 2026",
-      "category_name": "Agents & Automation",
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/ai-agents-mcp-automation-workflows-guide.html"
-    },
-    {
-      "id": "seed-ai-003",
-      "slug": "trending-github-repos-open-source-ai-radar",
-      "category": "trending-repos",
-      "source_type": "github",
-      "title": "Open-Source AI App Builders Surge on GitHub as Free Alternatives to Closed SaaS",
-      "summary": "Local open-source builders like Dyad are gaining rapid traction among developers seeking full code ownership and support for Gemini, Claude, and local models.",
-      "what_happened": "Dyad (dyad-sh/dyad) has crossed 22,500 GitHub stars as a local, open-source alternative to hosted AI website and app builders like Lovable, v0, and Bolt—supporting bring-your-own API keys and local Ollama models.",
-      "why_it_matters": "Running an AI app builder locally eliminates vendor lock-in and recurring credit limits while letting developers sync generated React and Next.js projects straight to their own GitHub repositories.",
-      "builder_takeaway": "Test local open-source builders alongside static frameworks like Astro or Next.js to prototype landing pages and tools rapidly, then deploy the clean source code directly to GitHub Pages or Cloudflare Pages.",
-      "tags": ["open-source", "github", "ai-builders"],
-      "image_url": "static/images/cover-trending-repos.svg",
-      "youtube_id": "",
-      "source_name": "dyad-sh/dyad",
-      "source_url": "https://github.com/dyad-sh/dyad",
-      "published_at": "2026-12-01T17:00:00Z",
-      "read_minutes": 2,
-      "display_date": "Dec 01, 2026",
-      "category_name": "Trending Repos",
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/trending-github-repos-open-source-ai-radar.html"
-    },
-    {
-      "id": "seed-ai-004",
-      "slug": "ai-tools-launches-builder-monetization",
-      "category": "ai-tools",
-      "source_type": "blog",
-      "title": "Why Focused AI Tool Guides & Developer Briefs Outperform Broad Tech News",
-      "summary": "Small businesses and engineering teams are actively adopting generative AI tools, driving high-intent demand for concise comparisons and hands-on workflows.",
-      "what_happened": "Recent 2026 publishing benchmarks show that 58% of small businesses now use generative AI tools (up from 40% the prior year), fueling rapid growth for focused AI tool and developer publications over broad consumer news portals.",
-      "why_it_matters": "Readers evaluating coding assistants, automation platforms, and agent frameworks prefer tight, high-signal breakdowns of trade-offs and real workflows rather than lengthy press-release recaps.",
-      "builder_takeaway": "Track curated primary sources—official model blogs, engineering postmortems, and open-source release notes—to spot practical AI tools early and evaluate them on real production tasks.",
-      "tags": ["ai-tools", "saas", "builders"],
-      "image_url": "static/images/cover-ai-tools.svg",
-      "youtube_id": "",
-      "source_name": "Industry Report",
-      "source_url": "https://lovable.dev/guides/profitable-blog-niches-2026",
-      "published_at": "2026-12-01T16:00:00Z",
-      "read_minutes": 2,
-      "display_date": "Dec 01, 2026",
-      "category_name": "AI Tools",
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/ai-tools-launches-builder-monetization.html"
+      "category_color": "#3b82f6",
+      "fallback_image": "static/images/cover-ai-models.svg",
+      "index_image": "static/images/cover-ai-models.svg",
+      "post_image": "../static/images/cover-ai-models.svg",
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/amazon-ergo-open-weights-1-1t-moe-coding-agent-model.html"
     }
   ]
 }
