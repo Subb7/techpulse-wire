@@ -1,8 +1,15 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
   <title>AllenAI Releases DR Tulu 2: 4B Open Deep Research Agent Trained in Simulated Search Environments — TechPulse Wire</title>
   <meta name="description" content="Allen Institute for AI (Ai2) open-sourced DR-Tulu2-4B and the DR-Anything simulator, topping 9 of 10 open deep-research benchmarks at roughly $0.02 per query without distillation. Built on Qwen3.5-4B with reinforcement learning in simulated web environments, it cuts training search API bills from $4,548 down to $17.52 while delivering 5.25x faster rollout throughput." />
   <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/allenai-dr-tulu-2-open-deep-research-agent-simulated-rl.html" />
@@ -84,6 +91,7 @@
 }
 </script>
 
+
 </head>
 <body>
   <div id="progress-bar" class="progress-bar"></div>
@@ -94,10 +102,15 @@
         <span>TechPulse Wire</span>
       </a>
       <nav class="pillar-nav" aria-label="Coverage pillars">
+        
         <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
         <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
         <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
         <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
       </nav>
       <div class="nav-actions">
         <a class="nav-link" href="../about.html">About</a>
@@ -113,12 +126,15 @@
       <span>›</span>
       <a href="../index.html#ai-agents">Agents &amp; Automation</a>
     </nav>
+
     <div class="article-header-meta">
       <span class="badge" style="background: #14b8a6">Agents &amp; Automation</span>
       <span class="badge video-badge">★ Open Source</span>
       <span class="meta-dot">Dec 02, 2026 · 4 min read</span>
     </div>
+
     <h1>AllenAI Releases DR Tulu 2: 4B Open Deep Research Agent Trained in Simulated Search Environments</h1>
+
     <div class="byline-bar">
       <div class="byline-row">
         <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
@@ -127,25 +143,41 @@
       </div>
       <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/allenai-dr-tulu-2-open-deep-research-agent-simulated-rl.html">Copy Link</button>
     </div>
+
     <p class="article-lead">Allen Institute for AI (Ai2) open-sourced DR-Tulu2-4B and the DR-Anything simulator, topping 9 of 10 open deep-research benchmarks at roughly $0.02 per query without distillation. Built on Qwen3.5-4B with reinforcement learning in simulated web environments, it cuts training search API bills from $4,548 down to $17.52 while delivering 5.25x faster rollout throughput.</p>
+
+    
     <section class="tldr-card" id="tldr" aria-label="TL;DR">
       <div class="tldr-title">TL;DR</div>
       <ul class="tldr-list">
+        
         <li><strong>Model &amp; Method:</strong> DR-Tulu2-4B (Qwen3.5-4B base) trained via pure RL in simulated search environments—no frontier teacher distillation.</li>
+        
         <li><strong>Benchmark Score:</strong> 49.3% average across 10 deep-research benchmarks (~$0.02/query), leading open DR agents on 9 of 10.</li>
+        
         <li><strong>Training Savings:</strong> DR-Anything cuts search API bills from $4,548 to $17.52 and rollout latency from 186s to 0.8s (378 vs. 72 updates/hr on 256 GPUs).</li>
+        
         <li><strong>Best For:</strong> Teams building low-cost domain research agents across web, scientific, or financial corpora.</li>
+        
         <li><strong>Watch Out For:</strong> On BrowseComp-Plus fixed-corpus tasks, Tongyi DeepResearch paired with a 30B page summarizer still edges it out (53.6% vs. 53.1%).</li>
+        
       </ul>
     </section>
+    
+
+    
+
     <section class="section-block" id="what-happened">
       <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
       <p>On December 1, 2026, the Allen Institute for AI (Ai2) released DR Tulu 2 (DR-Tulu2-4B) alongside DR-Anything, an open framework that automatically generates simulated search environments for reinforcement learning. Built directly on Qwen3.5-4B using pure reinforcement learning without teacher distillation or an external 30B page summarizer, DR-Tulu2-4B achieved a 49.3% average accuracy across 10 deep-research benchmarks (including BrowseComp, FinSearchComp, FrontierScience-Research, and DeepResearch Bench II)—outperforming competing open deep-research agents on 9 of 10 benchmarks and landing within 0.9 percentage points of Qwen3.5-397B-A17B (50.2%) despite having roughly 100x fewer total parameters.</p>
     </section>
+
     <section class="section-block" id="why-it-matters">
       <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
       <p>Training multi-hop web research agents against live search APIs is slow, expensive, and rate-limited. Ai2&#39;s benchmarks show that training in DR-Anything simulated environments cuts average rollout wait times from 186 seconds down to 0.8 seconds, boosts training throughput on 256 GPUs from 72 updates/hour to 378 updates/hour, and reduces search API costs per training run from $4,548 to $17.52. Crucially, policies trained in simulation transfer cleanly to the live web—scoring 38.2% on live-web evaluation versus 35.4% for live-trained baselines and 27.5% for the untrained Qwen3.5-4B base model.</p>
     </section>
+
+    
     <section class="section-block" id="comparison">
       <h2>DR-Tulu2-4B vs. Benchmarks &amp; Baselines <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
       <div class="table-wrap">
@@ -154,17 +186,25 @@
             <tr><th>Model / Setup</th><th>Scale / Method</th><th>Key Benchmark Metric</th><th>Cost / Throughput Note</th></tr>
           </thead>
           <tbody>
+            
             <tr><td>DR-Tulu2-4B (Ai2)</td><td>4B · Simulated RL (DR-Anything)</td><td>49.3% avg (10 benchmarks); 38.2% live-web</td><td>~$0.02/query · $17.52 search API · 378 updates/hr</td></tr>
+            
             <tr><td>Qwen3.5-397B-A17B</td><td>397B total (~100x larger)</td><td>50.2% avg (within 0.9 pts of DR-Tulu2-4B)</td><td>Frontier-scale inference cost</td></tr>
+            
             <tr><td>Live-Web Trained Baseline</td><td>4B · Live Search API RL</td><td>35.4% live-web accuracy</td><td>$4,548 search API · 186s wait · 72 updates/hr</td></tr>
+            
             <tr><td>Qwen3.5-4B (Untrained Base)</td><td>4B · No DR RL</td><td>27.5% live-web accuracy</td><td>Base model baseline</td></tr>
+            
           </tbody>
         </table>
       </div>
     </section>
+    
+
     <section class="section-block" id="how-to-use">
       <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
       <p>Developers building custom domain research agents (for legal, financial, scientific, or enterprise documentation) can use the open-source DR-Anything pipeline on GitHub (allenai/dr-tulu2) and Ai2&#39;s Hugging Face collection (allenai/dr-tulu-2, including web, science, and finance datasets) to synthesize offline corpora and train compact 4B agents at ~$0.02 per query instead of paying frontier model API rates. Watch out for BrowseComp-Plus fixed-corpus tasks where pairing an agent with a dedicated 30B page summarizer (such as Tongyi DeepResearch at 53.6% vs. DR-Tulu2-4B&#39;s 53.1%) still holds a slight edge on long-document compression.</p>
+      
       <div class="code-box">
         <div class="code-header">
           <span>Clone DR-Anything &amp; Inspect Weights</span>
@@ -175,52 +215,75 @@ cd dr-tulu2
 # Model weights &amp; domain datasets (web, science, finance):
 # https://huggingface.co/collections/allenai/dr-tulu-2</code></pre>
       </div>
+      
     </section>
+
+    
     <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
       <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
       <div class="faq-list">
+        
         <div class="faq-item">
           <h3>What is DR Tulu 2 (DR-Tulu2-4B) from AllenAI?</h3>
           <p>DR Tulu 2 is a 4-billion-parameter open-source deep research agent built by the Allen Institute for AI (Ai2) on top of Qwen3.5-4B using reinforcement learning in simulated web environments rather than distillation from larger frontier models.</p>
         </div>
+        
         <div class="faq-item">
           <h3>How does DR-Tulu2-4B perform compared to larger models on deep research benchmarks?</h3>
           <p>Across 10 deep-research benchmarks, DR-Tulu2-4B scores an average accuracy of 49.3% at roughly $0.02 per question—leading open deep-research agents on 9 of 10 benchmarks and coming within 0.9 points of the much larger Qwen3.5-397B-A17B (50.2%).</p>
         </div>
+        
         <div class="faq-item">
           <h3>How does the DR-Anything simulation framework reduce agent training costs?</h3>
           <p>Instead of querying live web search APIs during reinforcement learning, DR-Anything builds offline simulated search environments, cutting search API costs from $4,548 to $17.52, reducing rollout latency from 186s to 0.8s, and increasing throughput on 256 GPUs from 72 to 378 updates per hour.</p>
         </div>
+        
         <div class="faq-item">
           <h3>Where can developers download the DR Tulu 2 weights, datasets, and training code?</h3>
           <p>The model weights (allenai/DR-Tulu2-4B) and domain datasets (web, science, and finance) are available in the DR Tulu 2 Hugging Face Collection (https://huggingface.co/collections/allenai/dr-tulu-2), and the training and environment-generation code is on GitHub at https://github.com/allenai/dr-tulu2.</p>
         </div>
+        
       </div>
     </section>
+    
+
     <div class="tags" style="margin-top:22px;"><span class="tag">#ai-agents</span><span class="tag">#reinforcement-learning</span><span class="tag">#open-source</span></div>
-    <div class="fact-box"><strong>Verified Primary Source:</strong> <a href="https://huggingface.co/blog/allenai/dr-tulu2" target="_blank" rel="noopener">AllenAI / Hugging Face &amp; GitHub</a></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://huggingface.co/blog/allenai/dr-tulu2" target="_blank" rel="noopener">AllenAI / Hugging Face &amp; GitHub</a>
+    </div>
+
+    
     <section class="related-section" aria-label="Related Briefings">
       <h2>Related Briefings</h2>
       <div class="related-grid">
+        
+        <a class="related-card" href="amazon-ergo-open-weights-1-1t-moe-coding-agent-model.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Amazon Releases Ergo: 1.1T Open-Weight MoE Model Built for Agentic Coding</span>
+          <span class="related-meta">Dec 02, 2026 · 4 min read</span>
+        </a>
+        
         <a class="related-card" href="welcome-techpulse-wire-ai-agents-repos-desk.html">
           <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
           <span class="related-title">How Builders Run Autonomous AI Newsrooms at Zero Cost Using Multi-LLM Fallback Chains</span>
           <span class="related-meta">Dec 01, 2026 · 2 min read</span>
         </a>
+        
         <a class="related-card" href="ai-agents-mcp-automation-workflows-guide.html">
           <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
           <span class="related-title">AI Agents &amp; MCP Automation: Connecting LLMs Directly to GitHub and Live Tools</span>
           <span class="related-meta">Dec 01, 2026 · 2 min read</span>
         </a>
-        <a class="related-card" href="trending-github-repos-open-source-ai-radar.html">
-          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
-          <span class="related-title">Open-Source AI App Builders Surge on GitHub as Free Alternatives to Closed SaaS</span>
-          <span class="related-meta">Dec 01, 2026 · 2 min read</span>
-        </a>
+        
       </div>
     </section>
+    
+
     <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
   </article>
+
   <aside class="article-rail" aria-label="Article navigation and resources">
     <div class="rail-sticky">
       <div class="rail-card">
@@ -234,16 +297,24 @@ cd dr-tulu2
           <li><a href="#key-questions">Key Questions</a></li>
         </ul>
       </div>
+      
       <div class="rail-card">
         <div class="rail-heading">Direct Links</div>
         <ul class="resource-list">
+          
           <li><a href="https://huggingface.co/blog/allenai/dr-tulu2" target="_blank" rel="noopener">AllenAI Blog on Hugging Face ↗</a></li>
+          
           <li><a href="https://allenai.org/blog/dr-tulu2" target="_blank" rel="noopener">Ai2 Technical Post ↗</a></li>
+          
           <li><a href="https://huggingface.co/allenai/DR-Tulu2-4B" target="_blank" rel="noopener">Model Weights (DR-Tulu2-4B) ↗</a></li>
+          
           <li><a href="https://huggingface.co/collections/allenai/dr-tulu-2" target="_blank" rel="noopener">Hugging Face Collection ↗</a></li>
+          
           <li><a href="https://github.com/allenai/dr-tulu2" target="_blank" rel="noopener">GitHub Repo (allenai/dr-tulu2) ↗</a></li>
+          
         </ul>
       </div>
+      
     </div>
   </aside>
 </div>
@@ -252,7 +323,10 @@ cd dr-tulu2
     <div class="container footer-inner">
       <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
       <div>
-        <a href="../about.html">About &amp; Standards</a> ·
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
         <a href="../llms.txt">llms.txt</a> ·
         <a href="../rss.xml">RSS</a> ·
         <a href="../sitemap.xml">Sitemap</a>
