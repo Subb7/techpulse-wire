@@ -1,5 +1,133 @@
 [
   {
+    "id": "ai-models-mistral-clipstral-20261202",
+    "slug": "mistral-ai-clipstral-multimodal-embed-open-image-video-text-search",
+    "category": "ai-models",
+    "source_type": "github",
+    "title": "Mistral AI Releases Clipstral (Mistral Multimodal Embed): 1.24B Apache 2.0 Encoder for Unified Image, Video & Text Search",
+    "summary": "Mistral AI open-sourced Mistral Multimodal Embed (codenamed Clipstral), a 1.24-billion-parameter dual encoder under Apache 2.0 that maps images, 16-frame video clips, and multilingual text into a single shared 1,024-dimensional embedding space. Evaluated across 37 zero-shot benchmarks, it leads all open-weight encoders up to 4B parameters on both image retrieval (80.2 mean R@1) and video retrieval (64.0 mean R@1) while indexing media collections on a single NVIDIA H100 GPU.",
+    "what_happened": "Mistral AI released Mistral Multimodal Embed, codenamed Clipstral, shipping the weights, custom inference code, and technical evaluation under an Apache 2.0 license on Hugging Face (mistralai/Mistral-Multimodal-Embed-1B) and GitHub (mistralai/mistral-multimodal-embed). Detailed across the official Mistral AI announcement and independent technical coverage from MarkTechPost, Clipstral is a 1.24B-parameter dual encoder composed of three specialized components: a 409M-parameter vision transformer that processes images at their native resolution and aspect ratio (224 px to 1036 px), a 50M-parameter 4-layer spatio-temporal video encoder with 3D RoPE that attends jointly across patch tokens of 16-frame video clips, and a 783M-parameter causal text tower with a 131k-entry multilingual tokenizer and no fixed context ceiling. All three modalities project into L2-normalized 1,024-dimensional vectors so cross-modal search, zero-shot classification, and dataset deduplication execute as simple dot-product similarity lookups.",
+    "why_it_matters": "Production multimodal RAG and media-search pipelines typically stitch together separate image, video, and multilingual text embedders—multiplying vector index storage and operational complexity. Across 37 zero-shot benchmarks comparing 14 open-weight encoders under a unified protocol, Clipstral ranks first among all models up to 4B parameters on image retrieval (80.2 mean R@1 vs. Qwen3-VL-Embedding-2B's 77.5) and video retrieval (64.0 mean R@1 vs. Qwen3-VL-Embedding-2B's 61.9), while achieving 71.2 mean R@1 on long-caption retrieval benchmarks (DOCCI, ActivityNet Captions, PVD, and DiDeMo). Its widest lead appears in multilingual visual retrieval: on XM3600 across 36 languages, Clipstral scores 59.7 R@1 compared to 14.8 R@1 for Meta's PE-Core-G (and 57.8 R@1 on English alone). Because the native-resolution vision backbone avoids distortion from forced square cropping, video retrieval recall stays stable between 62.9 and 63.8 R@1 across resolutions where competing encoders like PE-Core-L drop from 55.2 to 38.2 at 1036 px.",
+    "builder_takeaway": "Engineering teams building multimodal search engines, video archive retrieval, or dataset curation pipelines can replace separate text/image/video encoders with mistralai/Mistral-Multimodal-Embed-1B on a single NVIDIA H100 or H200 GPU and store a single 1,024-dim vector table in pgvector, Qdrant, or Milvus. Watch out for two trade-offs noted in the benchmark tables: if your workload can afford an 8B-parameter footprint and targets pure retrieval ceiling over latency, Qwen3-VL-Embedding-8B still scores higher on image retrieval (82.7 R@1) and video retrieval (66.2 R@1), while Meta's PE-Core-G edges out Clipstral on pure top-1 image classification (81.6% vs. 79.2%).",
+    "tags": [
+      "ai-models",
+      "multimodal",
+      "open-source"
+    ],
+    "image_url": "static/images/cover-ai-models.svg",
+    "youtube_id": "",
+    "source_name": "Mistral AI / Hugging Face & MarkTechPost",
+    "source_url": "https://mistral.ai/news/mistral-multimodal-embed/",
+    "published_at": "2026-12-02T13:00:00Z",
+    "read_minutes": 4,
+    "faqs": [
+      {
+        "q": "What is Mistral Multimodal Embed (Clipstral) and how is it architected?",
+        "a": "Clipstral is a 1.24-billion-parameter Apache 2.0 dual encoder from Mistral AI that embeds images, 16-frame video clips, and multilingual text into a shared 1,024-dimensional vector space. It combines a 409M native-resolution vision transformer, a 50M 4-layer 3D-RoPE spatio-temporal video encoder, and a 783M causal text encoder with a 131k-entry vocabulary."
+      },
+      {
+        "q": "How does Clipstral perform against Qwen3-VL-Embedding and Meta PE-Core on benchmarks?",
+        "a": "Across 37 zero-shot benchmarks, Clipstral leads all open-weight models up to 4B parameters on image retrieval (80.2 mean R@1 vs. Qwen3-VL-Embedding-2B at 77.5) and video retrieval (64.0 mean R@1 vs. 61.9), and scores 59.7 R@1 on 36-language XM3600 retrieval (vs. PE-Core-G at 14.8). However, the larger Qwen3-VL-Embedding-8B leads overall retrieval (82.7 image, 66.2 video), and PE-Core-G leads top-1 image classification (81.6% vs. Clipstral's 79.2%)."
+      },
+      {
+        "q": "Why does Clipstral maintain stable accuracy across different image and video resolutions?",
+        "a": "Its 409M vision transformer processes images at their native resolution and aspect ratio from 224 px to 1036 px without forced square resizing, keeping video retrieval R@1 stable between 62.9 and 63.8 across resolutions."
+      },
+      {
+        "q": "Where can developers download Clipstral weights and inference code?",
+        "a": "The Apache 2.0 model weights, tokenizer, image processor, and custom inference package are available on Hugging Face at mistralai/Mistral-Multimodal-Embed-1B, with companion demo notebooks and Gradio apps on GitHub at mistralai/mistral-multimodal-embed."
+      }
+    ],
+    "tldr": [
+      {
+        "label": "Unified 1.24B Architecture",
+        "text": "Combines a 409M native-resolution ViT, a 50M 4-layer spatio-temporal video encoder (16 frames, 3D RoPE), and a 783M multilingual text encoder into one 1,024-dim L2-normalized embedding space."
+      },
+      {
+        "label": "Sub-4B Retrieval Leader",
+        "text": "Scores 80.2 mean R@1 on image retrieval, 64.0 mean R@1 on video retrieval, and 71.2 mean R@1 on long captions across 37 zero-shot benchmarks—ranking #1 among open encoders up to 4B parameters."
+      },
+      {
+        "label": "Multilingual & Resolution Advantage",
+        "text": "Reaches 59.7 R@1 across 36 languages on XM3600 (vs. Meta PE-Core-G's 14.8) and holds video R@1 between 62.9 and 63.8 across 224–1036 px resolutions."
+      },
+      {
+        "label": "License & Hardware Footprint",
+        "text": "Released under Apache 2.0 on Hugging Face and GitHub; indexes large image and video collections on a single NVIDIA H100 or H200 GPU."
+      },
+      {
+        "label": "Watch Out For",
+        "text": "The larger 8B Qwen3-VL-Embedding still leads absolute retrieval (82.7 image / 66.2 video R@1), and Meta's PE-Core-G scores slightly higher on top-1 image classification (81.6% vs. 79.2%)."
+      }
+    ],
+    "comparison": {
+      "title": "Clipstral (1.24B) vs. Open-Weight Multimodal Encoders (37-Benchmark Protocol)",
+      "headers": [
+        "Model",
+        "Parameters & License",
+        "Image / Video Retrieval (Mean R@1)",
+        "Image / Video Classification (Top-1)",
+        "Multilingual XM3600 (36 Langs)"
+      ],
+      "rows": [
+        [
+          "Mistral Clipstral",
+          "1.24B (409M ViT + 50M Video + 783M Text) · Apache 2.0",
+          "80.2 Image · 64.0 Video (#1 up to 4B)",
+          "79.2% Image · 57.0% Video",
+          "59.7 R@1 (57.8 English)"
+        ],
+        [
+          "Qwen3-VL-Embedding-2B",
+          "2B open-weight multimodal encoder",
+          "77.5 Image · 61.9 Video",
+          "Competitive sub-4B baseline · 57.8% Video",
+          "Multilingual VL baseline"
+        ],
+        [
+          "Qwen3-VL-Embedding-8B",
+          "8B open-weight reference (~6.4x larger)",
+          "82.7 Image · 66.2 Video (Overall leader)",
+          "Top 8B multimodal reference",
+          "High-capacity reference"
+        ],
+        [
+          "Meta PE-Core-G",
+          "Vision-language encoder baseline",
+          "Trails Clipstral on cross-modal retrieval",
+          "81.6% Image (#1 Image Class.)",
+          "14.8 R@1 on 36-language test"
+        ]
+      ]
+    },
+    "quick_start": {
+      "label": "Load Clipstral with Hugging Face Transformers (Apache 2.0)",
+      "code": "import torch\nfrom transformers import AutoModel, AutoTokenizer, AutoImageProcessor\n\nmodel_id = \"mistralai/Mistral-Multimodal-Embed-1B\"\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\ndtype = torch.bfloat16 if device == \"cuda\" else torch.float32\n\nmodel = AutoModel.from_pretrained(model_id, trust_remote_code=True, torch_dtype=dtype).to(device)\ntokenizer = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)\nprocessor = AutoImageProcessor.from_pretrained(model_id, trust_remote_code=True)\n# Call model.get_text_features / get_image_features / get_video_features -> L2-normalized 1,024-dim vectors"
+    },
+    "resources": [
+      {
+        "label": "Mistral AI Official Clipstral Launch Blog",
+        "url": "https://mistral.ai/news/mistral-multimodal-embed/"
+      },
+      {
+        "label": "Hugging Face Model Card (Mistral-Multimodal-Embed-1B)",
+        "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B"
+      },
+      {
+        "label": "Hugging Face V*Star Classification Benchmark Dataset",
+        "url": "https://huggingface.co/datasets/mistralai/vstar-classification"
+      },
+      {
+        "label": "MarkTechPost Technical Benchmark Analysis",
+        "url": "https://www.marktechpost.com/2026/12/01/mistral-ai-releases-mistral-multimodal-embed-clipstral/"
+      },
+      {
+        "label": "GitHub Repo & Gradio Demo (mistralai/mistral-multimodal-embed)",
+        "url": "https://github.com/mistralai/mistral-multimodal-embed"
+      }
+    ]
+  },
+  {
     "id": "ai-models-amazon-ergo-20261202",
     "slug": "amazon-ergo-open-weights-1-1t-moe-coding-agent-model",
     "category": "ai-models",
@@ -95,7 +223,7 @@
     },
     "quick_start": {
       "label": "Serve with vLLM or Route Coding Agents via Amazon Bedrock",
-      "code": "# Option 1: Serve the open-weight checkpoint on a multi-GPU Blackwell node via vLLM\nvllm serve Amazon-FMR/Ergo-mxfp8 \\\n  --tensor-parallel-size 8 \\\n  --max-model-len 131072 \\\n  --trust-remote-code\n\n# Option 2: Connect Claude Code, Codex, Kiro, or OpenCode to Amazon Bedrock\n# ($1.00/1M input, $0.03/1M cached input, $3.00/1M output at 400+ tok/s)"
+      "code": "# Option 1: Serve theopen-weight checkpoint on a multi-GPU Blackwell node via vLLM\nvllm serve Amazon-FMR/Ergo-mxfp8 \\\n  --tensor-parallel-size 8 \\\n  --max-model-len 131072 \\\n  --trust-remote-code\n\n# Option 2: Connect Claude Code, Codex, Kiro, or OpenCode to Amazon Bedrock\n# ($1.00/1M input, $0.03/1M cached input, $3.00/1M output at 400+ tok/s)"
     },
     "resources": [
       {
