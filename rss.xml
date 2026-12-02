@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>AllenAI Releases DR Tulu 2: 4B Open Deep Research Agent Trained in Simulated Search Environments</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/allenai-dr-tulu-2-open-deep-research-agent-simulated-rl.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/allenai-dr-tulu-2-open-deep-research-agent-simulated-rl.html</guid>
+      <pubDate>2026-12-02T01:00:00Z</pubDate>
+      <description>Allen Institute for AI (Ai2) open-sourced DR-Tulu2-4B and the DR-Anything simulator, topping 9 of 10 open deep-research benchmarks at roughly $0.02 per query without distillation. Built on Qwen3.5-4B with reinforcement learning in simulated web environments, it cuts training search API bills from $4,548 down to $17.52 while delivering 5.25x faster rollout throughput.</description>
+      <category>ai-agents</category>
+    </item>
+    <item>
       <title>How Builders Run Autonomous AI Newsrooms at Zero Cost Using Multi-LLM Fallback Chains</title>
       <link>https://subb7.github.io/techpulse-wire/posts/welcome-techpulse-wire-ai-agents-repos-desk.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/welcome-techpulse-wire-ai-agents-repos-desk.html</guid>

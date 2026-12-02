@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AllenAI Releases DR Tulu 2: 4B Open Deep Research Agent Trained in Simulated Search Environments — TechPulse Wire</title>
+  <meta name="description" content="Allen Institute for AI (Ai2) open-sourced DR-Tulu2-4B and the DR-Anything simulator, topping 9 of 10 open deep-research benchmarks at roughly $0.02 per query without distillation. Built on Qwen3.5-4B with reinforcement learning in simulated web environments, it cuts training search API bills from $4,548 down to $17.52 while delivering 5.25x faster rollout throughput." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/allenai-dr-tulu-2-open-deep-research-agent-simulated-rl.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="AllenAI Releases DR Tulu 2: 4B Open Deep Research Agent Trained in Simulated Search Environments" />
+  <meta property="og:description" content="Allen Institute for AI (Ai2) open-sourced DR-Tulu2-4B and the DR-Anything simulator, topping 9 of 10 open deep-research benchmarks at roughly $0.02 per query without distillation. Built on Qwen3.5-4B with reinforcement learning in simulated web environments, it cuts training search API bills from $4,548 down to $17.52 while delivering 5.25x faster rollout throughput." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/allenai-dr-tulu-2-open-deep-research-agent-simulated-rl.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "AllenAI Releases DR Tulu 2: 4B Open Deep Research Agent Trained in Simulated Search Environments",
+  "description": "Allen Institute for AI (Ai2) open-sourced DR-Tulu2-4B and the DR-Anything simulator, topping 9 of 10 open deep-research benchmarks at roughly $0.02 per query without distillation. Built on Qwen3.5-4B with reinforcement learning in simulated web environments, it cuts training search API bills from $4,548 down to $17.52 while delivering 5.25x faster rollout throughput.",
+  "datePublished": "2026-12-02T01:00:00Z",
+  "dateModified": "2026-12-02T01:00:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/allenai-dr-tulu-2-open-deep-research-agent-simulated-rl.html"
+  },
+  "articleSection": "Agents & Automation",
+  "keywords": "ai-agents, reinforcement-learning, open-source",
+  "citation": "https://huggingface.co/blog/allenai/dr-tulu2"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is DR Tulu 2 (DR-Tulu2-4B) from AllenAI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "DR Tulu 2 is a 4-billion-parameter open-source deep research agent built by the Allen Institute for AI (Ai2) on top of Qwen3.5-4B using reinforcement learning in simulated web environments rather than distillation from larger frontier models."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does DR-Tulu2-4B perform compared to larger models on deep research benchmarks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Across 10 deep-research benchmarks, DR-Tulu2-4B scores an average accuracy of 49.3% at roughly $0.02 per question—leading open deep-research agents on 9 of 10 benchmarks and coming within 0.9 points of the much larger Qwen3.5-397B-A17B (50.2%)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the DR-Anything simulation framework reduce agent training costs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Instead of querying live web search APIs during reinforcement learning, DR-Anything builds offline simulated search environments, cutting search API costs from $4,548 to $17.52, reducing rollout latency from 186s to 0.8s, and increasing throughput on 256 GPUs from 72 to 378 updates per hour."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can developers download the DR Tulu 2 weights, datasets, and training code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The model weights (allenai/DR-Tulu2-4B) and domain datasets (web, science, and finance) are available in the DR Tulu 2 Hugging Face Collection (https://huggingface.co/collections/allenai/dr-tulu-2), and the training and environment-generation code is on GitHub at https://github.com/allenai/dr-tulu2."
+      }
+    }
+  ]
+}
+</script>
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="nav-actions" aria-label="Primary navigation">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+<article class="article-wrap">
+  <div class="media-frame">
+    <div class="badge-overlay">
+      <span class="badge" style="background: #14b8a6">Agents &amp; Automation</span>
+      <span class="badge video-badge">★ Open Source</span>
+    </div>
+    <img src="../static/images/cover-ai-agents.svg" alt="AllenAI Releases DR Tulu 2: 4B Open Deep Research Agent Trained in Simulated Search Environments" onerror="this.src='../static/images/cover-ai-agents.svg'" />
+  </div>
+  <div class="article-content">
+    <div class="meta-row"><span>Dec 02, 2026 · Source: AllenAI / Hugging Face &amp; GitHub</span><span>4 min read</span></div>
+    <h1>AllenAI Releases DR Tulu 2: 4B Open Deep Research Agent Trained in Simulated Search Environments</h1>
+    <div class="byline-row">
+      <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+      <span>·</span>
+      <a href="../about.html">Editorial &amp; Fact-Checking Standards</a>
+    </div>
+    <p class="article-lead">Allen Institute for AI (Ai2) open-sourced DR-Tulu2-4B and the DR-Anything simulator, topping 9 of 10 open deep-research benchmarks at roughly $0.02 per query without distillation. Built on Qwen3.5-4B with reinforcement learning in simulated web environments, it cuts training search API bills from $4,548 down to $17.52 while delivering 5.25x faster rollout throughput.</p>
+    <div class="section-block"><h2>What Happened</h2><p>On December 1, 2026, the Allen Institute for AI (Ai2) released DR Tulu 2 (DR-Tulu2-4B) alongside DR-Anything, an open framework that automatically generates simulated search environments for reinforcement learning. Built directly on Qwen3.5-4B using pure reinforcement learning without teacher distillation or an external 30B page summarizer, DR-Tulu2-4B achieved a 49.3% average accuracy across 10 deep-research benchmarks (including BrowseComp, FinSearchComp, FrontierScience-Research, and DeepResearch Bench II)—outperforming competing open deep-research agents on 9 of 10 benchmarks and landing within 0.9 percentage points of Qwen3.5-397B-A17B (50.2%) despite having roughly 100x fewer total parameters.</p></div>
+    <div class="section-block"><h2>Why It Matters</h2><p>Training multi-hop web research agents against live search APIs is slow, expensive, and rate-limited. Ai2&#39;s benchmarks show that training in DR-Anything simulated environments cuts average rollout wait times from 186 seconds down to 0.8 seconds, boosts training throughput on 256 GPUs from 72 updates/hour to 378 updates/hour, and reduces search API costs per training run from $4,548 to $17.52. Crucially, policies trained in simulation transfer cleanly to the live web—scoring 38.2% on live-web evaluation versus 35.4% for live-trained baselines and 27.5% for the untrained Qwen3.5-4B base model.</p></div>
+    <div class="section-block"><h2>How Builders Can Use It</h2><p>Developers building custom domain research agents (for legal, financial, scientific, or enterprise documentation) can use the open-source DR-Anything pipeline on GitHub (allenai/dr-tulu2) and Ai2&#39;s Hugging Face collection (allenai/dr-tulu-2, including web, science, and finance datasets) to synthesize offline corpora and train compact 4B agents at ~$0.02 per query instead of paying frontier model API rates. Watch out for BrowseComp-Plus fixed-corpus tasks where pairing an agent with a dedicated 30B page summarizer (such as Tongyi DeepResearch at 53.6% vs. DR-Tulu2-4B&#39;s 53.1%) still holds a slight edge on long-document compression.</p></div>
+    <section class="section-block faq-section" aria-label="Key Questions">
+      <h2>Key Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>What is DR Tulu 2 (DR-Tulu2-4B) from AllenAI?</h3>
+          <p>DR Tulu 2 is a 4-billion-parameter open-source deep research agent built by the Allen Institute for AI (Ai2) on top of Qwen3.5-4B using reinforcement learning in simulated web environments rather than distillation from larger frontier models.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How does DR-Tulu2-4B perform compared to larger models on deep research benchmarks?</h3>
+          <p>Across 10 deep-research benchmarks, DR-Tulu2-4B scores an average accuracy of 49.3% at roughly $0.02 per question—leading open deep-research agents on 9 of 10 benchmarks and coming within 0.9 points of the much larger Qwen3.5-397B-A17B (50.2%).</p>
+        </div>
+        <div class="faq-item">
+          <h3>How does the DR-Anything simulation framework reduce agent training costs?</h3>
+          <p>Instead of querying live web search APIs during reinforcement learning, DR-Anything builds offline simulated search environments, cutting search API costs from $4,548 to $17.52, reducing rollout latency from 186s to 0.8s, and increasing throughput on 256 GPUs from 72 to 378 updates per hour.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Where can developers download the DR Tulu 2 weights, datasets, and training code?</h3>
+          <p>The model weights (allenai/DR-Tulu2-4B) and domain datasets (web, science, and finance) are available in the DR Tulu 2 Hugging Face Collection (https://huggingface.co/collections/allenai/dr-tulu-2), and the training and environment-generation code is on GitHub at https://github.com/allenai/dr-tulu2.</p>
+        </div>
+      </div>
+    </section>
+    <div class="tags" style="margin-top:20px;"><span class="tag">#ai-agents</span><span class="tag">#reinforcement-learning</span><span class="tag">#open-source</span></div>
+    <div class="fact-box"><strong>Verified Primary Sources:</strong> <a href="https://huggingface.co/blog/allenai/dr-tulu2" target="_blank" rel="noopener">AllenAI on Hugging Face</a> · <a href="https://allenai.org/blog/dr-tulu2" target="_blank" rel="noopener">Ai2 Technical Blog</a> · <a href="https://github.com/allenai/dr-tulu2" target="_blank" rel="noopener">GitHub (allenai/dr-tulu2)</a></div>
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        <a class="related-card" href="ai-agents-mcp-automation-workflows-guide.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">AI Agents &amp; MCP Automation: Connecting LLMs Directly to GitHub and Live Tools</span>
+          <span class="related-meta">Dec 01, 2026 · 2 min read</span>
+        </a>
+        <a class="related-card" href="welcome-techpulse-wire-ai-agents-repos-desk.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">How Builders Run Autonomous AI Newsrooms at Zero Cost Using Multi-LLM Fallback Chains</span>
+          <span class="related-meta">Dec 01, 2026 · 2 min read</span>
+        </a>
+        <a class="related-card" href="trending-github-repos-open-source-ai-radar.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Open-Source AI App Builders Surge on GitHub as Free Alternatives to Closed SaaS</span>
+          <span class="related-meta">Dec 01, 2026 · 2 min read</span>
+        </a>
+      </div>
+    </section>
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </div>
+</article>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About &amp; Standards</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
