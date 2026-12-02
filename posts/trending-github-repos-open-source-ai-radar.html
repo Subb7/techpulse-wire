@@ -85,35 +85,64 @@
         <span class="brand-mark">TP</span>
         <span>TechPulse Wire</span>
       </a>
-      <nav class="nav-actions" aria-label="Primary navigation">
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+      </nav>
+      <div class="nav-actions">
         <a class="nav-link" href="../about.html">About</a>
         <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
-      </nav>
+      </div>
     </div>
   </header>
   <main class="container">
-<article class="article-wrap">
-  <div class="media-frame">
-    <div class="badge-overlay">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#trending-repos">Trending Repos</a>
+    </nav>
+    <div class="article-header-meta">
       <span class="badge" style="background: #ef4444">Trending Repos</span>
       <span class="badge video-badge">★ Open Source</span>
+      <span class="meta-dot">Dec 01, 2026 · 2 min read</span>
     </div>
-    <img src="../static/images/cover-trending-repos.svg" alt="Open-Source AI App Builders Surge on GitHub as Free Alternatives to Closed SaaS" onerror="this.src='../static/images/cover-trending-repos.svg'" />
-  </div>
-  <div class="article-content">
-    <div class="meta-row"><span>Dec 01, 2026 · Source: dyad-sh/dyad</span><span>2 min read</span></div>
     <h1>Open-Source AI App Builders Surge on GitHub as Free Alternatives to Closed SaaS</h1>
-    <div class="byline-row">
-      <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
-      <span>·</span>
-      <a href="../about.html">Editorial &amp; Fact-Checking Standards</a>
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/trending-github-repos-open-source-ai-radar.html">Copy Link</button>
     </div>
     <p class="article-lead">Local open-source builders like Dyad are gaining rapid traction among developers seeking full code ownership and support for Gemini, Claude, and local models.</p>
-    <div class="section-block"><h2>What Happened</h2><p>Dyad (dyad-sh/dyad) has crossed 22,500 GitHub stars as a local, open-source alternative to hosted AI website and app builders like Lovable, v0, and Bolt—supporting bring-your-own API keys and local Ollama models.</p></div>
-    <div class="section-block"><h2>Why It Matters</h2><p>Running an AI app builder locally eliminates vendor lock-in and recurring credit limits while letting developers sync generated React and Next.js projects straight to their own GitHub repositories.</p></div>
-    <div class="section-block"><h2>How Builders Can Use It</h2><p>Test local open-source builders alongside static frameworks like Astro or Next.js to prototype landing pages and tools rapidly, then deploy the clean source code directly to GitHub Pages or Cloudflare Pages.</p></div>
-    <section class="section-block faq-section" aria-label="Key Questions">
-      <h2>Key Questions</h2>
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        <li><strong>Project:</strong> Dyad (dyad-sh/dyad) is a local, open-source AI app builder that has crossed 22,500 GitHub stars.</li>
+        <li><strong>Model Support:</strong> Bring-your-own API keys (Gemini, Claude) or run fully local models through Ollama.</li>
+        <li><strong>Best For:</strong> Indie developers wanting full React/Next.js code ownership without recurring hosted builder credit caps.</li>
+        <li><strong>Watch Out For:</strong> Local builds rely on your own machine resources and API rate limits rather than managed cloud sandboxes.</li>
+      </ul>
+    </section>
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Dyad (dyad-sh/dyad) has crossed 22,500 GitHub stars as a local, open-source alternative to hosted AI website and app builders like Lovable, v0, and Bolt—supporting bring-your-own API keys and local Ollama models.</p>
+    </section>
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Running an AI app builder locally eliminates vendor lock-in and recurring credit limits while letting developers sync generated React and Next.js projects straight to their own GitHub repositories.</p>
+    </section>
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Test local open-source builders alongside static frameworks like Astro or Next.js to prototype landing pages and tools rapidly, then deploy the clean source code directly to GitHub Pages or Cloudflare Pages.</p>
+    </section>
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
       <div class="faq-list">
         <div class="faq-item">
           <h3>What is Dyad and why is it trending on GitHub?</h3>
@@ -129,11 +158,16 @@
         </div>
       </div>
     </section>
-    <div class="tags" style="margin-top:20px;"><span class="tag">#open-source</span><span class="tag">#github</span><span class="tag">#ai-builders</span></div>
+    <div class="tags" style="margin-top:22px;"><span class="tag">#open-source</span><span class="tag">#github</span><span class="tag">#ai-builders</span></div>
     <div class="fact-box"><strong>Verified Primary Source:</strong> <a href="https://github.com/dyad-sh/dyad" target="_blank" rel="noopener">dyad-sh/dyad</a></div>
     <section class="related-section" aria-label="Related Briefings">
       <h2>Related Briefings</h2>
       <div class="related-grid">
+        <a class="related-card" href="allenai-dr-tulu-2-open-deep-research-agent-simulated-rl.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">AllenAI Releases DR Tulu 2: 4B Open Deep Research Agent Trained in Simulated Search Environments</span>
+          <span class="related-meta">Dec 02, 2026 · 4 min read</span>
+        </a>
         <a class="related-card" href="welcome-techpulse-wire-ai-agents-repos-desk.html">
           <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
           <span class="related-title">How Builders Run Autonomous AI Newsrooms at Zero Cost Using Multi-LLM Fallback Chains</span>
@@ -144,16 +178,31 @@
           <span class="related-title">AI Agents &amp; MCP Automation: Connecting LLMs Directly to GitHub and Live Tools</span>
           <span class="related-meta">Dec 01, 2026 · 2 min read</span>
         </a>
-        <a class="related-card" href="ai-tools-launches-builder-monetization.html">
-          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
-          <span class="related-title">Why Focused AI Tool Guides &amp; Developer Briefs Outperform Broad Tech News</span>
-          <span class="related-meta">Dec 01, 2026 · 2 min read</span>
-        </a>
       </div>
     </section>
     <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
-  </div>
-</article>
+  </article>
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          <li><a href="https://github.com/dyad-sh/dyad" target="_blank" rel="noopener">Dyad GitHub Repository ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+</div>
 </main>
   <footer class="footer">
     <div class="container footer-inner">

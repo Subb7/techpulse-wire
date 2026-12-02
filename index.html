@@ -39,10 +39,16 @@
         <span class="brand-mark">TP</span>
         <span>TechPulse Wire</span>
       </a>
-      <nav class="nav-actions" aria-label="Primary navigation">
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        <a class="nav-link" href="index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        <a class="nav-link" href="index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        <a class="nav-link" href="index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        <a class="nav-link" href="index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+      </nav>
+      <div class="nav-actions">
         <a class="nav-link" href="about.html">About</a>
         <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
-      </nav>
+      </div>
     </div>
   </header>
   <main class="container">
@@ -51,7 +57,6 @@
   <h1>The Latest in AI Models, Tools, Agents &amp; Trending Repos</h1>
   <p>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</p>
 </section>
-
 
 <article class="featured-card filterable-story" data-category="ai-agents">
   <a class="media-frame" href="posts/allenai-dr-tulu-2-open-deep-research-agent-simulated-rl.html">
@@ -69,7 +74,6 @@
   </div>
 </article>
 
-
 <section class="controls">
   <div class="filter-bar">
     <button class="pill-btn active" data-filter="all" type="button">All (5)</button>
@@ -78,7 +82,10 @@
     <button class="pill-btn" data-filter="ai-agents" type="button">Agents &amp; Automation</button>
     <button class="pill-btn" data-filter="trending-repos" type="button">Trending Repos</button>
   </div>
-  <input id="search-input" class="search-input" type="search" placeholder="Search AI tools, agents, repos..." />
+  <div class="controls-right">
+    <button id="density-toggle" class="pill-btn" type="button" aria-pressed="false">Headlines Only</button>
+    <input id="search-input" class="search-input" type="search" placeholder="Search AI tools, agents, repos..." />
+  </div>
 </section>
 
 <section class="grid" id="articles-grid">
@@ -90,7 +97,7 @@
       <img src="static/images/cover-ai-models.svg" alt="How Builders Run Autonomous AI Newsrooms at Zero Cost Using Multi-LLM Fallback Chains" loading="lazy" onerror="this.src='static/images/cover-ai-models.svg'" />
     </a>
     <div class="card-body">
-      <div class="meta-row"><span>Dec 01, 2026</span><span>2 min read</span></div>
+      <div class="meta-row"><span class="cat-inline" style="color: #3b82f6">AI &amp; Models</span><span>Dec 01, 2026 · 2 min read</span></div>
       <h3><a href="posts/welcome-techpulse-wire-ai-agents-repos-desk.html">How Builders Run Autonomous AI Newsrooms at Zero Cost Using Multi-LLM Fallback Chains</a></h3>
       <p class="summary">Combining free-tier inference from Gemini, Groq, Mistral, OpenRouter, and Cerebras with scheduled static builds lets solo developers ship always-on AI publications without server bills.</p>
       <div class="tags"><span class="tag">#ai-models</span><span class="tag">#llm-routing</span><span class="tag">#automation</span></div>
@@ -106,7 +113,7 @@
       <img src="static/images/cover-ai-agents.svg" alt="AI Agents &amp; MCP Automation: Connecting LLMs Directly to GitHub and Live Tools" loading="lazy" onerror="this.src='static/images/cover-ai-agents.svg'" />
     </a>
     <div class="card-body">
-      <div class="meta-row"><span>Dec 01, 2026</span><span>2 min read</span></div>
+      <div class="meta-row"><span class="cat-inline" style="color: #14b8a6">Agents &amp; Automation</span><span>Dec 01, 2026 · 2 min read</span></div>
       <h3><a href="posts/ai-agents-mcp-automation-workflows-guide.html">AI Agents &amp; MCP Automation: Connecting LLMs Directly to GitHub and Live Tools</a></h3>
       <p class="summary">Model Context Protocol (MCP) servers turn standalone chatbots into autonomous coding and workflow systems that read repos, open PRs, and ship updates.</p>
       <div class="tags"><span class="tag">#ai-agents</span><span class="tag">#mcp</span><span class="tag">#automation</span></div>
@@ -122,7 +129,7 @@
       <img src="static/images/cover-trending-repos.svg" alt="Open-Source AI App Builders Surge on GitHub as Free Alternatives to Closed SaaS" loading="lazy" onerror="this.src='static/images/cover-trending-repos.svg'" />
     </a>
     <div class="card-body">
-      <div class="meta-row"><span>Dec 01, 2026</span><span>2 min read</span></div>
+      <div class="meta-row"><span class="cat-inline" style="color: #ef4444">Trending Repos</span><span>Dec 01, 2026 · 2 min read</span></div>
       <h3><a href="posts/trending-github-repos-open-source-ai-radar.html">Open-Source AI App Builders Surge on GitHub as Free Alternatives to Closed SaaS</a></h3>
       <p class="summary">Local open-source builders like Dyad are gaining rapid traction among developers seeking full code ownership and support for Gemini, Claude, and local models.</p>
       <div class="tags"><span class="tag">#open-source</span><span class="tag">#github</span><span class="tag">#ai-builders</span></div>
@@ -137,7 +144,7 @@
       <img src="static/images/cover-ai-tools.svg" alt="Why Focused AI Tool Guides &amp; Developer Briefs Outperform Broad Tech News" loading="lazy" onerror="this.src='static/images/cover-ai-tools.svg'" />
     </a>
     <div class="card-body">
-      <div class="meta-row"><span>Dec 01, 2026</span><span>2 min read</span></div>
+      <div class="meta-row"><span class="cat-inline" style="color: #8b5cf6">AI Tools</span><span>Dec 01, 2026 · 2 min read</span></div>
       <h3><a href="posts/ai-tools-launches-builder-monetization.html">Why Focused AI Tool Guides &amp; Developer Briefs Outperform Broad Tech News</a></h3>
       <p class="summary">Small businesses and engineering teams are actively adopting generative AI tools, driving high-intent demand for concise comparisons and hands-on workflows.</p>
       <div class="tags"><span class="tag">#ai-tools</span><span class="tag">#saas</span><span class="tag">#builders</span></div>
