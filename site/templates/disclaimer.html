@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Disclaimer — {{ site.name }}{% endblock %}
+{% block description %}Editorial, technical, and external-link disclaimer for {{ site.name }}.{% endblock %}
+{% block canonical %}{{ site.base_url.rstrip('/') }}/disclaimer.html{% endblock %}
+{% block og_title %}Disclaimer — {{ site.name }}{% endblock %}
+{% block og_description %}Editorial accuracy, primary-source verification, and affiliate/advertising disclosure for {{ site.name }}.{% endblock %}
+{% block og_url %}{{ site.base_url.rstrip('/') }}/disclaimer.html{% endblock %}
+{% block content %}
+<article class="article-wrap">
+  <div class="article-content">
+    <div class="meta-row"><span>Editorial &amp; Legal</span><span>Updated {{ built_at }}</span></div>
+    <h1>Disclaimer</h1>
+    <p class="article-lead">The briefings, benchmarks, and technical summaries published on {{ site.name }} are provided for general informational and educational purposes only.</p>
+
+    <div class="section-block">
+      <h2>Accuracy &amp; Rapidly Changing AI Benchmarks</h2>
+      <p>We verify every briefing against official primary sources (AI lab release blogs, documentation, and live GitHub repositories) at the time of publication. Because AI models, API pricing, open-source licenses, and software dependencies evolve rapidly, always confirm current specifications directly on the linked primary source before making production or purchasing decisions.</p>
+    </div>
+
+    <div class="section-block">
+      <h2>No Professional Advice</h2>
+      <p>Nothing on {{ site.name }} constitutes financial, investment, legal, or security-compliance advice. You are solely responsible for testing any code snippets, CLI commands, or open-source repositories in a safe environment before deploying them.</p>
+    </div>
+
+    <div class="section-block">
+      <h2>External Links, Ads &amp; Affiliate Disclosure</h2>
+      <p>{{ site.name }} contains links to external third-party websites and repositories. We do not endorse or assume responsibility for the content, availability, or policies of external sites. Some links to developer tools or cloud platforms may be affiliate links, and display advertising may appear on our pages to help keep our briefings free to read.</p>
+    </div>
+
+    <div class="section-block">
+      <h2>Questions or Corrections</h2>
+      <p>If you spot an inaccuracy or outdated reference, please email <a href="mailto:infori.aiconnect@gmail.com">infori.aiconnect@gmail.com</a>.</p>
+    </div>
+
+    <p style="margin-top:26px;"><a href="index.html">← Back to all briefings</a></p>
+  </div>
+</article>
+{% endblock %}

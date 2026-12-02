@@ -41,7 +41,10 @@
     <div class="container footer-inner">
       <div>© 2026 {{ site.name }} · Verified AI &amp; Builder Briefings</div>
       <div>
-        <a href="{{ 'about.html' if asset_prefix == 'static' else '../about.html' }}">About &amp; Standards</a> ·
+        <a href="{{ 'about.html' if asset_prefix == 'static' else '../about.html' }}">About</a> ·
+        <a href="{{ 'privacy.html' if asset_prefix == 'static' else '../privacy.html' }}">Privacy</a> ·
+        <a href="{{ 'contact.html' if asset_prefix == 'static' else '../contact.html' }}">Contact</a> ·
+        <a href="{{ 'disclaimer.html' if asset_prefix == 'static' else '../disclaimer.html' }}">Disclaimer</a> ·
         <a href="{{ 'llms.txt' if asset_prefix == 'static' else '../llms.txt' }}">llms.txt</a> ·
         <a href="{{ 'rss.xml' if asset_prefix == 'static' else '../rss.xml' }}">RSS</a> ·
         <a href="{{ 'sitemap.xml' if asset_prefix == 'static' else '../sitemap.xml' }}">Sitemap</a>

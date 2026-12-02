@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy — {{ site.name }}{% endblock %}
+{% block description %}Privacy Policy for {{ site.name }}, including cookie disclosures, advertising partners, and how to contact our editorial team.{% endblock %}
+{% block canonical %}{{ site.base_url.rstrip('/') }}/privacy.html{% endblock %}
+{% block og_title %}Privacy Policy — {{ site.name }}{% endblock %}
+{% block og_description %}How {{ site.name }} handles visitor data, cookies, and third-party advertising partners.{% endblock %}
+{% block og_url %}{{ site.base_url.rstrip('/') }}/privacy.html{% endblock %}
+{% block content %}
+<article class="article-wrap">
+  <div class="article-content">
+    <div class="meta-row"><span>Legal &amp; Compliance</span><span>Updated {{ built_at }}</span></div>
+    <h1>Privacy Policy</h1>
+    <p class="article-lead">Your privacy matters to us. This Privacy Policy explains what information is collected when you visit {{ site.name }} ({{ site.base_url.rstrip('/') }}/) and how it is used.</p>
+
+    <div class="section-block">
+      <h2>Information We Collect</h2>
+      <p>{{ site.name }} is a static publication. We do not require account registration, login, or personal profile submission to read our briefings. Standard web hosting logs (such as anonymized IP address, browser type, referring URL, and pages visited) may be processed by our hosting provider (GitHub Pages) for security and reliability.</p>
+      <p>If you contact us directly via email, we use your email address and message solely to respond to your inquiry.</p>
+    </div>
+
+    <div class="section-block">
+      <h2>Cookies &amp; Third-Party Advertising (Google AdSense)</h2>
+      <p>We may work with third-party advertising vendors, including Google, to serve ads on {{ site.name }}. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites on the Internet.</p>
+      <ul class="editorial-list">
+        <li>Google's use of advertising cookies enables it and its partners to serve ads to visitors based on their visit to {{ site.name }} and/or other sites on the Internet.</li>
+        <li>You may opt out of personalized advertising at any time by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a>.</li>
+        <li>You can also opt out of third-party vendors' use of cookies for personalized advertising by visiting <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>.</li>
+      </ul>
+      <p>You can also control or disable cookies directly through your browser settings. Note that {{ site.name }} uses local browser storage (<code>localStorage</code>) only to remember your Dark/Light theme preference and headline view toggle.</p>
+    </div>
+
+    <div class="section-block">
+      <h2>External Links</h2>
+      <p>Our briefings link directly to primary external sources such as AI research labs, GitHub repositories, documentation pages, and developer tools. We do not control the privacy practices or content of external websites and encourage you to review their respective privacy policies.</p>
+    </div>
+
+    <div class="section-block">
+      <h2>Children's Privacy</h2>
+      <p>{{ site.name }} is intended for a general developer and technology audience and does not knowingly collect personal information from children under 13 years of age.</p>
+    </div>
+
+    <div class="section-block">
+      <h2>Contact Us</h2>
+      <p>If you have any questions about this Privacy Policy or wish to request deletion of any email correspondence, please contact us at <a href="mailto:infori.aiconnect@gmail.com">infori.aiconnect@gmail.com</a>.</p>
+    </div>
+
+    <p style="margin-top:26px;"><a href="index.html">← Back to all briefings</a></p>
+  </div>
+</article>
+{% endblock %}

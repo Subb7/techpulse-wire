@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Contact Us — {{ site.name }}{% endblock %}
+{% block description %}Get in touch with the {{ site.name }} editorial desk for corrections, open-source repo tips, or general inquiries.{% endblock %}
+{% block canonical %}{{ site.base_url.rstrip('/') }}/contact.html{% endblock %}
+{% block og_title %}Contact Us — {{ site.name }}{% endblock %}
+{% block og_description %}Reach the {{ site.name }} editorial team by email or GitHub.{% endblock %}
+{% block og_url %}{{ site.base_url.rstrip('/') }}/contact.html{% endblock %}
+{% block content %}
+<article class="article-wrap">
+  <div class="article-content">
+    <div class="meta-row"><span>Editorial Desk</span><span>Updated {{ built_at }}</span></div>
+    <h1>Contact {{ site.name }}</h1>
+    <p class="article-lead">Have a correction, an open-source AI repository tip, or a business inquiry? Reach our editorial desk directly.</p>
+
+    <div class="section-block">
+      <h2>Direct Email</h2>
+      <p>For editorial feedback, factual corrections, partnership inquiries, or privacy requests, email us at:</p>
+      <div class="fact-box"><strong>Editorial &amp; General Inquiries:</strong> <a href="mailto:infori.aiconnect@gmail.com">infori.aiconnect@gmail.com</a></div>
+    </div>
+
+    <div class="section-block">
+      <h2>What to Reach Out About</h2>
+      <ul class="editorial-list">
+        <li><strong>Corrections &amp; Benchmark Updates:</strong> If a model release, pricing tier, or benchmark figure has been updated by its primary lab, send us the official source link and we will update the briefing promptly.</li>
+        <li><strong>Open-Source Tool &amp; Repo Submissions:</strong> Building a notable AI tool, MCP server, or open-source repository? Share the GitHub URL and a brief technical summary.</li>
+        <li><strong>Sponsorships &amp; Partnerships:</strong> For relevant developer-tool sponsorships or newsletter placements, include your product URL and campaign timeline.</li>
+      </ul>
+    </div>
+
+    <div class="section-block">
+      <h2>Public GitHub Issues</h2>
+      <p>You can also submit technical site feedback or briefing corrections via our public repository at <a href="https://github.com/Subb7/techpulse-wire" target="_blank" rel="noopener">github.com/Subb7/techpulse-wire</a>.</p>
+    </div>
+
+    <p style="margin-top:26px;"><a href="index.html">← Back to all briefings</a></p>
+  </div>
+</article>
+{% endblock %}

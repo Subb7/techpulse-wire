@@ -70,6 +70,9 @@ def build_sitemap(site: dict[str, Any], articles: list[dict[str, Any]]) -> str:
     urls = [
         f"  <url><loc>{html.escape(base_url)}/</loc></url>",
         f"  <url><loc>{html.escape(base_url)}/about.html</loc></url>",
+        f"  <url><loc>{html.escape(base_url)}/privacy.html</loc></url>",
+        f"  <url><loc>{html.escape(base_url)}/contact.html</loc></url>",
+        f"  <url><loc>{html.escape(base_url)}/disclaimer.html</loc></url>",
         f"  <url><loc>{html.escape(base_url)}/llms.txt</loc></url>",
     ]
     for a in articles:
@@ -79,6 +82,28 @@ def build_sitemap(site: dict[str, Any], articles: list[dict[str, Any]]) -> str:
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "\n".join(urls)
         + "\n</urlset>\n"
+    )
+
+
+
+def build_robots_txt(site: dict[str, Any]) -> str:
+    base_url = site["base_url"].rstrip("/")
+    return (
+        "User-agent: *\n"
+        "Allow: /\n\n"
+        "User-agent: Googlebot\n"
+        "Allow: /\n\n"
+        "User-agent: Bingbot\n"
+        "Allow: /\n\n"
+        "User-agent: OAI-SearchBot\n"
+        "Allow: /\n\n"
+        "User-agent: GPTBot\n"
+        "Allow: /\n\n"
+        "User-agent: PerplexityBot\n"
+        "Allow: /\n\n"
+        "User-agent: ClaudeBot\n"
+        "Allow: /\n\n"
+        f"Sitemap: {base_url}/sitemap.xml\n"
     )
 
 
@@ -263,6 +288,18 @@ def build_site() -> None:
         encoding="utf-8",
     )
 
+    for static_page in ("privacy.html", "contact.html", "disclaimer.html"):
+        page_tpl = env.get_template(static_page)
+        (DIST_DIR / static_page).write_text(
+            page_tpl.render(
+                site=site,
+                categories=categories,
+                built_at=built_at,
+                asset_prefix="static",
+            ),
+            encoding="utf-8",
+        )
+
     post_tpl = env.get_template("post.html")
     for a in articles:
         related = [x for x in articles if x["slug"] != a["slug"]][:3]
@@ -281,6 +318,7 @@ def build_site() -> None:
         )
 
     (DIST_DIR / "llms.txt").write_text(build_llms_txt(site, categories, articles), encoding="utf-8")
+    (DIST_DIR / "robots.txt").write_text(build_robots_txt(site), encoding="utf-8")
     (DIST_DIR / "rss.xml").write_text(build_rss(site, articles), encoding="utf-8")
     (DIST_DIR / "sitemap.xml").write_text(build_sitemap(site, articles), encoding="utf-8")
     (DIST_DIR / "api" / "v1" / "latest.json").write_text(
