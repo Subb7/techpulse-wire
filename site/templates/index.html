@@ -16,7 +16,6 @@
   <a class="media-frame" href="posts/{{ featured.slug }}.html">
     <div class="badge-overlay">
       <span class="badge" style="background: {{ featured.category_color }}">{{ featured.category_name }}</span>
-      {% if featured.source_type == 'youtube' %}<span class="badge video-badge">▶ Video Brief</span>{% endif %}
       {% if featured.source_type == 'github' %}<span class="badge video-badge">★ Open Source</span>{% endif %}
     </div>
     <img src="{{ featured.index_image }}" alt="{{ featured.title }}" loading="eager" onerror="this.src='{{ featured.fallback_image }}'" />
@@ -37,7 +36,10 @@
     <button class="pill-btn" data-filter="{{ cat.slug }}" type="button">{{ cat.name }}</button>
     {% endfor %}
   </div>
-  <input id="search-input" class="search-input" type="search" placeholder="Search AI tools, agents, repos..." />
+  <div class="controls-right">
+    <button id="density-toggle" class="pill-btn" type="button" aria-pressed="false">Headlines Only</button>
+    <input id="search-input" class="search-input" type="search" placeholder="Search AI tools, agents, repos..." />
+  </div>
 </section>
 
 <section class="grid" id="articles-grid">
@@ -46,13 +48,12 @@
     <a class="media-frame" href="posts/{{ article.slug }}.html">
       <div class="badge-overlay">
         <span class="badge" style="background: {{ article.category_color }}">{{ article.category_name }}</span>
-        {% if article.source_type == 'youtube' %}<span class="badge video-badge">▶ Video Brief</span>{% endif %}
         {% if article.source_type == 'github' %}<span class="badge video-badge">★ Open Source</span>{% endif %}
       </div>
       <img src="{{ article.index_image }}" alt="{{ article.title }}" loading="lazy" onerror="this.src='{{ article.fallback_image }}'" />
     </a>
     <div class="card-body">
-      <div class="meta-row"><span>{{ article.display_date }}</span><span>{{ article.read_minutes }} min read</span></div>
+      <div class="meta-row"><span class="cat-inline" style="color: {{ article.category_color }}">{{ article.category_name }}</span><span>{{ article.display_date }} · {{ article.read_minutes }} min read</span></div>
       <h3><a href="posts/{{ article.slug }}.html">{{ article.title }}</a></h3>
       <p class="summary">{{ article.summary }}</p>
       <div class="tags">{% for tag in article.tags[:3] %}<span class="tag">#{{ tag }}</span>{% endfor %}</div>

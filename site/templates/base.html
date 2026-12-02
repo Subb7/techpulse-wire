@@ -24,10 +24,15 @@
         <span class="brand-mark">TP</span>
         <span>{{ site.name }}</span>
       </a>
-      <nav class="nav-actions" aria-label="Primary navigation">
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        {% for cat in categories %}
+        <a class="nav-link" href="{{ 'index.html#' + cat.slug if asset_prefix == 'static' else '../index.html#' + cat.slug }}" data-nav-filter="{{ cat.slug }}">{{ cat.name }}</a>
+        {% endfor %}
+      </nav>
+      <div class="nav-actions">
         <a class="nav-link" href="{{ 'about.html' if asset_prefix == 'static' else '../about.html' }}">About</a>
         <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
-      </nav>
+      </div>
     </div>
   </header>
   <main class="container">{% block content %}{% endblock %}</main>

@@ -17,31 +17,91 @@
 {% endif %}
 {% endblock %}
 {% block content %}
-<article class="article-wrap">
-  <div class="media-frame">
-    <div class="badge-overlay">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#{{ article.category }}">{{ article.category_name }}</a>
+    </nav>
+
+    <div class="article-header-meta">
       <span class="badge" style="background: {{ article.category_color }}">{{ article.category_name }}</span>
-      {% if article.source_type == 'youtube' %}<span class="badge video-badge">▶ Video Brief</span>{% endif %}
       {% if article.source_type == 'github' %}<span class="badge video-badge">★ Open Source</span>{% endif %}
+      <span class="meta-dot">{{ article.display_date }} · {{ article.read_minutes }} min read</span>
     </div>
-    <img src="{{ article.post_image }}" alt="{{ article.title }}" onerror="this.src='../{{ article.fallback_image }}'" />
-  </div>
-  <div class="article-content">
-    <div class="meta-row"><span>{{ article.display_date }} · Source: {{ article.source_name }}</span><span>{{ article.read_minutes }} min read</span></div>
+
     <h1>{{ article.title }}</h1>
-    <div class="byline-row">
-      <span>By <strong>{{ site.name }} Editorial Desk</strong></span>
-      <span>·</span>
-      <a href="../about.html">Editorial &amp; Fact-Checking Standards</a>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>{{ site.name }} Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="{{ article.canonical_url }}">Copy Link</button>
     </div>
+
     <p class="article-lead">{{ article.summary }}</p>
+
+    {% if article.tldr %}
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        {% for item in article.tldr %}
+        <li><strong>{{ item.label }}:</strong> {{ item.text }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
     {% if article.youtube_id %}<div class="yt-embed"><iframe src="https://www.youtube.com/embed/{{ article.youtube_id }}" allowfullscreen loading="lazy" title="{{ article.title }}"></iframe></div>{% endif %}
-    <div class="section-block"><h2>What Happened</h2><p>{{ article.what_happened }}</p></div>
-    <div class="section-block"><h2>Why It Matters</h2><p>{{ article.why_it_matters }}</p></div>
-    <div class="section-block"><h2>How Builders Can Use It</h2><p>{{ article.builder_takeaway }}</p></div>
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>{{ article.what_happened }}</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>{{ article.why_it_matters }}</p>
+    </section>
+
+    {% if article.comparison %}
+    <section class="section-block" id="comparison">
+      <h2>{{ article.comparison.title }} <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>{% for h in article.comparison.headers %}<th>{{ h }}</th>{% endfor %}</tr>
+          </thead>
+          <tbody>
+            {% for row in article.comparison.rows %}
+            <tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>{{ article.builder_takeaway }}</p>
+      {% if article.quick_start %}
+      <div class="code-box">
+        <div class="code-header">
+          <span>{{ article.quick_start.label }}</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code>{{ article.quick_start.code }}</code></pre>
+      </div>
+      {% endif %}
+    </section>
+
     {% if article.faqs %}
-    <section class="section-block faq-section" aria-label="Key Questions">
-      <h2>Key Questions</h2>
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
       <div class="faq-list">
         {% for item in article.faqs %}
         <div class="faq-item">
@@ -52,8 +112,14 @@
       </div>
     </section>
     {% endif %}
-    <div class="tags" style="margin-top:20px;">{% for tag in article.tags[:4] %}<span class="tag">#{{ tag }}</span>{% endfor %}</div>
-    <div class="fact-box"><strong>Verified Primary Source:</strong> <a href="{{ article.source_url }}" target="_blank" rel="noopener">{{ article.source_name }}</a></div>
+
+    <div class="tags" style="margin-top:22px;">{% for tag in article.tags[:4] %}<span class="tag">#{{ tag }}</span>{% endfor %}</div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="{{ article.source_url }}" target="_blank" rel="noopener">{{ article.source_name }}</a>
+    </div>
+
     {% if related %}
     <section class="related-section" aria-label="Related Briefings">
       <h2>Related Briefings</h2>
@@ -68,7 +134,34 @@
       </div>
     </section>
     {% endif %}
+
     <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
-  </div>
-</article>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          {% if article.tldr %}<li><a href="#tldr">TL;DR</a></li>{% endif %}
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          {% if article.comparison %}<li><a href="#comparison">Comparison</a></li>{% endif %}
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          {% if article.faqs %}<li><a href="#key-questions">Key Questions</a></li>{% endif %}
+        </ul>
+      </div>
+      {% if article.resources %}
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          {% for res in article.resources %}
+          <li><a href="{{ res.url }}" target="_blank" rel="noopener">{{ res.label }} ↗</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+  </aside>
+</div>
 {% endblock %}
