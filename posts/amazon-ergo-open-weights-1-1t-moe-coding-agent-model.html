@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Amazon Releases Ergo: 1.1T Open-Weight MoE Model Built for Agentic Coding — TechPulse Wire</title>
+  <meta name="description" content="Amazon Frontier Model Research (FMR) open-sourced Amazon Ergo, a 1.1-trillion-parameter Mixture-of-Experts (MoE) model with 55B active parameters per token and a 1M-token context window for software engineering and long-horizon agents. Served on AWS Trainium3 in Amazon Bedrock at $1/$3 per million input/output tokens (400+ tok/s, or 2,200 tok/s in Trainium3SR Turbo preview) and downloadable on Hugging Face with day-one vLLM and SGLang support, it ranks first among U.S. open-weight models across seven reported coding benchmarks." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/amazon-ergo-open-weights-1-1t-moe-coding-agent-model.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Amazon Releases Ergo: 1.1T Open-Weight MoE Model Built for Agentic Coding" />
+  <meta property="og:description" content="Amazon Frontier Model Research (FMR) open-sourced Amazon Ergo, a 1.1-trillion-parameter Mixture-of-Experts (MoE) model with 55B active parameters per token and a 1M-token context window for software engineering and long-horizon agents. Served on AWS Trainium3 in Amazon Bedrock at $1/$3 per million input/output tokens (400+ tok/s, or 2,200 tok/s in Trainium3SR Turbo preview) and downloadable on Hugging Face with day-one vLLM and SGLang support, it ranks first among U.S. open-weight models across seven reported coding benchmarks." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/amazon-ergo-open-weights-1-1t-moe-coding-agent-model.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Amazon Releases Ergo: 1.1T Open-Weight MoE Model Built for Agentic Coding",
+  "description": "Amazon Frontier Model Research (FMR) open-sourced Amazon Ergo, a 1.1-trillion-parameter Mixture-of-Experts (MoE) model with 55B active parameters per token and a 1M-token context window for software engineering and long-horizon agents. Served on AWS Trainium3 in Amazon Bedrock at $1/$3 per million input/output tokens (400+ tok/s, or 2,200 tok/s in Trainium3SR Turbo preview) and downloadable on Hugging Face with day-one vLLM and SGLang support, it ranks first among U.S. open-weight models across seven reported coding benchmarks.",
+  "datePublished": "2026-12-02T07:10:00Z",
+  "dateModified": "2026-12-02T07:10:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/amazon-ergo-open-weights-1-1t-moe-coding-agent-model.html"
+  },
+  "articleSection": "AI & Models",
+  "keywords": "ai-models, open-weights, agentic-coding",
+  "citation": "https://www.aboutamazon.com/amazon-ergo"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are the exact specifications and weight sizes of Amazon Ergo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Amazon Ergo is a 1.1-trillion-parameter Mixture-of-Experts (MoE) transformer with 55 billion active parameters per token (256 routed experts, 8 active per token, plus 1 shared expert), a 1M-token context window, and a 128K-token maximum output. Published checkpoints measure 626 GB in MXFP4, 1.17 TB in MXFP8, and 2.22 TB in BF16."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Amazon Ergo cost on Amazon Bedrock and how fast is it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On Amazon Bedrock, Ergo costs $1.00 per million input tokens, $3.00 per million output tokens, and $0.03 per million cached input tokens with zero data retention. It generates 400+ output tokens per second on AWS Trainium3 and up to 2,200 output tokens per second in Trainium3SR Turbo mode preview."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Amazon Ergo compare to Kimi K3.1 Pro on coding benchmarks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ergo leads U.S. open-weight models across seven coding benchmarks reported by Amazon, scoring 74.2% on DeepSWE and beating Kimi K3.1 Pro on Amazon's FMR-Bench AI SWE (65.4% vs. 58.6%). However, Kimi K3.1 Pro still scores higher on several public tests, including DeepSWE (77.9%) and Terminal-Bench 4.0 (63.3% vs. Ergo's 46.2%)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I self-host Amazon Ergo on a single GPU or laptop?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Even at MXFP4 precision, the checkpoint is 626 GB and requires multi-GPU server hardware (such as 4x NVIDIA GB300 or 8x B200/GB200 nodes) running vLLM or SGLang, or cloud hosting via Amazon Bedrock and SageMaker AI."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-models">AI &amp; Models</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #3b82f6">AI &amp; Models</span>
+      <span class="badge video-badge">★ Open Source</span>
+      <span class="meta-dot">Dec 02, 2026 · 4 min read</span>
+    </div>
+
+    <h1>Amazon Releases Ergo: 1.1T Open-Weight MoE Model Built for Agentic Coding</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/amazon-ergo-open-weights-1-1t-moe-coding-agent-model.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Amazon Frontier Model Research (FMR) open-sourced Amazon Ergo, a 1.1-trillion-parameter Mixture-of-Experts (MoE) model with 55B active parameters per token and a 1M-token context window for software engineering and long-horizon agents. Served on AWS Trainium3 in Amazon Bedrock at $1/$3 per million input/output tokens (400+ tok/s, or 2,200 tok/s in Trainium3SR Turbo preview) and downloadable on Hugging Face with day-one vLLM and SGLang support, it ranks first among U.S. open-weight models across seven reported coding benchmarks.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>Model Architecture:</strong> 1.1T total parameters with 55B active per token (256 routed experts per layer, 8 active + 1 shared), 1M-token context window, and 128K max output.</li>
+        
+        <li><strong>Bedrock Speed &amp; Pricing:</strong> Runs at 400+ output tok/s on AWS Trainium3 (and up to 2,200 tok/s in Trainium3SR Turbo preview) at $1.00 input / $3.00 output / $0.03 cached input per 1M tokens.</li>
+        
+        <li><strong>Coding Benchmarks:</strong> Scores 74.2% pass@1 on DeepSWE, 65.4% on FMR-Bench AI SWE, and 46.2% on Terminal-Bench 4.0, leading U.S. open-weight models across 7 reported evaluations.</li>
+        
+        <li><strong>Tool &amp; Self-Hosting Stack:</strong> Commercial-use open weights on Hugging Face (MXFP4/MXFP8/BF16) with day-one vLLM and SGLang support plus Claude Code, Codex, OpenCode, and Kiro compatibility.</li>
+        
+        <li><strong>Watch Out For:</strong> The smallest MXFP4 checkpoint is 626 GB (requiring multi-GPU server nodes like 4x GB300 or 8x B200/GB200), it is text-only with always-on reasoning, and Kimi K3.1 Pro still leads on DeepSWE (77.9%) and Terminal-Bench 4.0 (63.3%).</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Amazon Frontier Model Research (FMR) officially launched Amazon Ergo at AWS re:Invent, marking Amazon&#39;s first frontier-scale open-weight model built specifically for software engineering and long-running agentic workflows. Detailed across the AWS Ergo product page, the Amazon-FMR Hugging Face repository (Amazon-FMR/Ergo-mxfp8), and independent technical breakdowns from MarkTechPost and Constellation Research, Ergo is a 1.1-trillion-parameter Mixture-of-Experts (MoE) transformer that activates 55 billion parameters per token across 256 routed experts (8 active per token) plus 1 shared expert per layer. Built from scratch over 11 months using bitwise-deterministic pretraining infrastructure that achieved 96% goodput across GPU clusters and post-trained on AWS Trainium accelerators, Ergo supports a 1-million-token context window and up to 128,000 output tokens under the commercial-use Amazon Ergo Open-Weights License in three precisions: MXFP4 (626 GB), MXFP8 (1.17 TB), and BF16 (2.22 TB).</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Agentic coding harnesses such as Claude Code, OpenAI Codex, OpenCode, and Kiro run dozens of iterative file-read, test, and shell-execution turns per task, making inference latency and cached input pricing just as critical as raw reasoning score. On Amazon Bedrock, Ergo runs on AWS Trainium3 at more than 400 output tokens per second—and reaches 2,200 output tokens per second in its limited-preview Turbo mode powered by SRAM-assisted Trainium3SR silicon. Priced at $1.00 per million input tokens, $3.00 per million output tokens, and $0.03 per million cached input tokens (with zero data retention and zero operator access on AWS Nitro), Ergo undercuts proprietary frontier APIs on high-volume repository loops. On benchmarks, Amazon reports that Ergo leads U.S. open-weight models across seven coding evaluations, scoring 74.2% pass@1 on DeepSWE and 65.4% on Amazon&#39;s internal FMR-Bench AI SWE (6.8 points ahead of Kimi K3.1 Pro), while Moonshot AI&#39;s Kimi K3.1 Pro remains ahead on several public tests including DeepSWE (77.9%) and Terminal-Bench 4.0 (63.3% vs. Ergo&#39;s 46.2%).</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Amazon Ergo 1.0 vs. Open-Weight Coding &amp; Reasoning Alternatives <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Model</th><th>Total / Active Params</th><th>Context / Max Output</th><th>Key Coding Benchmarks</th><th>Weight Footprint &amp; Serving</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Amazon Ergo 1.0</td><td>1.1T MoE / 55B active</td><td>1M / 128K tokens</td><td>74.2% DeepSWE · 65.4% FMR-Bench AI SWE · 46.2% Terminal-Bench 4.0</td><td>626 GB (MXFP4) · Bedrock ($1/$3 per 1M, 400–2,200 tok/s), vLLM, SGLang</td></tr>
+            
+            <tr><td>Kimi K3.1 Pro</td><td>Open-weight frontier reference</td><td>Long-context coding suite</td><td>77.9% DeepSWE · 58.6% FMR-Bench AI SWE · 63.3% Terminal-Bench 4.0</td><td>Multi-GPU datacenter deployment / API endpoints</td></tr>
+            
+            <tr><td>MiniCPM5-2B</td><td>2.5B dense / 2.5B active</td><td>131K tokens</td><td>69.1% LiveCodeBench v6 · 46.4% SWE-bench Verified</td><td>~5 GB (BF16) · GGUF, MLX, GPTQ on single consumer GPU or laptop</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>For most engineering teams, the fastest path is consuming Ergo through Amazon Bedrock or routing coding harnesses (Claude Code via a LiteLLM proxy, Codex, Kiro, or OpenCode) with prompt caching enabled so repeated 1M-context repository reads drop to $0.03 per million tokens. Teams with dedicated multi-GPU server hardware (such as 4x NVIDIA GB300 in MXFP4 or 8x B200/GB200 nodes) or AWS SageMaker AI clusters can download the weights directly from Hugging Face to fine-tune on proprietary codebases or self-host via vLLM and SGLang. Pair Ergo with compact local models for lightweight autocomplete while reserving Ergo&#39;s always-reasoning 1M-context loop for multi-file refactoring, autonomous test fixing, and deep repository migrations.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Serve with vLLM or Route Coding Agents via Amazon Bedrock</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># Option 1: Serve the open-weight checkpoint on a multi-GPU Blackwell node via vLLM
+vllm serve Amazon-FMR/Ergo-mxfp8 \
+  --tensor-parallel-size 8 \
+  --max-model-len 131072 \
+  --trust-remote-code
+
+# Option 2: Connect Claude Code, Codex, Kiro, or OpenCode to Amazon Bedrock
+# ($1.00/1M input, $0.03/1M cached input, $3.00/1M output at 400+ tok/s)</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>What are the exact specifications and weight sizes of Amazon Ergo?</h3>
+          <p>Amazon Ergo is a 1.1-trillion-parameter Mixture-of-Experts (MoE) transformer with 55 billion active parameters per token (256 routed experts, 8 active per token, plus 1 shared expert), a 1M-token context window, and a 128K-token maximum output. Published checkpoints measure 626 GB in MXFP4, 1.17 TB in MXFP8, and 2.22 TB in BF16.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How much does Amazon Ergo cost on Amazon Bedrock and how fast is it?</h3>
+          <p>On Amazon Bedrock, Ergo costs $1.00 per million input tokens, $3.00 per million output tokens, and $0.03 per million cached input tokens with zero data retention. It generates 400+ output tokens per second on AWS Trainium3 and up to 2,200 output tokens per second in Trainium3SR Turbo mode preview.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How does Amazon Ergo compare to Kimi K3.1 Pro on coding benchmarks?</h3>
+          <p>Ergo leads U.S. open-weight models across seven coding benchmarks reported by Amazon, scoring 74.2% on DeepSWE and beating Kimi K3.1 Pro on Amazon&#39;s FMR-Bench AI SWE (65.4% vs. 58.6%). However, Kimi K3.1 Pro still scores higher on several public tests, including DeepSWE (77.9%) and Terminal-Bench 4.0 (63.3% vs. Ergo&#39;s 46.2%).</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Can I self-host Amazon Ergo on a single GPU or laptop?</h3>
+          <p>No. Even at MXFP4 precision, the checkpoint is 626 GB and requires multi-GPU server hardware (such as 4x NVIDIA GB300 or 8x B200/GB200 nodes) running vLLM or SGLang, or cloud hosting via Amazon Bedrock and SageMaker AI.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#ai-models</span><span class="tag">#open-weights</span><span class="tag">#agentic-coding</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener">Amazon / Hugging Face &amp; MarkTechPost</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="allenai-dr-tulu-2-open-deep-research-agent-simulated-rl.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">AllenAI Releases DR Tulu 2: 4B Open Deep Research Agent Trained in Simulated Search Environments</span>
+          <span class="related-meta">Dec 02, 2026 · 4 min read</span>
+        </a>
+        
+        <a class="related-card" href="welcome-techpulse-wire-ai-agents-repos-desk.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">How Builders Run Autonomous AI Newsrooms at Zero Cost Using Multi-LLM Fallback Chains</span>
+          <span class="related-meta">Dec 01, 2026 · 2 min read</span>
+        </a>
+        
+        <a class="related-card" href="ai-agents-mcp-automation-workflows-guide.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">AI Agents &amp; MCP Automation: Connecting LLMs Directly to GitHub and Live Tools</span>
+          <span class="related-meta">Dec 01, 2026 · 2 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener">Amazon Ergo Launch Announcement ↗</a></li>
+          
+          <li><a href="https://aws.amazon.com/products/ergo/" target="_blank" rel="noopener">AWS Amazon Ergo Product Page ↗</a></li>
+          
+          <li><a href="https://huggingface.co/Amazon-FMR/Ergo-mxfp8" target="_blank" rel="noopener">Hugging Face Weights (Amazon-FMR/Ergo-mxfp8) ↗</a></li>
+          
+          <li><a href="https://www.marktechpost.com/2026/12/01/amazon-ergo-open-weight-coding-model/" target="_blank" rel="noopener">MarkTechPost Technical Breakdown ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>

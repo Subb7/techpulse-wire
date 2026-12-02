@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Amazon Releases Ergo: 1.1T Open-Weight MoE Model Built for Agentic Coding</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/amazon-ergo-open-weights-1-1t-moe-coding-agent-model.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/amazon-ergo-open-weights-1-1t-moe-coding-agent-model.html</guid>
+      <pubDate>2026-12-02T07:10:00Z</pubDate>
+      <description>Amazon Frontier Model Research (FMR) open-sourced Amazon Ergo, a 1.1-trillion-parameter Mixture-of-Experts (MoE) model with 55B active parameters per token and a 1M-token context window for software engineering and long-horizon agents. Served on AWS Trainium3 in Amazon Bedrock at $1/$3 per million input/output tokens (400+ tok/s, or 2,200 tok/s in Trainium3SR Turbo preview) and downloadable on Hugging Face with day-one vLLM and SGLang support, it ranks first among U.S. open-weight models across seven reported coding benchmarks.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>AllenAI Releases DR Tulu 2: 4B Open Deep Research Agent Trained in Simulated Search Environments</title>
       <link>https://subb7.github.io/techpulse-wire/posts/allenai-dr-tulu-2-open-deep-research-agent-simulated-rl.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/allenai-dr-tulu-2-open-deep-research-agent-simulated-rl.html</guid>
