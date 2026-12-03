@@ -1,5 +1,136 @@
 [
   {
+    "id": "nvidia-kumo-engine-2026-12-04",
+    "slug": "nvidia-kumo-engine-open-source-diskgraph-gnn-relational-databases",
+    "category": "ai-tools",
+    "source_type": "Official Release & GitHub",
+    "title": "NVIDIA Open-Sources Kumo Engine: Rust DiskGraph Accelerator for Training GNNs on 50B-Node Relational Databases via NVMe",
+    "summary": "NVIDIA has open-sourced Kumo Engine (kumo-engine 1.2.0) under the Apache 2.0 license, enabling data science and AI agent teams to train Graph Neural Networks (GNNs) directly on multi-terabyte relational databases without manual feature engineering or fitting the graph in RAM. Powered by a Rust-based DiskGraph core that memory-maps linked tables onto local NVMe SSDs, Kumo Engine retrieves 1 million 2-hop neighborhoods in 5.3 seconds (8.8x faster than prepared DuckDB 2.0.0) and scales smoothly to 50-billion-node, 175.5-billion-edge commerce graphs on a single server.",
+    "tldr": [
+      {
+        "label": "Apache 2.0 Out-of-Core Relational GNN Engine",
+        "text": "NVIDIA open-sourced Kumo Engine (pip install kumo-engine, v1.2.0) under Apache 2.0, converting linked database tables into an on-disk temporal graph and training predictive GNNs directly on relational records without manual feature engineering or point-in-time join SQL."
+      },
+      {
+        "label": "Rust DiskGraph on NVMe Beats RAM Limits",
+        "text": "Its Rust core, DiskGraph, memory-maps graph indices onto local NVMe SSDs instead of system RAM — scaling to a 50-billion-node, 175.5-billion-edge commerce graph whose 2.6 TiB index exceeded the test machine's 1 TiB RAM on a single AWS i4i.32xlarge instance."
+      },
+      {
+        "label": "2.4x to 8.9x Faster Neighborhood Sampling",
+        "text": "Across 2 to 4 hops (warm cache), Kumo Engine retrieves 1 million 2-hop seeds in 5.3 seconds vs. 46.9 seconds for prepared DuckDB 2.0.0 (and 1 million 3-hop neighborhoods in 19 seconds), while maintaining ~382k–414k seeds/sec from 1B to 50B nodes on an i7ie.48xlarge."
+      },
+      {
+        "label": "Warehouse Connectors & Bundled Coding-Agent Skill",
+        "text": "Supports Python 3.11+ across Linux, macOS (Apple Silicon), and Windows, with native extras for Snowflake, Databricks, BigQuery, S3, GCS, ADLS, MLflow, and SageMaker, plus a bundled agent skill that lets AI coding agents build and schedule predictive queries."
+      },
+      {
+        "label": "Watch Out For (Limitations)",
+        "text": "End-to-end test accuracy on a 111M-node citation graph trailed in-memory PyTorch Geometric (PyG) by 0.67 points (63.26% vs. 63.93%), production speed requires local NVMe SSDs (network volumes like Amazon EBS degrade throughput), and prepared DuckDB 2.0.0 converges or edges ahead by a few percent at 5–6 hops."
+      }
+    ],
+    "what_happened": "NVIDIA has open-sourced NVIDIA Kumo Engine (kumo-engine 1.2.0 on PyPI and NVIDIA/kumo-engine on GitHub) under the Apache 2.0 license, alongside the companion NVIDIA/structured-data-models repository for pretrained foundation models (Kumo Tabular, Kumo Relational, Kumo Forecast, and Kumo Anomaly). Designed as a core pillar of the NVIDIA Agent Knowledge Foundation, Kumo Engine eliminates the manual feature-engineering and SQL flattening bottleneck that typically stalls enterprise machine learning on multi-table relational databases. Instead of writing complex point-in-time joins across customer, order, and product tables, builders declare their table links and predictive query in Python. Kumo Engine's Rust-based DiskGraph engine indexes the relational schema onto local NVMe SSDs and samples time-correct entity neighborhoods (strictly filtering records timestamped at or before each example's prediction time to prevent temporal leakage), streaming training batches directly from NVMe to the GPU without loading the full database into RAM.",
+    "why_it_matters": "While in-context tabular foundation models like Prior Labs' TabPFN-4 excel on single flattened tables up to 10 million rows, enterprise data lakes in e-commerce, banking, and fraud detection frequently span billions of interconnected rows across dozens of normalized tables that exceed server RAM. On a single AWS i4i.32xlarge node (128 vCPUs, 1 TiB RAM, 30 TB striped local NVMe), Kumo Engine indexed and sampled a 50-billion-node, 175.5-billion-edge commerce graph (2.6 TiB on disk), achieving 2-hop neighborhood retrieval in 5.3 seconds per million seeds compared to 46.9 seconds for prepared DuckDB 2.0.0 — an 8.8x speedup. On a larger i7ie.48xlarge node (1,488 GiB RAM, 109 TB NVMe), Kumo Engine kept 2-hop warm sampling throughput nearly flat as graph size scaled 50x (414,000 seeds/sec at 1B nodes, 401,000 at 10B, and 382,000 at 50B), widening its lead over prepared DuckDB 2.0.0 from 1.6x at 1B nodes to ~10x at 50B nodes (and 3x to 7x faster on cold-cache runs at 50B). Furthermore, the package ships a dedicated coding-agent skill so autonomous software engineering harnesses (like Amazon Ergo or IBM CUGA agents) can author, train, and version relational GNN pipelines inside Snowflake, Databricks, or local GPU workstations.",
+    "comparison": {
+      "title": "NVIDIA Kumo Engine vs. DuckDB 2.0.0, PyG & Graph Databases (NVIDIA SDGM Benchmarks)",
+      "headers": [
+        "Engine / Framework",
+        "Storage Architecture",
+        "2-Hop Warm Retrieval (per 1M Seeds)",
+        "Scaling at 10B–50B Nodes (2–4 Hops)",
+        "Key Trade-Off / Accuracy Note"
+      ],
+      "rows": [
+        [
+          "NVIDIA Kumo Engine 1.2.0",
+          "Rust DiskGraph on local NVMe SSD (Apache 2.0)",
+          "5.3 sec (382k–414k seeds/s on i7ie)",
+          "~3x–10x faster warm; 3x–7x faster cold at 50B",
+          "63.26% accuracy on 111M citation graph; requires local NVMe"
+        ],
+        [
+          "Prepared DuckDB 2.0.0",
+          "On-disk native & key/time-sorted lookup tables",
+          "46.9 sec (8.8x slower at 2 hops)",
+          "Slows as graph outgrows RAM; leads by few % at 5–6 hops (1B/10B)",
+          "Strong SQL baseline; level or slightly faster at 1B cold cache"
+        ],
+        [
+          "DuckDB 2.0.0 on Raw Parquet",
+          "Direct queries over sorted Parquet files",
+          "2x–4x slower than Prepared DuckDB",
+          "Drops to 127–192 seeds/s at 5–6 hops (50B)",
+          "Zero index prep, but high multi-hop read amplification"
+        ],
+        [
+          "In-Memory PyTorch Geometric (PyG)",
+          "Full graph & features resident in system RAM",
+          "In-memory tensor slicing",
+          "Cannot fit 2.6 TiB (50B-node) index in 1 TiB RAM",
+          "63.93% accuracy on 111M citation graph (+0.67 pts vs. Kumo)"
+        ],
+        [
+          "Commercial Graph Databases A & B",
+          "On-disk graph server (A) / In-memory store (B)",
+          "DB B is ~16x slower at 2 hops",
+          "DB A is up to 11x slower warm & 4x–9x slower cold at 10B",
+          "General OLTP graph queries rather than GNN batch sampling"
+        ]
+      ]
+    },
+    "builder_takeaway": "Deploy Kumo Engine on instances equipped with local NVMe SSDs (such as AWS i4i or i7ie families, or local NVMe workstations) rather than network-attached EBS volumes whenever training GNNs on multi-table relational schemas with 2-to-4-hop neighborhoods that exceed RAM. If your relational tables are small enough to fit comfortably in memory or require deep 5-to-6-hop aggregations, benchmark against prepared DuckDB 2.0.0 or pair Kumo Engine with NVIDIA's zero-shot pretrained checkpoints in structured-data-models (pip install structured-data-models).",
+    "quick_start": {
+      "label": "Quick-Start: Install NVIDIA Kumo Engine & Warehouse Connectors (Python 3.11+)",
+      "code": "# 1. Install the base Apache 2.0 Kumo Engine (reads local CSV and Parquet files)\npip install -U kumo-engine\n\n# 2. Or install with cloud data warehouse, object storage, and text-embedding extras\npip install \"kumo-engine[snowflake,databricks,s3,mlflow,text]\"\n\n# 3. Companion zero-shot pretrained foundation models (KumoTabular, KumoRelational, KumoForecast)\npip install structured-data-models\n\n# Note: On macOS 14 without Apple Silicon GPU acceleration, pass accelerator=\"cpu\" to Trainer()"
+    },
+    "faqs": [
+      {
+        "q": "How does Kumo Engine train models on graphs that are larger than system RAM?",
+        "a": "Kumo Engine's Rust core, DiskGraph, stores linked tables and pre-sorted relationship indices on local NVMe SSDs and uses OS memory-mapped files. During training and batch inference, it streams only the sampled time-correct multi-hop neighborhoods from NVMe to the GPU, allowing a 1 TiB RAM server to train on a 2.6 TiB, 50-billion-node graph."
+      },
+      {
+        "q": "How does Kumo Engine prevent temporal data leakage in relational databases?",
+        "a": "When generating training examples from a predictive query, Kumo Engine attaches a historical cutoff timestamp to every seed entity and strictly samples only linked records timestamped at or before that prediction time — eliminating manual point-in-time SQL join bugs."
+      },
+      {
+        "q": "What is the difference between NVIDIA/kumo-engine and NVIDIA/structured-data-models?",
+        "a": "kumo-engine is the out-of-core Rust/Python accelerator that ingests relational data lakes, builds DiskGraph indices on NVMe, samples multi-hop neighborhoods, and trains end-to-end GNNs. structured-data-models is NVIDIA's companion PyTorch library of pretrained zero-shot foundation models (KumoTabular, KumoRelational, KumoForecast, KumoAnomaly, TabICLv2, and Chronos2)."
+      },
+      {
+        "q": "When should builders watch out for Kumo Engine's trade-offs?",
+        "a": "First, DiskGraph relies on high-IOPS local NVMe SSDs; running on network-attached block storage like Amazon EBS drastically slows sampling. Second, on a 111M-node citation graph, in-memory PyG achieved 63.93% test accuracy versus Kumo Engine's 63.26% (+0.67 points). Third, at 5 to 6 hops where outputs explode to hundreds of thousands of rows per seed, prepared DuckDB 2.0.0 converges in speed."
+      }
+    ],
+    "resources": [
+      {
+        "label": "GitHub Repository: NVIDIA/kumo-engine (Apache 2.0)",
+        "url": "https://github.com/NVIDIA/kumo-engine"
+      },
+      {
+        "label": "NVIDIA Documentation Hub: Kumo Engine 50B-Node Benchmarks",
+        "url": "https://docs.nvidia.com/sdgm/kumo-engine/resources/benchmarks"
+      },
+      {
+        "label": "Companion GitHub Repo: NVIDIA/structured-data-models",
+        "url": "https://github.com/NVIDIA/structured-data-models"
+      },
+      {
+        "label": "MarkTechPost Technical Breakdown: NVIDIA Open-Sources Kumo Engine",
+        "url": "https://www.marktechpost.com/2026/12/03/nvidia-kumo-engine-open-source-relational-graph-learning/"
+      }
+    ],
+    "tags": [
+      "Kumo Engine",
+      "Graph AI",
+      "NVIDIA"
+    ],
+    "image_url": "",
+    "youtube_id": "",
+    "source_name": "NVIDIA / GitHub & MarkTechPost",
+    "source_url": "https://github.com/NVIDIA/kumo-engine",
+    "published_at": "2026-12-03T18:35:00Z",
+    "read_minutes": 5
+  },
+  {
     "id": "ai2-molmoweb-2-2026-12-03",
     "slug": "ai2-molmoweb-2-open-visual-web-agents-reinforcement-learning",
     "category": "ai-agents",
