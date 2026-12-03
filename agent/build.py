@@ -85,7 +85,6 @@ def build_sitemap(site: dict[str, Any], articles: list[dict[str, Any]]) -> str:
     )
 
 
-
 def build_robots_txt(site: dict[str, Any]) -> str:
     base_url = site["base_url"].rstrip("/")
     return (
@@ -338,5 +337,58 @@ def build_site() -> None:
     print(f"[build] Generated {len(articles)} posts + about.html + llms.txt + JSON-LD + RSS + sitemap + JSON API in {DIST_DIR}")
 
 
+def verify_dist():
+    """Verify all generated HTML, XML, JSON-LD, FAQs, and tracking tags in dist/."""
+    import xml.etree.ElementTree as ET
+    from html.parser import HTMLParser
+
+    class AuditParser(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.ids = set()
+            self.links = []
+            self.json_ld = []
+            self._in_ld = False
+            self._buf = []
+        def handle_starttag(self, tag, attrs):
+            d = dict(attrs)
+            if "id" in d:
+                self.ids.add(d["id"])
+            if tag == "a" and "href" in d:
+                self.links.append(d["href"])
+            if tag == "script" and d.get("type") == "application/ld+json":
+                self._in_ld = True
+                self._buf = []
+        def handle_data(self, data):
+            if self._in_ld:
+                self._buf.append(data)
+        def handle_endtag(self, tag):
+            if tag == "script" and self._in_ld:
+                self._in_ld = False
+                self.json_ld.append("".join(self._buf).strip())
+
+    ET.parse(DIST_DIR / "sitemap.xml")
+    ET.parse(DIST_DIR / "rss.xml")
+    json.loads((DIST_DIR / "api" / "v1" / "latest.json").read_text(encoding="utf-8"))
+
+    html_files = list(DIST_DIR.glob("*.html")) + list((DIST_DIR / "posts").glob("*.html"))
+    for hf in html_files:
+        text = hf.read_text(encoding="utf-8")
+        assert "GTM-TXMNNGXP" in text, f"Missing GTM-TXMNNGXP in {hf}"
+        assert "T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" in text, f"Missing GSC tag in {hf}"
+        assert "<p>['" not in text and '<p>["' not in text, f"Unrendered list repr in {hf}"
+        assert "<h3></h3>" not in text, f"Empty FAQ heading in {hf}"
+        p = AuditParser()
+        p.feed(text)
+        for raw_ld in p.json_ld:
+            obj = json.loads(raw_ld)
+            if obj.get("@type") == "FAQPage":
+                assert len(obj.get("mainEntity", [])) >= 3, f"Empty FAQPage schema in {hf}"
+        bad_anchors = [l for l in p.links if l.startswith("#") and len(l) > 1 and l[1:] not in p.ids]
+        assert not bad_anchors, f"Broken anchors in {hf.name}: {bad_anchors}"
+    print(f"[verify] Verified {len(html_files)} HTML pages, XML feeds, JSON-LD schemas, FAQs, and GTM/GSC tags with 0 errors.")
+
+
 if __name__ == "__main__":
     build_site()
+    verify_dist()
