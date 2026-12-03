@@ -1,8 +1,588 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-02 13:01 UTC",
-  "count": 7,
+  "generated_at": "2026-12-03 13:11 UTC",
+  "count": 11,
   "articles": [
+    {
+      "id": "ai2-molmoweb-2-2026-12-03",
+      "slug": "ai2-molmoweb-2-open-visual-web-agents-reinforcement-learning",
+      "category": "ai-agents",
+      "source_type": "Official Release & GitHub",
+      "title": "Ai2 Releases MolmoWeb 2: Open 4B, 9B & 27B Visual Web Agents Trained With Live Reinforcement Learning",
+      "summary": "The Allen Institute for AI (Ai2) has open-sourced MolmoWeb 2 in 4B, 9B, and 27B sizes under the Apache 2.0 license, shipping model weights, the 62,271-trajectory MolmoWebMix2 dataset, asynchronous GRPO reinforcement learning code, and a Chrome side-panel agent extension. Operating purely from browser screenshots without DOM or accessibility trees, MolmoWeb 2 27B reaches 94.2% on WebVoyager, 75.3% on Online-Mind2Web, and 46.0% perfect completion on Odysseys — edging Claude Opus 4.6 (44.5%).",
+      "tldr": [
+        {
+          "label": "Full Apache 2.0 Open Web Agent Stack",
+          "text": "Ai2 released MolmoWeb 2 in 4B, 9B, and 27B dense sizes (fine-tuned from Qwen3.5) under Apache 2.0, including Stage 1/Stage 2 SFT and Final RL checkpoints, 62,271 MolmoWebMix2 trajectories, 142K grounding/VQA examples, and the complete slime online RL codebase."
+        },
+        {
+          "label": "Pure Pixel Vision Without DOM Trees",
+          "text": "Each agent takes a single 1280x720 screenshot, the user's natural-language goal, and the 30 most recent actions (served with a 65,536-token context window) and outputs a thinking trace plus an OpenAI-compatible computer_use tool call in 0–1000 coordinates."
+        },
+        {
+          "label": "Asynchronous Live-Web RL Boosts Accuracy +10.5 Points",
+          "text": "After two SFT stages on 32 NVIDIA GB300 GPUs, 40 hours of asynchronous GRPO reinforcement learning on 20K live WebGym tasks lifted 27B Online-Mind2Web accuracy from 64.8% to 75.3% and Odysseys perfect completion from 37.8% to 46.0% (ahead of Claude Opus 4.6 at 44.5%)."
+        },
+        {
+          "label": "Compact 4B & 9B Checkpoints + Chrome Extension",
+          "text": "MolmoWeb 2 4B (16–24 GB VRAM) scores 89.1% on WebVoyager and 60.3% on Online-Mind2Web, while the repo bundles an allowlist-guarded Chrome extension that drives a live side-panel browser session against a local vLLM endpoint."
+        },
+        {
+          "label": "Watch Out For (Limitations)",
+          "text": "The 27B BF16 checkpoint requires ~80 GB VRAM (54.7 GB weights, typically 2x H100 with tensor-parallel-size 2), Ai2 provides no official quantized builds, and GLM-5.3-Flash (~12x larger) still leads on WebTailBench2 outcome success (47.3% vs. MolmoWeb 2 27B's 41.6%)."
+        }
+      ],
+      "what_happened": "Just one day after open-sourcing DR Tulu 2 for simulated deep research, the Allen Institute for AI (Ai2) has released MolmoWeb 2, a family of open-recipe visual web agents in 4B, 9B, and 27B parameter sizes under the Apache 2.0 license. Unlike DOM-scraping browser bots that break on obfuscated HTML or canvas elements, MolmoWeb 2 operates purely from pixels — reading a 1280x720 webpage screenshot alongside the last 30 actions and emitting a reasoning trace plus a standard computer_use tool call (click, type, scroll, or navigate in 0–1000 coordinates). According to the allenai/molmoweb GitHub repository and MarkTechPost's technical breakdown, Ai2 switched the base architecture from Molmo 2 to Qwen3.5 and trained the models across three stages on 32 NVIDIA GB300 GPUs. Stage 1 SFT ran for 26,000 steps (38 hours) over web trajectories (88%), visual grounding (6%), and screenshot QA (6%). Stage 2 SFT ran for 3,521 steps (5 hours) on harder multi-site workflows and safety refusals from the new MolmoWebMix2 corpus (62,271 total trajectories, plus 71K grounding and 71K screenshot VQA examples). The decisive leap came in Stage 3: 40 hours of asynchronous online Group Relative Policy Optimization (GRPO) on live websites using 20,000 tasks sampled from Microsoft's WebGym. By decoupling rollout collection from gradient updates, Ai2 cut step time roughly 3x compared to synchronous RL and scored full trajectories using a single GPT-6 Luna verifier call per episode (76% agreement with human annotators at ~$1.20 per 1,000 verdicts). Online RL taught the agents to avoid repetitive click loops and actively use the browser Back button to recover from dead ends.",
+      "why_it_matters": "Most production browser agents either lock builders into costly proprietary computer-use APIs or rely on supervised imitation learning that collapses the moment a live website changes its layout. By releasing intermediate Stage 1 and Stage 2 SFT checkpoints alongside the final RL weights and the slime online RL harness in the MolmoWeb 2 Hugging Face collection, Ai2 gives enterprise teams a complete, reproducible recipe to post-train visual browser agents on their own internal portals. Paired with policy-aware orchestration harnesses like IBM Research's CUGA agent harness and MCP tool servers, MolmoWeb 2's native Qwen tool-call format allows immediate drop-in serving via vLLM or SGLang behind an OpenAI-compatible endpoint — while achieving a 95.5% refusal rate on harmful instructions in WebTailBench-Refusals.",
+      "comparison": {
+        "title": "MolmoWeb 2 Benchmark Comparison Across Visual Web Agent Evaluations",
+        "headers": [
+          "Model / Variant",
+          "VRAM (BF16)",
+          "WebVoyager",
+          "Online-Mind2Web",
+          "Odysseys (Perfect)",
+          "DeepShop / WebTailBench2"
+        ],
+        "rows": [
+          [
+            "Ai2 MolmoWeb 2 27B (Final RL)",
+            "~80 GB (54.7 GB weights)",
+            "94.2% (#1 Open)",
+            "75.3% (72.7% human)",
+            "46.0% (#1 Overall)",
+            "68.4% / 41.6%"
+          ],
+          [
+            "Ai2 MolmoWeb 2 27B (Stage 2 SFT)",
+            "~80 GB",
+            "Not reported separately",
+            "64.8%",
+            "37.8%",
+            "SFT baseline prior to RL"
+          ],
+          [
+            "Ai2 MolmoWeb 2 9B (Final RL)",
+            "~32 GB",
+            "88.5%",
+            "66.8%",
+            "Open recipe checkpoint",
+            "Mid-tier single-GPU option"
+          ],
+          [
+            "Ai2 MolmoWeb 2 4B (Final RL)",
+            "16–24 GB",
+            "89.1%",
+            "60.3%",
+            "Open recipe checkpoint",
+            "Workstation / single-GPU option"
+          ],
+          [
+            "Claude Opus 4.6 (Proprietary Ref.)",
+            "Cloud API",
+            "Not compared in table",
+            "Not compared in table",
+            "44.5%",
+            "Proprietary frontier baseline"
+          ],
+          [
+            "GLM-5.3-Flash (~12x size Ref.)",
+            "Cloud / Multi-GPU",
+            "On par with 27B",
+            "On par with 27B",
+            "Not reported",
+            "Leads WebTailBench2 at 47.3%"
+          ]
+        ]
+      },
+      "builder_takeaway": "For single-GPU deployment (16–32 GB VRAM), start with MolmoWeb 2 4B (89.1% WebVoyager) or 9B (66.8% Online-Mind2Web); scale up to MolmoWeb 2 27B on 2x H100 (or community GGUF quantizations via llama.cpp) when automating multi-site workflows that require error recovery and backtracking. When testing locally in Chrome, use the bundled extension/server/agent_server.py side-panel server with strict domain allowlisting enabled so the visual agent can only click and type on approved target domains.",
+      "quick_start": {
+        "code": "# 1. Serve MolmoWeb 2 27B via vLLM (>=0.19.1) with 65K context across 2 GPUs\nvllm serve allenai/molmoweb2_27B \\\n  --dtype bfloat16 \\\n  --max-model-len 65536 \\\n  --tensor-parallel-size 2 \\\n  --port 8005\n\n# 2. Clone the Apache 2.0 MolmoWeb repo and start the Chrome extension agent server\ngit clone https://github.com/allenai/molmoweb.git\ncd molmoweb\nuv run python extension/server/agent_server.py --vllm http://localhost:8005\n\n# 3. Run offline Browser Use & SafeArena unit tests (no GPU or API key required)\nuv run python -m pytest -q tests",
+        "label": "Quick-Start: Serve MolmoWeb 2 27B with vLLM & Launch Chrome Side-Panel Agent"
+      },
+      "faqs": [
+        {
+          "q": "How does MolmoWeb 2 interact with web pages without reading the HTML DOM?",
+          "a": "MolmoWeb 2 is a pure visual web agent. At each step, it receives the user's task instruction, the last 30 actions as text, and a single 1280x720 screenshot of the active browser viewport. It outputs a thinking trace followed by a computer_use tool call (such as click, type, scroll, or back) using normalized 0–1000 screen coordinates."
+        },
+        {
+          "q": "How much did online reinforcement learning improve MolmoWeb 2 over supervised fine-tuning?",
+          "a": "40 hours of asynchronous GRPO reinforcement learning on 20,000 live WebGym tasks increased MolmoWeb 2 27B's Online-Mind2Web success rate by 10.5 percentage points (from 64.8% to 75.3%) and boosted Odysseys perfect completion by 8.2 points (from 37.8% to 46.0%, surpassing Claude Opus 4.6 at 44.5%)."
+        },
+        {
+          "q": "What hardware is needed to run MolmoWeb 2 locally?",
+          "a": "In full BF16 precision, MolmoWeb 2 4B runs on a single 16–24 GB GPU, the 9B model requires roughly 32 GB VRAM, and the 27B model (54.7 GB weights) requires around 80 GB VRAM (tested by Ai2 on 2x H100 GPUs with tensor-parallel-size 2). Community GGUF quantizations (such as Q4_K_M) are also available on Hugging Face for llama.cpp."
+        },
+        {
+          "q": "What datasets and code are included in the Apache 2.0 release?",
+          "a": "Alongside the 4B, 9B, and 27B Stage 1, Stage 2, and Final RL checkpoints, Ai2 released the MolmoWebMix2 dataset (62,271 web trajectories), MolmoWebMix2-Grounding (71K examples), MolmoWebMix2-VQA (71K examples), the SFT and slime online RL training scripts, evaluation benchmarks, and an unpacked Chrome side-panel extension."
+        }
+      ],
+      "resources": [
+        {
+          "label": "Hugging Face Model Card: allenai/molmoweb2_27B (Apache 2.0)",
+          "url": "https://huggingface.co/allenai/molmoweb2_27B"
+        },
+        {
+          "label": "Hugging Face Collection: MolmoWeb 2 Models & Stage Checkpoints",
+          "url": "https://huggingface.co/collections/allenai/molmoweb2"
+        },
+        {
+          "label": "GitHub Repository: allenai/molmoweb (Agent, RL Code & Chrome Extension)",
+          "url": "https://github.com/allenai/molmoweb"
+        },
+        {
+          "label": "MarkTechPost Technical Breakdown: Ai2 Releases MolmoWeb 2",
+          "url": "https://www.marktechpost.com/2026/12/02/ai2-molmoweb-2-open-visual-web-agent/"
+        },
+        {
+          "label": "Unite.AI Coverage: MolmoWeb 2 Open Training Recipe for Web Agents",
+          "url": "https://www.unite.ai/ai2-releases-molmoweb-2-with-open-training-recipe-for-web-agents/"
+        }
+      ],
+      "tags": [
+        "MolmoWeb 2",
+        "Web Agents",
+        "AllenAI"
+      ],
+      "image_url": "",
+      "youtube_id": "",
+      "source_name": "AllenAI (Ai2) / Hugging Face",
+      "source_url": "https://huggingface.co/allenai/molmoweb2_27B",
+      "published_at": "2026-12-03T13:05:00Z",
+      "read_minutes": 5,
+      "display_date": "Dec 03, 2026",
+      "category_name": "Agents & Automation",
+      "category_color": "#14b8a6",
+      "fallback_image": "static/images/cover-ai-agents.svg",
+      "index_image": "static/images/cover-ai-agents.svg",
+      "post_image": "../static/images/cover-ai-agents.svg",
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/ai2-molmoweb-2-open-visual-web-agents-reinforcement-learning.html"
+    },
+    {
+      "id": "ibm-cuga-vakra-harness-2026-12-03",
+      "slug": "ibm-cuga-agent-harness-vakra-benchmark-open-weight-enterprise-agents",
+      "category": "trending-repos",
+      "source_type": "Trending GitHub Repo & Research",
+      "title": "IBM Research Open-Sources CUGA Harness Upgrades: Jumping From 19% to 52.8% on VAKRA Multihop Without Changing the Model",
+      "summary": "IBM Research has merged 15 open-source pull requests into cuga-project/cuga-agent (Apache 2.0), proving that agent harness engineering alone can boost an open-weight 120B model (GPT-OSS-120B) from 12% to 67.9% on VAKRA Tool Selection and from 19% to 52.8% on Multihop API tasks. By adding native function calling, a configurable tool shortlister, and a deterministic final-answer pipeline, CUGA outperforms a LangGraph ReAct baseline across all four VAKRA enterprise capabilities and even beats GPT-5.5 ReAct (33.4% vs. 28.8%) on policy-constrained multi-source tasks.",
+      "tldr": [
+        {
+          "label": "Harness Engineering Over Model Swaps",
+          "text": "Keeping the underlying open-weight model fixed at GPT-OSS-120B, IBM Research upgraded the open-source CUGA harness (cuga-project/cuga-agent, Apache 2.0, 1.2k+ GitHub stars) across 15 pull requests and beat a LangGraph ReAct baseline on all four VAKRA enterprise capabilities."
+        },
+        {
+          "label": "Massive Gains on Tool Selection & Multihop",
+          "text": "On the VAKRA test set, CUGA jumped from 12.0% to 67.9% on Tool Selection (vs. 50.4% for LangGraph ReAct), from 19.0% to 52.8% on Multihop workflows (vs. 27.9%), and from ~20% to 47.2% on Business Intelligence (BI) APIs (vs. 41.9%)."
+        },
+        {
+          "label": "Three Reusable Configuration Primitives",
+          "text": "All gains come from three benchmark-agnostic settings in cuga-agent: Native Function Calling (PR #777) for step-by-step API inspection, a Configurable Tool Shortlister (PR #664) offering llm, embedding, or hybrid filtering across hundreds of OpenAPI/MCP tools, and a Final-Answer Pipeline (PR #707) with retry gates."
+        },
+        {
+          "label": "Beating Frontier GPT-5.5 on Policy-Gated Tasks",
+          "text": "On VAKRA Capability 4 (multihop across multiple sources under strict enterprise policy), CUGA on open-weight GPT-OSS-120B scored 33.4%, outperforming both LangGraph ReAct on GPT-OSS-120B (18.7%) and a frontier GPT-5.5 ReAct agent (28.8%)."
+        },
+        {
+          "label": "Watch Out For (Limitations)",
+          "text": "Frontier GPT-5.5 ReAct still leads CUGA (GPT-OSS-120B) on VAKRA Capabilities 1–3 (50.3%, 72.2%, and 54.7%), first-run baseline scores on Capabilities 1 and 4 (~20% and ~16%) were estimated from task samples, and IBM did not run isolated ablations separating the three PRs individually."
+        }
+      ],
+      "what_happened": "IBM Research has published a detailed engineering breakdown — Harness Engineering Through Configuration: What VAKRA Taught CUGA — alongside 15 merged pull requests in the Apache 2.0 cuga-project/cuga-agent repository (and companion cuga-eval and polisys packages). The team set out to answer a practical enterprise question: how much of the performance gap between open-weight models and frontier proprietary models is actually caused by a weak agent harness rather than the model itself? To measure harness impact fairly, IBM evaluated CUGA (ConfigUrable Generalist Agent) against a reference LangGraph ReAct agent with both systems locked to the exact same open-weight GPT-OSS-120B backbone on the VAKRA enterprise benchmark. Out of the box, CUGA's default code-first execution mode — which writes a multi-step Python script before seeing intermediate API responses — solved just 12% of VAKRA Tool Selection tasks and 19% of Multihop tasks. Detailed failure traces revealed three bottlenecks: prompt overload when hundreds of near-identical APIs were injected at once, blind variable passing across dependent multihop calls, and unformatted final outputs when intermediate steps failed. Instead of hardcoding VAKRA rules, the CUGA team shipped three general configuration modes in cuga-agent: Native Function Calling (PR #777) so the agent executes one tool call and inspects the live payload before choosing the next action; a Configurable Shortlister (PR #664) that filters massive OpenAPI and MCP tool catalogs via llm, embedding, or hybrid similarity search; and a Final-Answer Pipeline (PR #707) with deterministic formatting and retry gates. With these three switches enabled, CUGA's multihop accuracy nearly tripled to 52.8% and Tool Selection reached 67.9%.",
+      "why_it_matters": "Most enterprise teams deploying open-weight models — whether 100B-class generalists or massive coding models like Amazon Ergo and AllenAI DR Tulu 2 — must run on-premises or inside sovereign clouds where swapping to a larger proprietary API is off the table. IBM's results demonstrate that tuning three harness primitives closes nearly the entire gap to frontier models on Capabilities 1–3 and actually surpasses GPT-5.5 with ReAct on Capability 4 (33.4% vs. 28.8%), which tests multi-source reasoning under policy constraints. For builders scaling open-source agent repositories across real-world ERP, CRM, and BI systems, CUGA's split between code-first execution (ideal for parallel, independent data fetches) and native function calling (essential when Step B depends on the schema or values returned by Step A) provides an immediately reusable architectural blueprint.",
+      "comparison": {
+        "title": "VAKRA Enterprise Benchmark: CUGA vs. LangGraph ReAct (GPT-OSS-120B) & GPT-5.5 ReAct",
+        "headers": [
+          "VAKRA Capability",
+          "CUGA First Run (GPT-OSS-120B)",
+          "LangGraph ReAct (GPT-OSS-120B)",
+          "CUGA Upgraded (GPT-OSS-120B)",
+          "Frontier GPT-5.5 + ReAct"
+        ],
+        "rows": [
+          [
+            "1 · Business Intelligence (BI) APIs",
+            "~20.0% (sample est.)",
+            "41.9%",
+            "47.2%",
+            "50.3%"
+          ],
+          [
+            "2 · Large-Catalog Tool Selection",
+            "12.0%",
+            "50.4%",
+            "67.9%",
+            "72.2%"
+          ],
+          [
+            "3 · Multihop API Workflows",
+            "19.0%",
+            "27.9%",
+            "52.8%",
+            "54.7%"
+          ],
+          [
+            "4 · Multihop + Multi-Source + Policy",
+            "~16.0% (sample est.)",
+            "18.7%",
+            "33.4% (#1 overall)",
+            "28.8%"
+          ]
+        ]
+      },
+      "builder_takeaway": "When connecting an agent to more than 30–50 OpenAPI endpoints or MCP tools, never dump the entire schema catalog into the system prompt; enable a pre-execution tool shortlister (such as CUGA's hybrid embedding + LLM shortlister in PR #664) to prune candidates before argument generation. Match execution mode to task topology: keep code-first script generation for deterministic batch transforms, but switch to iterative native function calling whenever downstream API arguments depend on inspecting live payloads from prior calls.",
+      "quick_start": {
+        "code": "# 1. Clone the Apache 2.0 CUGA repository and sync with uv (Python 3.12 recommended)\ngit clone https://github.com/cuga-project/cuga-agent.git\ncd cuga-agent\nuv sync --python 3.12\n\n# 2. Initialize environment config for OpenAI-compatible or open-weight endpoints\ntest -f .env || cp .env.example .env\ncat << 'EOF' >> .env\nAGENT_SETTING_CONFIG=settings.openai.toml\nOPENAI_API_KEY=your-api-key\nMODEL_NAME=gpt-oss-120b\nEOF\n\n# 3. Or install the published CUGA package directly via pip\npip install cuga",
+        "label": "Quick-Start: Clone & Configure IBM CUGA Agent Harness (Python 3.12 + uv)"
+      },
+      "faqs": [
+        {
+          "q": "What is CUGA and how is it licensed?",
+          "a": "CUGA (ConfigUrable Generalist Agent, also published in academic papers as Computer Using Generalist Agent) is IBM Research's open-source enterprise agent harness hosted at github.com/cuga-project/cuga-agent under the Apache 2.0 license. It provides planner-executor orchestration, OpenAPI and MCP integrations, tool-level policy guards (ToolGuard and approval gates), and configurable execution modes."
+        },
+        {
+          "q": "Why did CUGA's default code-first mode struggle on VAKRA multihop tasks?",
+          "a": "In code-first mode, the agent writes a complete Python script chaining several tool calls before seeing the output of the first call. While fast for independent steps, multihop tasks require reading the exact record or schema returned by step 1 before choosing the tool and arguments for step 2. Adding native function calling (PR #777) raised multihop accuracy from 19% to 52.8%."
+        },
+        {
+          "q": "How does CUGA's configurable tool shortlister work?",
+          "a": "Introduced in PR #664, the shortlister filters hundreds of similar APIs down to a small candidate set before the model selects a tool. Deployments can configure one of three built-in strategies: llm (model-based selection), embedding (fast vector similarity with zero LLM calls), or hybrid (embedding search followed by LLM refinement)."
+        },
+        {
+          "q": "Where do frontier models still outperform CUGA on GPT-OSS-120B?",
+          "a": "A ReAct agent powered by frontier GPT-5.5 still achieves higher scores on VAKRA Capability 1 (50.3% vs. 47.2%), Capability 2 (72.2% vs. 67.9%), and Capability 3 (54.7% vs. 52.8%). However, CUGA on GPT-OSS-120B outperforms GPT-5.5 ReAct on Capability 4 (33.4% vs. 28.8%), which tests policy-constrained multihop workflows across multiple sources."
+        }
+      ],
+      "resources": [
+        {
+          "label": "IBM Research Blog on Hugging Face: What VAKRA Taught CUGA",
+          "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra"
+        },
+        {
+          "label": "GitHub Repository: cuga-project/cuga-agent (Apache 2.0)",
+          "url": "https://github.com/cuga-project/cuga-agent"
+        },
+        {
+          "label": "GitHub Organization: cuga-project (cuga-eval, polisys, cuga-apps)",
+          "url": "https://github.com/cuga-project"
+        },
+        {
+          "label": "IBM Research Tutorial: Build Real Agentic Apps Using CUGA & MCP",
+          "url": "https://huggingface.co/blog/ibm-research/cuga-apps"
+        },
+        {
+          "label": "Research Paper: Deploying IBM Generalist Agent in Enterprise Production",
+          "url": "https://huggingface.co/papers/2510.23856"
+        }
+      ],
+      "tags": [
+        "CUGA Agent",
+        "Agent Harness",
+        "IBM Research"
+      ],
+      "image_url": "",
+      "youtube_id": "",
+      "source_name": "IBM Research / GitHub",
+      "source_url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+      "published_at": "2026-12-03T07:20:00Z",
+      "read_minutes": 5,
+      "display_date": "Dec 03, 2026",
+      "category_name": "Trending Repos",
+      "category_color": "#ef4444",
+      "fallback_image": "static/images/cover-trending-repos.svg",
+      "index_image": "static/images/cover-trending-repos.svg",
+      "post_image": "../static/images/cover-trending-repos.svg",
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/ibm-cuga-agent-harness-vakra-benchmark-open-weight-enterprise-agents.html"
+    },
+    {
+      "id": "prior-labs-tabpfn-4-2026-12-03",
+      "slug": "prior-labs-tabpfn-4-tabular-foundation-model-10m-rows-context",
+      "category": "ai-models",
+      "source_type": "Official Release & API",
+      "title": "Prior Labs Releases TabPFN-4: Tabular Foundation Model Processing 10M Rows in One Forward Pass",
+      "summary": "Prior Labs has launched TabPFN-4, scaling tabular in-context learning 10x from 1 million to 10 million training rows (up to 20.48 billion cells and 23,000 feature columns) in a single forward pass with zero per-dataset training or hyperparameter tuning. Powered by a subquadratic architecture and updated Thinking mode, TabPFN-4 finishes 10M-row benchmarks in 38 minutes and ranks #1 on BeyondArena 100k+ row datasets with a 1,560 Elo rating.",
+      "tldr": [
+        {
+          "label": "10M-Row Single-Pass Context",
+          "text": "TabPFN-4 expands training context 10x over TabPFN-3.5 to 10 million rows within a 20.48-billion-cell cap (supporting up to 23,000 feature columns, or 2,048 features at the full 10M-row ceiling) in one forward pass."
+        },
+        {
+          "label": "Subquadratic Speed & #1 BeyondArena Elo",
+          "text": "Inference scales subquadratically up to 100x faster than TabPFN-3.5 on large tables, completing 10M-row evaluations in 38 minutes (measured) while achieving #1 on BeyondArena 100k+ row tasks (1,560 Elo vs. 1,164 for TabPFN-3.5 and 1,159 for NVIDIA Kumo-Tabular L) and #1 on ScoringBench."
+        },
+        {
+          "label": "Sample Weights, Label Reliability & KV Caching",
+          "text": "Starting in tabpfn-client>=0.11.2, builders can pass sample_weight (e.g., loan balance or policy length), label_reliability (0.0 to 1.0 confidence scores), fit_mode=\"fit_with_cache\" for KV caching across repeated predictions, and thinking_mode=True."
+        },
+        {
+          "label": "Zero-Feature-Engineering Actuarial Gains",
+          "text": "On zero-inflated French motor insurance claim forecasting, TabPFN-4 achieves a 0.34 Gini coefficient (+10% relative improvement over the best actuarial GLM's 0.31) without manual feature engineering, and can ingest 13 years of daily data across 3,000 stocks."
+        },
+        {
+          "label": "Watch Out For (Limitations)",
+          "text": "TabPFN-4 is currently cloud-API exclusive (open weights and VPC releases are planned for 2027), parameter count and paid-tier pricing are undisclosed, and the hosted API should not be used with un-anonymized PII or regulated data without an enterprise on-premise agreement."
+        }
+      ],
+      "what_happened": "Prior Labs has released TabPFN-4, the fourth-generation tabular foundation model that applies LLM-style in-context learning directly to large structured tables. Instead of running gradient-boosted decision tree tuning loops or per-dataset training, developers pass up to 10 million labeled training rows as context and generate predictions in a single forward pass via the TabPFN-4 API and tabpfn-client SDK. According to Prior Labs' technical changelog and MarkTechPost's benchmark analysis, TabPFN-4 accepts up to 23,000 feature columns within a 20.48 billion cell cap (allowing 2,048 columns at 10 million rows). Because its new attention architecture scales subquadratically with row count, inference runs up to 100x faster than TabPFN-3.5 on large tables — completing a 10M-row benchmark report in 38 minutes measured compared to an extrapolated ~65 hours for TabPFN-3.5 and ~127 hours for NVIDIA Kumo-Tabular L. The release also upgrades TabPFN-4-Plus (the default hosted model with built-in text feature handling and updated thinking_mode=True) and introduces three production controls in tabpfn-client v0.11.2: per-row sample_weight to prioritize high-exposure records, label_reliability (0.0–1.0) to down-weight provisional or noisy outcomes, and KV caching (fit_mode=\"fit_with_cache\") to reuse training context across repeated test predictions.",
+      "why_it_matters": "Until now, tabular foundation models hit a hard wall around 100k to 1M rows, forcing enterprise data science teams to subsample credit books, sensor logs, or claims histories or fall back to manual XGBoost/LightGBM pipelines. By pushing single-pass context to 10 million rows and achieving a 1,560 Elo rating on BeyondArena's 100k+ row benchmark (nearly 400 Elo points ahead of TabPFN-3.5 and NVIDIA Kumo-Tabular L), TabPFN-4 proves that in-context foundation models can outperform bespoke tabular pipelines at production scale. For AI agent builders combining structured analytics with document ingestion tools like IBM Granite Docling V2 or MCP automation workflows, TabPFN-4 exposes a native Python SDK, REST API, and MCP interface (with Prior Labs also previewing Autofit, an open-source data science agent plugin for Claude Code). Combined with calibrated predictive distributions that rank #1 on ScoringBench across roughly 6 of 7 datasets, financial, energy trading, and insurance teams can query full historical distributions immediately as new rows arrive.",
+      "comparison": {
+        "title": "TabPFN-4 vs. Competing Tabular Foundation Models (Dec 2026)",
+        "headers": [
+          "Model",
+          "Organization",
+          "Max Context Rows / Features",
+          "Time at 10M Rows",
+          "BeyondArena 100k+ Elo",
+          "Availability & License"
+        ],
+        "rows": [
+          [
+            "TabPFN-4 (TabPFN-4-Plus)",
+            "Prior Labs",
+            "10M rows / 23,000 features (20.48B cells)",
+            "38 min (measured)",
+            "1,560 (#1)",
+            "API, Python SDK & MCP live; open weights planned 2027"
+          ],
+          [
+            "TabPFN-3.5",
+            "Prior Labs",
+            "1M rows / 20,000 features",
+            "~65 hours (extrapolated)",
+            "1,164",
+            "Open weights (non-commercial) & local PyTorch"
+          ],
+          [
+            "NVIDIA Kumo-Tabular L",
+            "NVIDIA",
+            "OOM >262k rows on 1x RTX PRO 6000",
+            "~127 hours (extrapolated)",
+            "1,159",
+            "Open weights (~215M params, OpenMDW-1.1)"
+          ],
+          [
+            "LimiX-2",
+            "Stable AI / Tsinghua",
+            "Not stated (400M params)",
+            "Not tested at 10M",
+            "Not reported",
+            "Open weights (non-commercial)"
+          ]
+        ]
+      },
+      "builder_takeaway": "Upgrade to tabpfn-client>=0.11.2 and enable fit_mode=\"fit_with_cache\" whenever running multiple inference batches against the same 1M–10M row reference table; by caching the training KV state on the server, subsequent predict() calls avoid recomputing the context and chunk large test sets automatically. For financial risk, credit default, or insurance pricing tables with zero-inflated targets or noisy labels, pass sample_weight (such as loan balance or policy duration) and label_reliability (1.0 for settled claims, lower for provisional records) directly into fit() rather than subsampling or hand-crafting preprocessing pipelines.",
+      "quick_start": {
+        "code": "# Install or upgrade the TabPFN API client (>=0.11.2 required for Thinking + KV cache)\n# pip install --upgrade \"tabpfn-client>=0.11.2\"\n\nimport numpy as np\nimport tabpfn_client\nfrom tabpfn_client import TabPFNRegressor\n\n# Authenticate via environment variable TABPFN_TOKEN or set token directly\n# tabpfn_client.set_access_token(\"YOUR_PRIORLABS_API_KEY\")\n\n# Initialize TabPFN-4 (default in >=0.11.0) with Thinking mode & KV caching\nreg = TabPFNRegressor(\n    thinking_mode=True,\n    fit_mode=\"fit_with_cache\"\n)\n\n# Pass sample_weight (e.g., exposure size) and label_reliability (0.0 - 1.0)\nreg.fit(\n    X_train,\n    y_train,\n    sample_weight=exposure_weights,\n    label_reliability=confidence_scores\n)\n\n# Predict in a single batched call to leverage cached training context\npredictions = reg.predict(X_test)",
+        "label": "Quick-Start: Run TabPFN-4 with KV Caching, Thinking Mode & Sample Weights"
+      },
+      "faqs": [
+        {
+          "q": "How many rows and columns can TabPFN-4 process in a single forward pass?",
+          "a": "TabPFN-4 accepts up to 10 million training rows and up to 23,000 feature columns within an overall cap of 20.48 billion cells. At the full 10-million-row ceiling, a table can include up to 2,048 feature columns."
+        },
+        {
+          "q": "Are TabPFN-4 model weights open source right now?",
+          "a": "Not yet. At launch, TabPFN-4 is accessible exclusively through the Prior Labs cloud API, Python SDK (tabpfn-client>=0.11.2), REST API, and MCP server, which includes a free tier with TabPFN-4-Plus and Thinking mode. Prior Labs states that open weights, VPC deployment, Amazon SageMaker, Azure AI Foundry, and SAP AI Core support are planned for 2027. For local open-weight execution today, builders can still run TabPFN-3.5 or TabPFN-2 via the local tabpfn PyTorch package."
+        },
+        {
+          "q": "What do sample_weight and label_reliability do in TabPFN-4?",
+          "a": "Available in tabpfn-client>=0.11.0, sample_weight controls how much influence each training row has on the prediction (for example, weighting credit lines by outstanding balance or insurance policies by policy duration), while label_reliability assigns a 0.0 to 1.0 confidence score to each target label so verified outcomes carry more weight than provisional labels."
+        },
+        {
+          "q": "How does TabPFN-4 compare to TabPFN-3.5 and NVIDIA Kumo-Tabular L?",
+          "a": "On BeyondArena datasets with more than 100,000 rows, TabPFN-4 ranks #1 with an Elo of 1,560 compared to 1,164 for TabPFN-3.5 and 1,159 for NVIDIA Kumo-Tabular L, while finishing 10M-row evaluations in 38 minutes measured versus an extrapolated ~65 hours for TabPFN-3.5."
+        }
+      ],
+      "resources": [
+        {
+          "label": "Prior Labs Launch Blog: Introducing TabPFN-4",
+          "url": "https://priorlabs.ai/blog-posts/tabpfn-4"
+        },
+        {
+          "label": "Prior Labs Technical Changelog & SDK Guide: TabPFN-4",
+          "url": "https://docs.priorlabs.ai/changelog/tabpfn-4"
+        },
+        {
+          "label": "GitHub Repository: PriorLabs/tabpfn-client",
+          "url": "https://github.com/priorlabs/tabpfn-client"
+        },
+        {
+          "label": "GitHub Repository: PriorLabs/TabPFN Core Framework",
+          "url": "https://github.com/PriorLabs/tabpfn"
+        },
+        {
+          "label": "MarkTechPost Breakdown: Prior Labs Releases TabPFN-4 (10M Rows)",
+          "url": "https://www.marktechpost.com/2026/12/02/prior-labs-tabpfn-4-tabular-foundation-model-10-million-rows/"
+        }
+      ],
+      "tags": [
+        "TabPFN-4",
+        "Tabular AI",
+        "Prior Labs"
+      ],
+      "image_url": "",
+      "youtube_id": "",
+      "source_name": "Prior Labs / MarkTechPost",
+      "source_url": "https://priorlabs.ai/blog-posts/tabpfn-4",
+      "published_at": "2026-12-03T00:40:00Z",
+      "read_minutes": 5,
+      "display_date": "Dec 03, 2026",
+      "category_name": "AI & Models",
+      "category_color": "#3b82f6",
+      "fallback_image": "static/images/cover-ai-models.svg",
+      "index_image": "static/images/cover-ai-models.svg",
+      "post_image": "../static/images/cover-ai-models.svg",
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/prior-labs-tabpfn-4-tabular-foundation-model-10m-rows-context.html"
+    },
+    {
+      "id": "granite-docling-v2-2026-12-03",
+      "slug": "ibm-granite-docling-v2-open-2b-500m-doclang-document-ai",
+      "category": "ai-tools",
+      "source_type": "Official Release & GitHub",
+      "title": "IBM Releases Granite Docling V2: Open 2B & 500M Models for Single-Pass Document Conversion to DocLang",
+      "summary": "IBM Research and the Docling team have open-sourced Granite Docling V2 (2B and 500M) under the Apache 2.0 license, converting complex PDFs, scanned forms, tables, and formulas into structured DocLang markup in a single forward pass. Pooled across 20,502 pages from 10 benchmarks, the 2B model reaches 95.8% content accuracy at 10.1 pages/sec on a single H100 while the 500M density-routed variant hits 94.0% at 18.5 pages/sec.",
+      "tldr": [
+        {
+          "label": "Single-Pass DocLang Conversion",
+          "text": "Granite Docling V2 ships in 2B (2.48B total with output head) and 500M (0.54B) sizes under Apache 2.0, converting whole page images into DocLang markup that preserves element types, bounding boxes, reading order, nested tables, LaTeX math, code, and captioned figures."
+        },
+        {
+          "label": "Benchmark Accuracy Leader",
+          "text": "Evaluated across 20,502 pages from 10 document benchmarks (1 minus normalized edit distance), Granite Docling V2 2B scores 95.8% and 500M scores 94.0% — outperforming dots.mocr 3B (93.5%), MinerU 2.5 Pro 1.2B (93.0%), Nemotron 3.5 Parse 0.6B (91.6%), and Granite-Docling 258M (76.7%)."
+        },
+        {
+          "label": "Adaptive Density Router & Speculative Decoding",
+          "text": "The 500M model introduces a 0.1M-parameter density router that allocates 64 vision tokens per tile on standard pages and 256 tokens only on dense pages (26% of OmniDocBench), reaching 18.5 pages/sec on a single H100 80GB with multi-token prediction (MTP)."
+        },
+        {
+          "label": "Local Apple Silicon & Targeted Prompting",
+          "text": "Both models run locally via Docling CLI, Hugging Face Transformers, vLLM, or Apple Silicon MLX (~4 GB in 8-bit quantization) and accept bracketed task tokens like <doclang>, <table>, <formula>, <ocr>, or <picture> to decode only requested page elements."
+        },
+        {
+          "label": "Watch Out For (Limitations)",
+          "text": "Nemotron 3.5 Parse remains slightly faster in raw throughput (20.4 pages/sec vs. 18.5 pages/sec for Docling V2 500M), MinerU 2.5 Pro and dots.mocr still win select individual sub-benchmarks, and IBM's pooled 95.8% score relies on IBM's revised benchmark ground truth."
+        }
+      ],
+      "what_happened": "IBM Research and the open-source Docling project have released Granite Docling V2 in two Apache 2.0 open-weight sizes: Granite Docling V2 2B (2.48B parameters including multi-token prediction heads) and Granite Docling V2 500M (0.54B parameters). Unveiled alongside Granite Vision 5.0 4B and Granite Embedding 748M Vision R2, the models replace fragile multi-stage OCR, layout detection, and table-stitching pipelines with a single vision-language pass. Instead of emitting raw Markdown or HTML directly — which strips bounding boxes, reading order, and semantic element types — Granite Docling V2 outputs DocLang, a compact token-efficient markup language where every tag and coordinate is encoded as a single token. Through docling-core, DocLang losslessly exports to Markdown, HTML, or structured JSON ready for enterprise RAG and agent workflows, pairing cleanly with multimodal retrieval encoders like Mistral AI's Clipstral (Mistral Multimodal Embed). Architecturally, the 2B model couples a 414M SigLIP2 vision encoder with a 1,460M Granite 4.0 decoder via a 55M pixel-shuffle and DeepStack connector, plus three multi-token prediction (MTP) heads (208M parameters) dedicated to speculative decoding. The 500M model builds on Granite 4.0 350M and adds a lightweight 0.1M-parameter density router that dynamically assigns 64 vision tokens per tile for clean pages and expands to 256 tokens only when small print or dense layouts are detected (triggered on 428 of 1,649 pages, or 26%, in OmniDocBench).",
+      "why_it_matters": "Enterprise AI agents and deep research systems — such as AllenAI's DR Tulu 2 and automated MCP document pipelines — frequently fail when ingesting financial filings, multi-column scientific PDFs, and scanned forms because chained OCR + layout heuristics propagate errors downstream. By cutting normalized edit distance more than fivefold compared to the earlier Granite-Docling 258M (from 23.3% down to 4.2%), Granite Docling V2 brings frontier document parsing into a footprint small enough to run locally on a MacBook (~4 GB in 8-bit MLX) or at 10.1 to 18.5 pages per second on a single H100 GPU. Furthermore, selective bracketed prompting (<table>, <formula>, <picture>, <code>, <ocr>) allows builders to extract only target structures without wasting output tokens decoding an entire page. Combined with expanded multilingual accuracy across Chinese, Japanese, Korean, Hindi, Russian, and Arabic, Granite Docling V2 sets a practical open-source baseline for air-gapped and high-throughput document ingestion.",
+      "comparison": {
+        "title": "Granite Docling V2 vs. Open Document Parsing Models (10-Benchmark Pool, 20,502 Pages)",
+        "headers": [
+          "Model",
+          "Parameters",
+          "Pooled Accuracy (1 - NED)",
+          "Throughput (1x H100 80GB)",
+          "License / Output Format"
+        ],
+        "rows": [
+          [
+            "IBM Granite Docling V2 2B",
+            "2.48B (incl. MTP)",
+            "95.8% (98.2% DocLayNet v1)",
+            "10.1 pages/s (6.8 w/o MTP)",
+            "Apache 2.0 / DocLang -> MD, HTML, JSON"
+          ],
+          [
+            "IBM Granite Docling V2 500M",
+            "0.54B (Density Router)",
+            "94.0%",
+            "18.5 pages/s (with MTP)",
+            "Apache 2.0 / DocLang -> MD, HTML, JSON"
+          ],
+          [
+            "dots.mocr",
+            "3.0B",
+            "93.5%",
+            "Not reported in pool",
+            "Open weights / Markdown OCR"
+          ],
+          [
+            "MinerU 2.5 Pro",
+            "1.2B",
+            "93.0%",
+            "Not reported in pool",
+            "Open weights / Markdown & JSON"
+          ],
+          [
+            "NVIDIA Nemotron 3.5 Parse",
+            "0.6B",
+            "91.6%",
+            "20.4 pages/s",
+            "Open weights / Structured Markdown"
+          ],
+          [
+            "IBM Granite-Docling 258M (V1)",
+            "0.26B",
+            "76.7%",
+            "12.9 pages/s",
+            "Apache 2.0 / DocTags"
+          ]
+        ]
+      },
+      "builder_takeaway": "Use Granite Docling V2 500M for high-volume batch ingestion where 18.5 pages/sec throughput and adaptive density routing cut GPU costs, and switch to Granite Docling V2 2B for financial tables, LaTeX-heavy papers, handwritten forms, or multilingual scans requiring 95.8% structural fidelity. When building agentic tools or MCP servers that only need financial tables or equations from a PDF, pass targeted prompts such as <table> or <formula> instead of full-page <doclang> to minimize latency and token generation.",
+      "quick_start": {
+        "code": "# 1. Install Docling (requires Python 3.10+) and latest Transformers\npip install -U docling \"transformers>=5.23.0\"\n\n# 2. Convert a complex PDF in one pass via the Docling CLI\ndocling --vlm-model granite_docling https://arxiv.org/pdf/2408.09869\n\n# 3. Or run in Python and export lossless DocLang to Markdown / JSON\npython3 -c '\nfrom docling.document_converter import DocumentConverter\nconverter = DocumentConverter()\nresult = converter.convert(\"https://arxiv.org/pdf/2408.09869\")\nprint(result.document.export_to_markdown()[:600])\n'",
+        "label": "Quick-Start: Run Granite Docling V2 via Docling CLI or Python"
+      },
+      "faqs": [
+        {
+          "q": "What is DocLang and why does Granite Docling V2 use it instead of Markdown?",
+          "a": "Markdown and HTML discard bounding-box coordinates, reading order, and explicit element types. DocLang encodes every structural tag and page coordinate as a single token, capturing nested tables, merged cells, formulas, code blocks, and figure captions in one pass before exporting losslessly to Markdown, HTML, or JSON via docling-core."
+        },
+        {
+          "q": "How does the 500M model achieve 18.5 pages per second without losing accuracy?",
+          "a": "Granite Docling V2 500M includes a 0.1M-parameter density router that inspects each page tile and allocates 64 vision tokens for standard layouts while scaling up to 256 vision tokens only on dense pages (about 26% of pages on OmniDocBench), paired with multi-token prediction (MTP) speculative decoding."
+        },
+        {
+          "q": "Can Granite Docling V2 run locally on Apple Silicon or consumer GPUs?",
+          "a": "Yes. Both models are released under the Apache 2.0 license and support MLX-VLM on Apple Silicon (where the 8-bit quantized 2B build uses roughly 4 GB of unified memory, or 6 GB in bfloat16), as well as Hugging Face Transformers and vLLM on Linux/Windows GPUs."
+        },
+        {
+          "q": "What are the main limitations of Granite Docling V2?",
+          "a": "NVIDIA's Nemotron 3.5 Parse (0.6B) achieves slightly higher raw throughput (20.4 pages/sec vs. 18.5 pages/sec on 1x H100), competitors like MinerU 2.5 Pro and dots.mocr still lead on specific individual sub-benchmarks, and IBM's pooled 95.8% accuracy metric uses IBM's self-revised benchmark ground truth."
+        }
+      ],
+      "resources": [
+        {
+          "label": "IBM Research Launch Blog: New Granite Models for Enterprise Documents",
+          "url": "https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work"
+        },
+        {
+          "label": "Hugging Face Model Card: ibm-granite/granite-docling-v2-2b",
+          "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
+        },
+        {
+          "label": "Hugging Face Release Blog: Granite Docling V2 Compact VLMs",
+          "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models"
+        },
+        {
+          "label": "GitHub Repository: docling-project/docling",
+          "url": "https://github.com/docling-project/docling"
+        },
+        {
+          "label": "MarkTechPost Technical Breakdown: Meet IBM Granite Docling V2",
+          "url": "https://www.marktechpost.com/2026/12/02/ibm-granite-docling-v2-doclang-document-conversion/"
+        }
+      ],
+      "tags": [
+        "Docling V2",
+        "Document AI",
+        "IBM Granite"
+      ],
+      "image_url": "",
+      "youtube_id": "",
+      "source_name": "IBM Research / Hugging Face",
+      "source_url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+      "published_at": "2026-12-02T19:25:00Z",
+      "read_minutes": 5,
+      "display_date": "Dec 02, 2026",
+      "category_name": "AI Tools",
+      "category_color": "#8b5cf6",
+      "fallback_image": "static/images/cover-ai-tools.svg",
+      "index_image": "static/images/cover-ai-tools.svg",
+      "post_image": "../static/images/cover-ai-tools.svg",
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/ibm-granite-docling-v2-open-2b-500m-doclang-document-ai.html"
+    },
     {
       "id": "ai-models-mistral-clipstral-20261202",
       "slug": "mistral-ai-clipstral-multimodal-embed-open-image-video-text-search",
@@ -261,6 +841,408 @@
       "index_image": "static/images/cover-ai-models.svg",
       "post_image": "../static/images/cover-ai-models.svg",
       "canonical_url": "https://subb7.github.io/techpulse-wire/posts/amazon-ergo-open-weights-1-1t-moe-coding-agent-model.html"
+    },
+    {
+      "id": "ai-agent-dr-tulu2-20261202",
+      "slug": "allenai-dr-tulu-2-open-deep-research-agent-simulated-rl",
+      "category": "ai-agents",
+      "source_type": "github",
+      "title": "AllenAI Releases DR Tulu 2: 4B Open Deep Research Agent Trained in Simulated Search Environments",
+      "summary": "Allen Institute for AI (Ai2) open-sourced DR-Tulu2-4B and the DR-Anything simulator, topping 9 of 10 open deep-research benchmarks at roughly $0.02 per query without distillation. Built on Qwen3.5-4B with reinforcement learning in simulated web environments, it cuts training search API bills from $4,548 down to $17.52 while delivering 5.25x faster rollout throughput.",
+      "what_happened": "On December 1, 2026, the Allen Institute for AI (Ai2) released DR Tulu 2 (DR-Tulu2-4B) alongside DR-Anything, an open framework that automatically generates simulated search environments for reinforcement learning. Built directly on Qwen3.5-4B using pure reinforcement learning without teacher distillation or an external 30B page summarizer, DR-Tulu2-4B achieved a 49.3% average accuracy across 10 deep-research benchmarks (including BrowseComp, FinSearchComp, FrontierScience-Research, and DeepResearch Bench II)—outperforming competing open deep-research agents on 9 of 10 benchmarks and landing within 0.9 percentage points of Qwen3.5-397B-A17B (50.2%) despite having roughly 100x fewer total parameters.",
+      "why_it_matters": "Training multi-hop web research agents against live search APIs is slow, expensive, and rate-limited. Ai2's benchmarks show that training in DR-Anything simulated environments cuts average rollout wait times from 186 seconds down to 0.8 seconds, boosts training throughput on 256 GPUs from 72 updates/hour to 378 updates/hour, and reduces search API costs per training run from $4,548 to $17.52. Crucially, policies trained in simulation transfer cleanly to the live web—scoring 38.2% on live-web evaluation versus 35.4% for live-trained baselines and 27.5% for the untrained Qwen3.5-4B base model.",
+      "builder_takeaway": "Developers building custom domain research agents (for legal, financial, scientific, or enterprise documentation) can use the open-source DR-Anything pipeline on GitHub (allenai/dr-tulu2) and Ai2's Hugging Face collection (allenai/dr-tulu-2, including web, science, and finance datasets) to synthesize offline corpora and train compact 4B agents at ~$0.02 per query instead of paying frontier model API rates. Watch out for BrowseComp-Plus fixed-corpus tasks where pairing an agent with a dedicated 30B page summarizer (such as Tongyi DeepResearch at 53.6% vs. DR-Tulu2-4B's 53.1%) still holds a slight edge on long-document compression.",
+      "tags": [
+        "ai-agents",
+        "reinforcement-learning",
+        "open-source"
+      ],
+      "image_url": "static/images/cover-ai-agents.svg",
+      "youtube_id": "",
+      "source_name": "AllenAI / Hugging Face & GitHub",
+      "source_url": "https://huggingface.co/blog/allenai/dr-tulu2",
+      "published_at": "2026-12-02T01:00:00Z",
+      "read_minutes": 4,
+      "faqs": [
+        {
+          "q": "What is DR Tulu 2 (DR-Tulu2-4B) from AllenAI?",
+          "a": "DR Tulu 2 is a 4-billion-parameter open-source deep research agent built by the Allen Institute for AI (Ai2) on top of Qwen3.5-4B using reinforcement learning in simulated web environments rather than distillation from larger frontier models."
+        },
+        {
+          "q": "How does DR-Tulu2-4B perform compared to larger models on deep research benchmarks?",
+          "a": "Across 10 deep-research benchmarks, DR-Tulu2-4B scores an average accuracy of 49.3% at roughly $0.02 per question—leading open deep-research agents on 9 of 10 benchmarks and coming within 0.9 points of the much larger Qwen3.5-397B-A17B (50.2%)."
+        },
+        {
+          "q": "How does the DR-Anything simulation framework reduce agent training costs?",
+          "a": "Instead of querying live web search APIs during reinforcement learning, DR-Anything builds offline simulated search environments, cutting search API costs from $4,548 to $17.52, reducing rollout latency from 186s to 0.8s, and increasing throughput on 256 GPUs from 72 to 378 updates per hour."
+        },
+        {
+          "q": "Where can developers download the DR Tulu 2 weights, datasets, and training code?",
+          "a": "The model weights (allenai/DR-Tulu2-4B) and domain datasets (web, science, and finance) are available in the DR Tulu 2 Hugging Face Collection (https://huggingface.co/collections/allenai/dr-tulu-2), and the training and environment-generation code is on GitHub at https://github.com/allenai/dr-tulu2."
+        }
+      ],
+      "tldr": [
+        {
+          "label": "Model & Method",
+          "text": "DR-Tulu2-4B (Qwen3.5-4B base) trained via pure RL in simulated search environments—no frontier teacher distillation."
+        },
+        {
+          "label": "Benchmark Score",
+          "text": "49.3% average across 10 deep-research benchmarks (~$0.02/query), leading open DR agents on 9 of 10."
+        },
+        {
+          "label": "Training Savings",
+          "text": "DR-Anything cuts search API bills from $4,548 to $17.52 and rollout latency from 186s to 0.8s (378 vs. 72 updates/hr on 256 GPUs)."
+        },
+        {
+          "label": "Best For",
+          "text": "Teams building low-cost domain research agents across web, scientific, or financial corpora."
+        },
+        {
+          "label": "Watch Out For",
+          "text": "On BrowseComp-Plus fixed-corpus tasks, Tongyi DeepResearch paired with a 30B page summarizer still edges it out (53.6% vs. 53.1%)."
+        }
+      ],
+      "comparison": {
+        "title": "DR-Tulu2-4B vs. Benchmarks & Baselines",
+        "headers": [
+          "Model / Setup",
+          "Scale / Method",
+          "Key Benchmark Metric",
+          "Cost / Throughput Note"
+        ],
+        "rows": [
+          [
+            "DR-Tulu2-4B (Ai2)",
+            "4B · Simulated RL (DR-Anything)",
+            "49.3% avg (10 benchmarks); 38.2% live-web",
+            "~$0.02/query · $17.52 search API · 378 updates/hr"
+          ],
+          [
+            "Qwen3.5-397B-A17B",
+            "397B total (~100x larger)",
+            "50.2% avg (within 0.9 pts of DR-Tulu2-4B)",
+            "Frontier-scale inference cost"
+          ],
+          [
+            "Live-Web Trained Baseline",
+            "4B · Live Search API RL",
+            "35.4% live-web accuracy",
+            "$4,548 search API · 186s wait · 72 updates/hr"
+          ],
+          [
+            "Qwen3.5-4B (Untrained Base)",
+            "4B · No DR RL",
+            "27.5% live-web accuracy",
+            "Base model baseline"
+          ]
+        ]
+      },
+      "quick_start": {
+        "label": "Clone DR-Anything & Inspect Weights",
+        "code": "git clone https://github.com/allenai/dr-tulu2.git\ncd dr-tulu2\n# Model weights & domain datasets (web, science, finance):\n# https://huggingface.co/collections/allenai/dr-tulu-2"
+      },
+      "resources": [
+        {
+          "label": "AllenAI Blog on Hugging Face",
+          "url": "https://huggingface.co/blog/allenai/dr-tulu2"
+        },
+        {
+          "label": "Ai2 Technical Post",
+          "url": "https://allenai.org/blog/dr-tulu2"
+        },
+        {
+          "label": "Model Weights (DR-Tulu2-4B)",
+          "url": "https://huggingface.co/allenai/DR-Tulu2-4B"
+        },
+        {
+          "label": "Hugging Face Collection",
+          "url": "https://huggingface.co/collections/allenai/dr-tulu-2"
+        },
+        {
+          "label": "GitHub Repo (allenai/dr-tulu2)",
+          "url": "https://github.com/allenai/dr-tulu2"
+        }
+      ],
+      "display_date": "Dec 02, 2026",
+      "category_name": "Agents & Automation",
+      "category_color": "#14b8a6",
+      "fallback_image": "static/images/cover-ai-agents.svg",
+      "index_image": "static/images/cover-ai-agents.svg",
+      "post_image": "../static/images/cover-ai-agents.svg",
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/allenai-dr-tulu-2-open-deep-research-agent-simulated-rl.html"
+    },
+    {
+      "id": "seed-ai-001",
+      "slug": "welcome-techpulse-wire-ai-agents-repos-desk",
+      "category": "ai-models",
+      "source_type": "blog",
+      "title": "How Builders Run Autonomous AI Newsrooms at Zero Cost Using Multi-LLM Fallback Chains",
+      "summary": "Combining free-tier inference from Gemini, Groq, Mistral, OpenRouter, and Cerebras with scheduled static builds lets solo developers ship always-on AI publications without server bills.",
+      "what_happened": "Open-source projects like Frontier Wire have demonstrated that an automated publication can fetch curated RSS feeds, rank breaking AI announcements, verify claims against source excerpts, and compile static HTML on GitHub Pages with zero monthly hosting fees.",
+      "why_it_matters": "Instead of relying on a single paid API endpoint that can hit rate limits or run up surprise bills, routing prompts across multiple free-tier providers with strict daily request caps keeps lightweight editorial pipelines resilient and predictable.",
+      "builder_takeaway": "Start with a primary fast model like Gemini Flash, add OpenAI-compatible backup providers (Groq, OpenRouter, or Cerebras) in your router, and pair scheduled CI runs with static edge hosting for near-instant page loads.",
+      "tags": [
+        "ai-models",
+        "llm-routing",
+        "automation"
+      ],
+      "image_url": "static/images/cover-ai-models.svg",
+      "youtube_id": "",
+      "source_name": "Frontier Wire",
+      "source_url": "https://github.com/ajsims23/frontier-wire",
+      "published_at": "2026-12-01T19:00:00Z",
+      "read_minutes": 2,
+      "faqs": [
+        {
+          "q": "How can developers run an automated AI blog at zero hosting cost?",
+          "a": "By combining scheduled CI or workflow runs with static HTML generation on GitHub Pages and routing drafting tasks across free-tier LLM APIs with automatic fallback."
+        },
+        {
+          "q": "Why use a multi-LLM fallback chain instead of one API provider?",
+          "a": "Single free-tier endpoints can hit rate limits or temporary outages. Routing across multiple OpenAI-compatible providers such as Gemini, Groq, OpenRouter, and Cerebras keeps publishing resilient."
+        },
+        {
+          "q": "What keeps an automated AI publication trustworthy?",
+          "a": "Grounding every briefing in verified primary sources, avoiding fabricated statistics, and pairing structured summaries with direct links to original releases."
+        }
+      ],
+      "tldr": [
+        {
+          "label": "Architecture",
+          "text": "Scheduled static HTML builds on GitHub Pages paired with multi-provider free-tier LLM routing."
+        },
+        {
+          "label": "Resilience",
+          "text": "Auto-failover across Gemini, Groq, OpenRouter, NVIDIA NIM, and Mistral prevents single-API outages."
+        },
+        {
+          "label": "Hosting Cost",
+          "text": "$0/month static edge delivery with RSS, XML Sitemap, and llms.txt out of the box."
+        },
+        {
+          "label": "Watch Out For",
+          "text": "Free-tier rate limits still require strict per-run request caps and two-source fact-checking to avoid thin AI content."
+        }
+      ],
+      "quick_start": {
+        "label": "Build Static Editorial Site Locally",
+        "code": "pip install -r requirements.txt\npython3 agent/build.py\n# Outputs index.html, posts/, about.html, llms.txt, rss.xml, sitemap.xml in dist/"
+      },
+      "resources": [
+        {
+          "label": "Frontier Wire Reference Repo",
+          "url": "https://github.com/ajsims23/frontier-wire"
+        }
+      ],
+      "display_date": "Dec 01, 2026",
+      "category_name": "AI & Models",
+      "category_color": "#3b82f6",
+      "fallback_image": "static/images/cover-ai-models.svg",
+      "index_image": "static/images/cover-ai-models.svg",
+      "post_image": "../static/images/cover-ai-models.svg",
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/welcome-techpulse-wire-ai-agents-repos-desk.html"
+    },
+    {
+      "id": "seed-ai-002",
+      "slug": "ai-agents-mcp-automation-workflows-guide",
+      "category": "ai-agents",
+      "source_type": "github",
+      "title": "AI Agents & MCP Automation: Connecting LLMs Directly to GitHub and Live Tools",
+      "summary": "Model Context Protocol (MCP) servers turn standalone chatbots into autonomous coding and workflow systems that read repos, open PRs, and ship updates.",
+      "what_happened": "GitHub's official remote MCP server gives AI assistants like Gemini, Claude, and IDE agents standardized, permission-scoped access to repositories, issues, pull requests, and code search through a single endpoint.",
+      "why_it_matters": "Builders no longer need brittle custom glue scripts for every SaaS integration—standardized MCP connectors let models inspect live codebases and commit changes directly inside natural-language workflows.",
+      "builder_takeaway": "Connect your preferred AI client to GitHub's hosted MCP server using OAuth or a fine-grained Personal Access Token, and enable read-only mode when exploring unfamiliar repositories before granting write permissions.",
+      "tags": [
+        "ai-agents",
+        "mcp",
+        "automation"
+      ],
+      "image_url": "static/images/cover-ai-agents.svg",
+      "youtube_id": "",
+      "source_name": "GitHub MCP",
+      "source_url": "https://github.com/github/github-mcp-server",
+      "published_at": "2026-12-01T18:00:00Z",
+      "read_minutes": 2,
+      "faqs": [
+        {
+          "q": "What does GitHub's official MCP server enable for AI agents?",
+          "a": "It provides a standardized, permission-scoped endpoint so AI assistants and IDE agents can search code, inspect repositories, and manage issues or pull requests without custom glue scripts."
+        },
+        {
+          "q": "How should builders authenticate with GitHub's MCP server safely?",
+          "a": "Use OAuth or a fine-grained Personal Access Token scoped only to required repositories, and start in read-only mode when exploring unfamiliar codebases."
+        },
+        {
+          "q": "Why is Model Context Protocol (MCP) replacing custom SaaS connectors?",
+          "a": "MCP standardizes how models discover and call external tools, reducing brittle one-off integrations across coding assistants and workflow automations."
+        }
+      ],
+      "tldr": [
+        {
+          "label": "Standard",
+          "text": "Model Context Protocol (MCP) replaces custom SaaS glue scripts with one standardized tool interface."
+        },
+        {
+          "label": "GitHub Integration",
+          "text": "Official remote GitHub MCP server gives AI agents permission-scoped access to repos, issues, PRs, and code search."
+        },
+        {
+          "label": "Best For",
+          "text": "Developers automating code reviews, repo audits, and multi-file commits inside Gemini, Claude, or IDE agents."
+        },
+        {
+          "label": "Watch Out For",
+          "text": "Always use fine-grained tokens or read-only mode first before granting write access to production repositories."
+        }
+      ],
+      "resources": [
+        {
+          "label": "Official GitHub MCP Server",
+          "url": "https://github.com/github/github-mcp-server"
+        }
+      ],
+      "display_date": "Dec 01, 2026",
+      "category_name": "Agents & Automation",
+      "category_color": "#14b8a6",
+      "fallback_image": "static/images/cover-ai-agents.svg",
+      "index_image": "static/images/cover-ai-agents.svg",
+      "post_image": "../static/images/cover-ai-agents.svg",
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/ai-agents-mcp-automation-workflows-guide.html"
+    },
+    {
+      "id": "seed-ai-003",
+      "slug": "trending-github-repos-open-source-ai-radar",
+      "category": "trending-repos",
+      "source_type": "github",
+      "title": "Open-Source AI App Builders Surge on GitHub as Free Alternatives to Closed SaaS",
+      "summary": "Local open-source builders like Dyad are gaining rapid traction among developers seeking full code ownership and support for Gemini, Claude, and local models.",
+      "what_happened": "Dyad (dyad-sh/dyad) has crossed 22,500 GitHub stars as a local, open-source alternative to hosted AI website and app builders like Lovable, v0, and Bolt—supporting bring-your-own API keys and local Ollama models.",
+      "why_it_matters": "Running an AI app builder locally eliminates vendor lock-in and recurring credit limits while letting developers sync generated React and Next.js projects straight to their own GitHub repositories.",
+      "builder_takeaway": "Test local open-source builders alongside static frameworks like Astro or Next.js to prototype landing pages and tools rapidly, then deploy the clean source code directly to GitHub Pages or Cloudflare Pages.",
+      "tags": [
+        "open-source",
+        "github",
+        "ai-builders"
+      ],
+      "image_url": "static/images/cover-trending-repos.svg",
+      "youtube_id": "",
+      "source_name": "dyad-sh/dyad",
+      "source_url": "https://github.com/dyad-sh/dyad",
+      "published_at": "2026-12-01T17:00:00Z",
+      "read_minutes": 2,
+      "faqs": [
+        {
+          "q": "What is Dyad and why is it trending on GitHub?",
+          "a": "Dyad (dyad-sh/dyad) is a local, open-source AI app builder that has crossed 22,500 GitHub stars as a free alternative to hosted builders like Lovable, v0, and Bolt."
+        },
+        {
+          "q": "Which AI models work with local open-source app builders like Dyad?",
+          "a": "Builders can bring their own API keys for cloud models like Gemini and Claude or run local models through Ollama with no vendor lock-in."
+        },
+        {
+          "q": "How can developers deploy apps generated by local AI builders?",
+          "a": "Generated React, Next.js, or static projects can be pushed directly to GitHub and deployed to static edge hosts such as GitHub Pages or Cloudflare Pages."
+        }
+      ],
+      "tldr": [
+        {
+          "label": "Project",
+          "text": "Dyad (dyad-sh/dyad) is a local, open-source AI app builder that has crossed 22,500 GitHub stars."
+        },
+        {
+          "label": "Model Support",
+          "text": "Bring-your-own API keys (Gemini, Claude) or run fully local models through Ollama."
+        },
+        {
+          "label": "Best For",
+          "text": "Indie developers wanting full React/Next.js code ownership without recurring hosted builder credit caps."
+        },
+        {
+          "label": "Watch Out For",
+          "text": "Local builds rely on your own machine resources and API rate limits rather than managed cloud sandboxes."
+        }
+      ],
+      "resources": [
+        {
+          "label": "Dyad GitHub Repository",
+          "url": "https://github.com/dyad-sh/dyad"
+        }
+      ],
+      "display_date": "Dec 01, 2026",
+      "category_name": "Trending Repos",
+      "category_color": "#ef4444",
+      "fallback_image": "static/images/cover-trending-repos.svg",
+      "index_image": "static/images/cover-trending-repos.svg",
+      "post_image": "../static/images/cover-trending-repos.svg",
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/trending-github-repos-open-source-ai-radar.html"
+    },
+    {
+      "id": "seed-ai-004",
+      "slug": "ai-tools-launches-builder-monetization",
+      "category": "ai-tools",
+      "source_type": "blog",
+      "title": "Why Focused AI Tool Guides & Developer Briefs Outperform Broad Tech News",
+      "summary": "Small businesses and engineering teams are actively adopting generative AI tools, driving high-intent demand for concise comparisons and hands-on workflows.",
+      "what_happened": "Recent 2026 publishing benchmarks show that 58% of small businesses now use generative AI tools (up from 40% the prior year), fueling rapid growth for focused AI tool and developer publications over broad consumer news portals.",
+      "why_it_matters": "Readers evaluating coding assistants, automation platforms, and agent frameworks prefer tight, high-signal breakdowns of trade-offs and real workflows rather than lengthy press-release recaps.",
+      "builder_takeaway": "Track curated primary sources—official model blogs, engineering postmortems, and open-source release notes—to spot practical AI tools early and evaluate them on real production tasks.",
+      "tags": [
+        "ai-tools",
+        "saas",
+        "builders"
+      ],
+      "image_url": "static/images/cover-ai-tools.svg",
+      "youtube_id": "",
+      "source_name": "Industry Report",
+      "source_url": "https://lovable.dev/guides/profitable-blog-niches-2026",
+      "published_at": "2026-12-01T16:00:00Z",
+      "read_minutes": 2,
+      "faqs": [
+        {
+          "q": "Why do focused AI tool guides outperform broad tech news blogs?",
+          "a": "Builders and teams evaluating AI tools look for concise trade-offs, verified benchmarks, and practical workflows rather than generic press-release recaps."
+        },
+        {
+          "q": "How widespread is generative AI adoption among small businesses in 2026?",
+          "a": "Recent 2026 publishing benchmarks report that 58% of small businesses now use generative AI tools, up from 40% the previous year."
+        },
+        {
+          "q": "What sources produce the highest-signal AI tool coverage?",
+          "a": "Primary engineering blogs, official model release notes, open-source repositories, and hands-on workflow evaluations provide verifiable details that readers can act on immediately."
+        }
+      ],
+      "tldr": [
+        {
+          "label": "Adoption Signal",
+          "text": "2026 benchmarks report 58% of small businesses now use generative AI tools, up from 40% the prior year."
+        },
+        {
+          "label": "Editorial Edge",
+          "text": "Focused AI tool comparisons and hands-on workflows outperform broad consumer tech recaps."
+        },
+        {
+          "label": "Best For",
+          "text": "Technical publications targeting engineers and operators evaluating coding, agent, and automation stacks."
+        },
+        {
+          "label": "Watch Out For",
+          "text": "High-volume, unedited AI summaries lose search visibility quickly—depth and primary citations win."
+        }
+      ],
+      "resources": [
+        {
+          "label": "2026 Publishing Benchmarks Report",
+          "url": "https://lovable.dev/guides/profitable-blog-niches-2026"
+        }
+      ],
+      "display_date": "Dec 01, 2026",
+      "category_name": "AI Tools",
+      "category_color": "#8b5cf6",
+      "fallback_image": "static/images/cover-ai-tools.svg",
+      "index_image": "static/images/cover-ai-tools.svg",
+      "post_image": "../static/images/cover-ai-tools.svg",
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/ai-tools-launches-builder-monetization.html"
     }
   ]
 }

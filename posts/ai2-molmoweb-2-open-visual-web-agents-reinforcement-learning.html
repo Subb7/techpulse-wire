@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Ai2 Releases MolmoWeb 2: Open 4B, 9B &amp; 27B Visual Web Agents Trained With Live Reinforcement Learning — TechPulse Wire</title>
+  <meta name="description" content="The Allen Institute for AI (Ai2) has open-sourced MolmoWeb 2 in 4B, 9B, and 27B sizes under the Apache 2.0 license, shipping model weights, the 62,271-trajectory MolmoWebMix2 dataset, asynchronous GRPO reinforcement learning code, and a Chrome side-panel agent extension. Operating purely from browser screenshots without DOM or accessibility trees, MolmoWeb 2 27B reaches 94.2% on WebVoyager, 75.3% on Online-Mind2Web, and 46.0% perfect completion on Odysseys — edging Claude Opus 4.6 (44.5%)." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/ai2-molmoweb-2-open-visual-web-agents-reinforcement-learning.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Ai2 Releases MolmoWeb 2: Open 4B, 9B &amp; 27B Visual Web Agents Trained With Live Reinforcement Learning" />
+  <meta property="og:description" content="The Allen Institute for AI (Ai2) has open-sourced MolmoWeb 2 in 4B, 9B, and 27B sizes under the Apache 2.0 license, shipping model weights, the 62,271-trajectory MolmoWebMix2 dataset, asynchronous GRPO reinforcement learning code, and a Chrome side-panel agent extension. Operating purely from browser screenshots without DOM or accessibility trees, MolmoWeb 2 27B reaches 94.2% on WebVoyager, 75.3% on Online-Mind2Web, and 46.0% perfect completion on Odysseys — edging Claude Opus 4.6 (44.5%)." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/ai2-molmoweb-2-open-visual-web-agents-reinforcement-learning.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Ai2 Releases MolmoWeb 2: Open 4B, 9B & 27B Visual Web Agents Trained With Live Reinforcement Learning",
+  "description": "The Allen Institute for AI (Ai2) has open-sourced MolmoWeb 2 in 4B, 9B, and 27B sizes under the Apache 2.0 license, shipping model weights, the 62,271-trajectory MolmoWebMix2 dataset, asynchronous GRPO reinforcement learning code, and a Chrome side-panel agent extension. Operating purely from browser screenshots without DOM or accessibility trees, MolmoWeb 2 27B reaches 94.2% on WebVoyager, 75.3% on Online-Mind2Web, and 46.0% perfect completion on Odysseys — edging Claude Opus 4.6 (44.5%).",
+  "datePublished": "2026-12-03T13:05:00Z",
+  "dateModified": "2026-12-03T13:05:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/ai2-molmoweb-2-open-visual-web-agents-reinforcement-learning.html"
+  },
+  "articleSection": "Agents & Automation",
+  "keywords": "MolmoWeb 2, Web Agents, AllenAI",
+  "citation": "https://huggingface.co/allenai/molmoweb2_27B"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does MolmoWeb 2 interact with web pages without reading the HTML DOM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MolmoWeb 2 is a pure visual web agent. At each step, it receives the user's task instruction, the last 30 actions as text, and a single 1280x720 screenshot of the active browser viewport. It outputs a thinking trace followed by a computer_use tool call (such as click, type, scroll, or back) using normalized 0–1000 screen coordinates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much did online reinforcement learning improve MolmoWeb 2 over supervised fine-tuning?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "40 hours of asynchronous GRPO reinforcement learning on 20,000 live WebGym tasks increased MolmoWeb 2 27B's Online-Mind2Web success rate by 10.5 percentage points (from 64.8% to 75.3%) and boosted Odysseys perfect completion by 8.2 points (from 37.8% to 46.0%, surpassing Claude Opus 4.6 at 44.5%)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What hardware is needed to run MolmoWeb 2 locally?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In full BF16 precision, MolmoWeb 2 4B runs on a single 16–24 GB GPU, the 9B model requires roughly 32 GB VRAM, and the 27B model (54.7 GB weights) requires around 80 GB VRAM (tested by Ai2 on 2x H100 GPUs with tensor-parallel-size 2). Community GGUF quantizations (such as Q4_K_M) are also available on Hugging Face for llama.cpp."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What datasets and code are included in the Apache 2.0 release?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Alongside the 4B, 9B, and 27B Stage 1, Stage 2, and Final RL checkpoints, Ai2 released the MolmoWebMix2 dataset (62,271 web trajectories), MolmoWebMix2-Grounding (71K examples), MolmoWebMix2-VQA (71K examples), the SFT and slime online RL training scripts, evaluation benchmarks, and an unpacked Chrome side-panel extension."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-agents">Agents &amp; Automation</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #14b8a6">Agents &amp; Automation</span>
+      
+      <span class="meta-dot">Dec 03, 2026 · 5 min read</span>
+    </div>
+
+    <h1>Ai2 Releases MolmoWeb 2: Open 4B, 9B &amp; 27B Visual Web Agents Trained With Live Reinforcement Learning</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/ai2-molmoweb-2-open-visual-web-agents-reinforcement-learning.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">The Allen Institute for AI (Ai2) has open-sourced MolmoWeb 2 in 4B, 9B, and 27B sizes under the Apache 2.0 license, shipping model weights, the 62,271-trajectory MolmoWebMix2 dataset, asynchronous GRPO reinforcement learning code, and a Chrome side-panel agent extension. Operating purely from browser screenshots without DOM or accessibility trees, MolmoWeb 2 27B reaches 94.2% on WebVoyager, 75.3% on Online-Mind2Web, and 46.0% perfect completion on Odysseys — edging Claude Opus 4.6 (44.5%).</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>Full Apache 2.0 Open Web Agent Stack:</strong> Ai2 released MolmoWeb 2 in 4B, 9B, and 27B dense sizes (fine-tuned from Qwen3.5) under Apache 2.0, including Stage 1/Stage 2 SFT and Final RL checkpoints, 62,271 MolmoWebMix2 trajectories, 142K grounding/VQA examples, and the complete slime online RL codebase.</li>
+        
+        <li><strong>Pure Pixel Vision Without DOM Trees:</strong> Each agent takes a single 1280x720 screenshot, the user&#39;s natural-language goal, and the 30 most recent actions (served with a 65,536-token context window) and outputs a thinking trace plus an OpenAI-compatible computer_use tool call in 0–1000 coordinates.</li>
+        
+        <li><strong>Asynchronous Live-Web RL Boosts Accuracy +10.5 Points:</strong> After two SFT stages on 32 NVIDIA GB300 GPUs, 40 hours of asynchronous GRPO reinforcement learning on 20K live WebGym tasks lifted 27B Online-Mind2Web accuracy from 64.8% to 75.3% and Odysseys perfect completion from 37.8% to 46.0% (ahead of Claude Opus 4.6 at 44.5%).</li>
+        
+        <li><strong>Compact 4B &amp; 9B Checkpoints + Chrome Extension:</strong> MolmoWeb 2 4B (16–24 GB VRAM) scores 89.1% on WebVoyager and 60.3% on Online-Mind2Web, while the repo bundles an allowlist-guarded Chrome extension that drives a live side-panel browser session against a local vLLM endpoint.</li>
+        
+        <li><strong>Watch Out For (Limitations):</strong> The 27B BF16 checkpoint requires ~80 GB VRAM (54.7 GB weights, typically 2x H100 with tensor-parallel-size 2), Ai2 provides no official quantized builds, and GLM-5.3-Flash (~12x larger) still leads on WebTailBench2 outcome success (47.3% vs. MolmoWeb 2 27B&#39;s 41.6%).</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Just one day after open-sourcing DR Tulu 2 for simulated deep research, the Allen Institute for AI (Ai2) has released MolmoWeb 2, a family of open-recipe visual web agents in 4B, 9B, and 27B parameter sizes under the Apache 2.0 license. Unlike DOM-scraping browser bots that break on obfuscated HTML or canvas elements, MolmoWeb 2 operates purely from pixels — reading a 1280x720 webpage screenshot alongside the last 30 actions and emitting a reasoning trace plus a standard computer_use tool call (click, type, scroll, or navigate in 0–1000 coordinates). According to the allenai/molmoweb GitHub repository and MarkTechPost&#39;s technical breakdown, Ai2 switched the base architecture from Molmo 2 to Qwen3.5 and trained the models across three stages on 32 NVIDIA GB300 GPUs. Stage 1 SFT ran for 26,000 steps (38 hours) over web trajectories (88%), visual grounding (6%), and screenshot QA (6%). Stage 2 SFT ran for 3,521 steps (5 hours) on harder multi-site workflows and safety refusals from the new MolmoWebMix2 corpus (62,271 total trajectories, plus 71K grounding and 71K screenshot VQA examples). The decisive leap came in Stage 3: 40 hours of asynchronous online Group Relative Policy Optimization (GRPO) on live websites using 20,000 tasks sampled from Microsoft&#39;s WebGym. By decoupling rollout collection from gradient updates, Ai2 cut step time roughly 3x compared to synchronous RL and scored full trajectories using a single GPT-6 Luna verifier call per episode (76% agreement with human annotators at ~$1.20 per 1,000 verdicts). Online RL taught the agents to avoid repetitive click loops and actively use the browser Back button to recover from dead ends.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Most production browser agents either lock builders into costly proprietary computer-use APIs or rely on supervised imitation learning that collapses the moment a live website changes its layout. By releasing intermediate Stage 1 and Stage 2 SFT checkpoints alongside the final RL weights and the slime online RL harness in the MolmoWeb 2 Hugging Face collection, Ai2 gives enterprise teams a complete, reproducible recipe to post-train visual browser agents on their own internal portals. Paired with policy-aware orchestration harnesses like IBM Research&#39;s CUGA agent harness and MCP tool servers, MolmoWeb 2&#39;s native Qwen tool-call format allows immediate drop-in serving via vLLM or SGLang behind an OpenAI-compatible endpoint — while achieving a 95.5% refusal rate on harmful instructions in WebTailBench-Refusals.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>MolmoWeb 2 Benchmark Comparison Across Visual Web Agent Evaluations <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Model / Variant</th><th>VRAM (BF16)</th><th>WebVoyager</th><th>Online-Mind2Web</th><th>Odysseys (Perfect)</th><th>DeepShop / WebTailBench2</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Ai2 MolmoWeb 2 27B (Final RL)</td><td>~80 GB (54.7 GB weights)</td><td>94.2% (#1 Open)</td><td>75.3% (72.7% human)</td><td>46.0% (#1 Overall)</td><td>68.4% / 41.6%</td></tr>
+            
+            <tr><td>Ai2 MolmoWeb 2 27B (Stage 2 SFT)</td><td>~80 GB</td><td>Not reported separately</td><td>64.8%</td><td>37.8%</td><td>SFT baseline prior to RL</td></tr>
+            
+            <tr><td>Ai2 MolmoWeb 2 9B (Final RL)</td><td>~32 GB</td><td>88.5%</td><td>66.8%</td><td>Open recipe checkpoint</td><td>Mid-tier single-GPU option</td></tr>
+            
+            <tr><td>Ai2 MolmoWeb 2 4B (Final RL)</td><td>16–24 GB</td><td>89.1%</td><td>60.3%</td><td>Open recipe checkpoint</td><td>Workstation / single-GPU option</td></tr>
+            
+            <tr><td>Claude Opus 4.6 (Proprietary Ref.)</td><td>Cloud API</td><td>Not compared in table</td><td>Not compared in table</td><td>44.5%</td><td>Proprietary frontier baseline</td></tr>
+            
+            <tr><td>GLM-5.3-Flash (~12x size Ref.)</td><td>Cloud / Multi-GPU</td><td>On par with 27B</td><td>On par with 27B</td><td>Not reported</td><td>Leads WebTailBench2 at 47.3%</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>For single-GPU deployment (16–32 GB VRAM), start with MolmoWeb 2 4B (89.1% WebVoyager) or 9B (66.8% Online-Mind2Web); scale up to MolmoWeb 2 27B on 2x H100 (or community GGUF quantizations via llama.cpp) when automating multi-site workflows that require error recovery and backtracking. When testing locally in Chrome, use the bundled extension/server/agent_server.py side-panel server with strict domain allowlisting enabled so the visual agent can only click and type on approved target domains.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Quick-Start: Serve MolmoWeb 2 27B with vLLM &amp; Launch Chrome Side-Panel Agent</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Serve MolmoWeb 2 27B via vLLM (&gt;=0.19.1) with 65K context across 2 GPUs
+vllm serve allenai/molmoweb2_27B \
+  --dtype bfloat16 \
+  --max-model-len 65536 \
+  --tensor-parallel-size 2 \
+  --port 8005
+
+# 2. Clone the Apache 2.0 MolmoWeb repo and start the Chrome extension agent server
+git clone https://github.com/allenai/molmoweb.git
+cd molmoweb
+uv run python extension/server/agent_server.py --vllm http://localhost:8005
+
+# 3. Run offline Browser Use &amp; SafeArena unit tests (no GPU or API key required)
+uv run python -m pytest -q tests</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>How does MolmoWeb 2 interact with web pages without reading the HTML DOM?</h3>
+          <p>MolmoWeb 2 is a pure visual web agent. At each step, it receives the user&#39;s task instruction, the last 30 actions as text, and a single 1280x720 screenshot of the active browser viewport. It outputs a thinking trace followed by a computer_use tool call (such as click, type, scroll, or back) using normalized 0–1000 screen coordinates.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How much did online reinforcement learning improve MolmoWeb 2 over supervised fine-tuning?</h3>
+          <p>40 hours of asynchronous GRPO reinforcement learning on 20,000 live WebGym tasks increased MolmoWeb 2 27B&#39;s Online-Mind2Web success rate by 10.5 percentage points (from 64.8% to 75.3%) and boosted Odysseys perfect completion by 8.2 points (from 37.8% to 46.0%, surpassing Claude Opus 4.6 at 44.5%).</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What hardware is needed to run MolmoWeb 2 locally?</h3>
+          <p>In full BF16 precision, MolmoWeb 2 4B runs on a single 16–24 GB GPU, the 9B model requires roughly 32 GB VRAM, and the 27B model (54.7 GB weights) requires around 80 GB VRAM (tested by Ai2 on 2x H100 GPUs with tensor-parallel-size 2). Community GGUF quantizations (such as Q4_K_M) are also available on Hugging Face for llama.cpp.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What datasets and code are included in the Apache 2.0 release?</h3>
+          <p>Alongside the 4B, 9B, and 27B Stage 1, Stage 2, and Final RL checkpoints, Ai2 released the MolmoWebMix2 dataset (62,271 web trajectories), MolmoWebMix2-Grounding (71K examples), MolmoWebMix2-VQA (71K examples), the SFT and slime online RL training scripts, evaluation benchmarks, and an unpacked Chrome side-panel extension.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#MolmoWeb 2</span><span class="tag">#Web Agents</span><span class="tag">#AllenAI</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://huggingface.co/allenai/molmoweb2_27B" target="_blank" rel="noopener">AllenAI (Ai2) / Hugging Face</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="ibm-cuga-agent-harness-vakra-benchmark-open-weight-enterprise-agents.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">IBM Research Open-Sources CUGA Harness Upgrades: Jumping From 19% to 52.8% on VAKRA Multihop Without Changing the Model</span>
+          <span class="related-meta">Dec 03, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="prior-labs-tabpfn-4-tabular-foundation-model-10m-rows-context.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Prior Labs Releases TabPFN-4: Tabular Foundation Model Processing 10M Rows in One Forward Pass</span>
+          <span class="related-meta">Dec 03, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="ibm-granite-docling-v2-open-2b-500m-doclang-document-ai.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">IBM Releases Granite Docling V2: Open 2B &amp; 500M Models for Single-Pass Document Conversion to DocLang</span>
+          <span class="related-meta">Dec 02, 2026 · 5 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://huggingface.co/allenai/molmoweb2_27B" target="_blank" rel="noopener">Hugging Face Model Card: allenai/molmoweb2_27B (Apache 2.0) ↗</a></li>
+          
+          <li><a href="https://huggingface.co/collections/allenai/molmoweb2" target="_blank" rel="noopener">Hugging Face Collection: MolmoWeb 2 Models &amp; Stage Checkpoints ↗</a></li>
+          
+          <li><a href="https://github.com/allenai/molmoweb" target="_blank" rel="noopener">GitHub Repository: allenai/molmoweb (Agent, RL Code &amp; Chrome Extension) ↗</a></li>
+          
+          <li><a href="https://www.marktechpost.com/2026/12/02/ai2-molmoweb-2-open-visual-web-agent/" target="_blank" rel="noopener">MarkTechPost Technical Breakdown: Ai2 Releases MolmoWeb 2 ↗</a></li>
+          
+          <li><a href="https://www.unite.ai/ai2-releases-molmoweb-2-with-open-training-recipe-for-web-agents/" target="_blank" rel="noopener">Unite.AI Coverage: MolmoWeb 2 Open Training Recipe for Web Agents ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>

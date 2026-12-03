@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>IBM Releases Granite Docling V2: Open 2B &amp; 500M Models for Single-Pass Document Conversion to DocLang — TechPulse Wire</title>
+  <meta name="description" content="IBM Research and the Docling team have open-sourced Granite Docling V2 (2B and 500M) under the Apache 2.0 license, converting complex PDFs, scanned forms, tables, and formulas into structured DocLang markup in a single forward pass. Pooled across 20,502 pages from 10 benchmarks, the 2B model reaches 95.8% content accuracy at 10.1 pages/sec on a single H100 while the 500M density-routed variant hits 94.0% at 18.5 pages/sec." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/ibm-granite-docling-v2-open-2b-500m-doclang-document-ai.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="IBM Releases Granite Docling V2: Open 2B &amp; 500M Models for Single-Pass Document Conversion to DocLang" />
+  <meta property="og:description" content="IBM Research and the Docling team have open-sourced Granite Docling V2 (2B and 500M) under the Apache 2.0 license, converting complex PDFs, scanned forms, tables, and formulas into structured DocLang markup in a single forward pass. Pooled across 20,502 pages from 10 benchmarks, the 2B model reaches 95.8% content accuracy at 10.1 pages/sec on a single H100 while the 500M density-routed variant hits 94.0% at 18.5 pages/sec." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/ibm-granite-docling-v2-open-2b-500m-doclang-document-ai.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "IBM Releases Granite Docling V2: Open 2B & 500M Models for Single-Pass Document Conversion to DocLang",
+  "description": "IBM Research and the Docling team have open-sourced Granite Docling V2 (2B and 500M) under the Apache 2.0 license, converting complex PDFs, scanned forms, tables, and formulas into structured DocLang markup in a single forward pass. Pooled across 20,502 pages from 10 benchmarks, the 2B model reaches 95.8% content accuracy at 10.1 pages/sec on a single H100 while the 500M density-routed variant hits 94.0% at 18.5 pages/sec.",
+  "datePublished": "2026-12-02T19:25:00Z",
+  "dateModified": "2026-12-02T19:25:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/ibm-granite-docling-v2-open-2b-500m-doclang-document-ai.html"
+  },
+  "articleSection": "AI Tools",
+  "keywords": "Docling V2, Document AI, IBM Granite",
+  "citation": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is DocLang and why does Granite Docling V2 use it instead of Markdown?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Markdown and HTML discard bounding-box coordinates, reading order, and explicit element types. DocLang encodes every structural tag and page coordinate as a single token, capturing nested tables, merged cells, formulas, code blocks, and figure captions in one pass before exporting losslessly to Markdown, HTML, or JSON via docling-core."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the 500M model achieve 18.5 pages per second without losing accuracy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Granite Docling V2 500M includes a 0.1M-parameter density router that inspects each page tile and allocates 64 vision tokens for standard layouts while scaling up to 256 vision tokens only on dense pages (about 26% of pages on OmniDocBench), paired with multi-token prediction (MTP) speculative decoding."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Granite Docling V2 run locally on Apple Silicon or consumer GPUs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Both models are released under the Apache 2.0 license and support MLX-VLM on Apple Silicon (where the 8-bit quantized 2B build uses roughly 4 GB of unified memory, or 6 GB in bfloat16), as well as Hugging Face Transformers and vLLM on Linux/Windows GPUs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the main limitations of Granite Docling V2?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "NVIDIA's Nemotron 3.5 Parse (0.6B) achieves slightly higher raw throughput (20.4 pages/sec vs. 18.5 pages/sec on 1x H100), competitors like MinerU 2.5 Pro and dots.mocr still lead on specific individual sub-benchmarks, and IBM's pooled 95.8% accuracy metric uses IBM's self-revised benchmark ground truth."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-tools">AI Tools</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #8b5cf6">AI Tools</span>
+      
+      <span class="meta-dot">Dec 02, 2026 · 5 min read</span>
+    </div>
+
+    <h1>IBM Releases Granite Docling V2: Open 2B &amp; 500M Models for Single-Pass Document Conversion to DocLang</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/ibm-granite-docling-v2-open-2b-500m-doclang-document-ai.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">IBM Research and the Docling team have open-sourced Granite Docling V2 (2B and 500M) under the Apache 2.0 license, converting complex PDFs, scanned forms, tables, and formulas into structured DocLang markup in a single forward pass. Pooled across 20,502 pages from 10 benchmarks, the 2B model reaches 95.8% content accuracy at 10.1 pages/sec on a single H100 while the 500M density-routed variant hits 94.0% at 18.5 pages/sec.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>Single-Pass DocLang Conversion:</strong> Granite Docling V2 ships in 2B (2.48B total with output head) and 500M (0.54B) sizes under Apache 2.0, converting whole page images into DocLang markup that preserves element types, bounding boxes, reading order, nested tables, LaTeX math, code, and captioned figures.</li>
+        
+        <li><strong>Benchmark Accuracy Leader:</strong> Evaluated across 20,502 pages from 10 document benchmarks (1 minus normalized edit distance), Granite Docling V2 2B scores 95.8% and 500M scores 94.0% — outperforming dots.mocr 3B (93.5%), MinerU 2.5 Pro 1.2B (93.0%), Nemotron 3.5 Parse 0.6B (91.6%), and Granite-Docling 258M (76.7%).</li>
+        
+        <li><strong>Adaptive Density Router &amp; Speculative Decoding:</strong> The 500M model introduces a 0.1M-parameter density router that allocates 64 vision tokens per tile on standard pages and 256 tokens only on dense pages (26% of OmniDocBench), reaching 18.5 pages/sec on a single H100 80GB with multi-token prediction (MTP).</li>
+        
+        <li><strong>Local Apple Silicon &amp; Targeted Prompting:</strong> Both models run locally via Docling CLI, Hugging Face Transformers, vLLM, or Apple Silicon MLX (~4 GB in 8-bit quantization) and accept bracketed task tokens like &lt;doclang&gt;, &lt;table&gt;, &lt;formula&gt;, &lt;ocr&gt;, or &lt;picture&gt; to decode only requested page elements.</li>
+        
+        <li><strong>Watch Out For (Limitations):</strong> Nemotron 3.5 Parse remains slightly faster in raw throughput (20.4 pages/sec vs. 18.5 pages/sec for Docling V2 500M), MinerU 2.5 Pro and dots.mocr still win select individual sub-benchmarks, and IBM&#39;s pooled 95.8% score relies on IBM&#39;s revised benchmark ground truth.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>IBM Research and the open-source Docling project have released Granite Docling V2 in two Apache 2.0 open-weight sizes: Granite Docling V2 2B (2.48B parameters including multi-token prediction heads) and Granite Docling V2 500M (0.54B parameters). Unveiled alongside Granite Vision 5.0 4B and Granite Embedding 748M Vision R2, the models replace fragile multi-stage OCR, layout detection, and table-stitching pipelines with a single vision-language pass. Instead of emitting raw Markdown or HTML directly — which strips bounding boxes, reading order, and semantic element types — Granite Docling V2 outputs DocLang, a compact token-efficient markup language where every tag and coordinate is encoded as a single token. Through docling-core, DocLang losslessly exports to Markdown, HTML, or structured JSON ready for enterprise RAG and agent workflows, pairing cleanly with multimodal retrieval encoders like Mistral AI&#39;s Clipstral (Mistral Multimodal Embed). Architecturally, the 2B model couples a 414M SigLIP2 vision encoder with a 1,460M Granite 4.0 decoder via a 55M pixel-shuffle and DeepStack connector, plus three multi-token prediction (MTP) heads (208M parameters) dedicated to speculative decoding. The 500M model builds on Granite 4.0 350M and adds a lightweight 0.1M-parameter density router that dynamically assigns 64 vision tokens per tile for clean pages and expands to 256 tokens only when small print or dense layouts are detected (triggered on 428 of 1,649 pages, or 26%, in OmniDocBench).</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Enterprise AI agents and deep research systems — such as AllenAI&#39;s DR Tulu 2 and automated MCP document pipelines — frequently fail when ingesting financial filings, multi-column scientific PDFs, and scanned forms because chained OCR + layout heuristics propagate errors downstream. By cutting normalized edit distance more than fivefold compared to the earlier Granite-Docling 258M (from 23.3% down to 4.2%), Granite Docling V2 brings frontier document parsing into a footprint small enough to run locally on a MacBook (~4 GB in 8-bit MLX) or at 10.1 to 18.5 pages per second on a single H100 GPU. Furthermore, selective bracketed prompting (&lt;table&gt;, &lt;formula&gt;, &lt;picture&gt;, &lt;code&gt;, &lt;ocr&gt;) allows builders to extract only target structures without wasting output tokens decoding an entire page. Combined with expanded multilingual accuracy across Chinese, Japanese, Korean, Hindi, Russian, and Arabic, Granite Docling V2 sets a practical open-source baseline for air-gapped and high-throughput document ingestion.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Granite Docling V2 vs. Open Document Parsing Models (10-Benchmark Pool, 20,502 Pages) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Model</th><th>Parameters</th><th>Pooled Accuracy (1 - NED)</th><th>Throughput (1x H100 80GB)</th><th>License / Output Format</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>IBM Granite Docling V2 2B</td><td>2.48B (incl. MTP)</td><td>95.8% (98.2% DocLayNet v1)</td><td>10.1 pages/s (6.8 w/o MTP)</td><td>Apache 2.0 / DocLang -&gt; MD, HTML, JSON</td></tr>
+            
+            <tr><td>IBM Granite Docling V2 500M</td><td>0.54B (Density Router)</td><td>94.0%</td><td>18.5 pages/s (with MTP)</td><td>Apache 2.0 / DocLang -&gt; MD, HTML, JSON</td></tr>
+            
+            <tr><td>dots.mocr</td><td>3.0B</td><td>93.5%</td><td>Not reported in pool</td><td>Open weights / Markdown OCR</td></tr>
+            
+            <tr><td>MinerU 2.5 Pro</td><td>1.2B</td><td>93.0%</td><td>Not reported in pool</td><td>Open weights / Markdown &amp; JSON</td></tr>
+            
+            <tr><td>NVIDIA Nemotron 3.5 Parse</td><td>0.6B</td><td>91.6%</td><td>20.4 pages/s</td><td>Open weights / Structured Markdown</td></tr>
+            
+            <tr><td>IBM Granite-Docling 258M (V1)</td><td>0.26B</td><td>76.7%</td><td>12.9 pages/s</td><td>Apache 2.0 / DocTags</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Use Granite Docling V2 500M for high-volume batch ingestion where 18.5 pages/sec throughput and adaptive density routing cut GPU costs, and switch to Granite Docling V2 2B for financial tables, LaTeX-heavy papers, handwritten forms, or multilingual scans requiring 95.8% structural fidelity. When building agentic tools or MCP servers that only need financial tables or equations from a PDF, pass targeted prompts such as &lt;table&gt; or &lt;formula&gt; instead of full-page &lt;doclang&gt; to minimize latency and token generation.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Quick-Start: Run Granite Docling V2 via Docling CLI or Python</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Install Docling (requires Python 3.10+) and latest Transformers
+pip install -U docling &#34;transformers&gt;=5.23.0&#34;
+
+# 2. Convert a complex PDF in one pass via the Docling CLI
+docling --vlm-model granite_docling https://arxiv.org/pdf/2408.09869
+
+# 3. Or run in Python and export lossless DocLang to Markdown / JSON
+python3 -c &#39;
+from docling.document_converter import DocumentConverter
+converter = DocumentConverter()
+result = converter.convert(&#34;https://arxiv.org/pdf/2408.09869&#34;)
+print(result.document.export_to_markdown()[:600])
+&#39;</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>What is DocLang and why does Granite Docling V2 use it instead of Markdown?</h3>
+          <p>Markdown and HTML discard bounding-box coordinates, reading order, and explicit element types. DocLang encodes every structural tag and page coordinate as a single token, capturing nested tables, merged cells, formulas, code blocks, and figure captions in one pass before exporting losslessly to Markdown, HTML, or JSON via docling-core.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How does the 500M model achieve 18.5 pages per second without losing accuracy?</h3>
+          <p>Granite Docling V2 500M includes a 0.1M-parameter density router that inspects each page tile and allocates 64 vision tokens for standard layouts while scaling up to 256 vision tokens only on dense pages (about 26% of pages on OmniDocBench), paired with multi-token prediction (MTP) speculative decoding.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Can Granite Docling V2 run locally on Apple Silicon or consumer GPUs?</h3>
+          <p>Yes. Both models are released under the Apache 2.0 license and support MLX-VLM on Apple Silicon (where the 8-bit quantized 2B build uses roughly 4 GB of unified memory, or 6 GB in bfloat16), as well as Hugging Face Transformers and vLLM on Linux/Windows GPUs.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What are the main limitations of Granite Docling V2?</h3>
+          <p>NVIDIA&#39;s Nemotron 3.5 Parse (0.6B) achieves slightly higher raw throughput (20.4 pages/sec vs. 18.5 pages/sec on 1x H100), competitors like MinerU 2.5 Pro and dots.mocr still lead on specific individual sub-benchmarks, and IBM&#39;s pooled 95.8% accuracy metric uses IBM&#39;s self-revised benchmark ground truth.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Docling V2</span><span class="tag">#Document AI</span><span class="tag">#IBM Granite</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://huggingface.co/ibm-granite/granite-docling-v2-2b" target="_blank" rel="noopener">IBM Research / Hugging Face</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="ai2-molmoweb-2-open-visual-web-agents-reinforcement-learning.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">Ai2 Releases MolmoWeb 2: Open 4B, 9B &amp; 27B Visual Web Agents Trained With Live Reinforcement Learning</span>
+          <span class="related-meta">Dec 03, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="ibm-cuga-agent-harness-vakra-benchmark-open-weight-enterprise-agents.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">IBM Research Open-Sources CUGA Harness Upgrades: Jumping From 19% to 52.8% on VAKRA Multihop Without Changing the Model</span>
+          <span class="related-meta">Dec 03, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="prior-labs-tabpfn-4-tabular-foundation-model-10m-rows-context.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Prior Labs Releases TabPFN-4: Tabular Foundation Model Processing 10M Rows in One Forward Pass</span>
+          <span class="related-meta">Dec 03, 2026 · 5 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work" target="_blank" rel="noopener">IBM Research Launch Blog: New Granite Models for Enterprise Documents ↗</a></li>
+          
+          <li><a href="https://huggingface.co/ibm-granite/granite-docling-v2-2b" target="_blank" rel="noopener">Hugging Face Model Card: ibm-granite/granite-docling-v2-2b ↗</a></li>
+          
+          <li><a href="https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models" target="_blank" rel="noopener">Hugging Face Release Blog: Granite Docling V2 Compact VLMs ↗</a></li>
+          
+          <li><a href="https://github.com/docling-project/docling" target="_blank" rel="noopener">GitHub Repository: docling-project/docling ↗</a></li>
+          
+          <li><a href="https://www.marktechpost.com/2026/12/02/ibm-granite-docling-v2-doclang-document-conversion/" target="_blank" rel="noopener">MarkTechPost Technical Breakdown: Meet IBM Granite Docling V2 ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>

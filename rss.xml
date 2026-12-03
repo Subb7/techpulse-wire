@@ -5,6 +5,38 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Ai2 Releases MolmoWeb 2: Open 4B, 9B &amp; 27B Visual Web Agents Trained With Live Reinforcement Learning</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/ai2-molmoweb-2-open-visual-web-agents-reinforcement-learning.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/ai2-molmoweb-2-open-visual-web-agents-reinforcement-learning.html</guid>
+      <pubDate>2026-12-03T13:05:00Z</pubDate>
+      <description>The Allen Institute for AI (Ai2) has open-sourced MolmoWeb 2 in 4B, 9B, and 27B sizes under the Apache 2.0 license, shipping model weights, the 62,271-trajectory MolmoWebMix2 dataset, asynchronous GRPO reinforcement learning code, and a Chrome side-panel agent extension. Operating purely from browser screenshots without DOM or accessibility trees, MolmoWeb 2 27B reaches 94.2% on WebVoyager, 75.3% on Online-Mind2Web, and 46.0% perfect completion on Odysseys — edging Claude Opus 4.6 (44.5%).</description>
+      <category>ai-agents</category>
+    </item>
+    <item>
+      <title>IBM Research Open-Sources CUGA Harness Upgrades: Jumping From 19% to 52.8% on VAKRA Multihop Without Changing the Model</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/ibm-cuga-agent-harness-vakra-benchmark-open-weight-enterprise-agents.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/ibm-cuga-agent-harness-vakra-benchmark-open-weight-enterprise-agents.html</guid>
+      <pubDate>2026-12-03T07:20:00Z</pubDate>
+      <description>IBM Research has merged 15 open-source pull requests into cuga-project/cuga-agent (Apache 2.0), proving that agent harness engineering alone can boost an open-weight 120B model (GPT-OSS-120B) from 12% to 67.9% on VAKRA Tool Selection and from 19% to 52.8% on Multihop API tasks. By adding native function calling, a configurable tool shortlister, and a deterministic final-answer pipeline, CUGA outperforms a LangGraph ReAct baseline across all four VAKRA enterprise capabilities and even beats GPT-5.5 ReAct (33.4% vs. 28.8%) on policy-constrained multi-source tasks.</description>
+      <category>trending-repos</category>
+    </item>
+    <item>
+      <title>Prior Labs Releases TabPFN-4: Tabular Foundation Model Processing 10M Rows in One Forward Pass</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/prior-labs-tabpfn-4-tabular-foundation-model-10m-rows-context.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/prior-labs-tabpfn-4-tabular-foundation-model-10m-rows-context.html</guid>
+      <pubDate>2026-12-03T00:40:00Z</pubDate>
+      <description>Prior Labs has launched TabPFN-4, scaling tabular in-context learning 10x from 1 million to 10 million training rows (up to 20.48 billion cells and 23,000 feature columns) in a single forward pass with zero per-dataset training or hyperparameter tuning. Powered by a subquadratic architecture and updated Thinking mode, TabPFN-4 finishes 10M-row benchmarks in 38 minutes and ranks #1 on BeyondArena 100k+ row datasets with a 1,560 Elo rating.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
+      <title>IBM Releases Granite Docling V2: Open 2B &amp; 500M Models for Single-Pass Document Conversion to DocLang</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/ibm-granite-docling-v2-open-2b-500m-doclang-document-ai.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/ibm-granite-docling-v2-open-2b-500m-doclang-document-ai.html</guid>
+      <pubDate>2026-12-02T19:25:00Z</pubDate>
+      <description>IBM Research and the Docling team have open-sourced Granite Docling V2 (2B and 500M) under the Apache 2.0 license, converting complex PDFs, scanned forms, tables, and formulas into structured DocLang markup in a single forward pass. Pooled across 20,502 pages from 10 benchmarks, the 2B model reaches 95.8% content accuracy at 10.1 pages/sec on a single H100 while the 500M density-routed variant hits 94.0% at 18.5 pages/sec.</description>
+      <category>ai-tools</category>
+    </item>
+    <item>
       <title>Mistral AI Releases Clipstral (Mistral Multimodal Embed): 1.24B Apache 2.0 Encoder for Unified Image, Video &amp; Text Search</title>
       <link>https://subb7.github.io/techpulse-wire/posts/mistral-ai-clipstral-multimodal-embed-open-image-video-text-search.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/mistral-ai-clipstral-multimodal-embed-open-image-video-text-search.html</guid>
