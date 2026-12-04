@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Forma Hits 7,300+ GitHub Stars in 48 Hours: Pure-Rust Headless 3D Modeling Engine &amp; 4-Tool MCP Server Built for AI Agents</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/forma-pure-rust-headless-3d-modeling-engine-mcp-server-ai-agents.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/forma-pure-rust-headless-3d-modeling-engine-mcp-server-ai-agents.html</guid>
+      <pubDate>2026-12-04T18:30:00Z</pubDate>
+      <description>Forma (wrong-nebula/forma) has surged past 7,300 GitHub stars and 590 forks in two days by replacing headless Blender&#x27;s 953 MB desktop stack and brittle Python (bpy) scripts with a ~1.7 MB pure-Rust 3D modeling engine (~0.8 MB in WebAssembly), declarative pipe language (Forma-Pipe), and 4-tool MCP server. In the author&#x27;s 12-model evaluation across exact-dimension 3D modeling tasks, AI agents driving Forma cut mean completion tokens by 3.49x (up to 12.8x on Claude Opus 5.5) while lifting Pass@3 accuracy from 79.1% to 95.5% and producing 100% watertight meshes.</description>
+      <category>trending-repos</category>
+    </item>
+    <item>
       <title>Alibaba Open-Sources Qwen4-35B-A3B: Apache 2.0 Multimodal MoE With Native 1M Context, 3.8B Active Params &amp; NVFP4 KV Cache</title>
       <link>https://subb7.github.io/techpulse-wire/posts/alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html</guid>
