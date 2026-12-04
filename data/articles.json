@@ -1,5 +1,136 @@
 [
   {
+    "id": "wrong-nebula-forma-rust-3d-mcp-2026-12-04",
+    "slug": "forma-pure-rust-headless-3d-modeling-engine-mcp-server-ai-agents",
+    "category": "trending-repos",
+    "source_type": "Trending GitHub Repo & MCP Server",
+    "title": "Forma Hits 7,300+ GitHub Stars in 48 Hours: Pure-Rust Headless 3D Modeling Engine & 4-Tool MCP Server Built for AI Agents",
+    "summary": "Forma (wrong-nebula/forma) has surged past 7,300 GitHub stars and 590 forks in two days by replacing headless Blender's 953 MB desktop stack and brittle Python (bpy) scripts with a ~1.7 MB pure-Rust 3D modeling engine (~0.8 MB in WebAssembly), declarative pipe language (Forma-Pipe), and 4-tool MCP server. In the author's 12-model evaluation across exact-dimension 3D modeling tasks, AI agents driving Forma cut mean completion tokens by 3.49x (up to 12.8x on Claude Opus 5.5) while lifting Pass@3 accuracy from 79.1% to 95.5% and producing 100% watertight meshes.",
+    "tldr": [
+      {
+        "label": "7,300+ Stars in 48 Hours",
+        "text": "Launched on December 2, 2026 (github.com/wrong-nebula/forma, v0.4.x), Forma replaces headless Blender's mesh modeling, boolean, and studio-preview workflow for AI agents in a ~1.7 MB native Rust binary (tagline: 1.2 MB; ~0.8 MB WebAssembly via npm package forma-3d) using 6–14 MB of RAM vs. Blender's 953 MB install and 223 MB RAM."
+      },
+      {
+        "label": "Forma-Pipe DSL & Semantic Selectors",
+        "text": "Instead of verbose Blender Python (bpy) scripts that break on raw vertex indices, agents write concise pipes like flange = box(4, 2, 0.4) | cut(cyl(0.5, 1)) using semantic selectors (such as top_rim and vertical), strict-by-default watertight booleans, and transactional rollback snapshots."
+      },
+      {
+        "label": "4-Tool MCP Server, CLI, WASM & GBNF Grammar",
+        "text": "Connects to Claude Code, Cursor, OpenAI Codex, and Antigravity via a 4-tool stdio JSON-RPC 2.0 MCP server (eval, inspect, tx, export), a shell CLI, a zero-dependency npm WebAssembly package, or a GBNF grammar for constrained decoding on local models."
+      },
+      {
+        "label": "Self-Reported 3.49x Fewer Tokens & 95.5% Pass@3",
+        "text": "Across 12 models on the author's benchmark suite, Forma reduced mean completion tokens from 294,661 (bpy) to 84,551 (3.49x fewer; 12.8x fewer on Claude Opus 5.5), raised Pass@3 from 79.1% to 95.5%, and lifted mean volumetric IoU from 0.84 to 0.98 — exporting GLB, STL, 3MF, OBJ, faceted STEP, 4-view CPU PNG previews (~4 ms), and SVG blueprints."
+      },
+      {
+        "label": "Watch Out For (Limitations)",
+        "text": "Forma is NOT a full Blender replacement: it has no Cycles/EEVEE path tracing, sculpting, rigging, animation, textures, or organic modeling, its STEP export is faceted (no analytical NURBS/cylinders), it is licensed under strong copyleft GPL-3.0-or-later (requiring legal review before embedding in closed software), and all benchmark numbers are currently self-reported on a small launch-week task set."
+      }
+    ],
+    "what_happened": "Within 48 hours of opening on GitHub on December 2, 2026, wrong-nebula/forma exploded to more than 7,300 stars and nearly 600 forks — shipping rapid releases (v0.4.2 through v0.4.4) and drawing independent technical reviews from ExplainX.ai, CellCog, and AlphaSignal. Built in pure Rust with the tagline 'Made by agents, for agents,' Forma targets a specific pain point in AI-assisted 3D asset generation: when coding agents try to build mechanical parts, enclosures, or static 3D props by scripting headless Blender via Python (bpy), they must boot a 953 MB desktop stack (~1.3 seconds and ~223 MB RAM per run), manage fragile Blender scene state, and frequently hallucinate raw vertex or edge indices that produce non-manifold meshes and multi-turn repair loops. Forma replaces that narrow modeling slice with a ~1.7 MB native Rust binary (~0.8 MB in WebAssembly via the forma-3d npm package) that cold-starts in ~15–17 ms using 6–14 MB of RAM. Agents author geometry in Forma-Pipe — a concise ~355-token declarative pipe language (for example, box(4, 2, 0.4) | bevel(vertical, 0.15) | shell(0.15) | cut(cyl(0.5, 1))) — using semantic selectors like top_rim and vertical rather than fragile vertex numbers. Strict-by-default boolean checks automatically reject or roll back broken geometry via transactional snapshots, while a zero-GPU CPU renderer outputs 4-view grey studio PNG contact sheets in roughly 4 ms alongside SVG engineering drawings and GLB, 3MF, STL, OBJ, and faceted STEP exports.",
+    "why_it_matters": "As coding agents expand beyond text and web UIs into CAD prototypes, 3D printing, and game-asset pipelines, tool-interface design matters as much as model intelligence — the same lesson highlighted in recent agent-harness releases like Microsoft Research's FreeHand. In the author's 12-model evaluation across exact-dimension 3D modeling tasks, switching from headless Blender Python scripts to Forma cut mean completion tokens from 294,661 to 84,551 (3.49x fewer overall, and 12.8x fewer on Claude Opus 5.5, which dropped from 9,333 to 731 completion tokens while passing 6/6 tasks on the first try). Across a 12-task suite (144 trials), median generated-code length shrank from 644 tokens in bpy to 115 tokens in Forma, Pass@3 rose from 79.1% to 95.5%, and mean volumetric IoU jumped from 0.84 to 0.98 — with 100% watertight meshes across 206 trials versus ~84.5% effective watertight rate for bpy after crashes and failed exports. Even more importantly for open-weight builders running local models like Alibaba's Qwen4-35B-A3B via llama.cpp, Forma ships an official GBNF grammar for constrained decoding alongside a lightweight 4-tool Model Context Protocol (MCP) server (eval, inspect, tx, export), keeping tool-definition overhead under 800 tokens.",
+    "comparison": {
+      "title": "Forma (Pure Rust) vs. Headless Blender (bpy) for AI Agent 3D Modeling (Author Benchmarks & Independent Reviews)",
+      "headers": [
+        "Dimension",
+        "Forma (wrong-nebula/forma, v0.4.x)",
+        "Headless Blender (Python bpy)",
+        "Practical Takeaway"
+      ],
+      "rows": [
+        [
+          "Install Footprint & RAM",
+          "~1.7 MB native (~0.8 MB WASM) · 6–14 MB RAM",
+          "953 MB desktop install · ~223 MB peak RAM",
+          "Orders-of-magnitude lighter in CI & agent sandboxes"
+        ],
+        [
+          "Cold Start & Preview Render",
+          "~15.3–16.9 ms eval/export · ~4 ms CPU 4-view PNG",
+          "~1,306.8 ms start/eval/export",
+          "Fast iterative visual feedback loops without a GPU"
+        ],
+        [
+          "Agent Interface & Syntax",
+          "Forma-Pipe DSL (~355-token spec), semantic selectors, 4-tool MCP, CLI, GBNF",
+          "Imperative Python (bpy) scripts & numeric mesh indices",
+          "Median code drops from 644 tokens (bpy) to 115 tokens"
+        ],
+        [
+          "Pass@3 & Completion Tokens (Self-Reported)",
+          "95.5% Pass@3 · 84,551 mean tokens (12 models)",
+          "79.1% Pass@3 · 294,661 mean tokens",
+          "3.49x fewer tokens avg (12.8x on Claude Opus 5.5)"
+        ],
+        [
+          "Mesh Watertightness & IoU (Self-Reported)",
+          "100% watertight (206 trials) · 0.98 mean IoU",
+          "~84.5% effective watertight · 0.84 mean IoU",
+          "Strict booleans + transactions prevent silent mesh rot"
+        ],
+        [
+          "Scope, Exports & License",
+          "Parametric/B-rep static meshes; GLB, 3MF, STL, OBJ, faceted STEP, SVG, PNG · GPL-3.0-or-later",
+          "Full 3D suite: Cycles/EEVEE, sculpting, rigging, animation, organic modeling · GPL-2.0+",
+          "Use Forma for static/CAD parts; keep Blender for organic/rendering"
+        ]
+      ]
+    },
+    "builder_takeaway": "Use Forma as a fast, deterministic front-end modeling tool whenever your AI agents generate static hard-surface assets, brackets, enclosures, or 3D-printable prototypes (GLB, 3MF, STL) inside Claude Code, Cursor, or Codex — and keep Blender in the loop for organic sculpting, UV/PBR texturing, rigging, animation, or path-traced Cycles rendering. Because Forma is only days old and licensed under GPL-3.0-or-later, pin exact package versions rather than running unpinned npx -y commands on credentialed machines, inspect exported geometry against your own test parts, and treat Forma as an external CLI/MCP subprocess rather than linking its Rust or WebAssembly code into proprietary software.",
+    "quick_start": {
+      "label": "Quick-Start: Connect Forma MCP Server or Run Forma CLI / Rust Build",
+      "code": "# Option 1: Add the 4-tool stdio MCP server to Claude Code, Cursor, or Codex\n# (Pin a specific version of forma-3d in production instead of unpinned -y)\n# {\n#   \"mcpServers\": {\n#     \"forma\": {\n#       \"command\": \"npx\",\n#       \"args\": [\"-y\", \"-p\", \"forma-3d\", \"forma-3d-mcp\"]\n#     }\n#   }\n# }\n\n# Option 2: Build the ~1.7 MB native Rust CLI from source (GPL-3.0-or-later)\ngit clone https://github.com/wrong-nebula/forma.git\ncd forma\ncargo build --release\n\n# Inspect the compact Forma-Pipe spec, evaluate with strict watertight checks, and render previews\n./target/release/forma spec\n./target/release/forma eval --strict --out flange.glb script.forma\n./target/release/forma render --out preview.png script.forma\n./target/release/forma draw --out blueprint.svg script.forma"
+    },
+    "faqs": [
+      {
+        "q": "Does Forma completely replace Blender for AI-generated 3D work?",
+        "a": "No. Despite the viral 'rewrote Blender in Rust' shorthand, Forma only covers headless static 3D modeling, booleans, 4-view CPU previews, and engineering SVG drawings. It does not include Cycles or EEVEE path tracing, sculpting, rigging, animation, physics, or organic modeling — those still require Blender."
+      },
+      {
+        "q": "Why do AI agents use fewer tokens with Forma than with Blender Python (bpy)?",
+        "a": "Blender Python scripts require verbose scene setup and numeric vertex/edge indices that often break after boolean operations, triggering multi-turn debugging loops. Forma uses a compact pipe language (Forma-Pipe) with semantic selectors like top_rim and vertical plus strict transactional checks, cutting median generated code from 644 tokens to 115 tokens in the author's tests."
+      },
+      {
+        "q": "What are the licensing and engineering caveats of wrong-nebula/forma?",
+        "a": "Three key caveats apply: (1) Forma is licensed under GPL-3.0-or-later (strong copyleft), so linking its Rust crates or WebAssembly library into closed-source apps requires legal review (running it as a separate CLI/MCP tool is distinct); (2) its STEP export is faceted rather than analytical NURBS/cylinders; and (3) all Pass@3 and token-savings benchmarks are currently self-reported by the author on a small launch-week suite."
+      },
+      {
+        "q": "How can local open-weight models use Forma without syntax errors?",
+        "a": "Alongside the 4-tool MCP server and CLI, the repository ships a GBNF grammar file for Forma-Pipe so local inference runtimes like llama.cpp can enforce constrained decoding and prevent malformed geometry commands before execution."
+      }
+    ],
+    "resources": [
+      {
+        "label": "GitHub Repository: wrong-nebula/forma (Pure-Rust 3D Engine & MCP Server)",
+        "url": "https://github.com/wrong-nebula/forma"
+      },
+      {
+        "label": "ExplainX.ai Technical Review: Forma 1.7 MB Rust 3D Engine & Caveats",
+        "url": "https://explainx.ai/blog/forma-rust-headless-blender-replacement-mcp-3d-agents-github-december-2026"
+      },
+      {
+        "label": "CellCog Analysis: Forma — Blender Rewritten in Rust for AI Agents",
+        "url": "https://cellcog.ai/blog/forma-rust-blender-for-agents/"
+      },
+      {
+        "label": "AlphaSignal Repo Brief: Forma Shrinks AI 3D Modeling From 953 MB",
+        "url": "https://alphasignal.ai/repo/forma-shrinks-ai-3d-modeling-from-953-mb-to-1-2-mb"
+      }
+    ],
+    "tags": [
+      "Forma",
+      "MCP Server",
+      "Rust 3D"
+    ],
+    "image_url": "",
+    "youtube_id": "",
+    "source_name": "GitHub / ExplainX.ai & CellCog",
+    "source_url": "https://github.com/wrong-nebula/forma",
+    "published_at": "2026-12-04T18:30:00Z",
+    "read_minutes": 5
+  },
+  {
     "id": "alibaba-qwen4-35b-a3b-2026-12-04",
     "slug": "alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device",
     "category": "ai-models",
