@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Alibaba Open-Sources Qwen4-35B-A3B: Apache 2.0 Multimodal MoE With Native 1M Context, 3.8B Active Params &amp; NVFP4 KV Cache — TechPulse Wire</title>
+  <meta name="description" content="Alibaba&#39;s Qwen Team has open-sourced Qwen4-35B-A3B under the Apache 2.0 license, bringing its next-generation hybrid Gated DeltaNet + Qwen Sparse Attention architecture into a single-GPU and on-device footprint with native text, image, and video understanding plus a 1,048,576-token context window. Activating roughly 3.8B of its 35B main parameters per token alongside 20.5B offloaded Per-Layer N-gram Embeddings (~56.8B stored total) and a 3.6x smaller native NVFP4 KV cache, Qwen4-35B-A3B scores 61.8% on DeepSWE v1.1 and 57.9% on AutomationBench-AA — beating dense Qwen3.8-27B on 10 of 12 benchmarks and trading blows with the 3x-larger Qwen3.8-Flash-Next." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Alibaba Open-Sources Qwen4-35B-A3B: Apache 2.0 Multimodal MoE With Native 1M Context, 3.8B Active Params &amp; NVFP4 KV Cache" />
+  <meta property="og:description" content="Alibaba&#39;s Qwen Team has open-sourced Qwen4-35B-A3B under the Apache 2.0 license, bringing its next-generation hybrid Gated DeltaNet + Qwen Sparse Attention architecture into a single-GPU and on-device footprint with native text, image, and video understanding plus a 1,048,576-token context window. Activating roughly 3.8B of its 35B main parameters per token alongside 20.5B offloaded Per-Layer N-gram Embeddings (~56.8B stored total) and a 3.6x smaller native NVFP4 KV cache, Qwen4-35B-A3B scores 61.8% on DeepSWE v1.1 and 57.9% on AutomationBench-AA — beating dense Qwen3.8-27B on 10 of 12 benchmarks and trading blows with the 3x-larger Qwen3.8-Flash-Next." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Alibaba Open-Sources Qwen4-35B-A3B: Apache 2.0 Multimodal MoE With Native 1M Context, 3.8B Active Params & NVFP4 KV Cache",
+  "description": "Alibaba's Qwen Team has open-sourced Qwen4-35B-A3B under the Apache 2.0 license, bringing its next-generation hybrid Gated DeltaNet + Qwen Sparse Attention architecture into a single-GPU and on-device footprint with native text, image, and video understanding plus a 1,048,576-token context window. Activating roughly 3.8B of its 35B main parameters per token alongside 20.5B offloaded Per-Layer N-gram Embeddings (~56.8B stored total) and a 3.6x smaller native NVFP4 KV cache, Qwen4-35B-A3B scores 61.8% on DeepSWE v1.1 and 57.9% on AutomationBench-AA — beating dense Qwen3.8-27B on 10 of 12 benchmarks and trading blows with the 3x-larger Qwen3.8-Flash-Next.",
+  "datePublished": "2026-12-04T12:30:00Z",
+  "dateModified": "2026-12-04T12:30:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html"
+  },
+  "articleSection": "AI & Models",
+  "keywords": "Qwen 4, Open Weights, Multimodal MoE",
+  "citation": "https://huggingface.co/blog/qwen4"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does Qwen4-35B-A3B have ~56.8B total parameters if it is named 35B-A3B?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 35B figure counts the main Mixture-of-Experts language and vision backbone (~3.8B active per token across 256 routed experts). In addition, Qwen4 adds ~20.5B Per-Layer N-gram Embedding (PLE) parameters (10 million bigrams and trigrams at layer 2) and a ~2B Multi-Token Prediction (MTP) drafter. Because the N-gram table is offloaded to host RAM or SSD by default, it improves quality without adding GPU compute or VRAM pressure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Qwen4-35B-A3B achieve a native 1M-token context window on a single GPU?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Its 40-layer decoder uses a 3:1 hybrid architecture — three Gated DeltaNet linear-attention layers (which keep memory flat per token) for every one Qwen Sparse Attention (QSA) layer (which uses a small indexer to attend to at most 2,048 tokens). Combined with quantization-aware training for a native NVFP4 KV cache (~3.6x smaller than BF16), long-context memory overhead stays compact."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I run Qwen4-35B-A3B locally on a laptop or 24 GB workstation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, with quantization. While the full BF16 checkpoint is 113.7 GB on Hugging Face, 3-bit and 4-bit Unsloth Dynamic GGUF builds run in roughly 18 GB to 25 GB of RAM by keeping the N-gram engram table on a fast NVMe SSD (total download ~29–36 GB), and day-0 MLX/OMLX builds are also available for Apple Silicon Macs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should builders pick Qwen4-35B-A3B over Qwen3.8-Flash-Next or Qwen4-Max?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose Qwen4-35B-A3B when you need Apache 2.0 open weights, single-GPU or local deployment, native 1M context, and strong repo-coding/automation accuracy (61.8% DeepSWE v1.1, 57.9% AutomationBench-AA). Choose Qwen3.8-Flash-Next (or closed Qwen4-Max via API) if you have multi-GPU memory and need higher ceilings on FrontierCode-AA 2.0 (27.1% vs. 16.1%), Terminal-Bench 4.1 (24.2% vs. 21.2%), or GPQA Diamond (91.7% vs. 86.9%)."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-models">AI &amp; Models</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #3b82f6">AI &amp; Models</span>
+      
+      <span class="meta-dot">Dec 04, 2026 · 5 min read</span>
+    </div>
+
+    <h1>Alibaba Open-Sources Qwen4-35B-A3B: Apache 2.0 Multimodal MoE With Native 1M Context, 3.8B Active Params &amp; NVFP4 KV Cache</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Alibaba&#39;s Qwen Team has open-sourced Qwen4-35B-A3B under the Apache 2.0 license, bringing its next-generation hybrid Gated DeltaNet + Qwen Sparse Attention architecture into a single-GPU and on-device footprint with native text, image, and video understanding plus a 1,048,576-token context window. Activating roughly 3.8B of its 35B main parameters per token alongside 20.5B offloaded Per-Layer N-gram Embeddings (~56.8B stored total) and a 3.6x smaller native NVFP4 KV cache, Qwen4-35B-A3B scores 61.8% on DeepSWE v1.1 and 57.9% on AutomationBench-AA — beating dense Qwen3.8-27B on 10 of 12 benchmarks and trading blows with the 3x-larger Qwen3.8-Flash-Next.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>First Open-Weight Qwen4 Release (Apache 2.0):</strong> Following the closed Qwen4-Max flagship, Qwen4-35B-A3B (Qwen/Qwen4-35B-A3B on Hugging Face, QwenLM/Qwen4 on GitHub) ships ungated under Apache 2.0 with native text, image, and video inputs and a native 1,048,576-token context window.</li>
+        
+        <li><strong>Hybrid 3:1 Sparse Attention + Offloaded N-Gram Memory:</strong> A 40-layer network interleaves 3 Gated DeltaNet linear-attention layers with 1 Qwen Sparse Attention (QSA) layer (capped at 2,048 attended tokens via an MQA indexer), 256 MoE experts (~3.8B active), a 2B MTP drafter, and 20.5B Per-Layer N-gram Embeddings (10M bigrams/trigrams at layer 2) offloaded to host RAM or SSD.</li>
+        
+        <li><strong>3.6x Smaller NVFP4 KV Cache &amp; Day-0 Local Support:</strong> Trained with quantization-aware training for a native NVFP4 KV cache (~3.6x smaller than BF16), Qwen4-35B-A3B launches with day-0 support across vLLM, SGLang, transformers, llama.cpp, Ollama, MLX, and TRL — running locally in ~18–25 GB RAM with 3-bit/4-bit Unsloth Dynamic GGUFs (engram table on SSD) or via Qwen Cloud at $0.06/$0.48 per 1M tokens.</li>
+        
+        <li><strong>Strong Agentic &amp; Repo-Coding Gains:</strong> Scores 61.8% on DeepSWE v1.1 (+19.6 pts over Qwen3.8-27B and +3.1 pts over Qwen3.8-Flash-Next), 51.7% on NL2Repo-Bench, 57.9% on AutomationBench-AA, 47.4% on HealthBench Professional, and 52.9% on VideoIndex — winning 10 of 12 benchmarks against Qwen3.8-27B and splitting 6 of 12 against the 3x-larger Qwen3.8-Flash-Next.</li>
+        
+        <li><strong>Watch Out For (Limitations):</strong> The &#39;35B&#39; name understates total stored size: including the 20.5B N-gram table and 2B MTP module, the full checkpoint is ~56.8B parameters (113.7 GB in BF16, needing 20.5 GB host RAM in FP8 or 41 GB in BF16 for the offloaded table), it still trails Qwen3.8-Flash-Next on hard coding/reasoning tests (FrontierCode-AA 2.0: 16.1% vs. 27.1%; GPQA Diamond: 86.9% vs. 91.7%), and the mixed-precision FP8 checkpoint omits calibration details.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Alibaba&#39;s Qwen Team, in collaboration with Hugging Face, has released Qwen4-35B-A3B under the Apache 2.0 license — the first open-weight model in the Qwen4 generation following the closed Qwen4-Max API flagship. Moving the experimental architecture previewed in Qwen3.8-Flash-Next into production, Qwen4-35B-A3B is a 40-layer, natively multimodal Mixture-of-Experts (MoE) model accepting text, images, and video across a native 1,048,576-token (1M) context window without YaRN position scaling. Its text decoder repeats a four-layer block ten times: three Gated DeltaNet linear-attention layers (32 V heads, 16 QK heads, head dimension 128) paired with one Qwen Sparse Attention (QSA) layer (16 query heads, 2 KV heads, head dimension 256). To keep 1M-token attention bounded, each QSA layer is fronted by a lightweight multi-query attention indexer that groups tokens in fours and attends to at most 512 groups (2,048 tokens). Every layer routes through 256 MoE experts (8 routed plus 1 shared active per token), activating roughly 3.8B of its 35B main parameters per token. Crucially, Qwen4 also inserts a 20.5B-parameter Per-Layer N-gram Embedding (PLE) table — 10 million bigrams and trigrams at layer 2 where each token reads 16 rows — plus a ~2B Multi-Token Prediction (MTP) drafter, bringing total stored parameters to ~56.8B while offloading the N-gram table to host RAM (20.5 GB in FP8 or 41 GB in BF16) or SSD so GPU compute and VRAM stay small. The release ships in BF16, FP8 (Qwen/Qwen4-35B-A3B-FP8), GGUF, and OMLX/MLX formats with day-0 support across transformers, vLLM, SGLang, llama.cpp, Llama App, Ollama, MLX, and TRL, plus four configurable reasoning_effort levels (xhigh, high, low, and none/off).</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Long-context agentic coding and multimodal workflows have historically forced builders into an expensive trade-off: rent massive datacenter MoEs like Amazon Ergo (1.1T total, 626 GB minimum in MXFP4) or settle for compact local models whose KV caches explode past 32K tokens. Qwen4-35B-A3B tackles both memory walls at once. By combining 3:1 Gated DeltaNet linear attention, bounded sparse attention, and quantization-aware training for a native NVFP4 KV cache (~3.6x smaller than BF16 KV cache, alongside an FP8 indexer cache), a single GPU node can serve 1M-token multimodal sessions at high speed — while local workstation users can run 3-bit or 4-bit Unsloth Dynamic GGUFs in ~18–25 GB of RAM by keeping the N-gram table on NVMe SSD. On Alibaba&#39;s launch benchmarks and Artificial Analysis evaluations, Qwen4-35B-A3B dominates the dense Qwen3.8-27B on 10 of 12 tests — jumping +19.6 points on DeepSWE v1.1 (61.8% vs. 42.2%) and +9.7 points on AutomationBench-AA (57.9% vs. 48.2%) — while running dramatically faster thanks to activating only ~3.8B parameters per token. Even against the ~3x-larger Qwen3.8-Flash-Next (125B + 51B engram), Qwen4-35B-A3B splits 6 of 12 benchmarks, leading on DeepSWE v1.1 (61.8% vs. 58.7%), NL2Repo-Bench (51.7% vs. 48.1%), HealthBench Professional (47.4% vs. 34.8%), ChartoGraphy (27.8% vs. 24.6%), and VideoIndex (52.9% vs. 51.4%), while ranking #1 in the &lt;128B size class on Terminal-Bench 4.1 (21.2%) on Artificial Analysis. Combined with multimodal encoders like Mistral AI&#39;s Clipstral and Apache 2.0 agent harnesses, it sets a practical new baseline for local and single-GPU agent deployments.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Qwen4-35B-A3B vs. Qwen3.8 Siblings (Alibaba Launch Benchmarks &amp; Artificial Analysis) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Metric / Benchmark</th><th>Qwen4-35B-A3B (Apache 2.0)</th><th>Qwen3.8-Flash-Next (Preview)</th><th>Qwen3.8-27B (Dense)</th><th>Key Takeaway</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Parameters (Main / Active / Extra)</td><td>35B / ~3.8B active (+20.5B PLE + 2B MTP)</td><td>125B / 6B active (+51B engram + 4B MTP)</td><td>27B dense (all 27B active)</td><td>~56.8B stored total; 3x smaller than Flash-Next</td></tr>
+            
+            <tr><td>Native Context Window</td><td>1,048,576 tokens (Native 1M)</td><td>262K (1M via YaRN)</td><td>262K (1M via YaRN)</td><td>Native 1M + 3.6x smaller NVFP4 KV cache</td></tr>
+            
+            <tr><td>DeepSWE v1.1 (Agentic Coding)</td><td>61.8% (#1 of 3)</td><td>58.7%</td><td>42.2%</td><td>+3.1 pts over Flash-Next; +19.6 pts over 27B</td></tr>
+            
+            <tr><td>NL2Repo-Bench (Repo Generation)</td><td>51.7% (#1 of 3)</td><td>48.1%</td><td>Trails Qwen4</td><td>+3.6 pts over Flash-Next on full-repo coding</td></tr>
+            
+            <tr><td>AutomationBench-AA (Tool Use)</td><td>57.9% (#1 of 3)</td><td>Trails Qwen4</td><td>48.2%</td><td>+9.7 pts over dense Qwen3.8-27B</td></tr>
+            
+            <tr><td>HealthBench Professional</td><td>47.4% (#1 of 3)</td><td>34.8%</td><td>29.8%</td><td>+12.6 pts over Flash-Next; +17.6 pts over 27B</td></tr>
+            
+            <tr><td>VideoIndex / ChartoGraphy (Multimodal)</td><td>52.9% / 27.8% (#1 of 3)</td><td>51.4% / 24.6%</td><td>51.9% / 27.8%</td><td>Leads video &amp; chart benchmarks natively</td></tr>
+            
+            <tr><td>GPQA Diamond (Science Reasoning)</td><td>86.9%</td><td>91.7% (#1 of 3)</td><td>89.2%</td><td>Only benchmark where dense 27B beats Qwen4</td></tr>
+            
+            <tr><td>Terminal-Bench 4.1 / FrontierCode-AA 2.0</td><td>21.2% (#1 &lt;128B) / 16.1%</td><td>24.2% / 27.1% (#1 of 3)</td><td>Trails Qwen4</td><td>Flash-Next still leads hardest CLI/coding tests</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Deploy Qwen/Qwen4-35B-A3B-FP8 on a single high-VRAM GPU server via vLLM (with --kv-cache-dtype nvfp4, --attention-config.indexer_kv_dtype fp8, and MTP speculative decoding enabled) while budgeting at least 20.5 GB of host system RAM for the offloaded N-gram embedding table — or run 3-bit/4-bit Unsloth Dynamic GGUFs locally via llama.cpp on 24–32 GB machines with the engram table mapped to an NVMe SSD. Tune reasoning_effort to &#39;high&#39; or &#39;xhigh&#39; for multi-step repository edits and switch to &#39;none&#39; (with temperature=0.7, top_p=0.8, presence_penalty=1.5) for fast multimodal extraction; pair it with structured agent harnesses rather than minimal bash-only harnesses like Microsoft FreeHand, which still favor larger frontier models on Terminal-Bench 4.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Quick-Start: Serve Qwen4-35B-A3B-FP8 with vLLM (NVFP4 KV Cache + MTP) or Run Locally via llama.cpp</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># Option 1: Production single-GPU serving via official vLLM Qwen4 recipe
+# (Budget &gt;=20.5 GB host RAM for the offloaded FP8 N-gram embedding table)
+export VLLM_USE_RUST_FRONTEND=1
+vllm serve Qwen/Qwen4-35B-A3B-FP8 \
+  --trust-remote-code \
+  --enable-prefix-caching \
+  --tensor-parallel-size 1 \
+  --max-model-len auto \
+  --disable-flashinfer-autotune \
+  --kv-cache-dtype nvfp4 \
+  --attention-config.indexer_kv_dtype fp8 \
+  --enable-auto-tool-choice \
+  --tool-call-parser qwen4 \
+  --reasoning-parser qwen4 \
+  --speculative-config &#39;{&#34;method&#34;:&#34;mtp&#34;,&#34;num_speculative_tokens&#34;:3,&#34;index_share_for_mtp_iteration&#34;:true}&#39;
+
+# Option 2: Local 4-bit / 3-bit GGUF inference via Unsloth &amp; llama.cpp (~18-25 GB RAM + SSD engram)
+# Download GGUF shards from: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF
+# Or query hosted Qwen Cloud API ($0.06/1M input, $0.48/1M output) with model=&#34;qwen4-35b-a3b&#34;</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>Why does Qwen4-35B-A3B have ~56.8B total parameters if it is named 35B-A3B?</h3>
+          <p>The 35B figure counts the main Mixture-of-Experts language and vision backbone (~3.8B active per token across 256 routed experts). In addition, Qwen4 adds ~20.5B Per-Layer N-gram Embedding (PLE) parameters (10 million bigrams and trigrams at layer 2) and a ~2B Multi-Token Prediction (MTP) drafter. Because the N-gram table is offloaded to host RAM or SSD by default, it improves quality without adding GPU compute or VRAM pressure.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How does Qwen4-35B-A3B achieve a native 1M-token context window on a single GPU?</h3>
+          <p>Its 40-layer decoder uses a 3:1 hybrid architecture — three Gated DeltaNet linear-attention layers (which keep memory flat per token) for every one Qwen Sparse Attention (QSA) layer (which uses a small indexer to attend to at most 2,048 tokens). Combined with quantization-aware training for a native NVFP4 KV cache (~3.6x smaller than BF16), long-context memory overhead stays compact.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Can I run Qwen4-35B-A3B locally on a laptop or 24 GB workstation?</h3>
+          <p>Yes, with quantization. While the full BF16 checkpoint is 113.7 GB on Hugging Face, 3-bit and 4-bit Unsloth Dynamic GGUF builds run in roughly 18 GB to 25 GB of RAM by keeping the N-gram engram table on a fast NVMe SSD (total download ~29–36 GB), and day-0 MLX/OMLX builds are also available for Apple Silicon Macs.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Should builders pick Qwen4-35B-A3B over Qwen3.8-Flash-Next or Qwen4-Max?</h3>
+          <p>Choose Qwen4-35B-A3B when you need Apache 2.0 open weights, single-GPU or local deployment, native 1M context, and strong repo-coding/automation accuracy (61.8% DeepSWE v1.1, 57.9% AutomationBench-AA). Choose Qwen3.8-Flash-Next (or closed Qwen4-Max via API) if you have multi-GPU memory and need higher ceilings on FrontierCode-AA 2.0 (27.1% vs. 16.1%), Terminal-Bench 4.1 (24.2% vs. 21.2%), or GPQA Diamond (91.7% vs. 86.9%).</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Qwen 4</span><span class="tag">#Open Weights</span><span class="tag">#Multimodal MoE</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener">Alibaba Qwen / Hugging Face &amp; vLLM</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="microsoft-freehand-minimal-agent-harness-beats-codex-claude-code.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">Microsoft Research Open-Sources FreeHand: Minimal Bash-Only Agent Harness Beats Codex, Claude Code &amp; Gemini CLI Across All 11 Frontier Benchmarks at 49% Lower Cost</span>
+          <span class="related-meta">Dec 04, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="intuit-openai-nightfalcon-open-source-agentic-security-harness.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Intuit and OpenAI Open-Source NightFalcon: 9-Phase Agentic Security Harness for Claude Code, Codex &amp; Cursor With 87% Confirmed Vulnerability Rate</span>
+          <span class="related-meta">Dec 04, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="nvidia-kumo-engine-open-source-diskgraph-gnn-relational-databases.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">NVIDIA Open-Sources Kumo Engine: Rust DiskGraph Accelerator for Training GNNs on 50B-Node Relational Databases via NVMe</span>
+          <span class="related-meta">Dec 03, 2026 · 5 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener">Hugging Face Launch Blog: Welcome Qwen 4 — Cutting-Edge Intelligence On-Device ↗</a></li>
+          
+          <li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener">Hugging Face Model Card: Qwen/Qwen4-35B-A3B (Apache 2.0) ↗</a></li>
+          
+          <li><a href="https://github.com/QwenLM/Qwen4" target="_blank" rel="noopener">Official GitHub Repository: QwenLM/Qwen4 ↗</a></li>
+          
+          <li><a href="https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener">Official vLLM Deployment Recipe: Qwen/Qwen4-35B-A3B (NVFP4 + MTP) ↗</a></li>
+          
+          <li><a href="https://explainx.ai/blog/qwen4-35b-a3b-fp8-open-weights-apache-1m-context-december-2026" target="_blank" rel="noopener">ExplainX.ai Technical Analysis: Qwen4-35B-A3B-FP8 Architecture &amp; Caveats ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
