@@ -1,5 +1,154 @@
 [
   {
+    "id": "microsoft-freehand-agent-harness-2026-12-04",
+    "slug": "microsoft-freehand-minimal-agent-harness-beats-codex-claude-code",
+    "category": "ai-agents",
+    "source_type": "Official Release & GitHub",
+    "title": "Microsoft Research Open-Sources FreeHand: Minimal Bash-Only Agent Harness Beats Codex, Claude Code & Gemini CLI Across All 11 Frontier Benchmarks at 49% Lower Cost",
+    "summary": "Microsoft Research (with Xi'an Jiaotong, Zhejiang, and Fudan Universities) has open-sourced FreeHand (microsoft/FreeHand, MIT license, freehand-ai on PyPI), a minimalist general-purpose agent harness built around a ~200-word runtime prompt, a single bash tool with model-chosen timeouts, self-editable conversation memory (transcript.json), and a per-turn cost meter. Evaluated across five benchmark suites and three frontier models (GPT-6 Astra, Claude Opus 5.5, and Gemini 4 Carbon), FreeHand outscored every model's own first-party harness (OpenAI Codex, Claude Code, and Gemini CLI) in all 11 tested settings — averaging +5.1 points higher accuracy at 49% lower cost while running 17% to 62% faster.",
+    "tldr": [
+      {
+        "label": "The Bitter Lesson Applied to Agent Harnesses",
+        "text": "Released under the MIT license (github.com/microsoft/FreeHand, arXiv:2612.02442), FreeHand strips away long preset system prompts, rigid 20-tool menus, hardcoded timeouts, and fixed-threshold context compaction — giving the model one bash shell, editable memory, and a live resource meter."
+      },
+      {
+        "label": "11-of-11 Sweep Over Codex, Claude Code & Gemini CLI",
+        "text": "Across Terminal-Bench 4, Terminal-Bench Science, Agents' Last Exam, OSWorld 2.1, and AutomationBench with GPT-6 Astra, Claude Opus 5.5, and Gemini 4 Carbon, FreeHand posted the highest score and lowest cost in all 11 settings (+5.1 points average gain at 49% lower cost, and 17%–62% faster execution)."
+      },
+      {
+        "label": "Mutable transcript.json & Model-Selected Timeouts",
+        "text": "Instead of blind auto-compaction, FreeHand exposes conversation history as a mutable transcript.json file so the model prunes stale outputs or base64 screenshots at subtask boundaries, and lets the model set its own per-command bash timeout (finishing a 24-minute CTR job for $2.28 vs. $70.77 in a 30s-timeout harness)."
+      },
+      {
+        "label": "Beats OpenCode, Pi & DeepSeek Harness on Opus 5.5",
+        "text": "Paired with Claude Opus 5.5, FreeHand scores 61.9% on Terminal-Bench 4 ($3.38 vs. Claude Code's 54.9% at $4.91), 80.1% on OSWorld 2.1 ($2.09 vs. $7.49, a 72% cost drop), and 66.5% on Agents' Last Exam ($1.16 vs. $2.29)."
+      },
+      {
+        "label": "Watch Out For (Limitations)",
+        "text": "The advantage reverses on smaller or mid-tier models: on Terminal-Bench 4, first-party harnesses still beat FreeHand by 5.7 points on GPT-6 Sol (34.9% Codex vs. 29.2% FreeHand) and by 6.7 points on Claude Sonnet 5.5 (41.6% Claude Code vs. 34.9% FreeHand), and unrestricted bash + transcript editing requires strict container sandboxing."
+      }
+    ],
+    "what_happened": "Microsoft Research, in collaboration with researchers from Xi'an Jiaotong University, Zhejiang University, and Fudan University, has open-sourced FreeHand (microsoft/FreeHand on GitHub and freehand-ai on PyPI) under the MIT license, accompanied by the technical paper Freehand: The Bitter Lesson Comes to Agent Harnesses (arXiv:2612.02442). The authors challenge a core assumption of modern AI engineering: that agents need thousands of words of behavioral instructions, dozens of specialized file/GUI tools, fixed 30-second command timeouts, and automatic threshold-based context compaction. By profiling production failures across OpenAI Codex, Claude Code, Gemini CLI, OpenCode, Pi, DeepSeek Harness, and mini-swe-agent, the team found that rigid presets act as a helpful crutch for weaker models but become a performance-limiting cage for frontier reasoning models. FreeHand replaces the entire preset stack with four minimal primitives: (1) a ~200-word descriptive prompt that explains only the runtime environment without prescribing workflows; (2) a single bash interface where the model specifies its own timeout per command and writes custom scripts on the fly; (3) direct context self-management via a mutable transcript.json file in the provider's native message schema (allowing the model to insert base64 screenshots for visual inspection and prune bulky intermediate logs once a subtask finishes); and (4) a one-line per-turn status meter reporting turn index, active context size, cumulative tokens, dollar spend, and elapsed time.",
+    "why_it_matters": "For engineering teams paying frontier API bills, harness overhead is often a hidden second invoice. In Microsoft's four case studies, OpenCode's dedicated read tool loaded a 78-page SEC 10-K filing into context and re-sent 9.09M input tokens across 44 turns ($13.09), whereas FreeHand converted the PDF to text on disk via bash and grepped only the relevant financial rows in 27 calls (1.16M tokens, $2.66) for the exact same score. On OSWorld 2.1 Ubuntu GUI tasks, Codex's 20+ specialized GUI tools spent 430 separate tool calls ($57.45) and failed a ticket-booking workflow that FreeHand solved for $9.95 by batching GUI actions into self-written scripts and pruning old screenshots from transcript.json. Evaluated across 946 total tasks spanning five benchmark suites — Terminal-Bench 4 (63 tasks), Terminal-Bench Science (70 tasks), Agents' Last Exam (105 tasks), OSWorld 2.1 (108 tasks), and AutomationBench (600 tasks) — FreeHand beat Codex, Claude Code, and Gemini CLI in 11 of 11 frontier settings by an average of +5.1 points at 49% lower cost. Crucially, this contrasts with domain-specific or mid-tier model harnesses like IBM Research's CUGA (for 120B open-weight models on massive OpenAPI catalogs) or Intuit and OpenAI's NightFalcon (for enforced 9-phase SARIF security audits): when you run a top-tier frontier model on general engineering, scientific, or OS automation tasks, getting out of the model's way yields higher accuracy at half the token bill.",
+    "comparison": {
+      "title": "FreeHand vs. First-Party & Open-Source Harnesses on Claude Opus 5.5 (arXiv:2612.02442)",
+      "headers": [
+        "Benchmark Suite",
+        "Claude Code (1st-Party)",
+        "OpenCode",
+        "Pi / DeepSeek Harness",
+        "Microsoft FreeHand (MIT)",
+        "FreeHand Delta vs. 1st-Party"
+      ],
+      "rows": [
+        [
+          "Terminal-Bench 4 (63 Sys/Sec Tasks)",
+          "54.9% ($4.91 / task)",
+          "48.9% ($4.38)",
+          "57.1% ($5.23) / 57.5% ($4.10)",
+          "61.9% ($3.38 / task)",
+          "+7.0 pts score · -31% cost"
+        ],
+        [
+          "Terminal-Bench Science (70 Tasks)",
+          "54.3% ($12.86 / task)",
+          "39.5% ($9.36)",
+          "47.1% ($11.02) / 49.5% ($12.23)",
+          "55.2% ($8.16 / task)",
+          "+0.9 pts score · -37% cost"
+        ],
+        [
+          "Agents' Last Exam (105 R&D Tasks)",
+          "62.2% ($2.29 / task)",
+          "63.7% ($2.64)",
+          "62.1% ($1.46) / 63.9% ($2.26)",
+          "66.5% ($1.16 / task)",
+          "+4.3 pts score · -49% cost"
+        ],
+        [
+          "OSWorld 2.1 (108 Ubuntu GUI Tasks)",
+          "74.9% ($7.49 / task)",
+          "70.9% ($2.72)",
+          "72.9% ($2.77) / 77.8% ($7.52)",
+          "80.1% ($2.09 / task)",
+          "+5.2 pts score · -72% cost"
+        ],
+        [
+          "AutomationBench (600 Enterprise Tasks)",
+          "47.9% ($0.27 / task)",
+          "51.0% ($0.22)",
+          "53.3% ($0.20) / 50.8% ($0.24)",
+          "54.4% ($0.19 / task)",
+          "+6.5 pts score · -30% cost"
+        ],
+        [
+          "Lower-Tier Model Check (Claude Sonnet 5.5 on TB-4)",
+          "41.6% (Crutch helps)",
+          "Not in ablation",
+          "Not in ablation",
+          "34.9% (Needs frontier model)",
+          "-6.7 pts (1st-party wins on mid-tier)"
+        ]
+      ]
+    },
+    "builder_takeaway": "Match your agent harness philosophy to your model tier: use FreeHand (pip install freehand-ai) inside an isolated Docker or VM sandbox when driving frontier reasoning models (such as Claude Opus 5.5, GPT-6 Astra, or Gemini 4 Carbon) on long-horizon coding, scientific computing, document grepping, or GUI scripting where preset tool wrappers bloat token costs. Conversely, if you are deploying smaller or mid-tier models (like Claude Sonnet 5.5, GPT-6 Sol, or open-weight 120B models), stick with structured harnesses like Claude Code, Codex, or IBM's CUGA that provide explicit tool shortlisting and step-by-step scaffolding.",
+    "quick_start": {
+      "label": "Quick-Start: Install Microsoft FreeHand (Terminal UI, Web UI & Python 3.10+)",
+      "code": "# Option 1: One-line installer (auto-installs uv + FreeHand with Python 3.12)\ncurl -LsSf https://raw.githubusercontent.com/microsoft/FreeHand/main/install.sh | sh\n\n# Option 2: Install directly from PyPI (published as freehand-ai; CLI command is freehand)\npip install freehand-ai\n# or via uv:\nuv tool install freehand-ai\n\n# Launch the FreeHand terminal agent (or run inside a disposable container sandbox)\nfreehand"
+    },
+    "faqs": [
+      {
+        "q": "How does FreeHand manage long contexts without automatic threshold compaction?",
+        "a": "FreeHand stores the active conversation history in a mutable JSON file named transcript.json inside the working environment and appends a one-line meter after each turn showing context size, cumulative tokens, dollar cost, and elapsed time. The frontier model edits transcript.json directly via bash to prune bulky command outputs or temporary base64 screenshots once a subtask finishes."
+      },
+      {
+        "q": "How does FreeHand handle visual tasks like OSWorld 2.1 with only a bash tool?",
+        "a": "Because transcript.json uses the model provider's native message schema, FreeHand needs no dedicated vision or GUI tool. The model uses bash scripts to capture screenshots, base64-encodes them, inserts them into transcript.json as native image blocks to inspect on the next turn, and deletes the image blocks once the UI step is complete — cutting OSWorld 2.1 cost on Claude Opus 5.5 by 72% ($2.09 vs. $7.49)."
+      },
+      {
+        "q": "Why does FreeHand underperform Codex and Claude Code on smaller models?",
+        "a": "Microsoft's 'From Crutch to Cage' ablation on Terminal-Bench 4 shows that mid-tier models (GPT-6 Sol and Claude Sonnet 5.5) rely on the structured prompts, curated tools, and guardrails built into first-party harnesses — where Codex leads FreeHand by 5.7 points (34.9% vs. 29.2%) and Claude Code leads by 6.7 points (41.6% vs. 34.9%). Only at the frontier tier do those same presets restrict the model."
+      },
+      {
+        "q": "Why is the PyPI package named freehand-ai while the command is freehand?",
+        "a": "According to Microsoft's pyproject.toml in microsoft/FreeHand, the name 'freehand' was already taken on PyPI, so the package is published as freehand-ai while the CLI executable, Python import package, and harness remain freehand."
+      }
+    ],
+    "resources": [
+      {
+        "label": "Microsoft Open Source Project Page: Freehand — The Bitter Lesson Comes to Agent Harnesses",
+        "url": "https://microsoft.github.io/FreeHand/"
+      },
+      {
+        "label": "GitHub Repository: microsoft/FreeHand (MIT License)",
+        "url": "https://github.com/microsoft/FreeHand"
+      },
+      {
+        "label": "arXiv Technical Paper: Freehand (arXiv:2612.02442v1)",
+        "url": "https://arxiv.org/html/2612.02442v1"
+      },
+      {
+        "label": "Hugging Face Papers (#1 Paper of the Day): Freehand (2612.02442)",
+        "url": "https://huggingface.co/papers/2612.02442"
+      },
+      {
+        "label": "MLQ.ai Coverage: Microsoft's Minimalist Freehand Harness Cuts Cost 49%",
+        "url": "https://mlq.ai/news/microsofts-minimalist-freehand-harness-beats-claude-code-and-codex-at-49-lower-cost/"
+      }
+    ],
+    "tags": [
+      "FreeHand",
+      "Agent Harness",
+      "Microsoft Research"
+    ],
+    "image_url": "",
+    "youtube_id": "",
+    "source_name": "Microsoft Research / GitHub & arXiv",
+    "source_url": "https://microsoft.github.io/FreeHand/",
+    "published_at": "2026-12-04T07:00:00Z",
+    "read_minutes": 5
+  },
+  {
     "id": "intuit-openai-nightfalcon-2026-12-04",
     "slug": "intuit-openai-nightfalcon-open-source-agentic-security-harness",
     "category": "trending-repos",
