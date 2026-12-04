@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Intuit and OpenAI Open-Source NightFalcon: 9-Phase Agentic Security Harness for Claude Code, Codex &amp; Cursor With 87% Confirmed Vulnerability Rate — TechPulse Wire</title>
+  <meta name="description" content="Intuit and OpenAI have open-sourced NightFalcon (intuit/NightFalcon) under the Apache 2.0 license, an agentic security-review harness that runs an enforced nine-phase workflow inside Claude Code, OpenAI Codex, and Cursor to catch business-logic flaws across multi-repository microservices. Tested internally at Intuit with OpenAI Daybreak Red and Daybreak Blue models, NightFalcon achieved an 87% confirmed vulnerability rate across closed findings — uncovering cross-service authorization gaps, excessive permissions, and missing authentication while exporting SARIF, JSON, and interactive HTML executive reports." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/intuit-openai-nightfalcon-open-source-agentic-security-harness.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Intuit and OpenAI Open-Source NightFalcon: 9-Phase Agentic Security Harness for Claude Code, Codex &amp; Cursor With 87% Confirmed Vulnerability Rate" />
+  <meta property="og:description" content="Intuit and OpenAI have open-sourced NightFalcon (intuit/NightFalcon) under the Apache 2.0 license, an agentic security-review harness that runs an enforced nine-phase workflow inside Claude Code, OpenAI Codex, and Cursor to catch business-logic flaws across multi-repository microservices. Tested internally at Intuit with OpenAI Daybreak Red and Daybreak Blue models, NightFalcon achieved an 87% confirmed vulnerability rate across closed findings — uncovering cross-service authorization gaps, excessive permissions, and missing authentication while exporting SARIF, JSON, and interactive HTML executive reports." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/intuit-openai-nightfalcon-open-source-agentic-security-harness.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Intuit and OpenAI Open-Source NightFalcon: 9-Phase Agentic Security Harness for Claude Code, Codex & Cursor With 87% Confirmed Vulnerability Rate",
+  "description": "Intuit and OpenAI have open-sourced NightFalcon (intuit/NightFalcon) under the Apache 2.0 license, an agentic security-review harness that runs an enforced nine-phase workflow inside Claude Code, OpenAI Codex, and Cursor to catch business-logic flaws across multi-repository microservices. Tested internally at Intuit with OpenAI Daybreak Red and Daybreak Blue models, NightFalcon achieved an 87% confirmed vulnerability rate across closed findings — uncovering cross-service authorization gaps, excessive permissions, and missing authentication while exporting SARIF, JSON, and interactive HTML executive reports.",
+  "datePublished": "2026-12-04T00:45:00Z",
+  "dateModified": "2026-12-04T00:45:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/intuit-openai-nightfalcon-open-source-agentic-security-harness.html"
+  },
+  "articleSection": "Trending Repos",
+  "keywords": "NightFalcon, AI Security, OpenAI & Intuit",
+  "citation": "https://github.com/intuit/NightFalcon"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What types of security vulnerabilities does NightFalcon catch best?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "NightFalcon is designed to catch multi-service business-logic and access-control flaws that span multiple repositories. In Intuit's internal production deployment, authorization gaps accounted for roughly 3 in 10 findings (~30%), excessive permissions for nearly 2 in 10 (~20%), and missing authentication for about 1 in 7 (~14%)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does NightFalcon reduce AI hallucinations and false positives during code review?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "NightFalcon enforces a nine-phase pipeline with shell gate scripts. After scoring candidate issues (P0–P4) in Phase 3, high-severity P0–P2 findings are sent to a separate group of blind Devil's Advocate agents in Phase 4 that debate the evidence and can reject or narrow weak claims, followed by online advisory checks (Phase 5) and dual-reviewer Proof-of-Concept (PoC) testing (Phase 6)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which coding agents and models work with NightFalcon?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The open-source repository ships native integrations for three agentic coding clients: Claude Code (/nightfalcon:nightfalcon), OpenAI Codex ($nightfalcon), and Cursor (/nightfalcon). In its internal production deployment, Intuit paired the harness with OpenAI models available through the Daybreak Red and Daybreak Blue security programs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why might NightFalcon report a real code defect that is not exploitable in production?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "NightFalcon only analyzes the repositories and policy files supplied in the review workspace. If an upstream API gateway, OAuth proxy, service mesh, or feature flag blocks the vulnerable path in a separate repository that was not cloned, the harness flags the code defect as an open reachability question for engineers to verify."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#trending-repos">Trending Repos</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #ef4444">Trending Repos</span>
+      
+      <span class="meta-dot">Dec 04, 2026 · 5 min read</span>
+    </div>
+
+    <h1>Intuit and OpenAI Open-Source NightFalcon: 9-Phase Agentic Security Harness for Claude Code, Codex &amp; Cursor With 87% Confirmed Vulnerability Rate</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/intuit-openai-nightfalcon-open-source-agentic-security-harness.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Intuit and OpenAI have open-sourced NightFalcon (intuit/NightFalcon) under the Apache 2.0 license, an agentic security-review harness that runs an enforced nine-phase workflow inside Claude Code, OpenAI Codex, and Cursor to catch business-logic flaws across multi-repository microservices. Tested internally at Intuit with OpenAI Daybreak Red and Daybreak Blue models, NightFalcon achieved an 87% confirmed vulnerability rate across closed findings — uncovering cross-service authorization gaps, excessive permissions, and missing authentication while exporting SARIF, JSON, and interactive HTML executive reports.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>Apache 2.0 Multi-Client Security Harness:</strong> Intuit and OpenAI released NightFalcon (github.com/intuit/NightFalcon) under Apache 2.0, delivering a single enforced nine-phase security review pipeline for Claude Code (/nightfalcon:nightfalcon), OpenAI Codex ($nightfalcon), and Cursor (/nightfalcon).</li>
+        
+        <li><strong>87% Confirmed Vulnerability Rate in Production:</strong> Across closed internal findings at Intuit (powered by OpenAI Daybreak Red and Daybreak Blue models), 87% were confirmed as real vulnerabilities and fixed while 13% were benign — led by authorization gaps (~3 in 10), excessive permissions (~2 in 10), and missing authentication (~1 in 7).</li>
+        
+        <li><strong>Cross-Repo Code Graph &amp; Business-Rule Context:</strong> Instead of scanning single files in isolation, NightFalcon maps how requests, roles, and state transitions flow across multiple repositories (such as maker-checker reimbursement and purchasing approval services) and ingests team-supplied authorization policies.</li>
+        
+        <li><strong>Blind Devil&#39;s Advocate Debate, PoCs &amp; SARIF:</strong> Eligible P0–P2 findings undergo blind adversarial debate by separate Devil&#39;s Advocate agents, online NVD/CISA KEV/GitHub Advisory checks, and dual-reviewer Proof-of-Concept (PoC) generation before exporting per-repo Markdown/JSON/SARIF and a cross-repo HTML report.</li>
+        
+        <li><strong>Watch Out For (Limitations):</strong> The 87% confirmation stat reflects Intuit&#39;s policy-tuned internal deployment (empty policy context yields more generic findings), external API gateways or service meshes outside the cloned repos can produce &#39;not reachable in practice&#39; flags, and the Cursor integration is currently project-scoped rather than a global marketplace package.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Intuit and OpenAI have open-sourced NightFalcon (intuit/NightFalcon on GitHub) under the Apache 2.0 license, an agentic application-security harness built jointly by Intuit&#39;s cybersecurity engineering team (Mukesh Aggarwal and Abhinav Verma) and OpenAI (Minh Le). As AI coding assistants accelerate feature velocity across distributed microservices, conventional static analysis (SAST) tools routinely miss business-logic flaws where each service looks valid in isolation but fails across service boundaries — for example, a three-service reimbursement flow where a user edits an already-approved $50 request to $500 without triggering re-approval before the payment service disburses funds. NightFalcon solves this by enforcing a deterministic nine-phase workflow (Phase 0 through Phase 8) via shell gate scripts and client hooks inside Claude Code, OpenAI Codex, or Cursor. The harness clones target repositories into sourcecode/ (Phase 0), inventories external attack surfaces and loads optional organization security policies (Phase 1), traces untrusted inputs to sensitive sinks across repositories in a unified code graph (Phase 2), and scores candidate flaws from P0 to P4 using a four-dimension rubric and CVSS (Phase 3). High-severity P0–P2 candidates are then challenged by a separate group of blind Devil&#39;s Advocate agents (Phase 4), checked against public NVD, CISA KEV, and GitHub security advisories (Phase 5), and tested via automated Proof-of-Concept generation adjudicated by two blind reviewers (Phase 6), culminating in per-repository Markdown, JSON, and SARIF artifacts (Phase 7) and a consolidated interactive HTML executive report (Phase 8).</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Traditional SAST scanners and single-pass LLM code reviewers drown security engineers in syntax-level false positives because they lack cross-repository data-flow graphs and organizational authorization matrices. By combining business-workflow context engineering with multi-agent adversarial debate and OpenAI&#39;s Daybreak Red and Daybreak Blue security models, Intuit reports that 87% of its closed NightFalcon findings were confirmed vulnerabilities that engineers fixed, with the remaining 13% assessed as benign. Crucially, the top three vulnerability classes surfaced at Intuit — authorization gaps (~30%), excessive permissions (~20%), and missing authentication (~14%) — are multi-service trust-boundary bugs that depend on understanding who is allowed to mutate a record and which service enforces maker-checker rules. For engineering teams already using agent harnesses like IBM Research&#39;s CUGA or coding models like Amazon Ergo in CI/CD, NightFalcon exports standard SARIF files that plug directly into GitHub Advanced Security or Azure DevOps while keeping rejected findings and skipped PoC attempts transparent in the audit trail.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>NightFalcon vs. Traditional SAST &amp; Agentic Security Harnesses (Dec 2026) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Security Tool / Harness</th><th>Maintainer &amp; License</th><th>Cross-Repo Business Workflow Graph</th><th>False-Positive &amp; Verification Gate</th><th>Primary Outputs &amp; IDE / CI Support</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>NightFalcon (9-Phase Harness)</td><td>Intuit + OpenAI (Apache 2.0)</td><td>Yes — traces state &amp; role transitions across multi-service repos with custom org policy files</td><td>Blind Devil&#39;s Advocate multi-agent debate + dual-reviewer PoC generation (87% confirmed at Intuit)</td><td>Per-repo &amp; aggregate SARIF, JSON, Markdown, and interactive HTML; runs in Claude Code, Codex &amp; Cursor</td></tr>
+            
+            <tr><td>Conventional SAST Scanners (Semgrep / CodeQL)</td><td>Open-source &amp; commercial rulesets</td><td>Single-repo AST / taint rules; no cross-repo business-rule or maker-checker semantics</td><td>Deterministic syntax rules; high noise on missing-authorization logic</td><td>SARIF &amp; CI pull-request annotations</td></tr>
+            
+            <tr><td>Single-Pass LLM PR Reviewers</td><td>Various SaaS / custom prompts</td><td>Limited to diff window or single repository context</td><td>No adversarial debate or automated PoC verification gate</td><td>PR comments; prone to hallucinated reachability claims</td></tr>
+            
+            <tr><td>Manual Purple / Red Team Audit</td><td>Internal AppSec engineers</td><td>Full architecture &amp; gateway visibility including service meshes</td><td>Human exploit verification; highest accuracy but slow across frequent releases</td><td>Audit docs &amp; ticket backlogs</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>To get close to Intuit&#39;s 87% signal-to-noise ratio, do not run NightFalcon on bare codebases alone: supply a concise markdown policy file during Phase 1 (Scope and Inventory) that explicitly states your maker-checker rules, role-permission matrix, and which gateway or microservice is responsible for enforcing authentication. If your architecture enforces access control in an external API gateway or Istio service mesh repository, include that infrastructure repository in the review workspace so NightFalcon can verify production reachability.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Quick-Start: Install &amp; Run NightFalcon in Claude Code, OpenAI Codex, or Cursor</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Clone the Apache 2.0 NightFalcon repository locally
+git clone https://github.com/intuit/nightfalcon.git ~/NightFalcon
+
+# 2A. Claude Code — register local marketplace, install plugin, and audit target repos
+/plugin marketplace add ~/NightFalcon/claude
+/plugin install nightfalcon@nightfalcon-local
+/nightfalcon:nightfalcon https://github.com/your-org/request-service https://github.com/your-org/approval-service
+
+# 2B. OpenAI Codex — add local marketplace from shell, then invoke $nightfalcon
+codex plugin marketplace add ~/NightFalcon/codex
+codex plugin add nightfalcon@nightfalcon-open
+# Inside Codex workspace:
+$nightfalcon https://github.com/your-org/request-service
+
+# 2C. Cursor — copy project-scoped Cursor integration into your review workspace and run:
+/nightfalcon</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>What types of security vulnerabilities does NightFalcon catch best?</h3>
+          <p>NightFalcon is designed to catch multi-service business-logic and access-control flaws that span multiple repositories. In Intuit&#39;s internal production deployment, authorization gaps accounted for roughly 3 in 10 findings (~30%), excessive permissions for nearly 2 in 10 (~20%), and missing authentication for about 1 in 7 (~14%).</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How does NightFalcon reduce AI hallucinations and false positives during code review?</h3>
+          <p>NightFalcon enforces a nine-phase pipeline with shell gate scripts. After scoring candidate issues (P0–P4) in Phase 3, high-severity P0–P2 findings are sent to a separate group of blind Devil&#39;s Advocate agents in Phase 4 that debate the evidence and can reject or narrow weak claims, followed by online advisory checks (Phase 5) and dual-reviewer Proof-of-Concept (PoC) testing (Phase 6).</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Which coding agents and models work with NightFalcon?</h3>
+          <p>The open-source repository ships native integrations for three agentic coding clients: Claude Code (/nightfalcon:nightfalcon), OpenAI Codex ($nightfalcon), and Cursor (/nightfalcon). In its internal production deployment, Intuit paired the harness with OpenAI models available through the Daybreak Red and Daybreak Blue security programs.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Why might NightFalcon report a real code defect that is not exploitable in production?</h3>
+          <p>NightFalcon only analyzes the repositories and policy files supplied in the review workspace. If an upstream API gateway, OAuth proxy, service mesh, or feature flag blocks the vulnerable path in a separate repository that was not cloned, the harness flags the code defect as an open reachability question for engineers to verify.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#NightFalcon</span><span class="tag">#AI Security</span><span class="tag">#OpenAI &amp; Intuit</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://github.com/intuit/NightFalcon" target="_blank" rel="noopener">Intuit &amp; OpenAI / GitHub</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="nvidia-kumo-engine-open-source-diskgraph-gnn-relational-databases.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">NVIDIA Open-Sources Kumo Engine: Rust DiskGraph Accelerator for Training GNNs on 50B-Node Relational Databases via NVMe</span>
+          <span class="related-meta">Dec 03, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="ai2-molmoweb-2-open-visual-web-agents-reinforcement-learning.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">Ai2 Releases MolmoWeb 2: Open 4B, 9B &amp; 27B Visual Web Agents Trained With Live Reinforcement Learning</span>
+          <span class="related-meta">Dec 03, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="ibm-cuga-agent-harness-vakra-benchmark-open-weight-enterprise-agents.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">IBM Research Open-Sources CUGA Harness Upgrades: Jumping From 19% to 52.8% on VAKRA Multihop Without Changing the Model</span>
+          <span class="related-meta">Dec 03, 2026 · 5 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://github.com/intuit/NightFalcon" target="_blank" rel="noopener">GitHub Repository: intuit/NightFalcon (Apache 2.0) ↗</a></li>
+          
+          <li><a href="https://www.intuit.com/blog/innovative-thinking/tech-innovation/nightfalcon-context-aware-security-review/" target="_blank" rel="noopener">Intuit Engineering Blog: Open-Sourcing NightFalcon Context-Aware Security Harness ↗</a></li>
+          
+          <li><a href="https://openai.com/business/customer-stories/" target="_blank" rel="noopener">OpenAI Customer Story: Intuit and OpenAI Build NightFalcon to Secure Complex Workflows ↗</a></li>
+          
+          <li><a href="https://mlq.ai/news/intuit-open-sources-nightfalcon-a-security-reviewer-built-with-openai/" target="_blank" rel="noopener">MLQ.ai Coverage: Intuit Open-Sources NightFalcon Built With OpenAI ↗</a></li>
+          
+          <li><a href="https://explainx.ai/blog/openai-intuit-nightfalcon-workflow-security-agent-december-2026" target="_blank" rel="noopener">ExplainX.ai Technical Breakdown: NightFalcon 9-Phase Agentic Security Pipeline ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>

@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Intuit and OpenAI Open-Source NightFalcon: 9-Phase Agentic Security Harness for Claude Code, Codex &amp; Cursor With 87% Confirmed Vulnerability Rate</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/intuit-openai-nightfalcon-open-source-agentic-security-harness.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/intuit-openai-nightfalcon-open-source-agentic-security-harness.html</guid>
+      <pubDate>2026-12-04T00:45:00Z</pubDate>
+      <description>Intuit and OpenAI have open-sourced NightFalcon (intuit/NightFalcon) under the Apache 2.0 license, an agentic security-review harness that runs an enforced nine-phase workflow inside Claude Code, OpenAI Codex, and Cursor to catch business-logic flaws across multi-repository microservices. Tested internally at Intuit with OpenAI Daybreak Red and Daybreak Blue models, NightFalcon achieved an 87% confirmed vulnerability rate across closed findings — uncovering cross-service authorization gaps, excessive permissions, and missing authentication while exporting SARIF, JSON, and interactive HTML executive reports.</description>
+      <category>trending-repos</category>
+    </item>
+    <item>
       <title>NVIDIA Open-Sources Kumo Engine: Rust DiskGraph Accelerator for Training GNNs on 50B-Node Relational Databases via NVMe</title>
       <link>https://subb7.github.io/techpulse-wire/posts/nvidia-kumo-engine-open-source-diskgraph-gnn-relational-databases.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/nvidia-kumo-engine-open-source-diskgraph-gnn-relational-databases.html</guid>
