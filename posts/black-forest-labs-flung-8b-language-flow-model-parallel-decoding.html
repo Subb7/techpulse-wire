@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Black Forest Labs Releases FLUNG 8B: Its First Language Model Uses Variational Flow Matching to Draft 128 Tokens in Parallel — TechPulse Wire</title>
+  <meta name="description" content="Black Forest Labs — creators of the FLUX image models — has released FLUNG 8B (7.9B parameters, 9.0B with embeddings), its first language model trained from scratch on ~1T open-source tokens using Variational Flow Matching instead of autoregressive next-token prediction. Drafting and refining 128-token blocks in parallel at up to 6.5 tokens per forward pass (cutting forward passes up to 13x vs. the teacher), FLUNG 8B scores 87.9 on GSM8K, 70.7 on HumanEval, and 76.0 on IFEval while running on a single GPU under a non-commercial CC BY-NC 4.0 research license." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/black-forest-labs-flung-8b-language-flow-model-parallel-decoding.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Black Forest Labs Releases FLUNG 8B: Its First Language Model Uses Variational Flow Matching to Draft 128 Tokens in Parallel" />
+  <meta property="og:description" content="Black Forest Labs — creators of the FLUX image models — has released FLUNG 8B (7.9B parameters, 9.0B with embeddings), its first language model trained from scratch on ~1T open-source tokens using Variational Flow Matching instead of autoregressive next-token prediction. Drafting and refining 128-token blocks in parallel at up to 6.5 tokens per forward pass (cutting forward passes up to 13x vs. the teacher), FLUNG 8B scores 87.9 on GSM8K, 70.7 on HumanEval, and 76.0 on IFEval while running on a single GPU under a non-commercial CC BY-NC 4.0 research license." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/black-forest-labs-flung-8b-language-flow-model-parallel-decoding.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Black Forest Labs Releases FLUNG 8B: Its First Language Model Uses Variational Flow Matching to Draft 128 Tokens in Parallel",
+  "description": "Black Forest Labs — creators of the FLUX image models — has released FLUNG 8B (7.9B parameters, 9.0B with embeddings), its first language model trained from scratch on ~1T open-source tokens using Variational Flow Matching instead of autoregressive next-token prediction. Drafting and refining 128-token blocks in parallel at up to 6.5 tokens per forward pass (cutting forward passes up to 13x vs. the teacher), FLUNG 8B scores 87.9 on GSM8K, 70.7 on HumanEval, and 76.0 on IFEval while running on a single GPU under a non-commercial CC BY-NC 4.0 research license.",
+  "datePublished": "2026-12-05T07:20:00Z",
+  "dateModified": "2026-12-05T07:20:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/black-forest-labs-flung-8b-language-flow-model-parallel-decoding.html"
+  },
+  "articleSection": "AI & Models",
+  "keywords": "FLUNG 8B, Flow Matching, Black Forest Labs",
+  "citation": "https://bfl.ai/research/flung"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is FLUNG 8B different from standard autoregressive LLMs like Qwen or Llama?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Autoregressive LLMs predict and append one token per forward pass. FLUNG 8B uses Variational Flow Matching to initialize an entire 128-token block as noise and refine all 128 tokens in parallel over 32 to 64 denoising steps, decoding 4.8 to 6.5 tokens per forward pass with early stopping."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did Black Forest Labs use Variational Flow Matching instead of standard discrete diffusion?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Standard flow models rely on a Gaussian squared-error loss that does not fit discrete text tokens, while discrete diffusion loses quality quickly when decoding multiple tokens per step. In a controlled 1B comparison on identical data and compute, BFL showed Variational Flow Matching (categorical cross-entropy) retains accuracy far better under aggressive parallel decoding."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use FLUNG 8B in a commercial product or production API?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Black Forest Labs released the FLUNG 8B weights and code strictly as a research artifact under the CC BY-NC 4.0 (Non-Commercial) license and explicitly states it is not intended for commercial use or production deployment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does FLUNG 8B compare to OLMo 3 7B, LLaDA 8B, and Dream 7B?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FLUNG 8B matches or outperforms open discrete diffusion models — beating LLaDA on GSM8K, MATH, and HumanEval (while trailing LLaDA on MBPP) and matching Dream on MATH despite training from scratch on ~1T tokens. However, BFL notes that strong autoregressive models like OLMo 3 7B still outperform FLUNG 8B on most benchmarks."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-models">AI &amp; Models</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #3b82f6">AI &amp; Models</span>
+      
+      <span class="meta-dot">Dec 05, 2026 · 5 min read</span>
+    </div>
+
+    <h1>Black Forest Labs Releases FLUNG 8B: Its First Language Model Uses Variational Flow Matching to Draft 128 Tokens in Parallel</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/black-forest-labs-flung-8b-language-flow-model-parallel-decoding.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Black Forest Labs — creators of the FLUX image models — has released FLUNG 8B (7.9B parameters, 9.0B with embeddings), its first language model trained from scratch on ~1T open-source tokens using Variational Flow Matching instead of autoregressive next-token prediction. Drafting and refining 128-token blocks in parallel at up to 6.5 tokens per forward pass (cutting forward passes up to 13x vs. the teacher), FLUNG 8B scores 87.9 on GSM8K, 70.7 on HumanEval, and 76.0 on IFEval while running on a single GPU under a non-commercial CC BY-NC 4.0 research license.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>FLUX-Style Flow Matching Comes to Text:</strong> FLUNG (FLUx + laNGuage, black-forest-labs/flung-8b, arXiv:2612.06003) replaces Gaussian squared-error flow loss with Variational Flow Matching (categorical cross-entropy), training a 7.9B-parameter transformer (9.0B with embeddings) from scratch on ~1T open-source tokens only.</li>
+        
+        <li><strong>128-Token Parallel Blocks &amp; Up to 6.5 Tok/Fwd:</strong> Instead of generating one token at a time, FLUNG noises an entire 128-token block and refines all tokens in parallel — achieving 4.8 tokens/forward pass with its default 64-step early-stop sampler and 6.5 tokens/forward pass at 32 steps with early stopping (up to 13x fewer forward passes than the teacher).</li>
+        
+        <li><strong>Quality Holds Under Aggressive Parallel Decoding:</strong> With the default sampler (4.8 tok/fwd), FLUNG 8B scores 87.9 on GSM8K, 50.5 on MATH, 70.7 on HumanEval, 56.5 on MBPP, 76.0 on IFEval, and 5.68 on MT-Bench — and stays within 2 points across every benchmark at the faster 32-step early-stop setting (88.5 GSM8K, 70.3 HumanEval, 75.6 IFEval, 5.71 MT-Bench).</li>
+        
+        <li><strong>Open-Data Training Recipe &amp; Single-GPU Inference:</strong> Pre-trained on ~0.82T tokens (32-token blocks, 2,048 seq len), mid-trained on 200B tokens (5,120 seq len, Dolmino mix), SFT-tuned on 4.7B tokens (128-token blocks), then refined with guidance/step distillation, offline DPO, and online GRPO; runs on one GPU in bfloat16 via Transformers.</li>
+        
+        <li><strong>Watch Out For (Limitations):</strong> Weights and code ship under CC BY-NC 4.0 strictly for non-commercial research (commercial and production deployment are out of scope), FLUNG 8B still trails strong autoregressive models like OLMo 3 7B on most benchmarks (and trails LLaDA on MBPP), and its 5,120-token training sequence length requires trust_remote_code=True.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Black Forest Labs (Adnen Abdessaied, Ravichandra Addanki, Axel Sauer, Dustin Podell, and Robin Rombach) has stepped beyond image and world-action models into text generation with FLUNG 8B (FLUx + laNGuage), publishing open weights on Hugging Face (black-forest-labs/flung-8b) alongside the paper Towards Training Your Language Flow Model from Scratch (arXiv:2612.06003). Conventional flow models assume a Gaussian observation model trained with squared error — ideal for continuous pixels or audio, but misspecified for discrete text tokens. FLUNG solves this with Variational Flow Matching (VFM), swapping in a categorical observation model trained with a cross-entropy objective and tuning the noise schedule around the exact decodability threshold where a corrupted token embedding begins revealing its discrete identity. Trained strictly from scratch on roughly 1 trillion open-source tokens (including Nemotron-CC, FinePDFs-Edu, FineMath, OpenMathInstruct-2, OpenCodeInstruct, Dolmino, Tülu 3, and SmolTalk) using the Apache 2.0 Qwen3 tokenizer, the 7.9B-parameter transformer (9.0B including embeddings and LM head) was pre-trained for 500k steps on ~0.82T tokens with 32-token blocks (2,048 context), mid-trained on 200B tokens at 5,120 context, and supervised fine-tuned on 4.7B chat/code/math tokens with 128-token blocks. Post-training then applied guidance distillation, flow-map step distillation down to 32–64 steps per block, offline DPO, and online GRPO. At inference time, FLUNG drafts an entire 128-token block from noise and denoises all 128 positions in parallel, optionally exiting early once the argmax readout stabilizes.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Autoregressive LLMs — even hyper-efficient MoEs like Alibaba&#39;s Qwen4-35B-A3B or Google&#39;s MedGemma 2 — are fundamentally memory-bandwidth bound because they emit one token per forward pass. Discrete diffusion models (such as LLaDA 8B and Dream 7B) attempt parallel decoding, but Black Forest Labs demonstrates in a matched 1B-parameter controlled study (identical data, tokenizer, and training budget) that discrete diffusion degrades significantly faster than Variational Flow Matching as more tokens are decoded per step. At 8B scale, FLUNG 8B generates 2.0 tokens per forward pass at full 64-step denoising, 4.8 tokens/forward pass with its default sampler (64 steps + early stop n=4), and 6.5 tokens/forward pass at 32 steps with early stopping — cutting network forward passes by up to 13x versus the teacher while staying within 2 points on every evaluated benchmark (zero-shot 3-seed averages: 88.5 vs. 87.9 on GSM8K, 49.7 vs. 50.5 on MATH, 70.3 vs. 70.7 on HumanEval, 56.1 vs. 56.5 on MBPP, 75.6 vs. 76.0 on IFEval, and 5.71 vs. 5.68 on GPT-4.1-judged MT-Bench). Notably, FLUNG beats LLaDA on GSM8K, MATH, and HumanEval and matches Dream on MATH despite being trained from scratch on ~1T tokens (whereas Dream was initialized from Qwen2.5 pre-trained on 18T tokens), establishing language flow models as a credible non-autoregressive research path.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>FLUNG 8B Parallel Decoding Settings vs. Discrete Diffusion &amp; Autoregressive Baselines (BFL Paper, arXiv:2612.06003) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Model / Setting</th><th>Decoding Paradigm &amp; Speed</th><th>GSM8K / MATH</th><th>HumanEval / MBPP</th><th>IFEval / MT-Bench</th><th>Notes &amp; License</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>FLUNG 8B (Default: 64 steps + ES)</td><td>128-tok Flow Block · 4.8 tok/fwd</td><td>87.9 / 50.5</td><td>70.7 / 56.5</td><td>76.0 / 5.68</td><td>7.9B (9.0B w/ emb), ~1T open data · CC BY-NC 4.0</td></tr>
+            
+            <tr><td>FLUNG 8B (Fast: 32 steps + ES)</td><td>128-tok Flow Block · 6.5 tok/fwd (up to 13x vs. teacher)</td><td>88.5 / 49.7</td><td>70.3 / 56.1</td><td>75.6 / 5.71</td><td>Within 2 pts of full 64-step across all benchmarks</td></tr>
+            
+            <tr><td>LLaDA 8B / Discrete Diffusion Refs.</td><td>Masked discrete diffusion</td><td>Trails FLUNG on GSM8K &amp; MATH</td><td>Trails on HumanEval; leads on MBPP</td><td>Competitive baseline</td><td>Degrades faster than VFM under parallel decoding (1B ablation)</td></tr>
+            
+            <tr><td>Dream 7B (Discrete Diffusion)</td><td>Discrete diffusion (init from Qwen2.5 18T)</td><td>Matched by FLUNG on MATH</td><td>Open discrete diffusion ref.</td><td>Open discrete diffusion ref.</td><td>Initialized from 18T AR checkpoint vs. FLUNG&#39;s 1T from scratch</td></tr>
+            
+            <tr><td>OLMo 3 7B (AR Reference)</td><td>Autoregressive · 1.0 tok/fwd</td><td>Leads FLUNG on most benchmarks</td><td>Leads FLUNG on most benchmarks</td><td>Strong AR baseline</td><td>Higher quality ceiling today, but strictly sequential decoding</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Treat FLUNG 8B as a hands-on research lab for parallel text decoding, flow-map step distillation, and non-autoregressive sampler experiments rather than a production chat drop-in: its CC BY-NC 4.0 license prohibits commercial deployment, and top Apache 2.0 autoregressive models still lead on raw accuracy and long-context capacity. If you are researching fast parallel drafting, constrained block editing, or hybrid flow-plus-AR speculative decoding, load black-forest-labs/flung-8b on a single bfloat16 GPU (tested with transformers==4.57.6 and trust_remote_code=True) and benchmark the 64-step default versus the 32-step early-stop regime directly on your own prompts.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Quick-Start: Run FLUNG 8B Parallel Block Decoding on a Single GPU (CC BY-NC 4.0 Research)</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># Requires torch and transformers (BFL tested with transformers==4.57.6)
+# pip install torch &#34;transformers==4.57.6&#34; accelerate
+
+python3 - &lt;&lt; &#39;EOF&#39;
+import torch
+from transformers import AutoModel, AutoTokenizer
+
+repo = &#34;black-forest-labs/flung-8b&#34;
+tokenizer = AutoTokenizer.from_pretrained(repo, trust_remote_code=True)
+model = AutoModel.from_pretrained(
+    repo,
+    trust_remote_code=True,
+    dtype=torch.bfloat16,
+).to(&#34;cuda&#34;).eval()
+
+messages = [{&#34;role&#34;: &#34;user&#34;, &#34;content&#34;: &#34;A train leaves at 9:40 and arrives at 13:15. How long is the trip in minutes?&#34;}]
+
+# Default sampler: 64 steps per 128-token block with early stopping (n=4, ~4.8 tok/fwd)
+out = model.generate_chat(messages, tokenizer)
+print(out[&#34;text&#34;])
+
+# Faster 32-step decoding (~6.5 tok/fwd with early stopping)
+fast = model.generate_chat(messages, tokenizer, steps=32)
+print(fast[&#34;text&#34;])
+EOF</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>How is FLUNG 8B different from standard autoregressive LLMs like Qwen or Llama?</h3>
+          <p>Autoregressive LLMs predict and append one token per forward pass. FLUNG 8B uses Variational Flow Matching to initialize an entire 128-token block as noise and refine all 128 tokens in parallel over 32 to 64 denoising steps, decoding 4.8 to 6.5 tokens per forward pass with early stopping.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Why did Black Forest Labs use Variational Flow Matching instead of standard discrete diffusion?</h3>
+          <p>Standard flow models rely on a Gaussian squared-error loss that does not fit discrete text tokens, while discrete diffusion loses quality quickly when decoding multiple tokens per step. In a controlled 1B comparison on identical data and compute, BFL showed Variational Flow Matching (categorical cross-entropy) retains accuracy far better under aggressive parallel decoding.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Can I use FLUNG 8B in a commercial product or production API?</h3>
+          <p>No. Black Forest Labs released the FLUNG 8B weights and code strictly as a research artifact under the CC BY-NC 4.0 (Non-Commercial) license and explicitly states it is not intended for commercial use or production deployment.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How does FLUNG 8B compare to OLMo 3 7B, LLaDA 8B, and Dream 7B?</h3>
+          <p>FLUNG 8B matches or outperforms open discrete diffusion models — beating LLaDA on GSM8K, MATH, and HumanEval (while trailing LLaDA on MBPP) and matching Dream on MATH despite training from scratch on ~1T tokens. However, BFL notes that strong autoregressive models like OLMo 3 7B still outperform FLUNG 8B on most benchmarks.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#FLUNG 8B</span><span class="tag">#Flow Matching</span><span class="tag">#Black Forest Labs</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://bfl.ai/research/flung" target="_blank" rel="noopener">Black Forest Labs / arXiv &amp; Hugging Face</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="google-medgemma-2-open-medical-ai-tool-calling-fhir-edge.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">Google Releases MedGemma 2: Open 26B MoE &amp; Edge E4B Medical AI Models With Native FHIR Tool Calling, MCP &amp; Offline Deployment</span>
+          <span class="related-meta">Dec 05, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="forma-pure-rust-headless-3d-modeling-engine-mcp-server-ai-agents.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Forma Hits 7,300+ GitHub Stars in 48 Hours: Pure-Rust Headless 3D Modeling Engine &amp; 4-Tool MCP Server Built for AI Agents</span>
+          <span class="related-meta">Dec 04, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Alibaba Open-Sources Qwen4-35B-A3B: Apache 2.0 Multimodal MoE With Native 1M Context, 3.8B Active Params &amp; NVFP4 KV Cache</span>
+          <span class="related-meta">Dec 04, 2026 · 5 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://bfl.ai/research/flung" target="_blank" rel="noopener">Black Forest Labs Research Post: FLUNG — Language Flow Model From Scratch ↗</a></li>
+          
+          <li><a href="https://huggingface.co/black-forest-labs/flung-8b" target="_blank" rel="noopener">Hugging Face Model Card &amp; Weights: black-forest-labs/flung-8b (CC BY-NC 4.0) ↗</a></li>
+          
+          <li><a href="https://arxiv.org/html/2612.06003v1" target="_blank" rel="noopener">arXiv Paper: Towards Training Your Language Flow Model from Scratch (arXiv:2612.06003) ↗</a></li>
+          
+          <li><a href="https://explainx.ai/blog/black-forest-labs-flung-8b-language-flow-model-december-2026" target="_blank" rel="noopener">ExplainX.ai Analysis: FLUNG 8B Parallel Text Flow Model ↗</a></li>
+          
+          <li><a href="https://www.aichatdaily.com/ai-models/black-forest-labs-releases-flung-8b-first-language" target="_blank" rel="noopener">AI Chat Daily Report: Black Forest Labs Releases FLUNG 8B ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>

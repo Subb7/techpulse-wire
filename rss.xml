@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Black Forest Labs Releases FLUNG 8B: Its First Language Model Uses Variational Flow Matching to Draft 128 Tokens in Parallel</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/black-forest-labs-flung-8b-language-flow-model-parallel-decoding.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/black-forest-labs-flung-8b-language-flow-model-parallel-decoding.html</guid>
+      <pubDate>2026-12-05T07:20:00Z</pubDate>
+      <description>Black Forest Labs — creators of the FLUX image models — has released FLUNG 8B (7.9B parameters, 9.0B with embeddings), its first language model trained from scratch on ~1T open-source tokens using Variational Flow Matching instead of autoregressive next-token prediction. Drafting and refining 128-token blocks in parallel at up to 6.5 tokens per forward pass (cutting forward passes up to 13x vs. the teacher), FLUNG 8B scores 87.9 on GSM8K, 70.7 on HumanEval, and 76.0 on IFEval while running on a single GPU under a non-commercial CC BY-NC 4.0 research license.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>Google Releases MedGemma 2: Open 26B MoE &amp; Edge E4B Medical AI Models With Native FHIR Tool Calling, MCP &amp; Offline Deployment</title>
       <link>https://subb7.github.io/techpulse-wire/posts/google-medgemma-2-open-medical-ai-tool-calling-fhir-edge.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/google-medgemma-2-open-medical-ai-tool-calling-fhir-edge.html</guid>
