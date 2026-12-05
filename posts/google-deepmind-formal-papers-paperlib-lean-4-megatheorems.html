@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Google DeepMind Open-Sources Formal Papers &amp; PaperLib: 27,940 AI-Generated Lean 4 Paper Formalizations Across 43 GitHub Repos — TechPulse Wire</title>
+  <meta name="description" content="Google DeepMind has quietly open-sourced Formal Papers (google-deepmind/formal-papers) under the Apache 2.0 license, an open Lean 4 collection built on a shared PaperLib library spanning 27,940 AI-generated mathematical and computer science formalizations across 43 period-split repositories (from pre-1500 through 2026). Pairing strict sorry-free Lake builds with transparent megatheorem axioms tracked in formalization.yaml and sparse-checkout workflows, the release sets a new open-source baseline for machine-checked research — while explicitly warning builders to audit statements for AI translation errors." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/google-deepmind-formal-papers-paperlib-lean-4-megatheorems.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Google DeepMind Open-Sources Formal Papers &amp; PaperLib: 27,940 AI-Generated Lean 4 Paper Formalizations Across 43 GitHub Repos" />
+  <meta property="og:description" content="Google DeepMind has quietly open-sourced Formal Papers (google-deepmind/formal-papers) under the Apache 2.0 license, an open Lean 4 collection built on a shared PaperLib library spanning 27,940 AI-generated mathematical and computer science formalizations across 43 period-split repositories (from pre-1500 through 2026). Pairing strict sorry-free Lake builds with transparent megatheorem axioms tracked in formalization.yaml and sparse-checkout workflows, the release sets a new open-source baseline for machine-checked research — while explicitly warning builders to audit statements for AI translation errors." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/google-deepmind-formal-papers-paperlib-lean-4-megatheorems.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Google DeepMind Open-Sources Formal Papers & PaperLib: 27,940 AI-Generated Lean 4 Paper Formalizations Across 43 GitHub Repos",
+  "description": "Google DeepMind has quietly open-sourced Formal Papers (google-deepmind/formal-papers) under the Apache 2.0 license, an open Lean 4 collection built on a shared PaperLib library spanning 27,940 AI-generated mathematical and computer science formalizations across 43 period-split repositories (from pre-1500 through 2026). Pairing strict sorry-free Lake builds with transparent megatheorem axioms tracked in formalization.yaml and sparse-checkout workflows, the release sets a new open-source baseline for machine-checked research — while explicitly warning builders to audit statements for AI translation errors.",
+  "datePublished": "2026-12-05T18:55:00Z",
+  "dateModified": "2026-12-05T18:55:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/google-deepmind-formal-papers-paperlib-lean-4-megatheorems.html"
+  },
+  "articleSection": "Trending Repos",
+  "keywords": "Formal Papers, Lean 4, Google DeepMind",
+  "citation": "https://github.com/google-deepmind/formal-papers"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many papers are in Google DeepMind's Formal Papers collection?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An independent count of formalization.yaml manifests across all 43 period-split repositories (formal-papers-2026 back through historical buckets like formal-papers-1700s and formal-papers-pre1500) by FourWeekMBA on December 5, 2026 tallied 27,940 formalized works."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a megatheorem in PaperLib and why does it use a private axiom?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When formalizing a paper requires a famous external result whose full proof depends on large missing library infrastructure, PaperLib can declare it as a megatheorem backed by a private axiom visible to Lean's kernel. Downstream theorems automatically receive megatheorem_corollary tags and record the dependency in formalization.yaml; once someone later proves the megatheorem, its axiom is discharged automatically."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a passing Lean 4 build in Formal Papers mean the original paper is verified or that discrepancy notes prove a paper has errors?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No on both counts. DeepMind explicitly warns that Lean's kernel only checks the proof of the written Lean statement — AI translation mistakes or misformulated megatheorems can slip past proof checking. Likewise, per-paper discrepancy notes usually reflect omitted standing conventions, implicit domain assumptions, or AI translation mistakes and should not be read as claims of errors in the source papers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I have to download all 43 repositories to check a single formalized paper?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Each paper is structured as an independent Lake package inside its publication-year repository (for example, formal-papers-2024). You can run git clone --filter=blob:none --sparse followed by git sparse-checkout set arxiv/<id>, fetch prebuilt caches with lake exe cache get, and compile only that paper."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#trending-repos">Trending Repos</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #ef4444">Trending Repos</span>
+      
+      <span class="meta-dot">Dec 05, 2026 · 5 min read</span>
+    </div>
+
+    <h1>Google DeepMind Open-Sources Formal Papers &amp; PaperLib: 27,940 AI-Generated Lean 4 Paper Formalizations Across 43 GitHub Repos</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/google-deepmind-formal-papers-paperlib-lean-4-megatheorems.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Google DeepMind has quietly open-sourced Formal Papers (google-deepmind/formal-papers) under the Apache 2.0 license, an open Lean 4 collection built on a shared PaperLib library spanning 27,940 AI-generated mathematical and computer science formalizations across 43 period-split repositories (from pre-1500 through 2026). Pairing strict sorry-free Lake builds with transparent megatheorem axioms tracked in formalization.yaml and sparse-checkout workflows, the release sets a new open-source baseline for machine-checked research — while explicitly warning builders to audit statements for AI translation errors.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>27,940 Formalized Works Across 43 Apache 2.0 Repos:</strong> Independent inspection of formalization.yaml files across Google DeepMind&#39;s 43 period repositories (formal-papers-2026 back to formal-papers-1700s, 1600s, 1500s, and pre1500) tallied 27,940 AI-generated Lean 4 paper packages — all licensed under Apache 2.0 and restricted to permissively licensed source works (CC BY, CC0, MIT, Apache 2.0, or public domain).</li>
+        
+        <li><strong>Shared PaperLib Layer Atop Mathlib &amp; cslib:</strong> The root repo (google-deepmind/formal-papers) centralizes reusable definitions, lemmas, and literature-links annotations in PaperLib atop Mathlib, TauCeti, cslib, and cslib-frontier, with scripts/search_paper_lib.py for carrier and topic lookup and a plan to retire modules as upstream Mathlib absorbs them.</li>
+        
+        <li><strong>Megatheorems &amp; Kernel-Visible Axiom Honesty:</strong> When a paper cites a major theorem whose full proof needs missing library infrastructure, PaperLib declares a megatheorem backed by a private axiom visible to Lean&#39;s kernel (tagging dependents as megatheorem_corollary) so lake exe axioms and formalization.yaml expose every assumption automatically.</li>
+        
+        <li><strong>Sparse Checkout &amp; Strict Sorry-Free Verification:</strong> Instead of cloning gigabytes of history, researchers sparse-checkout a single paper (such as arxiv/2407.14091 from formal-papers-2024), pull prebuilt Mathlib/TauCeti/PaperLib caches via lake exe cache get, and compile with warn.sorry = true and warningAsError = true.</li>
+        
+        <li><strong>Watch Out For (Limitations):</strong> DeepMind&#39;s README warns that all formalizations and notes were autonomously AI-generated and readers should &#39;expect mistakes&#39;: Lean&#39;s kernel verifies proofs of what was written, not whether a statement or megatheorem faithfully matches the original paper; discrepancy notes are NOT claims of errors in source papers; formalized versions may lag the latest arXiv revision; and DeepMind has not yet published a companion blog post or paper explaining its generation pipeline.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Google DeepMind has open-sourced Formal Papers (google-deepmind/formal-papers on GitHub) under the Apache 2.0 license, publishing a massive collection of autonomously AI-generated Lean 4 formalizations of mathematical and computer science literature. Rather than cramming tens of thousands of proofs into a single monolithic repository, DeepMind splits the project into two layers: the root formal-papers repository, which houses PaperLib (a shared Lean 4 library of reusable definitions, structures, and theorems built atop Mathlib, TauCeti, cslib, and cslib-frontier) alongside bibliographic metadata in annotations/PaperLib/ and a Python search CLI (scripts/search_paper_lib.py); and 43 separate publication-period repositories ranging from formal-papers-2026 back through historical buckets (formal-papers-1700s, formal-papers-1600s, formal-papers-1500s, and formal-papers-pre1500). According to an independent repository count of formalization.yaml manifests conducted on December 5, 2026 by FourWeekMBA, the 43 period repositories hold 27,940 formalized works. Each paper lives as a self-contained Lean 4 Lake package configured with warn.sorry = true and warningAsError = true so incomplete sorry proofs fail compilation, and each repository only covers permissively licensed works (such as CC BY, CC0, MIT, Apache 2.0, or public domain) without redistributing original PDFs. Crucially, to handle famous external theorems whose proofs require vast unbuilt libraries, PaperLib introduces megatheorems: explicitly tagged statements backed by private axioms visible to Lean&#39;s kernel, with downstream results inheriting megatheorem_corollary tags and every dependency logged automatically in formalization.yaml.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>For AI reasoning teams, formal-methods researchers, and builders designing execution-verified agent loops — like Hugging Face&#39;s UltraCyber deterministic sandbox verifiers or IBM Research&#39;s CUGA enterprise harnesses — formal proof libraries have long been bottlenecked by missing background lemmas. PaperLib acts as a broader, faster-moving staging layer above upstream Mathlib, letting AI provers and human mathematicians reuse shared definitions immediately while maintainers plan to delete PaperLib modules once Mathlib formally absorbs them. Equally important is the engineering discipline around axiom transparency: because megatheorem axioms remain visible to Lean&#39;s kernel, running lake exe axioms or #print axioms reveals the exact unproved assumptions behind any theorem, and the moment someone later proves a megatheorem, its private axiom is discharged and every downstream corollary automatically drops the dependency. At the same time, DeepMind&#39;s blunt README guardrails provide an essential reality check against viral social-media hype claiming AI formalizers are finding widespread errors in published math: a Lean kernel check only guarantees that the proof proves the formalized Lean statement, whereas omitted standing conventions, implicit domain assumptions, or informal-to-formal translation mistakes by the AI can cause the Lean statement itself to diverge from the source paper.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Google DeepMind Formal Papers / PaperLib vs. Upstream Mathlib &amp; Standard AI Math Claims <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Layer / Ecosystem</th><th>Scope &amp; Curation Model</th><th>Handling Missing Background Theorems</th><th>Audit &amp; Verification Tooling</th><th>Primary Trade-Off</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Google DeepMind Formal Papers + PaperLib (Apache 2.0)</td><td>27,940 AI-generated paper formalizations across 43 period repos + broad shared PaperLib layer</td><td>Explicit megatheorem declarations backed by kernel-visible private axioms (megatheorem_corollary tags)</td><td>lake exe axioms, #print axioms, lake exe runLinter, lake exe module-system, formalization.yaml</td><td>Fastest coverage &amp; reusable staging lemmas, but AI statement translation mistakes are expected</td></tr>
+            
+            <tr><td>Upstream Lean 4 Mathlib</td><td>Human-reviewed, tightly unified mathematical library (gold-standard curation)</td><td>Requires full constructive/classical proofs before merging; no unproved megatheorem shortcuts</td><td>Strict human PR review, Mathlib linters, zero custom axioms</td><td>Highest statement fidelity, but slower to cover niche or recent arXiv papers</td></tr>
+            
+            <tr><td>Standalone Ad-Hoc Paper Formalizations</td><td>Single-paper GitHub repos built by individual researchers or AI agents</td><td>Often duplicate lemmas or leave opaque sorry/axiom stubs across incompatible Lean versions</td><td>Manual inspection; rarely standardized across repositories</td><td>Hard to compose across papers without a shared library like PaperLib</td></tr>
+            
+            <tr><td>Unverified Informal LLM Math Outputs</td><td>Natural-language proofs generated by frontier LLMs in chat</td><td>Implicitly assumes citations or skips edge cases without tracking</td><td>Manual human refereeing only; no kernel verification</td><td>Zero formal guarantee that logical steps actually hold</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Never cite a Formal Papers theorem or tweet that a paper has been &#39;proved&#39; or &#39;refuted&#39; based on a passing lake build alone. Always sparse-checkout the exact arXiv package you need, inspect the per-paper README discrepancy notes, run lake exe axioms --module on the target theorem to log every megatheorem dependency in your internal engineering memo, and verify by hand that the Lean definitions faithfully match the source paper&#39;s hypotheses and latest arXiv version. If you build formal-verification or theorem-proving agents, use scripts/search_paper_lib.py to index PaperLib carriers and topics before synthesizing duplicate lemma stacks from scratch.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Quick-Start: Sparse-Checkout One Paper, Compile &amp; Audit Axioms (Lean 4 / elan)</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># Prerequisites: git (&gt;= 2.25), curl, and elan (Lean version manager):
+# curl https://elan.lean-lang.org/elan-init.sh -sSf | sh
+
+# 1. Sparse-checkout a single paper (example: arXiv:2407.14091 from formal-papers-2024)
+git clone --filter=blob:none --sparse https://github.com/google-deepmind/formal-papers-2024
+cd formal-papers-2024
+git sparse-checkout set arxiv/2407.14091
+cd arxiv/2407.14091
+
+# 2. Download prebuilt Mathlib, TauCeti, and PaperLib caches, then compile (sorry = error)
+lake exe cache get
+lake build
+
+# 3. Audit axioms, megatheorem dependencies, and linters
+lake exe axioms --root Papers
+lake exe axioms --module Papers.arxiv_2407_14091.MainTheorem
+lake exe runLinter
+
+# 4. Optional: Search PaperLib carriers &amp; topics from the root repo (Python &gt;= 3.10)
+git clone --filter=blob:none https://github.com/google-deepmind/formal-papers
+cd formal-papers &amp;&amp; bash scripts/bootstrap.sh
+python3 scripts/search_paper_lib.py --carriers LeibnizAlgebra
+python3 scripts/search_paper_lib.py --topics Analysis</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>How many papers are in Google DeepMind&#39;s Formal Papers collection?</h3>
+          <p>An independent count of formalization.yaml manifests across all 43 period-split repositories (formal-papers-2026 back through historical buckets like formal-papers-1700s and formal-papers-pre1500) by FourWeekMBA on December 5, 2026 tallied 27,940 formalized works.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What is a megatheorem in PaperLib and why does it use a private axiom?</h3>
+          <p>When formalizing a paper requires a famous external result whose full proof depends on large missing library infrastructure, PaperLib can declare it as a megatheorem backed by a private axiom visible to Lean&#39;s kernel. Downstream theorems automatically receive megatheorem_corollary tags and record the dependency in formalization.yaml; once someone later proves the megatheorem, its axiom is discharged automatically.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Does a passing Lean 4 build in Formal Papers mean the original paper is verified or that discrepancy notes prove a paper has errors?</h3>
+          <p>No on both counts. DeepMind explicitly warns that Lean&#39;s kernel only checks the proof of the written Lean statement — AI translation mistakes or misformulated megatheorems can slip past proof checking. Likewise, per-paper discrepancy notes usually reflect omitted standing conventions, implicit domain assumptions, or AI translation mistakes and should not be read as claims of errors in the source papers.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Do I have to download all 43 repositories to check a single formalized paper?</h3>
+          <p>No. Each paper is structured as an independent Lake package inside its publication-year repository (for example, formal-papers-2024). You can run git clone --filter=blob:none --sparse followed by git sparse-checkout set arxiv/&lt;id&gt;, fetch prebuilt caches with lake exe cache get, and compile only that paper.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Formal Papers</span><span class="tag">#Lean 4</span><span class="tag">#Google DeepMind</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://github.com/google-deepmind/formal-papers" target="_blank" rel="noopener">Google DeepMind / GitHub, FourWeekMBA &amp; ExplainX.ai</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="huggingface-trl-ultracyber-qwen4-defensive-cyber-agent-rl.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">Hugging Face Open-Sources UltraCyber &amp; TRL AsyncGRPO Recipe to Train Qwen4-35B-A3B Defensive Cyber Agents</span>
+          <span class="related-meta">Dec 05, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="black-forest-labs-flung-8b-language-flow-model-parallel-decoding.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Black Forest Labs Releases FLUNG 8B: Its First Language Model Uses Variational Flow Matching to Draft 128 Tokens in Parallel</span>
+          <span class="related-meta">Dec 05, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="google-medgemma-2-open-medical-ai-tool-calling-fhir-edge.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">Google Releases MedGemma 2: Open 26B MoE &amp; Edge E4B Medical AI Models With Native FHIR Tool Calling, MCP &amp; Offline Deployment</span>
+          <span class="related-meta">Dec 05, 2026 · 5 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://github.com/google-deepmind/formal-papers" target="_blank" rel="noopener">GitHub Repository: google-deepmind/formal-papers (PaperLib &amp; Apache 2.0 Root) ↗</a></li>
+          
+          <li><a href="https://github.com/google-deepmind/formal-papers-2025" target="_blank" rel="noopener">GitHub Example Period Repo: google-deepmind/formal-papers-2025 ↗</a></li>
+          
+          <li><a href="https://github.com/orgs/google-deepmind/repositories" target="_blank" rel="noopener">GitHub Organization: Google DeepMind Repositories (All Period Buckets) ↗</a></li>
+          
+          <li><a href="https://fourweekmba.com/ai-deepminds-ai-turned-27940-papers-into-checked-lean-code/" target="_blank" rel="noopener">FourWeekMBA Report: DeepMind&#39;s AI Turned 27,940 Papers Into Checked Lean Code ↗</a></li>
+          
+          <li><a href="https://explainx.ai/blog/google-deepmind-formal-papers-paperlib-lean-december-2026" target="_blank" rel="noopener">ExplainX.ai Technical Guide: Formal Papers, PaperLib &amp; Megatheorems ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>

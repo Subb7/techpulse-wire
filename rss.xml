@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Google DeepMind Open-Sources Formal Papers &amp; PaperLib: 27,940 AI-Generated Lean 4 Paper Formalizations Across 43 GitHub Repos</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/google-deepmind-formal-papers-paperlib-lean-4-megatheorems.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/google-deepmind-formal-papers-paperlib-lean-4-megatheorems.html</guid>
+      <pubDate>2026-12-05T18:55:00Z</pubDate>
+      <description>Google DeepMind has quietly open-sourced Formal Papers (google-deepmind/formal-papers) under the Apache 2.0 license, an open Lean 4 collection built on a shared PaperLib library spanning 27,940 AI-generated mathematical and computer science formalizations across 43 period-split repositories (from pre-1500 through 2026). Pairing strict sorry-free Lake builds with transparent megatheorem axioms tracked in formalization.yaml and sparse-checkout workflows, the release sets a new open-source baseline for machine-checked research — while explicitly warning builders to audit statements for AI translation errors.</description>
+      <category>trending-repos</category>
+    </item>
+    <item>
       <title>Hugging Face Open-Sources UltraCyber &amp; TRL AsyncGRPO Recipe to Train Qwen4-35B-A3B Defensive Cyber Agents</title>
       <link>https://subb7.github.io/techpulse-wire/posts/huggingface-trl-ultracyber-qwen4-defensive-cyber-agent-rl.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/huggingface-trl-ultracyber-qwen4-defensive-cyber-agent-rl.html</guid>
