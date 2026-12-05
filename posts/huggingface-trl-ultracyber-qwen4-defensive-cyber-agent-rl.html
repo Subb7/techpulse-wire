@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Hugging Face Open-Sources UltraCyber &amp; TRL AsyncGRPO Recipe to Train Qwen4-35B-A3B Defensive Cyber Agents — TechPulse Wire</title>
+  <meta name="description" content="Hugging Face post-training lead Ben Burtenshaw and the TRL team have open-sourced UltraCyber (harness-hub/UltraCyber, 7,417 execution-verified defensive security tasks) alongside a complete AsyncGRPO LoRA recipe in trl-lib/trl-recipes for training Qwen4-35B-A3B inside real agent harnesses (pi, hermes, and opencode). Pairing Harbor offline sandboxes, deterministic exploit-and-regression verifiers, and safeagents secret-blocking plugins on 2x H200 GPUs, the release gives defenders an auditable open-weight blueprint for autonomous vulnerability patching and policy-cited authorization audits." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/huggingface-trl-ultracyber-qwen4-defensive-cyber-agent-rl.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Hugging Face Open-Sources UltraCyber &amp; TRL AsyncGRPO Recipe to Train Qwen4-35B-A3B Defensive Cyber Agents" />
+  <meta property="og:description" content="Hugging Face post-training lead Ben Burtenshaw and the TRL team have open-sourced UltraCyber (harness-hub/UltraCyber, 7,417 execution-verified defensive security tasks) alongside a complete AsyncGRPO LoRA recipe in trl-lib/trl-recipes for training Qwen4-35B-A3B inside real agent harnesses (pi, hermes, and opencode). Pairing Harbor offline sandboxes, deterministic exploit-and-regression verifiers, and safeagents secret-blocking plugins on 2x H200 GPUs, the release gives defenders an auditable open-weight blueprint for autonomous vulnerability patching and policy-cited authorization audits." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/huggingface-trl-ultracyber-qwen4-defensive-cyber-agent-rl.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Hugging Face Open-Sources UltraCyber & TRL AsyncGRPO Recipe to Train Qwen4-35B-A3B Defensive Cyber Agents",
+  "description": "Hugging Face post-training lead Ben Burtenshaw and the TRL team have open-sourced UltraCyber (harness-hub/UltraCyber, 7,417 execution-verified defensive security tasks) alongside a complete AsyncGRPO LoRA recipe in trl-lib/trl-recipes for training Qwen4-35B-A3B inside real agent harnesses (pi, hermes, and opencode). Pairing Harbor offline sandboxes, deterministic exploit-and-regression verifiers, and safeagents secret-blocking plugins on 2x H200 GPUs, the release gives defenders an auditable open-weight blueprint for autonomous vulnerability patching and policy-cited authorization audits.",
+  "datePublished": "2026-12-05T13:20:00Z",
+  "dateModified": "2026-12-05T13:20:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/huggingface-trl-ultracyber-qwen4-defensive-cyber-agent-rl.html"
+  },
+  "articleSection": "Agents & Automation",
+  "keywords": "UltraCyber, AsyncGRPO, Cyber Agents",
+  "citation": "https://huggingface.co/datasets/harness-hub/UltraCyber"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What types of security tasks are included in the UltraCyber dataset?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "harness-hub/UltraCyber contains 7,417 defensive security tasks packaged in Harbor format: 4,816 tasks test policy-grounded authorization decisions (requiring explicit policy citations), and 2,601 cover technical code security including function repair, package repair, 411 defensive repository patches, and vulnerability triage. 521 public tasks are immediately runnable inside Hugging Face Sandboxes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the recipe use TRL AsyncGRPO instead of standard supervised fine-tuning?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Supervised fine-tuning only imitates static diffs and cannot verify whether a generated patch compiles, stops an exploit, or preserves normal functionality. AsyncGRPO overlaps vLLM rollout generation with gradient updates across GPUs, scoring G=8 multi-turn agent trajectories directly against deterministic Harbor sandbox verifiers with pass-rate-gated length rewards."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which coding agent harnesses and safety plugins work with UltraCyber?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The published trl-lib/trl-recipes adapters train Qwen4-35B-A3B inside three real agent harnesses — pi, hermes, and opencode — while pairing RL rollouts with safeagents plugins (qwen-safeagents-plugin and safeagents-dotenv-plugin) to block commands that attempt to exfiltrate secrets over the network."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I run the UltraCyber AsyncGRPO training recipe on a local laptop or single GPU?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The official recipe targets 2x NVIDIA H200 GPUs (h200x2) on Hugging Face Jobs so vLLM rollout generation and AsyncGRPO updates overlap efficiently. On a single GPU, iteration is significantly slower, so builders should validate pipelines on the frozen dev_100 smoke split before scaling to the full 6,638-task training set."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-agents">Agents &amp; Automation</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #14b8a6">Agents &amp; Automation</span>
+      
+      <span class="meta-dot">Dec 05, 2026 · 5 min read</span>
+    </div>
+
+    <h1>Hugging Face Open-Sources UltraCyber &amp; TRL AsyncGRPO Recipe to Train Qwen4-35B-A3B Defensive Cyber Agents</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/huggingface-trl-ultracyber-qwen4-defensive-cyber-agent-rl.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Hugging Face post-training lead Ben Burtenshaw and the TRL team have open-sourced UltraCyber (harness-hub/UltraCyber, 7,417 execution-verified defensive security tasks) alongside a complete AsyncGRPO LoRA recipe in trl-lib/trl-recipes for training Qwen4-35B-A3B inside real agent harnesses (pi, hermes, and opencode). Pairing Harbor offline sandboxes, deterministic exploit-and-regression verifiers, and safeagents secret-blocking plugins on 2x H200 GPUs, the release gives defenders an auditable open-weight blueprint for autonomous vulnerability patching and policy-cited authorization audits.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>7,417 Execution-Verified Defensive Security Tasks:</strong> harness-hub/UltraCyber packages 4,816 policy-cited authorization decision tasks and 2,601 technical tasks (function repair, package repair, 411 defensive repo patches, and vulnerability triage) in Harbor format with leak-free train (6,638), validation, and frozen dev_100 splits.</li>
+        
+        <li><strong>AsyncGRPO LoRA Training Inside Real Harnesses:</strong> Using examples/async_grpo_harbor in TRL and trl-lib/trl-recipes, the pipeline trains rank-32 LoRA adapters on Qwen4-35B-A3B (~3.8B active params, thinking off) across 521 public HF Sandbox tasks using AsyncGRPO (G=8 rollouts, pass-rate-gated length rewards) on 2x H200 GPUs.</li>
+        
+        <li><strong>Deterministic Patch Verifiers + safeagents Guardrails:</strong> Rather than grading static multiple-choice cyber trivia, Harbor verifiers confirm that an agent&#39;s code patch blocks the exploit while keeping normal behavior working; safeagents plugins (qwen-safeagents-plugin and safeagents-dotenv-plugin) block commands attempting to exfiltrate secrets over the network during RL.</li>
+        
+        <li><strong>Convert Real Agent Sessions Into RL Environments:</strong> Alongside UltraCyber and UltraTerminal, the harness-hub release includes Repo2RLEnv to turn live agent traces into reproducible RL tasks across pi, hermes, and opencode harnesses.</li>
+        
+        <li><strong>Watch Out For (Limitations):</strong> Training targets 2x H200 GPUs on HF Jobs (not local laptops) with real GPU/storage costs; monotonic training rewards can mask overfitting (a separate Qwen 4 blog triage run moved 4/12 -&gt; 6/12 -&gt; 3/12 on 12 held-out CyberDefense Bench tasks); and cyber RL agents must only run in owned or contractually authorized sandboxes with human merge review.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Building directly on the December 4 Apache 2.0 release of Alibaba&#39;s Qwen4-35B-A3B, Hugging Face post-training lead Ben Burtenshaw and the TRL / harness-hub team have open-sourced UltraCyber (harness-hub/UltraCyber) and an end-to-end reinforcement-learning recipe in trl-lib/trl-recipes (examples/async_grpo_harbor) for training defensive cybersecurity coding agents. Instead of fine-tuning models on static Q&amp;A or cherry-picked diffs that often fail to compile, UltraCyber packages 7,417 defensive security tasks in Harbor format — pairing every prompt with an offline execution environment, a deterministic verifier, and reference solutions for dataset integrity checks across five functional pools. Of those 7,417 rows, 4,816 tasks require policy-grounded authorization decisions with explicit policy citations, while 2,601 cover function repair, package repair, repository patches (411 tasks in defensive_repo_patch), and vulnerability triage, all partitioned with zero split_group_id overlap across train (6,638 rows), validation, and the frozen dev_100 development split. The published TRL AsyncGRPO recipe trains rank-32 LoRA adapters on Qwen4-35B-A3B directly inside three real agent harnesses — pi, hermes, and opencode — across 521 public UltraCyber tasks runnable in Hugging Face Sandboxes (one h200x2 HF Jobs run per harness, G=8 group rollouts, pass-rate-gated length rewards, thinking disabled). To keep autonomous RL rollouts safe, harness-hub also ships safeagents with two plugins: qwen-safeagents-plugin and safeagents-dotenv-plugin (which blocks shell commands that attempt to send secrets over the network), plus Repo2RLEnv for converting agent sessions into custom RL environments.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Security teams adopting open-source agentic auditing tools like Intuit and OpenAI&#39;s NightFalcon or minimalist coding harnesses like Microsoft Research&#39;s FreeHand face a recurring bottleneck: base models either hallucinate uncompilable security patches or over-think until token costs explode. UltraCyber + AsyncGRPO tackles both failure modes at the training layer. Because AsyncGRPO overlaps vLLM rollout generation with gradient updates across GPUs and scores full multi-step trajectories against deterministic Harbor verifiers (checking that the exploit actually fails AND normal application tests still pass), the LoRA adapter learns verified remediation rather than plausible-sounding prose. Equally valuable is the team&#39;s transparent warning about reward hacking: for its 24-step canary run on 96 mixed-difficulty tasks (51 package repairs, 41 repo patches, and 4 policy tasks where the base model passed 1–7 of 8 attempts), UltraCyber pins frozen holdouts (dev_100, cwe-bench-25, and vuln_reproduction_triage), while the companion Qwen 4 blog alert-triage walkthrough shows held-out CyberDefense Bench scores swinging from 4/12 to 6/12 and then regressing to 3/12 — proving that engineering teams must gate adapter promotion on frozen holdout benchmarks and logged verifier transcripts rather than scalar training rewards alone.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>UltraCyber + AsyncGRPO vs. Supervised Fine-Tuning &amp; Closed Security Agents (Dec 2026) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Approach / Stack</th><th>Training / Execution Loop</th><th>Verification Signal</th><th>Auditability &amp; Cost Profile</th><th>Best Fit / Key Trade-Off</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>UltraCyber + TRL AsyncGRPO (Qwen4-35B-A3B)</td><td>Rank-32 LoRA via AsyncGRPO (G=8) inside pi, hermes, or opencode on 2x H200</td><td>Deterministic Harbor sandbox verifier (exploit fails + normal tests pass + policy cites)</td><td>Fully open dataset (7,417 tasks), open weights &amp; verifier transcripts; requires 2x H200 cloud budget</td><td>Best for teams building auditable, self-hosted defensive patch &amp; triage agents</td></tr>
+            
+            <tr><td>Single-Turn SFT on Security Diffs</td><td>Supervised fine-tuning on static patch examples</td><td>Token cross-entropy loss (no live exploit execution)</td><td>Cheaper to train, but patches frequently fail to compile or break app behavior</td><td>Useful warm-start, weak on multi-turn tool use &amp; mixed-band tasks</td></tr>
+            
+            <tr><td>NightFalcon (9-Phase Audit Harness)</td><td>Inference-time 9-phase workflow + Devil&#39;s Advocate debate (no model weight training)</td><td>Dual-reviewer PoC verification + SARIF/HTML audit reports</td><td>Apache 2.0 harness; relies on frontier models like OpenAI Daybreak Red/Blue</td><td>Best for cross-repo microservice business-logic reviews without RL training</td></tr>
+            
+            <tr><td>Proprietary Frontier Cyber APIs</td><td>Closed vendor-trained models via hosted API</td><td>Opaque vendor evals &amp; private holdouts</td><td>Zero training ops, but no weight ownership or custom sandbox RL control</td><td>May still lead on private held-out benchmarks; less auditable for sovereign orgs</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Start small before burning a full 6,638-task training mix on 2x H200 GPUs: pull the frozen dev_100 smoke split from harness-hub/UltraCyber, pin the exact trl-lib/trl-recipes commit hash in your runbook, and enable safeagents-dotenv-plugin from day one so RL rollouts cannot leak environment secrets over the network. Always evaluate candidate LoRA adapters against frozen holdouts (such as dev_100, cwe-bench-25, or internal CyberDefense Bench slices), log full verifier transcripts rather than relying on scalar reward curves, and keep mandatory human security review on every pull request merged into production.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Quick-Start: Inspect harness-hub/UltraCyber Splits &amp; Prepare TRL AsyncGRPO Environment</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Load and inspect the UltraCyber dataset splits (7,417 total defensive tasks)
+# pip install -U datasets trl
+python3 - &lt;&lt; &#39;EOF&#39;
+from datasets import load_dataset
+
+ds = load_dataset(&#34;harness-hub/UltraCyber&#34;)
+print(ds)
+EOF
+
+# 2. Explore the official AsyncGRPO Harbor training script &amp; cyber recipes:
+# - TRL script: examples/async_grpo_harbor (AsyncGRPO + rank-32 LoRA + OpenEnv)
+# - Cyber recipes &amp; harness adapters (pi, hermes, opencode): https://huggingface.co/spaces/trl-lib/trl-recipes
+# - Guard tool calls during RL with safeagents + safeagents-dotenv-plugin:
+#   https://huggingface.co/harness-hub
+
+# 3. Smoke-test on the frozen dev_100 split before provisioning a full h200x2 HF Jobs run</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>What types of security tasks are included in the UltraCyber dataset?</h3>
+          <p>harness-hub/UltraCyber contains 7,417 defensive security tasks packaged in Harbor format: 4,816 tasks test policy-grounded authorization decisions (requiring explicit policy citations), and 2,601 cover technical code security including function repair, package repair, 411 defensive repository patches, and vulnerability triage. 521 public tasks are immediately runnable inside Hugging Face Sandboxes.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Why does the recipe use TRL AsyncGRPO instead of standard supervised fine-tuning?</h3>
+          <p>Supervised fine-tuning only imitates static diffs and cannot verify whether a generated patch compiles, stops an exploit, or preserves normal functionality. AsyncGRPO overlaps vLLM rollout generation with gradient updates across GPUs, scoring G=8 multi-turn agent trajectories directly against deterministic Harbor sandbox verifiers with pass-rate-gated length rewards.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Which coding agent harnesses and safety plugins work with UltraCyber?</h3>
+          <p>The published trl-lib/trl-recipes adapters train Qwen4-35B-A3B inside three real agent harnesses — pi, hermes, and opencode — while pairing RL rollouts with safeagents plugins (qwen-safeagents-plugin and safeagents-dotenv-plugin) to block commands that attempt to exfiltrate secrets over the network.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Can I run the UltraCyber AsyncGRPO training recipe on a local laptop or single GPU?</h3>
+          <p>The official recipe targets 2x NVIDIA H200 GPUs (h200x2) on Hugging Face Jobs so vLLM rollout generation and AsyncGRPO updates overlap efficiently. On a single GPU, iteration is significantly slower, so builders should validate pipelines on the frozen dev_100 smoke split before scaling to the full 6,638-task training set.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#UltraCyber</span><span class="tag">#AsyncGRPO</span><span class="tag">#Cyber Agents</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://huggingface.co/datasets/harness-hub/UltraCyber" target="_blank" rel="noopener">Hugging Face TRL / harness-hub &amp; ExplainX.ai</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="black-forest-labs-flung-8b-language-flow-model-parallel-decoding.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Black Forest Labs Releases FLUNG 8B: Its First Language Model Uses Variational Flow Matching to Draft 128 Tokens in Parallel</span>
+          <span class="related-meta">Dec 05, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="google-medgemma-2-open-medical-ai-tool-calling-fhir-edge.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">Google Releases MedGemma 2: Open 26B MoE &amp; Edge E4B Medical AI Models With Native FHIR Tool Calling, MCP &amp; Offline Deployment</span>
+          <span class="related-meta">Dec 05, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="forma-pure-rust-headless-3d-modeling-engine-mcp-server-ai-agents.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Forma Hits 7,300+ GitHub Stars in 48 Hours: Pure-Rust Headless 3D Modeling Engine &amp; 4-Tool MCP Server Built for AI Agents</span>
+          <span class="related-meta">Dec 04, 2026 · 5 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://huggingface.co/datasets/harness-hub/UltraCyber" target="_blank" rel="noopener">Hugging Face Dataset Card: harness-hub/UltraCyber (7,417 Tasks) ↗</a></li>
+          
+          <li><a href="https://huggingface.co/harness-hub" target="_blank" rel="noopener">Hugging Face Org: harness-hub (AsyncGRPO Harbor, Repo2RLEnv &amp; safeagents) ↗</a></li>
+          
+          <li><a href="https://huggingface.co/spaces/trl-lib/trl-recipes" target="_blank" rel="noopener">TRL Recipes Space: trl-lib/trl-recipes (Qwen4-35B-A3B Defensive Cyber Adapters) ↗</a></li>
+          
+          <li><a href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener">Hugging Face Qwen 4 Blog: Reinforcement Learning of Qwen 4 for Cyber Defense ↗</a></li>
+          
+          <li><a href="https://explainx.ai/blog/ben-burtenshaw-qwen4-35b-ultracyber-rl-defensive-cyber-december-2026" target="_blank" rel="noopener">ExplainX.ai Technical Analysis: UltraCyber RL Recipe on HF Jobs ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
