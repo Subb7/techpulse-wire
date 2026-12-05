@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Google Releases MedGemma 2: Open 26B MoE &amp; Edge E4B Medical AI Models With Native FHIR Tool Calling, MCP &amp; Offline Deployment — TechPulse Wire</title>
+  <meta name="description" content="Google has released MedGemma 2 (26B MoE with 4B active parameters and compact E4B), its most capable open medical AI model family built on Gemma 4 for offline hospital servers and mobile edge devices. Moving beyond static medical Q&amp;A, MedGemma 2 adds native tool calling for HL7 FHIR queries, SQL EHR workflows, sandboxed Python clinical calculators, MCP servers, and grounded guideline citations — lifting MedAgentBench success to 83.7% (26B) and boosting E4B MedCalc-Bench accuracy by 56% over Gemma 4." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/google-medgemma-2-open-medical-ai-tool-calling-fhir-edge.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Google Releases MedGemma 2: Open 26B MoE &amp; Edge E4B Medical AI Models With Native FHIR Tool Calling, MCP &amp; Offline Deployment" />
+  <meta property="og:description" content="Google has released MedGemma 2 (26B MoE with 4B active parameters and compact E4B), its most capable open medical AI model family built on Gemma 4 for offline hospital servers and mobile edge devices. Moving beyond static medical Q&amp;A, MedGemma 2 adds native tool calling for HL7 FHIR queries, SQL EHR workflows, sandboxed Python clinical calculators, MCP servers, and grounded guideline citations — lifting MedAgentBench success to 83.7% (26B) and boosting E4B MedCalc-Bench accuracy by 56% over Gemma 4." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/google-medgemma-2-open-medical-ai-tool-calling-fhir-edge.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Google Releases MedGemma 2: Open 26B MoE & Edge E4B Medical AI Models With Native FHIR Tool Calling, MCP & Offline Deployment",
+  "description": "Google has released MedGemma 2 (26B MoE with 4B active parameters and compact E4B), its most capable open medical AI model family built on Gemma 4 for offline hospital servers and mobile edge devices. Moving beyond static medical Q&A, MedGemma 2 adds native tool calling for HL7 FHIR queries, SQL EHR workflows, sandboxed Python clinical calculators, MCP servers, and grounded guideline citations — lifting MedAgentBench success to 83.7% (26B) and boosting E4B MedCalc-Bench accuracy by 56% over Gemma 4.",
+  "datePublished": "2026-12-05T01:25:00Z",
+  "dateModified": "2026-12-05T01:25:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/google-medgemma-2-open-medical-ai-tool-calling-fhir-edge.html"
+  },
+  "articleSection": "AI Tools",
+  "keywords": "MedGemma 2, Tool Calling, Edge AI",
+  "citation": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between MedGemma 2 26B MoE and MedGemma 2 E4B?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MedGemma 2 26B MoE (A4B) activates ~4B of its 26B parameters per token (8 of 128 experts plus 1 shared) and targets hospital servers or private VPCs (~58 GB BF16 on an 80 GB+ GPU, or 17.5 GB Q4_K_M GGUF), delivering much stronger agentic FHIR accuracy (83.7% on MedAgentBench). MedGemma 2 E4B is a compact model for 24 GB workstations or 12 GB+ phones (~4–5 GB via 4-bit LiteRT-LM) and is the only MedGemma 2 variant with an audio encoder (~300M parameters) for medical dictation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can MedGemma 2 be used directly for clinical diagnosis or patient treatment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Google explicitly classifies MedGemma 2 as a developer foundation model, not a clinical device. Its outputs are not intended to directly inform clinical diagnosis, patient management, or treatment recommendations without independent clinical verification, domain-specific fine-tuning, and formal regulatory validation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What license does MedGemma 2 use on Hugging Face?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Unlike Apache 2.0 open-weight models, MedGemma 2 is gated under Google's Health AI Developer Foundations (HAI-DEF) terms of use and Prohibited Use Policy. Developers must log in to Hugging Face and accept those terms before downloading the checkpoints."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does MedGemma 2 handle clinical calculations and EHR queries?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Instead of guessing medical formulas in plain text, MedGemma 2 supports native tool calling to query HL7 FHIR APIs, write SQL against EHR tables, connect via MCP, and generate Python code that a lightweight harness executes in an isolated sandbox — boosting MedCalc-Bench-Verified accuracy to 72.8% (26B) and 59.1% (E4B)."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-tools">AI Tools</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #8b5cf6">AI Tools</span>
+      
+      <span class="meta-dot">Dec 05, 2026 · 5 min read</span>
+    </div>
+
+    <h1>Google Releases MedGemma 2: Open 26B MoE &amp; Edge E4B Medical AI Models With Native FHIR Tool Calling, MCP &amp; Offline Deployment</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/google-medgemma-2-open-medical-ai-tool-calling-fhir-edge.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Google has released MedGemma 2 (26B MoE with 4B active parameters and compact E4B), its most capable open medical AI model family built on Gemma 4 for offline hospital servers and mobile edge devices. Moving beyond static medical Q&amp;A, MedGemma 2 adds native tool calling for HL7 FHIR queries, SQL EHR workflows, sandboxed Python clinical calculators, MCP servers, and grounded guideline citations — lifting MedAgentBench success to 83.7% (26B) and boosting E4B MedCalc-Bench accuracy by 56% over Gemma 4.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>Two Open Sizes for Servers &amp; Offline Edge:</strong> Built on Gemma 4 (validated at 128K context), MedGemma 2 ships as a 26B Mixture-of-Experts model (4B active params, 8/128 experts + 1 shared; ~58 GB BF16 on an 80 GB+ GPU or 17.5 GB Q4_K_M GGUF) and an edge-ready E4B model (~18 GB BF16 on 24 GB GPUs/Macs, or ~4–5 GB 4-bit via LiteRT-LM on Pixel 11 Pro and Galaxy S26).</li>
+        
+        <li><strong>Native Clinical Tool Calling &amp; Grounded Citations:</strong> Supports structured HL7 FHIR record queries, SQL EHR lookups, sandboxed Python clinical score generation, biomedical literature search, MCP integration, PDF-to-FHIR/JSON extraction, LOINC coding, and passage-level source citations anchored in supplied hospital guidelines.</li>
+        
+        <li><strong>Expanded Multimodal Imaging + E4B Medical Audio:</strong> Adds ECG, mammography, and ultrasound alongside chest X-rays, multi-slice 3D CT/MRI volumes, histopathology, dermatology, and fundus images (with configurable 70–1,120 visual token budgets), while E4B uniquely adds a ~300M audio encoder for medical dictation transcription.</li>
+        
+        <li><strong>Big Agentic Gains Over Base Gemma 4:</strong> On Google&#39;s published model card benchmarks, MedGemma 2 26B MoE reaches 83.7% on MedAgentBench (vs. 81.3% Gemma 4) and 72.8% on MedCalc-Bench-Verified (vs. 66.2%), while MedGemma 2 E4B jumps from 37.9% to 59.1% (+56% relative) on MedCalc-Bench and delivers over 2.5x the F1 score on AgentEHR.</li>
+        
+        <li><strong>Watch Out For (Limitations):</strong> MedGemma 2 is a developer starting point — NOT a certified diagnostic or clinical decision tool — and requires task-specific fine-tuning and clinical validation; weights are gated under Google&#39;s Health AI Developer Foundations (HAI-DEF) terms rather than Apache 2.0, audio input is restricted to E4B only, and absolute F1 on complex SQL EHR tasks (AgentEHR) remains 26.5–30.2.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Google has officially released MedGemma 2 (v2.0.0), its next-generation open model family under the Health AI Developer Foundations (HAI-DEF) program, shifting healthcare AI builders from single-turn medical image Q&amp;A to offline, tool-calling clinical workflows. Built directly on the unmodified Gemma 4 architecture (5-to-1 local-to-global attention, 262K vocabulary, and toggleable &lt;|think|&gt; reasoning mode), MedGemma 2 arrives in two instruction-tuned checkpoints on Hugging Face: MedGemma 2 26B MoE (google/medgemma-2-26B-A4B-it), a 26B Mixture-of-Experts model activating ~4B parameters per token (8 of 128 experts plus 1 shared expert, with a ~550M vision encoder and up to 256K architectural context validated at 128K) targeted at on-premises hospital servers and private VPCs; and MedGemma 2 E4B (google/medgemma-2-E4B-it), a compact effective-4B model validated at 128K context that pairs a ~150M vision encoder with a ~300M audio encoder for offline workstations and smartphones. Across both sizes, Google expanded multimodal clinical coverage to include ECG, mammography, and ultrasound alongside chest X-ray, dermatology, histopathology, fundus photography, and ordered 2D slice sequences for 3D CT/MRI studies (using configurable visual token budgets from 70 to 1,120 tokens per image). Crucially, MedGemma 2 is trained to invoke external clinical tools — querying virtual HL7 FHIR servers, writing SQL against EHR databases, generating sandboxed Python scripts for medical scoring formulas, connecting via Model Context Protocol (MCP), converting PDFs into structured FHIR/JSON or LOINC codes, and citing exact passages from supplied institutional guidelines. Day-one deployment spans Hugging Face Transformers, vLLM, Ollama (ollama run medgemma2), LiteRT-LM (.litertlm mixed-precision 4-bit checkpoints), llama.cpp, Unsloth, MLX, Docker Model Runner, and Google Cloud Model Garden.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Healthcare is one of the highest-friction environments for cloud-only frontier APIs because patient records (PHI), hospital guidelines, and diagnostic images frequently cannot leave on-premises networks or air-gapped devices. By combining MoE efficiency (4B active parameters inside a 26B clinical checkpoint) with genuine 4-bit smartphone execution (~4–5 GB via LiteRT-LM on 12 GB+ devices like the Pixel 11 Pro and Samsung Galaxy S26), MedGemma 2 brings verifiable agentic workflows to clinics and hospitals without recurring per-token cloud lock-in — mirroring the broader shift toward specialized, locally runnable developer tools seen in releases like IBM Granite Docling V2 for document extraction and Alibaba&#39;s Qwen4-35B-A3B for on-device MoE inference. The benchmark delta against base Gemma 4 shows why domain-specific post-training still pays off for regulated tools: on MedAgentBench (multi-step retrieval, calculation, and ordering in a virtual FHIR EHR), MedGemma 2 26B reaches 83.7% success (vs. 81.3% for Gemma 4 26B) and E4B climbs to 53.3% (vs. 48.7%). On MedCalc-Bench-Verified (where the model extracts case variables and writes Python executed in an isolated sandbox), 26B hits 72.8% (+10% relative) and E4B surges from 37.9% to 59.1% (+56% relative). On AgentEHR SQL queries, 26B improves F1 to 30.2 common / 26.5 rare (vs. 23.5 / 22.5) while E4B jumps from 10.2 / 7.1 to 27.7 / 23.3 — over 2.5x the base model&#39;s score — alongside +5% (26B) and +11% (E4B) relative grounding gains on internal cited clinical QA. Early field deployments are already underway, including Jacaranda Health&#39;s PROMPTS maternal health SMS platform in Tanzania and outpatient triage and dermatology screening adaptations at AIIMS New Delhi.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>MedGemma 2 (26B MoE &amp; E4B) vs. Base Gemma 4 on Clinical Tool-Use &amp; Hardware Specs (Google Model Card) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Benchmark / Spec</th><th>MedGemma 2 26B MoE (A4B)</th><th>Gemma 4 26B (Base)</th><th>MedGemma 2 E4B (Edge)</th><th>Gemma 4 E4B (Base)</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>MedAgentBench (FHIR EHR, Success %)</td><td>83.7%</td><td>81.3%</td><td>53.3%</td><td>48.7%</td></tr>
+            
+            <tr><td>MedCalc-Bench Verified (Python Sandbox, Acc %)</td><td>72.8%</td><td>66.2%</td><td>59.1%</td><td>37.9%</td></tr>
+            
+            <tr><td>AgentEHR Common / Rare (SQL EHR, F1)</td><td>30.2 / 26.5</td><td>23.5 / 22.5</td><td>27.7 / 23.3</td><td>10.2 / 7.1</td></tr>
+            
+            <tr><td>ClinSeek-Bench (F1)</td><td>50.1</td><td>47.2</td><td>44.0</td><td>33.5</td></tr>
+            
+            <tr><td>Input Modalities &amp; Validated Context</td><td>Text + Vision (2D/3D/Video) · 128K (256K arch)</td><td>Text + Vision · 256K</td><td>Text + Vision + Audio (~300M) · 128K</td><td>Text + Vision + Audio · 128K</td></tr>
+            
+            <tr><td>Hardware &amp; Memory Footprint</td><td>~58 GB BF16 (80 GB+ GPU) · 17.5 GB Q4_K_M GGUF</td><td>~58 GB BF16 (80 GB+ GPU)</td><td>~18 GB BF16 (24 GB GPU/Mac) · 4–5 GB 4-bit LiteRT-LM</td><td>~18 GB BF16 · 4–5 GB 4-bit</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Deploy MedGemma 2 26B MoE inside an on-premises hospital VPC (via vLLM or Ollama) when building structured EHR assistants, PDF-to-FHIR pipelines, or guideline-cited clinical Q&amp;A tools, and choose MedGemma 2 E4B via LiteRT-LM whenever you need offline medical dictation transcription or mobile point-of-care workflows. Follow Google&#39;s exact inference hygiene to match model-card quality: use Gemma 4 default sampling (temperature=1.0, top_p=0.95, top_k=64), place images before text and audio after text, strip prior &lt;|channel&gt;thought blocks from multi-turn chat history (except during active tool-calling turns), set max_soft_tokens to 1,120 for single 2D images or 70–140 for multi-slice CT/MRI volumes, and always pair outputs with deterministic Python sandboxes, clinician sign-off, and domain fine-tuning before any real-world clinical pilot.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Quick-Start: Run MedGemma 2 Locally With Ollama, Transformers, or LiteRT-LM</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># Option 1: Fastest local test with Ollama (E4B / 26B variants)
+ollama run medgemma2
+
+# Option 2: Run the 26B MoE checkpoint via Docker Model Runner
+docker model run hf.co/google/medgemma-2-26B-A4B-it
+
+# Option 3: Python + Hugging Face Transformers (accept HAI-DEF terms on HF first)
+# pip install -U transformers accelerate
+python3 - &lt;&lt; &#39;EOF&#39;
+from transformers import AutoProcessor, AutoModelForMultimodalLM
+
+model_id = &#34;google/medgemma-2-E4B-it&#34;  # or &#34;google/medgemma-2-26B-A4B-it&#34;
+processor = AutoProcessor.from_pretrained(model_id)
+model = AutoModelForMultimodalLM.from_pretrained(model_id, device_map=&#34;auto&#34;)
+print(&#34;Loaded:&#34;, model_id)
+EOF
+
+# Option 4: On-device 4-bit LiteRT-LM CLI (see Google&#39;s Get Started guide for checkpoint ID)
+# pip install litert-lm &amp;&amp; hf auth login</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>What is the difference between MedGemma 2 26B MoE and MedGemma 2 E4B?</h3>
+          <p>MedGemma 2 26B MoE (A4B) activates ~4B of its 26B parameters per token (8 of 128 experts plus 1 shared) and targets hospital servers or private VPCs (~58 GB BF16 on an 80 GB+ GPU, or 17.5 GB Q4_K_M GGUF), delivering much stronger agentic FHIR accuracy (83.7% on MedAgentBench). MedGemma 2 E4B is a compact model for 24 GB workstations or 12 GB+ phones (~4–5 GB via 4-bit LiteRT-LM) and is the only MedGemma 2 variant with an audio encoder (~300M parameters) for medical dictation.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Can MedGemma 2 be used directly for clinical diagnosis or patient treatment?</h3>
+          <p>No. Google explicitly classifies MedGemma 2 as a developer foundation model, not a clinical device. Its outputs are not intended to directly inform clinical diagnosis, patient management, or treatment recommendations without independent clinical verification, domain-specific fine-tuning, and formal regulatory validation.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What license does MedGemma 2 use on Hugging Face?</h3>
+          <p>Unlike Apache 2.0 open-weight models, MedGemma 2 is gated under Google&#39;s Health AI Developer Foundations (HAI-DEF) terms of use and Prohibited Use Policy. Developers must log in to Hugging Face and accept those terms before downloading the checkpoints.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How does MedGemma 2 handle clinical calculations and EHR queries?</h3>
+          <p>Instead of guessing medical formulas in plain text, MedGemma 2 supports native tool calling to query HL7 FHIR APIs, write SQL against EHR tables, connect via MCP, and generate Python code that a lightweight harness executes in an isolated sandbox — boosting MedCalc-Bench-Verified accuracy to 72.8% (26B) and 59.1% (E4B).</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#MedGemma 2</span><span class="tag">#Tool Calling</span><span class="tag">#Edge AI</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" target="_blank" rel="noopener">Google Research / Hugging Face &amp; MarkTechPost</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="forma-pure-rust-headless-3d-modeling-engine-mcp-server-ai-agents.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Forma Hits 7,300+ GitHub Stars in 48 Hours: Pure-Rust Headless 3D Modeling Engine &amp; 4-Tool MCP Server Built for AI Agents</span>
+          <span class="related-meta">Dec 04, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Alibaba Open-Sources Qwen4-35B-A3B: Apache 2.0 Multimodal MoE With Native 1M Context, 3.8B Active Params &amp; NVFP4 KV Cache</span>
+          <span class="related-meta">Dec 04, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="microsoft-freehand-minimal-agent-harness-beats-codex-claude-code.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">Microsoft Research Open-Sources FreeHand: Minimal Bash-Only Agent Harness Beats Codex, Claude Code &amp; Gemini CLI Across All 11 Frontier Benchmarks at 49% Lower Cost</span>
+          <span class="related-meta">Dec 04, 2026 · 5 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" target="_blank" rel="noopener">Google Research Blog: Introducing MedGemma 2 for Health AI Developers ↗</a></li>
+          
+          <li><a href="https://blog.google/innovation-and-ai/technology/health/medgemma-2/" target="_blank" rel="noopener">Google Official Announcement: Introducing MedGemma 2 ↗</a></li>
+          
+          <li><a href="https://developers.google.com/health-ai-developer-foundations/medgemma/model-card" target="_blank" rel="noopener">Official Model Card &amp; Benchmarks (Google Health AI Developer Foundations) ↗</a></li>
+          
+          <li><a href="https://huggingface.co/google/medgemma-2-26B-A4B-it" target="_blank" rel="noopener">Hugging Face Checkpoints: google/medgemma-2-26B-A4B-it &amp; google/medgemma-2-E4B-it ↗</a></li>
+          
+          <li><a href="https://ollama.com/library/medgemma2" target="_blank" rel="noopener">Ollama Library: medgemma2 (CLI &amp; Model Card Benchmark Summary) ↗</a></li>
+          
+          <li><a href="https://www.marktechpost.com/2026/12/04/google-medgemma-2-open-medical-model/" target="_blank" rel="noopener">MarkTechPost Technical Review: Google AI Releases MedGemma 2 ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
