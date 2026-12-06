@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Unsloth v0.1.929-beta Lets Builders Train LoRA Adapters Directly on GGUF Files, Adds ExLlamaV3 &amp; Strata Engines, and Runs Qwen4-35B-A3B From 9.3 GB — TechPulse Wire</title>
+  <meta name="description" content="Unsloth has shipped v0.1.929-beta across Unsloth Desktop, Python, and Docker, enabling local AI builders to train llama.cpp LoRA adapters directly on downloaded GGUF files and load them straight back into chat. The release also adds ExLlamaV3 (native Windows NVIDIA support) and Strata inference engines, Dynamic v3.1 GGUFs for Alibaba&#39;s Qwen4-35B-A3B starting at ~9.3 GB RAM/VRAM with automatic RAM-to-SSD Engram offloading, 4-bit AdamW (~1.06 bytes/param) and Muon optimizers, FP8 fine-tuning on L4/RTX 40 GPUs, and EmbeddingGemma 2 media search." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/unsloth-v0-1-929-train-lora-on-gguf-exllamav3-strata-qwen4.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Unsloth v0.1.929-beta Lets Builders Train LoRA Adapters Directly on GGUF Files, Adds ExLlamaV3 &amp; Strata Engines, and Runs Qwen4-35B-A3B From 9.3 GB" />
+  <meta property="og:description" content="Unsloth has shipped v0.1.929-beta across Unsloth Desktop, Python, and Docker, enabling local AI builders to train llama.cpp LoRA adapters directly on downloaded GGUF files and load them straight back into chat. The release also adds ExLlamaV3 (native Windows NVIDIA support) and Strata inference engines, Dynamic v3.1 GGUFs for Alibaba&#39;s Qwen4-35B-A3B starting at ~9.3 GB RAM/VRAM with automatic RAM-to-SSD Engram offloading, 4-bit AdamW (~1.06 bytes/param) and Muon optimizers, FP8 fine-tuning on L4/RTX 40 GPUs, and EmbeddingGemma 2 media search." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/unsloth-v0-1-929-train-lora-on-gguf-exllamav3-strata-qwen4.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Unsloth v0.1.929-beta Lets Builders Train LoRA Adapters Directly on GGUF Files, Adds ExLlamaV3 & Strata Engines, and Runs Qwen4-35B-A3B From 9.3 GB",
+  "description": "Unsloth has shipped v0.1.929-beta across Unsloth Desktop, Python, and Docker, enabling local AI builders to train llama.cpp LoRA adapters directly on downloaded GGUF files and load them straight back into chat. The release also adds ExLlamaV3 (native Windows NVIDIA support) and Strata inference engines, Dynamic v3.1 GGUFs for Alibaba's Qwen4-35B-A3B starting at ~9.3 GB RAM/VRAM with automatic RAM-to-SSD Engram offloading, 4-bit AdamW (~1.06 bytes/param) and Muon optimizers, FP8 fine-tuning on L4/RTX 40 GPUs, and EmbeddingGemma 2 media search.",
+  "datePublished": "2026-12-06T01:35:00Z",
+  "dateModified": "2026-12-06T01:35:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/unsloth-v0-1-929-train-lora-on-gguf-exllamav3-strata-qwen4.html"
+  },
+  "articleSection": "AI Tools",
+  "keywords": "Unsloth, GGUF LoRA, Local AI",
+  "citation": "https://github.com/unslothai/unsloth/releases"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does LoRA training directly on GGUF files work in Unsloth v0.1.929-beta?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On the Train page in Unsloth Desktop (Windows/Linux), you select a supported GGUF already downloaded on your device and train a lightweight LoRA adapter while keeping the base GGUF weights frozen. Unsloth saves the adapter as a llama.cpp LoRA GGUF file that you can immediately attach on top of the base GGUF in Chat."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use in-app GGUF LoRA training on a Mac?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. While Unsloth v0.1.929-beta adds macOS 13 Apple Silicon GGUF chat without MLX and restores Intel Mac installs without cmake, GGUF LoRA training inside the Unsloth Desktop app is currently not available on Macs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much RAM and VRAM does Qwen4-35B-A3B need in Unsloth?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "According to Unsloth's release notes, the smallest Dynamic GGUF (UD-IQ1_S, a 20.8 GB download) requires roughly 9.3 GB of combined RAM and VRAM, while the 4-bit UD-Q4_K_XL quant (a 35.6 GB download, scoring 95.0% vs. 95.3% BF16 in Unsloth's eval) needs about 24.1 GB and ran on a single 32 GB RTX 5090 with vision and MTP enabled. Unsloth recommends UD-IQ4_XS or larger if you use image inputs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the benefit of adamw_4bit_unsloth and FP8 training in this release?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "adamw_4bit_unsloth stores roughly 1.06 bytes of AdamW optimizer state per trained parameter compared to 2 bytes for standard 8-bit AdamW, cutting optimizer memory nearly in half. Meanwhile, float8_training = True brings FP8 full fine-tuning to NVIDIA L4 and RTX 40 GPUs (measuring an 8.9% faster training step than BF16 on an L4 for Qwen3-1.7B)."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-tools">AI Tools</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #8b5cf6">AI Tools</span>
+      
+      <span class="meta-dot">Dec 06, 2026 · 5 min read</span>
+    </div>
+
+    <h1>Unsloth v0.1.929-beta Lets Builders Train LoRA Adapters Directly on GGUF Files, Adds ExLlamaV3 &amp; Strata Engines, and Runs Qwen4-35B-A3B From 9.3 GB</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/unsloth-v0-1-929-train-lora-on-gguf-exllamav3-strata-qwen4.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Unsloth has shipped v0.1.929-beta across Unsloth Desktop, Python, and Docker, enabling local AI builders to train llama.cpp LoRA adapters directly on downloaded GGUF files and load them straight back into chat. The release also adds ExLlamaV3 (native Windows NVIDIA support) and Strata inference engines, Dynamic v3.1 GGUFs for Alibaba&#39;s Qwen4-35B-A3B starting at ~9.3 GB RAM/VRAM with automatic RAM-to-SSD Engram offloading, 4-bit AdamW (~1.06 bytes/param) and Muon optimizers, FP8 fine-tuning on L4/RTX 40 GPUs, and EmbeddingGemma 2 media search.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>Train LoRA Adapters Directly on Downloaded GGUFs:</strong> Instead of downloading separate multi-gigabyte BF16 checkpoints just to fine-tune, Unsloth v0.1.929-beta lets you pick a supported on-device GGUF, train a LoRA while keeping base weights frozen, export it as a llama.cpp LoRA GGUF, and load it directly in Chat (with Python gguf_packed = True supporting DeepSeek-V4.1, Gemma 3, Gemma 4, GLM-5.3-Flash, LFM2 MoE, gpt-oss, and Qwen3.8-Flash-Next).</li>
+        
+        <li><strong>Qwen4-35B-A3B Dynamic v3.1 GGUFs From ~9.3 GB:</strong> Runs Qwen4-35B-A3B (35B MoE, 3B active, vision + 1M context, MTP speculative decoding) from ~9.3 GB combined RAM/VRAM (UD-IQ1_S, 20.8 GB download) to ~24.1 GB for 4-bit (UD-Q4_K_XL, 35.6 GB download, scoring 95.0% vs. 95.3% BF16 in Unsloth&#39;s eval on one 32 GB RTX 5090), automatically offloading the Engram table from RAM to SSD when memory is tight.</li>
+        
+        <li><strong>Two New Engines: ExLlamaV3 &amp; Strata:</strong> Installable directly from Unsloth Settings, ExLlamaV3 serves EXL3 models with native Windows + NVIDIA GPU support while Strata provides an alternative high-efficiency GGUF backend, paired with automatic plain-text tool-call repair across self-hosted engines.</li>
+        
+        <li><strong>4-Bit AdamW, Muon, FP8 on L4/RTX 40 &amp; Media Search:</strong> Adds adamw_4bit_unsloth (~1.06 bytes of AdamW state per element vs. 2 bytes for 8-bit AdamW), --optim muon, float8_training = True on L4 and RTX 40 GPUs (8.9% faster step on L4 for Qwen3-1.7B), EmbeddingGemma 2 image/video search in knowledge bases, and 39%–42% lower peak L4 memory for LTX-2.5 1280x704 VAE decoding.</li>
+        
+        <li><strong>Watch Out For (Limitations):</strong> In-app GGUF LoRA training is NOT available on Macs; Unsloth&#39;s 95.0% Qwen4 quant score and 8.9% L4 FP8 speedup (tested only on Qwen3-1.7B) are self-reported single-vendor numbers; the ~9.3 GB UD-IQ1_S build is the lowest quality tier (Unsloth recommends UD-IQ4_XS or larger for vision); and beta Docker users may need to run unsloth-llama-update inside the container to pull the matching llama.cpp build.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Unsloth (led by Daniel Han) has released v0.1.929-beta across GitHub (unslothai/unsloth), Unsloth Desktop (Windows, macOS, and Linux), Python, and Docker Hub (unsloth/unsloth:v0.1.929-beta and core-v0.1.929-beta). Until now, local developers who chatted with quantized GGUF checkpoints in llama.cpp faced an awkward split whenever they wanted to customize a model: they had to re-download full 16-bit Hugging Face weights, fine-tune in PyTorch, and re-quantize back to GGUF. v0.1.929-beta collapses that loop by enabling LoRA training directly on downloaded GGUF files — saving the trained adapter as a llama.cpp LoRA GGUF that loads straight onto the base model in Chat, while exposing gguf_packed = True in Python for DeepSeek-V4.1, Gemma 3, Gemma 4, GLM-5.3-Flash, LFM2 MoE, gpt-oss, and Qwen3.8-Flash-Next. Alongside GGUF training, the release adds day-one Dynamic v3.1 GGUF support for Alibaba&#39;s Qwen4-35B-A3B (from UD-IQ1_S at ~9.3 GB combined RAM/VRAM and 20.8 GB disk up to UD-Q8_K_XL at 60.6 GB, with automatic RAM-to-SSD Engram table placement and MTP speculative decoding), integrates two new inference backends installable from Settings (ExLlamaV3 for EXL3 models with native Windows NVIDIA support, and Strata for GGUFs), and ships major training/multimodal upgrades: adamw_4bit_unsloth (~1.06 bytes per element vs. 2 bytes for 8-bit AdamW), the Muon optimizer (--optim muon), FP8 full fine-tuning (float8_training = True) on NVIDIA L4 and RTX 40 GPUs, EmbeddingGemma 2 image and video search inside knowledge bases, and a 39%–42% peak memory cut on LTX-2.5 1280x704 VAE decoding on L4 GPUs.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Local fine-tuning and inference are rapidly converging into a single workstation workflow. For builders who just adopted compact open-weight models like Alibaba&#39;s Qwen4-35B-A3B (1M context, 3.8B active parameters) or Google&#39;s MedGemma 2 (built on Gemma 4), eliminating the duplicate BF16 download and conversion step removes both storage bloat and iteration friction. Cutting AdamW optimizer state nearly in half with adamw_4bit_unsloth (~1.06 bytes vs. 2 bytes per element) and unlocking FP8 full fine-tuning on consumer RTX 40 cards and cloud L4 GPUs makes small-batch domain adaptation practical on single-GPU rigs — while Unsloth&#39;s automatic Engram RAM-to-SSD offloading lets a single 32 GB RTX 5090 run 4-bit Qwen4-35B-A3B (UD-Q4_K_XL, 35.6 GB download) with vision and MTP speculative decoding enabled. Meanwhile, adding ExLlamaV3 and Strata directly inside Unsloth Settings alongside automatic plain-text tool-call repair turns Unsloth Desktop into a multi-engine local lab rather than a single-backend wrapper, complementing cloud RL pipelines like Hugging Face&#39;s UltraCyber AsyncGRPO when teams want fast, private local experimentation first.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Unsloth v0.1.929-beta Local Fine-Tuning &amp; Serving Options (Vendor Release Notes &amp; Specs) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Workflow / Engine Option</th><th>Model Format &amp; Memory Footprint</th><th>Training / Fine-Tuning Capability</th><th>Platform &amp; Hardware Support</th><th>Best Fit / Key Caveat</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Unsloth GGUF LoRA Training + llama.cpp</td><td>Downloaded GGUF + exported llama.cpp LoRA GGUF (~9.3–24.1 GB for Qwen4-35B-A3B)</td><td>Train LoRA directly on on-device GGUF (gguf_packed = True in Python)</td><td>Windows &amp; Linux GPUs (Docker ships precompiled bytecode); NOT in Mac app</td><td>Fastest zero-duplication local fine-tuning; validate against full-weight LoRA on sensitive tasks</td></tr>
+            
+            <tr><td>Unsloth + ExLlamaV3 Engine</td><td>EXL3 quantized checkpoints</td><td>Inference backend installable from Settings</td><td>Native Windows + NVIDIA GPU support &amp; Linux</td><td>High-throughput NVIDIA local serving for EXL3 quants</td></tr>
+            
+            <tr><td>Unsloth + Strata Engine</td><td>GGUF checkpoints (incl. Qwen4-35B-A3B packs)</td><td>Inference backend installable from Settings</td><td>Low-VRAM GPU offloading (e.g., 12 GB class GPUs)</td><td>Alternative GGUF backend for tight VRAM budgets</td></tr>
+            
+            <tr><td>Standard BF16 / 8-Bit AdamW Fine-Tuning</td><td>Full BF16 weights + 2 bytes/param AdamW state (113.7 GB BF16 for Qwen4)</td><td>Full SFT / LoRA / RL without quantized-base approximation</td><td>Datacenter GPUs (H100/H200) or multi-GPU workstations</td><td>Gold-standard accuracy baseline, but far heavier disk &amp; VRAM requirements</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>If you have 24–32 GB of combined RAM/VRAM on a Windows or Linux NVIDIA machine, start with Qwen4-35B-A3B UD-Q4_K_XL (or UD-IQ4_XS minimum if you need vision inputs) rather than the ~9.3 GB 1-bit quant, enable adamw_4bit_unsloth or --optim muon to shrink optimizer memory, and test GGUF LoRA training on a controlled domain eval set before deploying adapters to production. If you run Unsloth via Docker and hit a Qwen4 loader mismatch, run docker exec &lt;container&gt; unsloth-llama-update and restart the container to pull the matching llama.cpp build; Mac users should stick to GGUF/MLX chat in Unsloth Desktop for now since in-app GGUF training is currently Windows/Linux only.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Quick-Start: Pull Unsloth v0.1.929-beta Docker Image or Enable GGUF LoRA &amp; 4-Bit AdamW in Python</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># Option 1: Pull the latest v0.1.929-beta Docker image (ships precompiled bytecode)
+docker pull unsloth/unsloth:v0.1.929-beta
+# Or lightweight core image:
+docker pull unsloth/unsloth:core-v0.1.929-beta
+# If upgrading an existing container for Qwen4 llama.cpp support:
+# docker exec unsloth unsloth-llama-update &amp;&amp; docker restart unsloth
+
+# Option 2: Upgrade Unsloth Python package &amp; use new v0.1.929-beta training flags
+# pip install --upgrade unsloth
+# - Load supported GGUFs directly in code with: gguf_packed = True
+#   (DeepSeek-V4.1, Gemma 3, Gemma 4, GLM-5.3-Flash, LFM2 MoE, gpt-oss, Qwen3.8-Flash-Next)
+# - Cut AdamW optimizer memory (~1.06 bytes/param): optim = &#34;adamw_4bit_unsloth&#34;
+# - Or use the Muon optimizer: --optim muon
+# - Enable FP8 full fine-tuning on NVIDIA L4 / RTX 40 GPUs: float8_training = True</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>How does LoRA training directly on GGUF files work in Unsloth v0.1.929-beta?</h3>
+          <p>On the Train page in Unsloth Desktop (Windows/Linux), you select a supported GGUF already downloaded on your device and train a lightweight LoRA adapter while keeping the base GGUF weights frozen. Unsloth saves the adapter as a llama.cpp LoRA GGUF file that you can immediately attach on top of the base GGUF in Chat.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Can I use in-app GGUF LoRA training on a Mac?</h3>
+          <p>No. While Unsloth v0.1.929-beta adds macOS 13 Apple Silicon GGUF chat without MLX and restores Intel Mac installs without cmake, GGUF LoRA training inside the Unsloth Desktop app is currently not available on Macs.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How much RAM and VRAM does Qwen4-35B-A3B need in Unsloth?</h3>
+          <p>According to Unsloth&#39;s release notes, the smallest Dynamic GGUF (UD-IQ1_S, a 20.8 GB download) requires roughly 9.3 GB of combined RAM and VRAM, while the 4-bit UD-Q4_K_XL quant (a 35.6 GB download, scoring 95.0% vs. 95.3% BF16 in Unsloth&#39;s eval) needs about 24.1 GB and ran on a single 32 GB RTX 5090 with vision and MTP enabled. Unsloth recommends UD-IQ4_XS or larger if you use image inputs.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What is the benefit of adamw_4bit_unsloth and FP8 training in this release?</h3>
+          <p>adamw_4bit_unsloth stores roughly 1.06 bytes of AdamW optimizer state per trained parameter compared to 2 bytes for standard 8-bit AdamW, cutting optimizer memory nearly in half. Meanwhile, float8_training = True brings FP8 full fine-tuning to NVIDIA L4 and RTX 40 GPUs (measuring an 8.9% faster training step than BF16 on an L4 for Qwen3-1.7B).</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Unsloth</span><span class="tag">#GGUF LoRA</span><span class="tag">#Local AI</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://github.com/unslothai/unsloth/releases" target="_blank" rel="noopener">Unsloth / GitHub &amp; ExplainX.ai</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="google-deepmind-formal-papers-paperlib-lean-4-megatheorems.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Google DeepMind Open-Sources Formal Papers &amp; PaperLib: 27,940 AI-Generated Lean 4 Paper Formalizations Across 43 GitHub Repos</span>
+          <span class="related-meta">Dec 05, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="huggingface-trl-ultracyber-qwen4-defensive-cyber-agent-rl.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">Hugging Face Open-Sources UltraCyber &amp; TRL AsyncGRPO Recipe to Train Qwen4-35B-A3B Defensive Cyber Agents</span>
+          <span class="related-meta">Dec 05, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="black-forest-labs-flung-8b-language-flow-model-parallel-decoding.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Black Forest Labs Releases FLUNG 8B: Its First Language Model Uses Variational Flow Matching to Draft 128 Tokens in Parallel</span>
+          <span class="related-meta">Dec 05, 2026 · 5 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://github.com/unslothai/unsloth/releases" target="_blank" rel="noopener">GitHub Releases: unslothai/unsloth v0.1.929-beta (Official Release Notes) ↗</a></li>
+          
+          <li><a href="https://unsloth.ai/docs/new/changelog" target="_blank" rel="noopener">Unsloth Official Changelog &amp; Feature Highlights ↗</a></li>
+          
+          <li><a href="https://unsloth.ai/docs/models/qwen4" target="_blank" rel="noopener">Unsloth Official Qwen4-35B-A3B Local Running &amp; Quantization Guide ↗</a></li>
+          
+          <li><a href="https://hub.docker.com/r/unsloth/unsloth/tags" target="_blank" rel="noopener">Docker Hub Tags: unsloth/unsloth (v0.1.929-beta &amp; core-v0.1.929-beta) ↗</a></li>
+          
+          <li><a href="https://explainx.ai/blog/unsloth-v0-1-929-qwen4-35b-a3b-train-lora-on-gguf-exllamav3-strata-december-2026" target="_blank" rel="noopener">ExplainX.ai Technical Breakdown: Unsloth v0.1.929 GGUF LoRA, ExLlamaV3 &amp; Strata ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>

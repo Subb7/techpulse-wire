@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Unsloth v0.1.929-beta Lets Builders Train LoRA Adapters Directly on GGUF Files, Adds ExLlamaV3 &amp; Strata Engines, and Runs Qwen4-35B-A3B From 9.3 GB</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/unsloth-v0-1-929-train-lora-on-gguf-exllamav3-strata-qwen4.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/unsloth-v0-1-929-train-lora-on-gguf-exllamav3-strata-qwen4.html</guid>
+      <pubDate>2026-12-06T01:35:00Z</pubDate>
+      <description>Unsloth has shipped v0.1.929-beta across Unsloth Desktop, Python, and Docker, enabling local AI builders to train llama.cpp LoRA adapters directly on downloaded GGUF files and load them straight back into chat. The release also adds ExLlamaV3 (native Windows NVIDIA support) and Strata inference engines, Dynamic v3.1 GGUFs for Alibaba&#x27;s Qwen4-35B-A3B starting at ~9.3 GB RAM/VRAM with automatic RAM-to-SSD Engram offloading, 4-bit AdamW (~1.06 bytes/param) and Muon optimizers, FP8 fine-tuning on L4/RTX 40 GPUs, and EmbeddingGemma 2 media search.</description>
+      <category>ai-tools</category>
+    </item>
+    <item>
       <title>Google DeepMind Open-Sources Formal Papers &amp; PaperLib: 27,940 AI-Generated Lean 4 Paper Formalizations Across 43 GitHub Repos</title>
       <link>https://subb7.github.io/techpulse-wire/posts/google-deepmind-formal-papers-paperlib-lean-4-megatheorems.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/google-deepmind-formal-papers-paperlib-lean-4-megatheorems.html</guid>
