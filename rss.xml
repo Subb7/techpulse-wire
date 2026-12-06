@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Amazon Releases Chronos-3: Apache 2.0 Time Series Foundation Model Family (25M–1.5B) Steered by Natural Language</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/amazon-chronos-3-time-series-foundation-model-natural-language-steering.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/amazon-chronos-3-time-series-foundation-model-natural-language-steering.html</guid>
+      <pubDate>2026-12-06T07:35:00Z</pubDate>
+      <description>Amazon has open-sourced Chronos-3 under the Apache 2.0 license in five sizes from 25M to 1.5B parameters, quadrupling context length to 32,768 steps and letting builders steer zero-shot forecasts with plain-text notes about holidays, store openings, or cloud failovers. Ranking first across fev-bench, GIFT-Eval, and TIME while cutting forecast error by ~30% on Amazon&#x27;s fev-text benchmark, Chronos-3 also adds a dedicated aggregation head for direct horizon totals, peaks, and minimums at roughly 12x the speed and 98% lower cost than direct LLM forecast revision.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>Unsloth v0.1.929-beta Lets Builders Train LoRA Adapters Directly on GGUF Files, Adds ExLlamaV3 &amp; Strata Engines, and Runs Qwen4-35B-A3B From 9.3 GB</title>
       <link>https://subb7.github.io/techpulse-wire/posts/unsloth-v0-1-929-train-lora-on-gguf-exllamav3-strata-qwen4.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/unsloth-v0-1-929-train-lora-on-gguf-exllamav3-strata-qwen4.html</guid>

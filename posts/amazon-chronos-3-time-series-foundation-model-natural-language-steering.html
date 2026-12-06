@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Amazon Releases Chronos-3: Apache 2.0 Time Series Foundation Model Family (25M–1.5B) Steered by Natural Language — TechPulse Wire</title>
+  <meta name="description" content="Amazon has open-sourced Chronos-3 under the Apache 2.0 license in five sizes from 25M to 1.5B parameters, quadrupling context length to 32,768 steps and letting builders steer zero-shot forecasts with plain-text notes about holidays, store openings, or cloud failovers. Ranking first across fev-bench, GIFT-Eval, and TIME while cutting forecast error by ~30% on Amazon&#39;s fev-text benchmark, Chronos-3 also adds a dedicated aggregation head for direct horizon totals, peaks, and minimums at roughly 12x the speed and 98% lower cost than direct LLM forecast revision." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/amazon-chronos-3-time-series-foundation-model-natural-language-steering.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Amazon Releases Chronos-3: Apache 2.0 Time Series Foundation Model Family (25M–1.5B) Steered by Natural Language" />
+  <meta property="og:description" content="Amazon has open-sourced Chronos-3 under the Apache 2.0 license in five sizes from 25M to 1.5B parameters, quadrupling context length to 32,768 steps and letting builders steer zero-shot forecasts with plain-text notes about holidays, store openings, or cloud failovers. Ranking first across fev-bench, GIFT-Eval, and TIME while cutting forecast error by ~30% on Amazon&#39;s fev-text benchmark, Chronos-3 also adds a dedicated aggregation head for direct horizon totals, peaks, and minimums at roughly 12x the speed and 98% lower cost than direct LLM forecast revision." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/amazon-chronos-3-time-series-foundation-model-natural-language-steering.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Amazon Releases Chronos-3: Apache 2.0 Time Series Foundation Model Family (25M–1.5B) Steered by Natural Language",
+  "description": "Amazon has open-sourced Chronos-3 under the Apache 2.0 license in five sizes from 25M to 1.5B parameters, quadrupling context length to 32,768 steps and letting builders steer zero-shot forecasts with plain-text notes about holidays, store openings, or cloud failovers. Ranking first across fev-bench, GIFT-Eval, and TIME while cutting forecast error by ~30% on Amazon's fev-text benchmark, Chronos-3 also adds a dedicated aggregation head for direct horizon totals, peaks, and minimums at roughly 12x the speed and 98% lower cost than direct LLM forecast revision.",
+  "datePublished": "2026-12-06T07:35:00Z",
+  "dateModified": "2026-12-06T07:35:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/amazon-chronos-3-time-series-foundation-model-natural-language-steering.html"
+  },
+  "articleSection": "AI & Models",
+  "keywords": "Chronos-3, Time Series AI, Amazon Science",
+  "citation": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does natural-language steering work in Amazon Chronos-3?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chronos-3 uses a three-part inference pipeline: first, an LLM translator converts unstructured operational notes (such as upcoming holidays, store openings, or traffic failovers) into a restricted vocabulary of templated statements; second, a frozen Qwen3-Embedding-0.6B encoder (1.2 GB, downloaded on first use) turns those statements into prefix tokens prepended before the numeric series patches; and third, binary event markers tag the exact future time steps affected."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Chronos-3 model size should builders choose for CPU vs. GPU workloads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Amazon recommends chronos-3-tiny (25M, 49.5 MB) and chronos-3-mini (46M, 92.9 MB) for edge devices and CPU-only environments, chronos-3-small (156M, 311 MB) for multi-core CPUs or high-throughput GPUs, chronos-3-base (473M, 947 MB) as the GPU sweet spot (within 0.5 points of Large at roughly half the cost), and chronos-3-large (1.5B, 3.02 GB) for maximum accuracy on GPU."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why use Chronos-3 with an LLM translator instead of asking an LLM to revise forecasts directly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Speed and cost. On Amazon's fev-text benchmark at Bedrock on-demand pricing, pairing Chronos-3 with Claude Opus 5.5 as translator runs roughly 12x faster (<10 seconds vs. ~100 seconds per forecast) and ~98% cheaper (~$27 vs. ~$1,120 per 1,000 forecasts) than direct Opus 5.5 forecast revision, while scoring 59.1 skill compared to 62.1 for Opus 5.5 revision."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Chronos-3 support fine-tuning on custom enterprise time series right now?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. According to the official amazon/chronos-3-base model card, fine-tuning is marked as 'coming soon' at launch. Teams that require custom weight fine-tuning immediately can continue using Chronos-2 alongside zero-shot Chronos-3 until fine-tuning support is released."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-models">AI &amp; Models</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #3b82f6">AI &amp; Models</span>
+      
+      <span class="meta-dot">Dec 06, 2026 · 5 min read</span>
+    </div>
+
+    <h1>Amazon Releases Chronos-3: Apache 2.0 Time Series Foundation Model Family (25M–1.5B) Steered by Natural Language</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/amazon-chronos-3-time-series-foundation-model-natural-language-steering.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Amazon has open-sourced Chronos-3 under the Apache 2.0 license in five sizes from 25M to 1.5B parameters, quadrupling context length to 32,768 steps and letting builders steer zero-shot forecasts with plain-text notes about holidays, store openings, or cloud failovers. Ranking first across fev-bench, GIFT-Eval, and TIME while cutting forecast error by ~30% on Amazon&#39;s fev-text benchmark, Chronos-3 also adds a dedicated aggregation head for direct horizon totals, peaks, and minimums at roughly 12x the speed and 98% lower cost than direct LLM forecast revision.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>Five Apache 2.0 Sizes From Edge CPU to 1.5B GPU:</strong> Following 1.3B+ Hugging Face downloads for the Chronos family, Chronos-3 ships in Tiny (25M, 49.5 MB), Mini (46M, 92.9 MB), Small (156M, 311 MB), Base (473M, 947 MB), and Large (1.5B, 3.02 GB) — with even the 25M Tiny model outperforming Chronos-2 (120M) across fev-bench, GIFT-Eval, and TIME.</li>
+        
+        <li><strong>Steer Forecasts With Plain-Text Context (~30% Error Drop):</strong> Instead of hand-engineering numerical covariates for unseen events, a 3-part pipeline pairs an LLM translator, a frozen Qwen3-Embedding-0.6B encoder, and binary event markers — cutting forecast error ~30% on average across 515 fev-text forecasts (including 53% on Austrian Easter electricity load, 79% on a new supermarket launch, and 92% on a cloud migration).</li>
+        
+        <li><strong>32K Context, 103 Non-Crossing Quantiles &amp; Aggregation Head:</strong> Expands context 4x over Chronos-2 (32,768 vs. 8,192 steps), outputs 103 non-crossing quantiles (0.001 to 0.999), and adds a native aggregation head (aggregation=&#39;sum&#39;, &#39;max&#39;, or &#39;min&#39;) to predict horizon totals or peak demand directly without naive per-step quantile summation.</li>
+        
+        <li><strong>12x Faster &amp; 98% Cheaper Than Direct LLM Revision:</strong> On Amazon Bedrock pricing, steering Chronos-3 with Claude Opus 5.5 as translator costs ~$27 per 1,000 forecasts (&lt;10s each) vs. ~$1,120 (~100s each) for Opus 5.5 directly revising forecasts (and 32–33x faster with Haiku 5.5), trading only ~3 skill points (59.1 vs. 62.1).</li>
+        
+        <li><strong>Watch Out For (Limitations):</strong> Fine-tuning is NOT supported yet at launch (&#39;coming soon&#39;, whereas Chronos-2 supports fine-tuning); the official text-steering path (BedrockTranslator) requires AWS credentials and paid Bedrock LLM calls plus an extra 1.2 GB Qwen3-Embedding-0.6B download on first use; and Base/Large checkpoints require a GPU.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Just days after open-sourcing its 1.1T-parameter coding model Amazon Ergo, Amazon Science has released Chronos-3 across Hugging Face (amazon/chronos-3-base and sibling checkpoints) and GitHub (amazon-science/chronos-forecasting, 6,420+ stars, pip install &#39;chronos-forecasting&gt;=3.0&#39;) under the Apache 2.0 license. Built as an encoder-only patch transformer that predicts all future quantiles in parallel without autoregressive sampling, Chronos-3 expands from Chronos-2&#39;s two checkpoints (28M and 120M) to five sizes spanning 25M (Tiny, 49.5 MB) to 1.5B parameters (Large, 3.02 GB). The core upgrade is natural-language forecast steering: real-world operational events such as public holidays, soft-opening transitions, vendor outages, or traffic failovers rarely exist as clean historical covariate columns. Chronos-3 bridges that gap with a three-stage inference flow — an LLM translator converts free-form domain notes into a restricted vocabulary of templated statements, a frozen Qwen3-Embedding-0.6B text encoder projects those statements into prefix tokens prepended ahead of the numeric series patches (so every transformer layer attends jointly to text and history), and binary event markers flag the exact future timestamps each note affects. Beyond text steering, Chronos-3 quadruples maximum context length from 8,192 to 32,768 steps, widens probabilistic output from 21 to 103 guaranteed non-crossing quantile levels (0.001 to 0.999), and adds an aggregation head that directly forecasts the distribution of a horizon&#39;s sum, maximum, or minimum (for example, peak 24-hour electricity price or 28-day total SKU demand).</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Structured-data foundation models are rapidly maturing alongside language and coding models — from Prior Labs&#39; TabPFN-4 scaling tabular in-context learning to 10M rows and NVIDIA&#39;s Kumo Engine accelerating relational GNNs on NVMe to Amazon&#39;s Chronos family surpassing 1.3 billion Hugging Face downloads. On pure numerical benchmarks (probabilistic skill % vs. Seasonal Naive, with a 2025-01-15 training cutoff and value-level decontamination for zero test leakage), Chronos-3 Large (1.5B) ranks first across fev-bench (53.5%), GIFT-Eval (56.9%), and TIME (48.5%), while Chronos-3 Base (473M) stays within 0.5 points of Large (53.1%, 56.4%, 48.4%) and beats Chronos-2 on 90% of benchmark tasks. Even Chronos-3 Tiny (25M, 49.5 MB) outperforms the 120M Chronos-2 across all three suites (49.9% vs. 47.3% on fev-bench; 53.8% vs. 51.5% on GIFT-Eval; 46.3% vs. 44.4% on TIME). Equally practical is the economics of text steering: on Amazon&#39;s new fev-text benchmark (515 forecasts across 44 tasks and 7 scenario families), plain-text context lowered forecast error by roughly 30% on average — including a 53% error reduction on Austrian hourly electricity load during Easter Monday, 79% on a new supermarket transitioning from soft opening to full trading, and 92% on a cloud model migration. Rather than asking a frontier LLM to rewrite forecasts directly (~$1,120 per 1,000 forecasts and ~100 seconds per call with Claude Opus 5.5 on Bedrock), using the LLM solely as a lightweight translator in front of Chronos-3 drops costs by ~98% (~$27 per 1,000 forecasts) and speeds execution ~12x (&lt;10 seconds, or 32–33x faster with Haiku 5.5) while retaining 59.1 skill vs. 62.1 for direct Opus 5.5 revision.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Chronos-3 Family vs. Chronos-2 &amp; Competing Time Series Models (Amazon Model Card &amp; MarkTechPost) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Model / Variant</th><th>Params &amp; Footprint</th><th>fev-bench (SQL %)</th><th>GIFT-Eval (WQL %)</th><th>TIME (WQL %)</th><th>Key Capability &amp; Hardware</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Chronos-3 Large (Apache 2.0)</td><td>1.5B · 3.02 GB</td><td>53.5% (#1)</td><td>56.9% (#1)</td><td>48.5% (#1)</td><td>32K ctx, text steering, sum/max/min head · GPU required</td></tr>
+            
+            <tr><td>Chronos-3 Base (Apache 2.0)</td><td>473M · 947 MB</td><td>53.1%</td><td>56.4%</td><td>48.4%</td><td>Within 0.5 pts of Large; beats Chronos-2 on 90% of tasks · GPU</td></tr>
+            
+            <tr><td>Chronos-3 Small (Apache 2.0)</td><td>156M · 311 MB</td><td>52.6%</td><td>55.9%</td><td>48.1%</td><td>Multi-core CPU or high-throughput GPU inference</td></tr>
+            
+            <tr><td>Chronos-3 Tiny (Apache 2.0)</td><td>25M · 49.5 MB</td><td>49.9%</td><td>53.8%</td><td>46.3%</td><td>Fastest on CPU / edge devices; still beats Chronos-2</td></tr>
+            
+            <tr><td>Chronos-2 (Apache 2.0)</td><td>120M (also 28M)</td><td>47.3%</td><td>51.5%</td><td>44.4%</td><td>8,192 ctx, 21 quantiles, no text steering; fine-tuning supported</td></tr>
+            
+            <tr><td>Google TimesFM 2.5 / NX-AI TiRex</td><td>200M (+30M head) / 35M</td><td>Not published on card</td><td>Not published on card</td><td>Not published on card</td><td>16K ctx (TimesFM 2.5); neither supports native text steering</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Default to amazon/chronos-3-base (473M, 947 MB) on a single GPU for production forecasting — it delivers within 0.5 skill points of the 1.5B Large model at roughly half the compute cost — or deploy chronos-3-tiny / chronos-3-mini on CPU and edge pipelines where latency matters most. Use aggregation=&#39;sum&#39; or aggregation=&#39;max&#39; whenever downstream inventory or capacity planners need calibrated horizon totals or peak-load estimates, and budget for both the 1.2 GB Qwen3-Embedding-0.6B download and Bedrock LLM translator costs if enabling text steering; teams that strictly need domain fine-tuning today should keep Chronos-2 in parallel until Chronos-3 fine-tuning ships.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Quick-Start: Zero-Shot, Peak Aggregation &amp; Text-Steered Forecasting with Chronos-3</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Install Chronos-3 (add [text] extra if using natural-language steering)
+pip install &#34;chronos-forecasting&gt;=3.0&#34;
+# pip install &#34;chronos-forecasting[text]&gt;=3.0&#34;
+
+# 2. Zero-shot probabilistic + peak (&#39;max&#39;) aggregate forecasting in Python
+import pandas as pd
+from chronos import Chronos3Pipeline
+
+pipeline = Chronos3Pipeline.from_pretrained(&#34;amazon/chronos-3-base&#34;, device_map=&#34;cuda&#34;)
+context_df = pd.read_parquet(&#34;https://autogluon.s3.amazonaws.com/datasets/timeseries/electricity_price/train.parquet&#34;)
+future_df = pd.read_parquet(&#34;https://autogluon.s3.amazonaws.com/datasets/timeseries/electricity_price/test.parquet&#34;).drop(columns=&#34;target&#34;)
+
+# Predict 24-hour quantiles (0.001 to 0.999) or directly forecast next-day peak (&#39;max&#39;)
+pred_df = pipeline.predict_df(
+    context_df, future_df=future_df, prediction_length=24,
+    quantile_levels=[0.001, 0.1, 0.5, 0.9, 0.999],
+    id_column=&#34;id&#34;, timestamp_column=&#34;timestamp&#34;, target=&#34;target&#34;
+)
+peak_df = pipeline.predict_df(context_df, future_df=future_df, prediction_length=24, id_column=&#34;id&#34;, aggregation=&#34;max&#34;)
+
+# 3. Optional: Steer with natural-language notes (requires AWS Bedrock credentials + 1.2 GB Qwen3 encoder)
+# from chronos.chronos3.text import BedrockTranslator
+# translator = BedrockTranslator(&#34;us.anthropic.claude-opus-5-5&#34;, region_name=&#34;us-east-1&#34;, context_length=pipeline.model_context_length)
+# forecast_texts = translator.translate_df(context_df, &#34;Traffic returns after failover at 12:00 over 3 hours.&#34;, prediction_length=576)</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>How does natural-language steering work in Amazon Chronos-3?</h3>
+          <p>Chronos-3 uses a three-part inference pipeline: first, an LLM translator converts unstructured operational notes (such as upcoming holidays, store openings, or traffic failovers) into a restricted vocabulary of templated statements; second, a frozen Qwen3-Embedding-0.6B encoder (1.2 GB, downloaded on first use) turns those statements into prefix tokens prepended before the numeric series patches; and third, binary event markers tag the exact future time steps affected.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Which Chronos-3 model size should builders choose for CPU vs. GPU workloads?</h3>
+          <p>Amazon recommends chronos-3-tiny (25M, 49.5 MB) and chronos-3-mini (46M, 92.9 MB) for edge devices and CPU-only environments, chronos-3-small (156M, 311 MB) for multi-core CPUs or high-throughput GPUs, chronos-3-base (473M, 947 MB) as the GPU sweet spot (within 0.5 points of Large at roughly half the cost), and chronos-3-large (1.5B, 3.02 GB) for maximum accuracy on GPU.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Why use Chronos-3 with an LLM translator instead of asking an LLM to revise forecasts directly?</h3>
+          <p>Speed and cost. On Amazon&#39;s fev-text benchmark at Bedrock on-demand pricing, pairing Chronos-3 with Claude Opus 5.5 as translator runs roughly 12x faster (&lt;10 seconds vs. ~100 seconds per forecast) and ~98% cheaper (~$27 vs. ~$1,120 per 1,000 forecasts) than direct Opus 5.5 forecast revision, while scoring 59.1 skill compared to 62.1 for Opus 5.5 revision.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Does Chronos-3 support fine-tuning on custom enterprise time series right now?</h3>
+          <p>Not yet. According to the official amazon/chronos-3-base model card, fine-tuning is marked as &#39;coming soon&#39; at launch. Teams that require custom weight fine-tuning immediately can continue using Chronos-2 alongside zero-shot Chronos-3 until fine-tuning support is released.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Chronos-3</span><span class="tag">#Time Series AI</span><span class="tag">#Amazon Science</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language" target="_blank" rel="noopener">Amazon Science / Hugging Face &amp; MarkTechPost</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="unsloth-v0-1-929-train-lora-on-gguf-exllamav3-strata-qwen4.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">Unsloth v0.1.929-beta Lets Builders Train LoRA Adapters Directly on GGUF Files, Adds ExLlamaV3 &amp; Strata Engines, and Runs Qwen4-35B-A3B From 9.3 GB</span>
+          <span class="related-meta">Dec 06, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="google-deepmind-formal-papers-paperlib-lean-4-megatheorems.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Google DeepMind Open-Sources Formal Papers &amp; PaperLib: 27,940 AI-Generated Lean 4 Paper Formalizations Across 43 GitHub Repos</span>
+          <span class="related-meta">Dec 05, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="huggingface-trl-ultracyber-qwen4-defensive-cyber-agent-rl.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">Hugging Face Open-Sources UltraCyber &amp; TRL AsyncGRPO Recipe to Train Qwen4-35B-A3B Defensive Cyber Agents</span>
+          <span class="related-meta">Dec 05, 2026 · 5 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language" target="_blank" rel="noopener">Amazon Science Launch Blog: Introducing Chronos-3 — Steering Forecasts With Natural Language ↗</a></li>
+          
+          <li><a href="https://huggingface.co/amazon/chronos-3-base" target="_blank" rel="noopener">Hugging Face Model Card &amp; Weights: amazon/chronos-3-base (Apache 2.0) ↗</a></li>
+          
+          <li><a href="https://github.com/amazon-science/chronos-forecasting" target="_blank" rel="noopener">GitHub Repository: amazon-science/chronos-forecasting (6.4k+ Stars) ↗</a></li>
+          
+          <li><a href="https://github.com/amazon-science/chronos-forecasting/blob/main/notebooks/chronos-3-quickstart.ipynb" target="_blank" rel="noopener">Official Chronos-3 Quickstart Notebook (Univariate, Covariates &amp; Aggregation) ↗</a></li>
+          
+          <li><a href="https://www.marktechpost.com/2026/12/05/amazon-chronos-3-time-series-foundation-model/" target="_blank" rel="noopener">MarkTechPost Technical Review: Amazon Releases Chronos-3 (1.5B Time Series Model) ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
