@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Datasette Agent Showcases Annotated SQLite Charts, Background Agents &amp; Extensible Plugin Tools Under Apache 2.0</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/datasette-agent-open-source-ai-assistant-sqlite-annotated-charts.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/datasette-agent-open-source-ai-assistant-sqlite-annotated-charts.html</guid>
+      <pubDate>2026-12-06T19:25:00Z</pubDate>
+      <description>Highlighted on December 5–6, 2026 as part of Simon Willison&#x27;s Datasette Advent showcase, the Apache 2.0 datasette-agent plugin embeds a tool-calling AI assistant directly into SQLite databases for natural-language SQL exploration, Observable Plot visualizations with automated gap annotations, and permission-gated background agents. Powered by datasette-llm, it works across frontier APIs (OpenAI, Anthropic, Gemini) and local open-weight models via LM Studio, with an extensible register_agent_tools plugin API.</description>
+      <category>ai-tools</category>
+    </item>
+    <item>
       <title>icm-architect Surges Past 6,690 GitHub Stars: Turning Plain Folders and Markdown Contracts into Vendor-Neutral AI Agent Workflows</title>
       <link>https://subb7.github.io/techpulse-wire/posts/icm-architect-folder-structure-agent-skill-markdown-orchestration.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/icm-architect-folder-structure-agent-skill-markdown-orchestration.html</guid>

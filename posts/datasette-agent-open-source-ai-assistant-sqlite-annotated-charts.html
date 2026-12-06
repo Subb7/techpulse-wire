@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Datasette Agent Showcases Annotated SQLite Charts, Background Agents &amp; Extensible Plugin Tools Under Apache 2.0 — TechPulse Wire</title>
+  <meta name="description" content="Highlighted on December 5–6, 2026 as part of Simon Willison&#39;s Datasette Advent showcase, the Apache 2.0 datasette-agent plugin embeds a tool-calling AI assistant directly into SQLite databases for natural-language SQL exploration, Observable Plot visualizations with automated gap annotations, and permission-gated background agents. Powered by datasette-llm, it works across frontier APIs (OpenAI, Anthropic, Gemini) and local open-weight models via LM Studio, with an extensible register_agent_tools plugin API." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/datasette-agent-open-source-ai-assistant-sqlite-annotated-charts.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Datasette Agent Showcases Annotated SQLite Charts, Background Agents &amp; Extensible Plugin Tools Under Apache 2.0" />
+  <meta property="og:description" content="Highlighted on December 5–6, 2026 as part of Simon Willison&#39;s Datasette Advent showcase, the Apache 2.0 datasette-agent plugin embeds a tool-calling AI assistant directly into SQLite databases for natural-language SQL exploration, Observable Plot visualizations with automated gap annotations, and permission-gated background agents. Powered by datasette-llm, it works across frontier APIs (OpenAI, Anthropic, Gemini) and local open-weight models via LM Studio, with an extensible register_agent_tools plugin API." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/datasette-agent-open-source-ai-assistant-sqlite-annotated-charts.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Datasette Agent Showcases Annotated SQLite Charts, Background Agents & Extensible Plugin Tools Under Apache 2.0",
+  "description": "Highlighted on December 5–6, 2026 as part of Simon Willison's Datasette Advent showcase, the Apache 2.0 datasette-agent plugin embeds a tool-calling AI assistant directly into SQLite databases for natural-language SQL exploration, Observable Plot visualizations with automated gap annotations, and permission-gated background agents. Powered by datasette-llm, it works across frontier APIs (OpenAI, Anthropic, Gemini) and local open-weight models via LM Studio, with an extensible register_agent_tools plugin API.",
+  "datePublished": "2026-12-06T19:25:00Z",
+  "dateModified": "2026-12-06T19:25:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/datasette-agent-open-source-ai-assistant-sqlite-annotated-charts.html"
+  },
+  "articleSection": "AI Tools",
+  "keywords": "Datasette, SQLite AI, Open Source",
+  "citation": "https://github.com/datasette/datasette-agent"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Datasette Agent and how does it work with SQLite?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Datasette Agent (datasette-agent, Apache 2.0) is an open-source plugin created by Simon Willison's Datasette project that adds a conversational AI assistant directly to Datasette (at /-/agent and via datasette agent chat). You ask questions in plain English, and any tool-calling LLM inspects your SQLite schema, runs read-only SQL queries, and explains or visualizes the results."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do annotated charts work in Datasette Agent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When paired with the companion datasette-agent-charts plugin (powered by Observable Plot), the agent can plot SQL query results directly in chat. As demonstrated in the December 2026 Datasette Advent preview, you can also ask the agent in plain English to add callout annotations onto a chart—for example, explaining a gap or missing values in a time series."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Datasette Agent run completely offline with local open-weight models?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Because Datasette Agent delegates model calls to datasette-llm, you can point it at local tool-calling models—such as Qwen 3.5 9B served through LM Studio using the llm-lmstudio plugin—so no SQLite rows are sent to external cloud APIs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the main security and reliability caveats to watch out for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "First, datasette-agent is alpha software whose plugin API can evolve, so pin versions. Second, read-only SQL does not guarantee privacy if you send query results to a hosted cloud LLM. Third, installing extra tool plugins (like code sandboxes) widens the attack surface and requires careful permission scoping. Finally, LLMs can still write syntactically valid SQL with subtle join or date-filter bugs, so always inspect the SQL output."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-tools">AI Tools</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #8b5cf6">AI Tools</span>
+      
+      <span class="meta-dot">Dec 06, 2026 · 5 min read</span>
+    </div>
+
+    <h1>Datasette Agent Showcases Annotated SQLite Charts, Background Agents &amp; Extensible Plugin Tools Under Apache 2.0</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/datasette-agent-open-source-ai-assistant-sqlite-annotated-charts.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Highlighted on December 5–6, 2026 as part of Simon Willison&#39;s Datasette Advent showcase, the Apache 2.0 datasette-agent plugin embeds a tool-calling AI assistant directly into SQLite databases for natural-language SQL exploration, Observable Plot visualizations with automated gap annotations, and permission-gated background agents. Powered by datasette-llm, it works across frontier APIs (OpenAI, Anthropic, Gemini) and local open-weight models via LM Studio, with an extensible register_agent_tools plugin API.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>SQLite Exploration &amp; Self-Annotated Charts:</strong> datasette-agent lets analysts query any SQLite database in plain English via /-/agent or the CLI (datasette agent chat), inspect the exact read-only SQL queries run, export conversations to Markdown, and pair with datasette-agent-charts (Observable Plot) to generate charts and automatically annotate missing data gaps.</li>
+        
+        <li><strong>Model-Agnostic via datasette-llm (Cloud or Local):</strong> Supports any tool-calling model configured in datasette-llm — including GPT-5.5, GPT-5.4-mini, Claude Sonnet 5, Gemini 3.1 Flash-Lite (used on the agent.datasette.io public demo), and local open-weight models like Qwen 3.5 9B through llm-lmstudio — with per-conversation model pinning and YAML allowlists.</li>
+        
+        <li><strong>Extensible Plugin Ecosystem &amp; Background Agents:</strong> Plugins add custom AgentTool handlers via the register_agent_tools hook with per-tool required_permission checks. Official companion plugins span Observable Plot charts, MicroPython in a WASM sandbox (datasette-agent-micropython), Fly Sprites sandboxes (datasette-agent-sprites), and image/3D tools, alongside goal-driven background agents at /-/agent/background.</li>
+        
+        <li><strong>Zero Separate Analytics Stack Required:</strong> Because the assistant runs inside Datasette itself (installable with datasette install datasette-agent or uvx --prerelease=allow), it operates directly over existing SQLite files and Datasette permissions without ETL pipelines or hosted BI lock-in.</li>
+        
+        <li><strong>Watch Out For: Alpha API Churn, Data Privacy &amp; SQL Traps:</strong> datasette-agent is still alpha software whose plugin API can change (pin versions). Read-only SQL is not the same as private — queried rows are sent to the configured cloud LLM unless you run a local model — plugins widen the attack surface, and valid SQL can still silently mis-join tables or misfilter dates.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>As Day 4 of the December 2026 Datasette Advent series — accompanied by fresh December 5 commits to datasette/datasette-agent on GitHub and independent coverage from explainx.ai and Emergent on December 6 — Simon Willison showcased how far Datasette Agent has matured since its initial May 2026 alpha launch. Built under the Apache 2.0 license, datasette-agent brings Willison&#39;s LLM Python ecosystem directly into Datasette so users can explore any SQLite database conversationally from the web UI (/-/agent) or terminal (datasette agent chat mydata.db).
+
+The standout December Advent demo highlights datasette-agent working alongside datasette-agent-charts (powered by Observable Plot): beyond writing read-only SQL and plotting results, the agent interprets a time-series visualization and writes explanatory callout annotations directly onto the chart when asked to explain a gap in the data. A hosted preview is live at agent.datasette.io (requiring GitHub sign-in to deter abuse and running Gemini 3.1 Flash-Lite via llm-gemini against sample databases like WRI&#39;s global-power-plants).
+
+Under the hood, datasette-agent now ships a rich developer surface: datasette.yml model allowlists via plugins.datasette-llm.purposes.agent (pinning the selected model for a conversation&#39;s lifetime), custom system_prompt appending, CLI tool inspection (datasette agent tools), Markdown conversation export, and permission-gated background agents (/-/agent/background, requiring datasette-agent-background for spawn_background_agent and check_background_agent). Developers extend the assistant through the register_agent_tools(datasette) hook, which already powers companion Apache 2.0 plugins including datasette-agent-charts, datasette-agent-micropython (WASM-sandboxed MicroPython), datasette-agent-sprites (Fly Sprites persistent sandboxes), datasette-agent-openai-imagegen, and datasette-agent-modeler.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>While enterprise data teams scale massive multi-terabyte pipelines with tools like NVIDIA&#39;s NVMe-backed Kumo Engine (https://subb7.github.io/techpulse-wire/posts/nvidia-kumo-engine-open-source-diskgraph-gnn-relational-databases.html) or single-pass tabular models like Prior Labs&#39; TabPFN-4 (https://subb7.github.io/techpulse-wire/posts/prior-labs-tabpfn-4-tabular-foundation-model-10m-rows-context.html), an enormous share of day-to-day investigative journalism, civic data analysis, and developer debugging still lives in portable SQLite files. Embedding a transparent, SQL-printing agent directly inside Datasette eliminates the friction of exporting CSVs into external chatbots and lets analysts verify every generated query inline.
+
+Just as notable is the plugin-first security and model-portability model. Instead of locking users into one vendor API, datasette-llm lets privacy-sensitive teams swap cloud models for local open-weight models (such as Qwen 3.5 9B via LM Studio or local GGUFs served alongside tools like Unsloth at https://subb7.github.io/techpulse-wire/posts/unsloth-v0-1-929-train-lora-on-gguf-exllamav3-strata-qwen4.html) while enforcing Datasette&#39;s native permission checks on every registered tool and background agent endpoint.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Datasette Agent vs. Standalone Chat-With-Data Tools &amp; Enterprise SQL Copilots <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Dimension</th><th>Datasette Agent (Apache 2.0)</th><th>Hosted Chat-With-CSV / BI Copilots</th><th>Manual SQL + Notebook Workflow</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Data Locality &amp; Stack</td><td>Runs directly on local or self-hosted SQLite inside Datasette</td><td>Requires uploading files or connecting cloud warehouses</td><td>Local SQLite/DuckDB + Python notebooks</td></tr>
+            
+            <tr><td>Model Flexibility</td><td>Any tool-calling model in datasette-llm (OpenAI, Claude, Gemini, local LM Studio)</td><td>Locked to vendor&#39;s hosted LLM tier</td><td>No model dependency; manual coding</td></tr>
+            
+            <tr><td>Charting &amp; Interpretation</td><td>Observable Plot via datasette-agent-charts + natural-language gap annotations</td><td>Built-in static/interactive charts; limited custom plugins</td><td>Full matplotlib/Plot control, manual annotation</td></tr>
+            
+            <tr><td>Extensibility &amp; Sandboxes</td><td>register_agent_tools hook (WASM MicroPython, Fly Sprites, custom Python tools)</td><td>Closed or vendor-marketplace connectors only</td><td>Unrestricted local Python environment</td></tr>
+            
+            <tr><td>Governance &amp; Caveats</td><td>Alpha API; cloud LLMs still see queried rows unless using local models</td><td>Enterprise SOC2/SSO options, but recurring SaaS lock-in</td><td>Highest accuracy &amp; privacy, slowest ad-hoc iteration</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Test Datasette Agent on a non-sensitive SQLite dataset first using uvx --prerelease=allow (or try the hosted preview at agent.datasette.io) to evaluate how well your preferred tool-calling model handles your schema before wiring it into internal dashboards. For private or regulated SQLite files, pair datasette-agent with a local model via llm-lmstudio so rows never leave your machine, pin exact alpha package versions in deployment configs, install only the tool plugins you explicitly need, and always audit the generated SQL and row counts before publishing charts.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Run Datasette Agent Locally With uvx (Cloud API or Local LM Studio Model)</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Download a sample SQLite database
+wget https://datasette.io/legislators.db
+
+# 2A. Run with OpenAI (or set GEMINI_API_KEY / ANTHROPIC_API_KEY with matching llm plugin)
+export OPENAI_API_KEY=&#34;sk-...&#34;
+uvx --prerelease=allow --with datasette-agent --with datasette-agent-charts \
+  datasette -s plugins.datasette-llm.default_model gpt-5.5 \
+  --internal internal.db --root legislators.db
+
+# 2B. Or run 100% locally with Qwen 3.5 9B via LM Studio (rows stay on-device)
+uvx --prerelease=allow --with datasette-agent --with llm-lmstudio \
+  datasette --internal internal.db --root legislators.db \
+  -s plugins.datasette-llm.default_model lmstudio/qwen3.5-9b
+
+# 3. Or install in an existing Datasette env and chat from the CLI:
+# datasette install datasette-agent datasette-agent-charts
+# datasette agent chat legislators.db
+# datasette agent tools</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>What is Datasette Agent and how does it work with SQLite?</h3>
+          <p>Datasette Agent (datasette-agent, Apache 2.0) is an open-source plugin created by Simon Willison&#39;s Datasette project that adds a conversational AI assistant directly to Datasette (at /-/agent and via datasette agent chat). You ask questions in plain English, and any tool-calling LLM inspects your SQLite schema, runs read-only SQL queries, and explains or visualizes the results.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How do annotated charts work in Datasette Agent?</h3>
+          <p>When paired with the companion datasette-agent-charts plugin (powered by Observable Plot), the agent can plot SQL query results directly in chat. As demonstrated in the December 2026 Datasette Advent preview, you can also ask the agent in plain English to add callout annotations onto a chart—for example, explaining a gap or missing values in a time series.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Can Datasette Agent run completely offline with local open-weight models?</h3>
+          <p>Yes. Because Datasette Agent delegates model calls to datasette-llm, you can point it at local tool-calling models—such as Qwen 3.5 9B served through LM Studio using the llm-lmstudio plugin—so no SQLite rows are sent to external cloud APIs.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What are the main security and reliability caveats to watch out for?</h3>
+          <p>First, datasette-agent is alpha software whose plugin API can evolve, so pin versions. Second, read-only SQL does not guarantee privacy if you send query results to a hosted cloud LLM. Third, installing extra tool plugins (like code sandboxes) widens the attack surface and requires careful permission scoping. Finally, LLMs can still write syntactically valid SQL with subtle join or date-filter bugs, so always inspect the SQL output.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Datasette</span><span class="tag">#SQLite AI</span><span class="tag">#Open Source</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://github.com/datasette/datasette-agent" target="_blank" rel="noopener">Datasette (GitHub) / explainx.ai &amp; Emergent</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="icm-architect-folder-structure-agent-skill-markdown-orchestration.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">icm-architect Surges Past 6,690 GitHub Stars: Turning Plain Folders and Markdown Contracts into Vendor-Neutral AI Agent Workflows</span>
+          <span class="related-meta">Dec 06, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="amazon-chronos-3-time-series-foundation-model-natural-language-steering.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Amazon Releases Chronos-3: Apache 2.0 Time Series Foundation Model Family (25M–1.5B) Steered by Natural Language</span>
+          <span class="related-meta">Dec 06, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="unsloth-v0-1-929-train-lora-on-gguf-exllamav3-strata-qwen4.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">Unsloth v0.1.929-beta Lets Builders Train LoRA Adapters Directly on GGUF Files, Adds ExLlamaV3 &amp; Strata Engines, and Runs Qwen4-35B-A3B From 9.3 GB</span>
+          <span class="related-meta">Dec 06, 2026 · 5 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://github.com/datasette/datasette-agent" target="_blank" rel="noopener">GitHub Repository: datasette/datasette-agent (Apache 2.0) ↗</a></li>
+          
+          <li><a href="https://agent.datasette.io/" target="_blank" rel="noopener">Hosted Live Preview: agent.datasette.io (GitHub Sign-In) ↗</a></li>
+          
+          <li><a href="https://datasette.io/blog/2026/datasette-agent/" target="_blank" rel="noopener">Official Datasette Blog: Datasette Agent, an Extensible AI Assistant ↗</a></li>
+          
+          <li><a href="https://github.com/datasette/datasette-agent-charts" target="_blank" rel="noopener">Companion Charts Plugin: datasette/datasette-agent-charts (Observable Plot) ↗</a></li>
+          
+          <li><a href="https://pypi.org/project/datasette-agent/" target="_blank" rel="noopener">PyPI Package: datasette-agent ↗</a></li>
+          
+          <li><a href="https://explainx.ai/blog/datasette-agent-ai-assistant-sqlite-analysis-advent-video-december-2026" target="_blank" rel="noopener">Independent Review: explainx.ai (Dec 6, 2026) ↗</a></li>
+          
+          <li><a href="https://emergent.sh/news/datasette-agent-ai-assistant-exploring-sqlite" target="_blank" rel="noopener">Independent Report: Emergent News Desk (Dec 6, 2026) ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
