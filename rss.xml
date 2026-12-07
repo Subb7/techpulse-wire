@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Cohere Launches Transcribe 2 (2B) &amp; Transcribe 2 Nano (450M) Under Apache 2.0: 4.39% English WER, 10 ms Word Timestamps &amp; 8,120x Real-Time vLLM Serving</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/cohere-transcribe-2-nano-open-weight-asr-timestamps-vllm.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/cohere-transcribe-2-nano-open-weight-asr-timestamps-vllm.html</guid>
+      <pubDate>2026-12-07T18:50:00Z</pubDate>
+      <description>Cohere and Cohere Labs have open-sourced Transcribe 2 (2B) and Transcribe 2 Nano (450M) under the Apache 2.0 license, combining a FastConformer encoder with a grouped-query-attention Transformer decoder across 14 languages. Reaching a 4.39% English WER on the Hugging Face Open ASR Leaderboard while serving at up to 8,120x real time on a single H100 via vLLM, the release adds 10 ms word-level timestamps, forced alignment, automatic language detection, and verbatim or clean dictation modes.</description>
+      <category>ai-tools</category>
+    </item>
+    <item>
       <title>HKUDS Game-Anything Hits 1,680+ GitHub Stars in 30 Hours: Open-Source Agent Harness Turns Learning Goals Into Playable Games &amp; RL Environments</title>
       <link>https://subb7.github.io/techpulse-wire/posts/hkuds-game-anything-agent-harness-playable-games-rl-environments.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/hkuds-game-anything-agent-harness-playable-games-rl-environments.html</guid>
