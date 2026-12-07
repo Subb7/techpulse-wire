@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-07 13:06 UTC",
-  "count": 27,
+  "generated_at": "2026-12-07 18:49 UTC",
+  "count": 28,
   "articles": [
+    {
+      "id": "2026-12-07-cohere-transcribe-2-nano",
+      "slug": "cohere-transcribe-2-nano-open-weight-asr-timestamps-vllm",
+      "category": "ai-tools",
+      "category_name": "AI Tools",
+      "source_type": "github",
+      "title": "Cohere Launches Transcribe 2 (2B) & Transcribe 2 Nano (450M) Under Apache 2.0: 4.39% English WER, 10 ms Word Timestamps & 8,120x Real-Time vLLM Serving",
+      "summary": "Cohere and Cohere Labs have open-sourced Transcribe 2 (2B) and Transcribe 2 Nano (450M) under the Apache 2.0 license, combining a FastConformer encoder with a grouped-query-attention Transformer decoder across 14 languages. Reaching a 4.39% English WER on the Hugging Face Open ASR Leaderboard while serving at up to 8,120x real time on a single H100 via vLLM, the release adds 10 ms word-level timestamps, forced alignment, automatic language detection, and verbatim or clean dictation modes.",
+      "tags": [
+        "Open ASR",
+        "Speech AI",
+        "Apache 2.0"
+      ],
+      "source_name": "Cohere Labs / Hugging Face & TechCrunch",
+      "source_url": "https://cohere.com/blog/transcribe-2",
+      "published_at": "2026-12-07T18:50:00Z",
+      "display_date": "Dec 07, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/cohere-transcribe-2-nano-open-weight-asr-timestamps-vllm.html"
+    },
     {
       "id": "2026-12-07-hkuds-game-anything",
       "slug": "hkuds-game-anything-agent-harness-playable-games-rl-environments",
