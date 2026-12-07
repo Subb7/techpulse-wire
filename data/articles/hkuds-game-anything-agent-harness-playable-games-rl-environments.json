@@ -1,0 +1,129 @@
+{
+  "id": "2026-12-07-hkuds-game-anything",
+  "slug": "hkuds-game-anything-agent-harness-playable-games-rl-environments",
+  "category": "ai-agents",
+  "source_type": "github",
+  "title": "HKUDS Game-Anything Hits 1,680+ GitHub Stars in 30 Hours: Open-Source Agent Harness Turns Learning Goals Into Playable Games & RL Environments",
+  "summary": "The Data Intelligence Lab at HKU (HKUDS) has open-sourced Game-Anything, an MIT-licensed agent harness that plugs into Claude Code, Codex, Gemini CLI, Cursor, and GitHub Copilot to compile any learning topic into a verified browser game. Every generated game also exposes a dual JavaScript and Python Agent API, turning human learning sandboxes into seeded reinforcement-learning environments.",
+  "tldr": [
+    {
+      "label": "Rapid Open-Source Breakout",
+      "text": "Created on December 6, 2026 by HKUDS (the lab behind LightRAG, DeepTutor, and CLI-Anything), HKUDS/Game-Anything surpassed 1,686 GitHub stars and 172 forks within roughly 30 hours, ranking #2 on Trendar's fastest-rising GitHub index on December 7."
+    },
+    {
+      "label": "36 Modular Agent Skills & Multi-Host Harness",
+      "text": "Instead of shipping a closed web app, Game-Anything installs 36 specialized skills (including ga-start, ga-domain, ga-blind-playtest, ga-qa, and ga-mod) into Claude Code, Codex, Gemini CLI, Cursor, OpenCode, GitHub Copilot, WorkBuddy, and nanobot via a unified integrations/hosts.json registry."
+    },
+    {
+      "label": "Six-Stage Automated Verification Including groundTruth",
+      "text": "The bundled ga verify CLI audits every generated game across six checks—launch, newcomer onboarding, visual look, fairness, rule fidelity (testing whether removing a deciding domain rule actually changes outcomes), and agent trainability."
+    },
+    {
+      "label": "16 Built-In Domain Games & Dual Agent API",
+      "text": "The initial release ships 16 playable browser games spanning 10 domains (including circuits, genetics, monetary, orbit, pharma, triage, and weather) alongside JavaScript and Python Agent APIs so autonomous agents can train under the exact same mechanics."
+    },
+    {
+      "label": "Watch Out For (Limitations)",
+      "text": "Even a shallow git clone --depth 1 weighs roughly 641 MB, the repo requires Node.js 20.10+ and Python 3.10+ plus your own coding-agent subscription or API key, there is no tagged formal release yet (active Dec 7 commits on main), and no independent third-party study has yet verified human learning gains or RL transfer."
+    }
+  ],
+  "what_happened": "On December 6, 2026, the Data Intelligence Lab at the University of Hong Kong (HKUDS) published Game-Anything (https://github.com/HKUDS/Game-Anything) under the MIT license. Within roughly 30 hours, the repository climbed past 1,686 stars and 172 forks, landing at #2 on Trendar's fast-rising GitHub index on December 7, 2026 and appearing in the official Gemini CLI Extensions directory. Unlike one-shot prompt-to-HTML game generators, Game-Anything is architected as a structured coding-agent harness: its harness/ directory bundles 36 modular agent skills (from ga-start, ga-game-design, and ga-art-direction to ga-economy-balance, ga-physics-tuning, ga-blind-playtest, and ga-review), reusable genre templates and style packs under harness/kits/, and the ga CLI (harness/cli/ga.mjs) driving clarification, style approval, local serving (ga serve), six-check verification (ga verify), and GameHub publishing (ga publish). On December 7, maintainers landed commits consolidating all supported coding-agent hosts into a single integrations/hosts.json registry, fixing Windows EPERM directory-rename failures during template builds, and adding scripts/install.sh --nanobot support alongside Claude Code, Codex, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and WorkBuddy. Out of the box, the repo ships 16 playable games in games/—bridge, circuits, ecology, genetics, glider, hanzi, harmony, monetary, objection, orbit, pharma, reaction, sorter, traffic, triage, and weather—plus dual JavaScript and Python interfaces under harness/agent-api/ and an evaluation suite in eval/.",
+  "why_it_matters": "Most AI-generated educational games suffer from shallow mechanics: an LLM wraps a quiz inside a flashy canvas where winning has little to do with understanding the underlying domain. Game-Anything directly targets this failure mode with its groundTruth verification check, which tests whether removing a deciding domain rule actually changes game outcomes—a mechanism independent reviewers at inscraper noted is unusually rigorous for an open-source vibe-coding project. For AI agent builders, the dual-purpose design is equally notable: because every Game-Anything workspace exposes a deterministic, seeded Agent API in JavaScript and Python, the exact same micro-simulations built to teach humans concepts like circuit design, monetary policy, or clinical triage double as lightweight reinforcement-learning and agent-evaluation sandboxes. This release also reinforces a broader December 2026 shift toward portable, host-agnostic agent skill packs—mirroring the architecture we recently analyzed in icm-architect (https://subb7.github.io/techpulse-wire/posts/icm-architect-folder-structure-agent-skill-markdown-orchestration.html) and Microsoft Freehand (https://subb7.github.io/techpulse-wire/posts/microsoft-freehand-minimal-agent-harness-beats-codex-claude-code.html), where domain workflows live as Markdown skills and CLI verifiers rather than locked vendor UIs.",
+  "comparison": {
+    "title": "HKUDS Game-Anything vs. One-Shot LLM Game Prompts & Traditional RL Suites",
+    "headers": [
+      "Dimension",
+      "HKUDS Game-Anything (MIT)",
+      "One-Shot LLM Game Prompts",
+      "Traditional RL Suites (Gymnasium / Atari)"
+    ],
+    "rows": [
+      [
+        "Primary Purpose",
+        "Turn any learning goal into a rule-verified browser game + agent RL environment",
+        "Quickly prototype playable HTML/JS demos from a single prompt",
+        "Standardized robotics, physics, and classic arcade RL benchmarking"
+      ],
+      [
+        "Host Integration",
+        "36 modular skills for Claude Code, Codex, Gemini CLI, Cursor, Copilot, OpenCode, nanobot",
+        "Copy-paste or ad-hoc chat artifacts with no persistent harness",
+        "Standalone Python libraries; not driven by coding-agent skills"
+      ],
+      [
+        "Rule & Quality Verification",
+        "Automated 6-check ga verify pipeline including groundTruth rule-fidelity test",
+        "Manual playtesting only; high risk of broken win conditions",
+        "Hand-engineered deterministic physics and reward functions"
+      ],
+      [
+        "Agent Training Surface",
+        "Built-in JS & Python Agent API (harness/agent-api/) with seeded runs",
+        "None by default; requires custom DOM/canvas scraping",
+        "Native step/reset APIs optimized for high-throughput RL"
+      ],
+      [
+        "Key Trade-Off",
+        "~641 MB shallow clone; no independent learning/RL benchmark study yet",
+        "Fastest setup, zero external dependencies, fragile mechanics",
+        "Battle-tested benchmarks, but creating new domain envs is slow"
+      ]
+    ]
+  },
+  "builder_takeaway": "If you build agentic coding workflows, educational sandboxes, or custom RL evaluation environments, Game-Anything is worth inspecting both for its 36-skill harness architecture and its groundTruth verification pattern. Install it into a dedicated scratch workspace with your preferred coding agent, run ga doctor to verify host readiness, and test one of the 16 bundled games before authoring custom domains—similar to how teams pair local tool surfaces like OpenAI's mcpfs (https://subb7.github.io/techpulse-wire/posts/openai-mcpfs-mount-mcp-servers-read-only-linux-filesystem.html) with deterministic CLI checks.",
+  "quick_start": {
+    "label": "Clone Game-Anything, Inspect ga CLI & Install Skills Into Your Coding Agent Workspace",
+    "code": "# 1. Shallow-clone Game-Anything (note: ~641 MB even with --depth 1)\ngit clone --depth 1 https://github.com/HKUDS/Game-Anything.git game-anything\ncd game-anything\nnpm install\n\n# 2. Inspect the bundled ga CLI (requires Node.js 20.10+ and Python 3.10+)\nnode harness/cli/ga.mjs --help\n\n# 3. Install skills into a workspace for your coding agent\n# Supported flags include: --claude, --codex, --gemini, --cursor, --nanobot\nmkdir -p ~/ga-workspace\nbash scripts/install.sh ~/ga-workspace --claude\ncd ~/ga-workspace\n\n# 4. Inside your coding agent, prompt:\n# \"Use ga-start to build a playable game that teaches TCP congestion control\""
+  },
+  "faqs": [
+    {
+      "q": "What is HKUDS Game-Anything and how does it work?",
+      "a": "Game-Anything is an MIT-licensed open-source harness from the Data Intelligence Lab at HKU (HKUDS) that plugs into AI coding assistants like Claude Code, Codex, Gemini CLI, Cursor, and GitHub Copilot. Using 36 bundled skills, style packs, genre templates, and the ga CLI, it guides the coding agent to turn a user's learning goal into a playable browser game whose rules encode the core concepts—and exposes an Agent API so AI agents can train in the same environment."
+    },
+    {
+      "q": "Which AI coding assistants does Game-Anything support?",
+      "a": "According to its unified integrations/hosts.json registry updated on December 7, 2026, Game-Anything supports Claude Code, Codex, Gemini CLI, Cursor, OpenCode, GitHub Copilot, WorkBuddy, and nanobot via scripts/install.sh and ga doctor."
+    },
+    {
+      "q": "How does ga verify check whether a generated game actually teaches the concept?",
+      "a": "The ga verify command runs six automated checks covering launch stability, newcomer onboarding, visual look, fairness, rule fidelity (groundTruth), and agent trainability. In particular, the groundTruth check tests whether removing a deciding domain rule alters game outcomes, helping catch superficial games where the taught concept does not actually matter to winning."
+    },
+    {
+      "q": "What are the main limitations and prerequisites before installing Game-Anything?",
+      "a": "Game-Anything requires Node.js 20.10+, Python 3.10+, and your own AI coding assistant subscription or API key. Hands-on developer testing on December 7 noted that even a shallow git clone --depth 1 is roughly 641 MB, the repository currently has no tagged stable release, and no independent third-party evaluation has yet validated learning efficacy or RL transfer."
+    }
+  ],
+  "resources": [
+    {
+      "label": "GitHub Repository: HKUDS/Game-Anything (MIT, 1,686+ Stars)",
+      "url": "https://github.com/HKUDS/Game-Anything"
+    },
+    {
+      "label": "Gemini CLI Extensions Listing: @HKUDS/Game-Anything",
+      "url": "https://geminicli.com/extensions/"
+    },
+    {
+      "label": "Independent Technical Review: inscraper (Dec 6–7, 2026)",
+      "url": "https://inscraper.com/story/4707/hkuds-game-anything-turn-a-learning-goal-into-a-browser-game-with-your-coding"
+    },
+    {
+      "label": "Hands-On Setup & Size Benchmark: Develog (Dec 7, 2026)",
+      "url": "https://develog.develrocket.com/@wnqudgus1234/game-anything-guide"
+    },
+    {
+      "label": "GitHub Rising Repositories Tracker: Trendar (Dec 7, 2026)",
+      "url": "https://trendar.org/"
+    }
+  ],
+  "tags": [
+    "Agent Harness",
+    "RL Environments",
+    "Open Source"
+  ],
+  "image_url": "",
+  "youtube_id": "",
+  "source_name": "HKUDS / GitHub",
+  "source_url": "https://github.com/HKUDS/Game-Anything",
+  "published_at": "2026-12-07T12:50:00Z",
+  "read_minutes": 6
+}

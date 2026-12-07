@@ -85,6 +85,7 @@ def build_sitemap(site: dict[str, Any], articles: list[dict[str, Any]]) -> str:
     )
 
 
+
 def build_robots_txt(site: dict[str, Any]) -> str:
     base_url = site["base_url"].rstrip("/")
     return (
@@ -229,7 +230,17 @@ def build_site() -> None:
     cat_map = {c["slug"]: c for c in categories}
 
     articles_path = DATA_DIR / "articles.json"
-    articles: list[dict[str, Any]] = json.loads(articles_path.read_text(encoding="utf-8")) if articles_path.exists() else []
+    raw_articles: list[dict[str, Any]] = json.loads(articles_path.read_text(encoding="utf-8")) if articles_path.exists() else []
+    articles_dir = DATA_DIR / "articles"
+    if articles_dir.exists():
+        for extra_file in sorted(articles_dir.glob("*.json")):
+            item = json.loads(extra_file.read_text(encoding="utf-8"))
+            if isinstance(item, dict) and item.get("slug"):
+                raw_articles.append(item)
+    seen_slugs: dict[str, dict[str, Any]] = {}
+    for item in raw_articles:
+        seen_slugs[item["slug"]] = item
+    articles = list(seen_slugs.values())
     articles.sort(key=lambda x: x.get("published_at", ""), reverse=True)
 
     for a in articles:
@@ -326,7 +337,25 @@ def build_site() -> None:
                 "site": site["name"],
                 "generated_at": built_at,
                 "count": len(articles),
-                "articles": articles[:50],
+                "articles": [
+                    {
+                        "id": a["id"],
+                        "slug": a["slug"],
+                        "category": a["category"],
+                        "category_name": a["category_name"],
+                        "source_type": a.get("source_type", ""),
+                        "title": a["title"],
+                        "summary": a["summary"],
+                        "tags": a.get("tags", []),
+                        "source_name": a.get("source_name", ""),
+                        "source_url": a.get("source_url", ""),
+                        "published_at": a.get("published_at", ""),
+                        "display_date": a["display_date"],
+                        "read_minutes": a.get("read_minutes", 5),
+                        "canonical_url": a["canonical_url"],
+                    }
+                    for a in articles[:50]
+                ],
             },
             indent=2,
             ensure_ascii=False,
