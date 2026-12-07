@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>OpenAI Open-Sources mcpfs: Rust Adapter Mounting MCP Servers as Read-Only Linux Filesystems for Shell &amp; VM Agents</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/openai-mcpfs-mount-mcp-servers-read-only-linux-filesystem.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/openai-mcpfs-mount-mcp-servers-read-only-linux-filesystem.html</guid>
+      <pubDate>2026-12-07T01:15:00Z</pubDate>
+      <description>Surging past 2,560 GitHub stars by December 7, 2026 under the Apache 2.0 license, OpenAI&#x27;s Rust workspace openai/mcpfs mounts one or more Model Context Protocol (MCP) servers as a read-only Linux filesystem over FUSE 3 or vhost-user virtio-fs. Agents read MCP resources and SHA-256-verified skills with cat and grep while invoking MCP tools as executable Bash scripts—keeping host credentials isolated outside sandboxed QEMU guest VMs.</description>
+      <category>ai-agents</category>
+    </item>
+    <item>
       <title>Datasette Agent Showcases Annotated SQLite Charts, Background Agents &amp; Extensible Plugin Tools Under Apache 2.0</title>
       <link>https://subb7.github.io/techpulse-wire/posts/datasette-agent-open-source-ai-assistant-sqlite-annotated-charts.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/datasette-agent-open-source-ai-assistant-sqlite-annotated-charts.html</guid>
