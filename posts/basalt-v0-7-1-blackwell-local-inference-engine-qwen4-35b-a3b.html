@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Basalt v0.7.1 Surges Past 3,600 GitHub Stars: MIT Blackwell Inference Engine Serves Qwen4-35B-A3B at Up to 1,099 tok/s &amp; 64-Stream Batching — TechPulse Wire</title>
+  <meta name="description" content="Passing 3,610 GitHub stars and 675 forks by December 7, 2026 under the MIT license, jesdga95/basalt v0.7.0 and v0.7.1 add native Qwen4-35B-A3B support and vLLM-style continuous batching for NVIDIA Blackwell GPUs (RTX 50-series and DGX Spark). Speaking both OpenAI and Anthropic APIs from a single 34.4 GB .basalt pack, v0.7.1 keeps all 64 concurrent slots resident beside every expert at 1M context while fixing batch-rounding drift so solo and 64-request streams emit identical tokens." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/basalt-v0-7-1-blackwell-local-inference-engine-qwen4-35b-a3b.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Basalt v0.7.1 Surges Past 3,600 GitHub Stars: MIT Blackwell Inference Engine Serves Qwen4-35B-A3B at Up to 1,099 tok/s &amp; 64-Stream Batching" />
+  <meta property="og:description" content="Passing 3,610 GitHub stars and 675 forks by December 7, 2026 under the MIT license, jesdga95/basalt v0.7.0 and v0.7.1 add native Qwen4-35B-A3B support and vLLM-style continuous batching for NVIDIA Blackwell GPUs (RTX 50-series and DGX Spark). Speaking both OpenAI and Anthropic APIs from a single 34.4 GB .basalt pack, v0.7.1 keeps all 64 concurrent slots resident beside every expert at 1M context while fixing batch-rounding drift so solo and 64-request streams emit identical tokens." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/basalt-v0-7-1-blackwell-local-inference-engine-qwen4-35b-a3b.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Basalt v0.7.1 Surges Past 3,600 GitHub Stars: MIT Blackwell Inference Engine Serves Qwen4-35B-A3B at Up to 1,099 tok/s & 64-Stream Batching",
+  "description": "Passing 3,610 GitHub stars and 675 forks by December 7, 2026 under the MIT license, jesdga95/basalt v0.7.0 and v0.7.1 add native Qwen4-35B-A3B support and vLLM-style continuous batching for NVIDIA Blackwell GPUs (RTX 50-series and DGX Spark). Speaking both OpenAI and Anthropic APIs from a single 34.4 GB .basalt pack, v0.7.1 keeps all 64 concurrent slots resident beside every expert at 1M context while fixing batch-rounding drift so solo and 64-request streams emit identical tokens.",
+  "datePublished": "2026-12-07T07:20:00Z",
+  "dateModified": "2026-12-07T07:20:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/basalt-v0-7-1-blackwell-local-inference-engine-qwen4-35b-a3b.html"
+  },
+  "articleSection": "Trending Repos",
+  "keywords": "Basalt Engine, NVIDIA Blackwell, Qwen4-35B",
+  "citation": "https://github.com/jesdga95/basalt/releases/tag/v0.7.1"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which GPUs and operating systems can run Basalt v0.7.1?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Basalt requires an NVIDIA Blackwell main GPU (compute capability 12.0 or 12.1, such as RTX 5060 Ti through RTX 5090, RTX PRO 5000/6000 Blackwell, NVIDIA DGX Spark GB10 Arm64, or Windows on Arm RTX Spark N1X laptops) with CUDA 13 and Python 3.12+. Prebuilt Linux archives require glibc 2.38 (Ubuntu 22.04 users must build from source or use Docker), and an older sm_89 Ada GPU can only be used as a peer or vision sidecar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Basalt keep 16-bit decode activations for Qwen4-35B-A3B instead of W4A4?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the author's testing, running 4-bit activations during decode (W4A4) degraded KL divergence to 0.107 and dropped top-1 accuracy by 1.5 percentage points on Qwen4-35B-A3B. Basalt therefore uses FP4 activation products only on long prompt prefills (1,024+ tokens) while keeping 16-bit decode activations, achieving 0.0711 KLD and 93.67% top-1 accuracy against BF16."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Basalt run Qwen4-35B-A3B on a 16 GB Blackwell GPU like the RTX 5060 Ti?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. While a 32 GB RTX 5090 holds every routed expert in VRAM, 16 GB Blackwell cards keep spillover experts in system RAM using the shipped expert profile (data/profiles/qwen4exp-40x256.prof). On a 16 GB RTX 5060 Ti, the model card reports 124 tok/s conversation, 200 tok/s structured output, and 130 tok/s prose with 99.5% of routed experts found in VRAM."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the biggest caveats and independent-verification limits in Basalt v0.7.1?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "First, the headline speed numbers (1,099 tok/s single-stream structured output and ~6,132 tok/s at 64 concurrent requests) are author-reported on one 400 W RTX 5090 with specific flags rather than independent lab benchmarks. Second, ERNIE-5.5-Flash and GLM-5.3-Flash do not support batching yet, vLLM-style block-hash prefix caching is not implemented, DFlash 2 runs on single cards only, and Qwen3.8-Flash-Next with experts in RAM has an open decode slowdown versus v0.6.2 (planned fix in v0.7.2)."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#trending-repos">Trending Repos</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #ef4444">Trending Repos</span>
+      
+      <span class="meta-dot">Dec 07, 2026 · 5 min read</span>
+    </div>
+
+    <h1>Basalt v0.7.1 Surges Past 3,600 GitHub Stars: MIT Blackwell Inference Engine Serves Qwen4-35B-A3B at Up to 1,099 tok/s &amp; 64-Stream Batching</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/basalt-v0-7-1-blackwell-local-inference-engine-qwen4-35b-a3b.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Passing 3,610 GitHub stars and 675 forks by December 7, 2026 under the MIT license, jesdga95/basalt v0.7.0 and v0.7.1 add native Qwen4-35B-A3B support and vLLM-style continuous batching for NVIDIA Blackwell GPUs (RTX 50-series and DGX Spark). Speaking both OpenAI and Anthropic APIs from a single 34.4 GB .basalt pack, v0.7.1 keeps all 64 concurrent slots resident beside every expert at 1M context while fixing batch-rounding drift so solo and 64-request streams emit identical tokens.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>MIT Blackwell Engine Speaking OpenAI &amp; Anthropic APIs:</strong> Forked from Strata and adapting CUDA kernels from NInfer, Infernix, and ggml/llama.cpp, jesdga95/basalt targets NVIDIA Blackwell GPUs (sm_120 / compute capability 12.0–12.1) on Linux x64, Windows x64, DGX Spark (GB10 Arm64), and RTX Spark Arm64 laptops — serving local models over both OpenAI- and Anthropic-compatible endpoints with ~0.15s server startup.</li>
+        
+        <li><strong>Single 34.4 GB Qwen4-35B-A3B Pack With 16-Bit Decode Activations:</strong> The rebuilt Qwen4-35B-A3B-NVFP4.basalt file (~4.7–4.8 bits/weight) bundles GPTQ-calibrated NVFP4 routed experts, int8 dense projections/head, FP8 hyper-connections, an IQ4_NL n-gram table (SSD or --ple-io ram, KLD 0.0711 vs. BF16), vision/video support, MTP, and RadixArk&#39;s DFlash 2 drafter — while keeping 16-bit decode activations to avoid the 0.107 KLD drop of W4A4 decode.</li>
+        
+        <li><strong>Author-Reported RTX 5090 &amp; 16 GB Card Throughput:</strong> On one 400 W RTX 5090 (--kv int8 --ple-io ram, DFlash 2), the author reports 1,099 tok/s structured output, 531 tok/s conversation, 410 tok/s prose (vs. 312 tok/s drafter off), and 31,466 tok/s 32K prefill; on a 16 GB RTX 5060 Ti with RAM expert spillover, the pack hit 124–200 tok/s with 99.5% VRAM expert hits.</li>
+        
+        <li><strong>v0.7.1 Fixes 64-Stream Batch Identity &amp; Cuts Worst TTFT Under 3s:</strong> Continuous batching now spans 8 models (up to 64 concurrent requests). v0.7.1 unifies batch-width kernels so tools/batch_identity.py produces identical tokens at 2, 8, 32, and 64 requests, trims per-slot backing from 106 to 78 MiB so all 64 slots fit at 1M context, and lifts 64-request structured throughput to ~6,132 tok/s while dropping worst first-token latency from 17.8s to under 3s.</li>
+        
+        <li><strong>Watch Out For: Blackwell-Only, Author-Reported Speeds &amp; glibc 2.38:</strong> Basalt requires an NVIDIA Blackwell main GPU (no RTX 40/30 main-card support, though Ada sm_89 cards can act as peers/vision sidecars). Headline speeds are author-reported on one 400 W RTX 5090 without independent lab audits; prebuilt Linux archives need glibc 2.38 (excluding Ubuntu 22.04); ERNIE-5.5-Flash and GLM-5.3-Flash stay single-stream; and block-hash prefix caching is not yet implemented.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Crossing 3,612 GitHub stars and 676 forks by December 7, 2026 alongside independent coverage from explainx.ai and AI/TLDR, jesdga95/basalt has shipped back-to-back releases — v0.7.0 on December 6 (01:29 UTC) and patch release v0.7.1 later that same night (23:45 UTC) — bringing native, high-throughput support for Alibaba&#39;s Qwen4-35B-A3B and vLLM-style continuous batching to consumer NVIDIA Blackwell GPUs.
+
+Written in C++ and CUDA 13 under the MIT license (forking Strata and adapting kernels from NInfer, Infernix, and ggml/llama.cpp), Basalt packs every component of a model into a single self-contained .basalt file. For Qwen4-35B-A3B, the rebuilt 34.4 GB (32.0 GiB) pack on Hugging Face (jesdga/Qwen4-35B-A3B-Basalt) stores GPTQ-calibrated NVFP4 routed experts, int8 dense projections and output head (one FP32 scale per row), FP8 (E4M3) hyper-connections, an IQ4_NL per-layer n-gram table (streamed from SSD or held in RAM via --ple-io ram), the vision tower (supporting up to 16,384 image tokens and 12,288 video tokens), the model&#39;s native MTP drafter, and RadixArk&#39;s Apache 2.0 DFlash 2 block drafter (drafting 7 tokens per pass on single-GPU setups). Crucially, after finding that 4-bit decode activations (W4A4) degraded KL divergence to 0.107 and cost 1.5 top-1 points, Basalt restricts FP4 activation products to prompts of 1,024+ tokens while keeping 16-bit activations during decode — yielding 0.0711 KLD and 93.67% top-1 accuracy against BF16 across the project&#39;s v2 quality suite (staying above 97% on code and reasoning, and ~91% on multilingual chat), with author-reported single-run scores of 28/30 on AIME 2026, 29/33 on HMMT Feb 2026, and Needle-in-a-Haystack passes up to 900K tokens.
+
+Where v0.7.0 introduced vLLM-style continuous batching (up to 64 concurrent requests across 8 supported models) and cut basalt serve startup from 12.8–15.3 seconds down to 0.13–0.16 seconds via background model checks, v0.7.1 immediately closed the sharpest production regressions: it fixed a long-prompt tail-corruption bug on the older 46 GB BF16 hyper-connection upload, fixed a 64-request burst crash, unified int8/hyper-connection rounding across batch widths so tools/batch_identity.py emits identical tokens at 2, 8, 32, and 64 concurrent streams, and shrank each slot&#39;s initial backing from 106 MiB to 78 MiB so all 64 slots fit beside every Qwen4 expert at 1M context.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Since Alibaba open-sourced Qwen4-35B-A3B on December 4 (covered in our launch breakdown at https://subb7.github.io/techpulse-wire/posts/alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html), local AI builders have faced a three-way trade-off between datacenter vLLM clusters, general-purpose GGUF runners like llama.cpp, and multi-engine desktop suites like Unsloth v0.1.929-beta (https://subb7.github.io/techpulse-wire/posts/unsloth-v0-1-929-train-lora-on-gguf-exllamav3-strata-qwen4.html), which itself added Strata alongside ExLlamaV3 for local GGUF serving. Basalt demonstrates how much single-card throughput is left on the table when kernels are tuned specifically for Blackwell&#39;s native FP4/FP8 tensor cores and paired with speculative block drafting.
+
+For teams running local coding agents (such as Claude Code, Codex, or shell-based MCP harnesses like OpenAI&#39;s mcpfs at https://subb7.github.io/techpulse-wire/posts/openai-mcpfs-mount-mcp-servers-read-only-linux-filesystem.html), two features make Basalt v0.7.1 especially practical: dual OpenAI + Anthropic API compatibility out of the box, and deterministic 64-slot continuous batching. On a 400 W RTX 5090, v0.7.1&#39;s slot-memory and pipelined tensor-core updates pushed 64-request structured output aggregate throughput from 4,886–4,980 tok/s to 5,988–6,132 tok/s while cutting worst time-to-first-token from 17.8 seconds to under 3 seconds — letting a single desktop workstation or DGX Spark node serve an entire team&#39;s parallel agent rollouts without cloud per-token bills.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Basalt v0.7.1 vs. vLLM &amp; Unsloth / llama.cpp for Serving Qwen4-35B-A3B <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Dimension</th><th>Basalt v0.7.1 (MIT)</th><th>vLLM (Official Qwen4 Recipe)</th><th>Unsloth / llama.cpp (Dynamic GGUF)</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Target Hardware</td><td>NVIDIA Blackwell only (sm_120: RTX 50-series, DGX Spark GB10, RTX Spark Arm64)</td><td>Datacenter &amp; workstation NVIDIA/AMD GPUs (H100/B200/RTX)</td><td>Broadest: NVIDIA, AMD, Apple Silicon MLX, CPU-only</td></tr>
+            
+            <tr><td>Qwen4-35B-A3B Format &amp; Footprint</td><td>34.4 GB single .basalt pack (NVFP4 experts, int8 dense, IQ4_NL n-gram, DFlash 2 + MTP)</td><td>FP8 or BF16 HF weights (~113.7 GB BF16) + &gt;=20.5 GB host RAM for PLE table</td><td>20.8–35.6 GB GGUF shards (~9.3–24.1 GB RAM/VRAM + SSD engram)</td></tr>
+            
+            <tr><td>Single-Card &amp; Batch Speed</td><td>Author-reported RTX 5090 (400 W): 410–1,099 tok/s solo; ~6,132 tok/s agg. (64 struct reqs)</td><td>High datacenter batch throughput with NVFP4 KV cache + MTP</td><td>Optimized for single-user local chat &amp; 12–32 GB workstations</td></tr>
+            
+            <tr><td>API &amp; Batching Features</td><td>OpenAI + Anthropic APIs, 64-slot continuous batching, identical batch tokens; no block-hash prefix cache yet</td><td>OpenAI API, mature continuous batching &amp; prefix caching</td><td>OpenAI-compatible server + local GGUF LoRA training (Unsloth)</td></tr>
+            
+            <tr><td>Key Limitation / Risk</td><td>Blackwell-only, glibc 2.38 prebuilts, author-reported benchmarks, Flash-Next RAM regression (#1248)</td><td>Heavier VRAM/RAM requirements; Linux server focus</td><td>Lower single-card Blackwell ceiling; no native 64-slot NVFP4 batching</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>If you own an NVIDIA RTX 5090 (32 GB), RTX 5060 Ti / 5070 Ti / 5080 (16 GB with 32+ GB system RAM), or a DGX Spark (GB10), pull the rebuilt v0.7.1 Qwen4-35B-A3B-NVFP4.basalt pack (34.4 GB) rather than the older 46 GB upload, and run basalt serve with --kv int8 --ple-io ram when system memory allows so the n-gram table stays in RAM instead of hitting SSD I/O. Treat the headline 1,099 tok/s structured-decode figure as a best-case single-card benchmark and validate prose/chat latency and tool-call accuracy on your own workloads using bin/basalt-bench and tools/batch_identity.py; if you are on Ubuntu 22.04 (glibc 2.35) or an RTX 40-series GPU, build Basalt from source/Docker (Blackwell) or stick to vLLM and Unsloth Dynamic GGUFs (non-Blackwell).</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Download the Rebuilt Qwen4-35B-A3B Pack &amp; Serve via Basalt v0.7.1 (OpenAI + Anthropic APIs)</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># Prerequisites: NVIDIA Blackwell GPU (sm_120), CUDA 13, Python 3.12+, Linux (glibc 2.38+) or Windows x64
+# 1. Clone and build Basalt v0.7.1 (or download a prebuilt release archive from GitHub Releases)
+git clone --branch v0.7.1 https://github.com/jesdga95/basalt.git
+cd basalt
+cmake -B build -DCMAKE_BUILD_TYPE=Release -DBASALT_MODELS=all
+cmake --build build -j
+
+# 2. Download the rebuilt 34.4 GB Qwen4-35B-A3B NVFP4 pack from Hugging Face
+hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --local-dir models
+
+# 3. Start the OpenAI- and Anthropic-compatible server on 127.0.0.1:8080
+# Add --ple-io ram to keep the IQ4_NL n-gram table in system RAM, and --kv int8 to shrink KV cache
+bin/basalt serve models/Qwen4-35B-A3B-NVFP4.basalt --kv int8 --ple-io ram
+
+# 4. Optional: Upgrade an existing v0.7.0 pack&#39;s n-gram table in place without re-downloading
+# python3 convert.py --splice OLD.basalt --ple-q iq4_nl --checkpoint Qwen4-35B-A3B --out NEW.basalt</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>Which GPUs and operating systems can run Basalt v0.7.1?</h3>
+          <p>Basalt requires an NVIDIA Blackwell main GPU (compute capability 12.0 or 12.1, such as RTX 5060 Ti through RTX 5090, RTX PRO 5000/6000 Blackwell, NVIDIA DGX Spark GB10 Arm64, or Windows on Arm RTX Spark N1X laptops) with CUDA 13 and Python 3.12+. Prebuilt Linux archives require glibc 2.38 (Ubuntu 22.04 users must build from source or use Docker), and an older sm_89 Ada GPU can only be used as a peer or vision sidecar.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Why does Basalt keep 16-bit decode activations for Qwen4-35B-A3B instead of W4A4?</h3>
+          <p>In the author&#39;s testing, running 4-bit activations during decode (W4A4) degraded KL divergence to 0.107 and dropped top-1 accuracy by 1.5 percentage points on Qwen4-35B-A3B. Basalt therefore uses FP4 activation products only on long prompt prefills (1,024+ tokens) while keeping 16-bit decode activations, achieving 0.0711 KLD and 93.67% top-1 accuracy against BF16.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Can Basalt run Qwen4-35B-A3B on a 16 GB Blackwell GPU like the RTX 5060 Ti?</h3>
+          <p>Yes. While a 32 GB RTX 5090 holds every routed expert in VRAM, 16 GB Blackwell cards keep spillover experts in system RAM using the shipped expert profile (data/profiles/qwen4exp-40x256.prof). On a 16 GB RTX 5060 Ti, the model card reports 124 tok/s conversation, 200 tok/s structured output, and 130 tok/s prose with 99.5% of routed experts found in VRAM.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What are the biggest caveats and independent-verification limits in Basalt v0.7.1?</h3>
+          <p>First, the headline speed numbers (1,099 tok/s single-stream structured output and ~6,132 tok/s at 64 concurrent requests) are author-reported on one 400 W RTX 5090 with specific flags rather than independent lab benchmarks. Second, ERNIE-5.5-Flash and GLM-5.3-Flash do not support batching yet, vLLM-style block-hash prefix caching is not implemented, DFlash 2 runs on single cards only, and Qwen3.8-Flash-Next with experts in RAM has an open decode slowdown versus v0.6.2 (planned fix in v0.7.2).</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Basalt Engine</span><span class="tag">#NVIDIA Blackwell</span><span class="tag">#Qwen4-35B</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://github.com/jesdga95/basalt/releases/tag/v0.7.1" target="_blank" rel="noopener">GitHub (jesdga95) / Hugging Face &amp; explainx.ai</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="openai-mcpfs-mount-mcp-servers-read-only-linux-filesystem.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">OpenAI Open-Sources mcpfs: Rust Adapter Mounting MCP Servers as Read-Only Linux Filesystems for Shell &amp; VM Agents</span>
+          <span class="related-meta">Dec 07, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="datasette-agent-open-source-ai-assistant-sqlite-annotated-charts.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">Datasette Agent Showcases Annotated SQLite Charts, Background Agents &amp; Extensible Plugin Tools Under Apache 2.0</span>
+          <span class="related-meta">Dec 06, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="icm-architect-folder-structure-agent-skill-markdown-orchestration.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">icm-architect Surges Past 6,690 GitHub Stars: Turning Plain Folders and Markdown Contracts into Vendor-Neutral AI Agent Workflows</span>
+          <span class="related-meta">Dec 06, 2026 · 5 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener">GitHub Repository: jesdga95/basalt (MIT, 3,610+ Stars) ↗</a></li>
+          
+          <li><a href="https://github.com/jesdga95/basalt/releases/tag/v0.7.1" target="_blank" rel="noopener">Official Release Notes: Basalt v0.7.1 (Dec 6, 2026) ↗</a></li>
+          
+          <li><a href="https://github.com/jesdga95/basalt/releases/tag/v0.7.0" target="_blank" rel="noopener">Official Release Notes: Basalt v0.7.0 (Qwen4-35B-A3B &amp; Continuous Batching) ↗</a></li>
+          
+          <li><a href="https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt" target="_blank" rel="noopener">Hugging Face Model Pack: jesdga/Qwen4-35B-A3B-Basalt (34.4 GB, Apache 2.0) ↗</a></li>
+          
+          <li><a href="https://explainx.ai/blog/basalt-local-inference-engine-nvidia-blackwell-rtx-5090-qwen4-v0-7-0-december-2026" target="_blank" rel="noopener">Independent Technical Verification: explainx.ai (Dec 6, 2026) ↗</a></li>
+          
+          <li><a href="https://ai-tldr.dev/releases/basalt-v0-7-0/" target="_blank" rel="noopener">Independent Release Brief: AI/TLDR (Basalt v0.7.0 &amp; v0.7.1) ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>

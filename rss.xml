@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Basalt v0.7.1 Surges Past 3,600 GitHub Stars: MIT Blackwell Inference Engine Serves Qwen4-35B-A3B at Up to 1,099 tok/s &amp; 64-Stream Batching</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/basalt-v0-7-1-blackwell-local-inference-engine-qwen4-35b-a3b.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/basalt-v0-7-1-blackwell-local-inference-engine-qwen4-35b-a3b.html</guid>
+      <pubDate>2026-12-07T07:20:00Z</pubDate>
+      <description>Passing 3,610 GitHub stars and 675 forks by December 7, 2026 under the MIT license, jesdga95/basalt v0.7.0 and v0.7.1 add native Qwen4-35B-A3B support and vLLM-style continuous batching for NVIDIA Blackwell GPUs (RTX 50-series and DGX Spark). Speaking both OpenAI and Anthropic APIs from a single 34.4 GB .basalt pack, v0.7.1 keeps all 64 concurrent slots resident beside every expert at 1M context while fixing batch-rounding drift so solo and 64-request streams emit identical tokens.</description>
+      <category>trending-repos</category>
+    </item>
+    <item>
       <title>OpenAI Open-Sources mcpfs: Rust Adapter Mounting MCP Servers as Read-Only Linux Filesystems for Shell &amp; VM Agents</title>
       <link>https://subb7.github.io/techpulse-wire/posts/openai-mcpfs-mount-mcp-servers-read-only-linux-filesystem.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/openai-mcpfs-mount-mcp-servers-read-only-linux-filesystem.html</guid>
