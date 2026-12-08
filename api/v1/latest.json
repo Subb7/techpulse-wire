@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-08 06:58 UTC",
-  "count": 30,
+  "generated_at": "2026-12-08 13:03 UTC",
+  "count": 31,
   "articles": [
+    {
+      "id": "2026-12-08-google-a2ui-1-0-generative-ui-protocol",
+      "slug": "google-a2ui-1-0-generative-ui-protocol-bidirectional-rpc-jira",
+      "category": "ai-tools",
+      "category_name": "AI Tools",
+      "source_type": "github",
+      "title": "Google Ships A2UI 1.0 Stable: Open Generative UI Protocol Adds Bidirectional Agent-Renderer RPCs, Native SDKs & Jira Integration",
+      "summary": "Google has released A2UI 1.0, the first stable version of its open-source JSON protocol that lets AI agents return native interactive screens—forms, charts, and pickers—across React, Angular, Lit, Flutter, and SwiftUI instead of walls of text. Highlighted across InfoQ and AI Weekly on December 7–8, 2026, v1.0 adds bidirectional function calls, mixed component catalogs, and MCP Apps compatibility, with Atlassian wiring it into Jira alongside early builds from Alation, Bloomberg, and ByteDance.",
+      "tags": [
+        "Google A2UI 1.0",
+        "Generative UI",
+        "MCP Apps"
+      ],
+      "source_name": "Google Developers / InfoQ & AI Weekly",
+      "source_url": "https://developers.googleblog.com/a2ui-10-build-delightful-fast-reliable-agentic-experiences/",
+      "published_at": "2026-12-08T13:05:00Z",
+      "display_date": "Dec 08, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/google-a2ui-1-0-generative-ui-protocol-bidirectional-rpc-jira.html"
+    },
     {
       "id": "2026-12-08-interoperable-context-openai-microsoft-nvidia-notion",
       "slug": "interoperable-context-openai-microsoft-nvidia-notion-agent-standards",
