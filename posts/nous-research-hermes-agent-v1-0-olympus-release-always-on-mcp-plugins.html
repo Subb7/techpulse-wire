@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Nous Research Ships Hermes Agent v1.0.0 &#39;Olympus&#39;: Always-On Desktop Daemon, Self-Managing Prompt Cache &amp; 2,918 Plugins — TechPulse Wire</title>
+  <meta name="description" content="Nous Research has released Hermes Agent v1.0.0 (&#39;The Olympus Release&#39;) on December 8, 2026, capping roughly 22,110 commits and 5,345 merged PRs since v0.23.0 on a GitHub repository now exceeding 269,000 stars. The milestone turns Hermes into an always-on background agent with a redesigned Desktop and Webapp, self-managing prompt caching, crash-surviving subagents, a unified /mcp control screen, and a plugin catalog that nearly tripled to 2,918 entries." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/nous-research-hermes-agent-v1-0-olympus-release-always-on-mcp-plugins.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Nous Research Ships Hermes Agent v1.0.0 &#39;Olympus&#39;: Always-On Desktop Daemon, Self-Managing Prompt Cache &amp; 2,918 Plugins" />
+  <meta property="og:description" content="Nous Research has released Hermes Agent v1.0.0 (&#39;The Olympus Release&#39;) on December 8, 2026, capping roughly 22,110 commits and 5,345 merged PRs since v0.23.0 on a GitHub repository now exceeding 269,000 stars. The milestone turns Hermes into an always-on background agent with a redesigned Desktop and Webapp, self-managing prompt caching, crash-surviving subagents, a unified /mcp control screen, and a plugin catalog that nearly tripled to 2,918 entries." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/nous-research-hermes-agent-v1-0-olympus-release-always-on-mcp-plugins.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Nous Research Ships Hermes Agent v1.0.0 'Olympus': Always-On Desktop Daemon, Self-Managing Prompt Cache & 2,918 Plugins",
+  "description": "Nous Research has released Hermes Agent v1.0.0 ('The Olympus Release') on December 8, 2026, capping roughly 22,110 commits and 5,345 merged PRs since v0.23.0 on a GitHub repository now exceeding 269,000 stars. The milestone turns Hermes into an always-on background agent with a redesigned Desktop and Webapp, self-managing prompt caching, crash-surviving subagents, a unified /mcp control screen, and a plugin catalog that nearly tripled to 2,918 entries.",
+  "datePublished": "2026-12-08T19:25:00Z",
+  "dateModified": "2026-12-08T19:25:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/nous-research-hermes-agent-v1-0-olympus-release-always-on-mcp-plugins.html"
+  },
+  "articleSection": "Trending Repos",
+  "keywords": "Hermes Agent, Nous Research, Open-Source Agents",
+  "citation": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the biggest operational upgrade in Hermes Agent v1.0.0 ('The Olympus Release')?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "v1.0.0 turns Hermes into an always-on background platform: it ships a redesigned Desktop and Webapp by default, auto-discovers Hermes Cloud machines, starts at login on new installs, hot-loads messaging channels without restarting the gateway, defers update restarts until active turns finish, and lets crashed subagents resume in their own git worktree."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Hermes Agent v1.0.0's self-managing prompt cache save token costs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With prompt_caching.cache_ttl: auto enabled by default (1 hour for interactive chats, 5 minutes for subagents and cron runs), Hermes tracks provider cache expiry, sends lightweight keep-alives only while doing so is cheaper than re-sending the prompt, compacts idle chats before expiry, and shares cached prompts across sibling OpenAI and Claude subagents—plus it trims ~2,600 tokens per request by loading fewer tool schemas upfront."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I migrate my existing OpenClaw, Claude Code, Codex CLI, or Cursor setup into Hermes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. During fresh onboarding, hermes setup detects ~/.openclaw, ~/.claude, ~/.codex, ~/.cursor, Grok Bot, and OpenBot and offers to install the official agent-importers plugin. You can also run hermes import-agent with --dry-run at any time to preview exactly what will be imported before touching disk."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What breaking changes or caveats should existing users check before upgrading to v1.0.0?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Generic webhooks must switch from X-Webhook-Signature (now rejected with HTTP 401) to X-Webhook-Signature-V2 plus X-Webhook-Timestamp; subagents no longer have a 250-step cap unless you configure delegation.max_iterations; six messaging platforms (Feishu/Lark, Weixin, QQ Bot, DingTalk, WeCom, Yuanbao) and ByteRover/RetainDB memory moved into plugins; and hermes dashboard / hermes serve are deprecated in favor of the gateway-backed Webapp and Desktop."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#trending-repos">Trending Repos</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #ef4444">Trending Repos</span>
+      <span class="badge video-badge">★ Open Source</span>
+      <span class="meta-dot">Dec 08, 2026 · 6 min read</span>
+    </div>
+
+    <h1>Nous Research Ships Hermes Agent v1.0.0 &#39;Olympus&#39;: Always-On Desktop Daemon, Self-Managing Prompt Cache &amp; 2,918 Plugins</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/nous-research-hermes-agent-v1-0-olympus-release-always-on-mcp-plugins.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Nous Research has released Hermes Agent v1.0.0 (&#39;The Olympus Release&#39;) on December 8, 2026, capping roughly 22,110 commits and 5,345 merged PRs since v0.23.0 on a GitHub repository now exceeding 269,000 stars. The milestone turns Hermes into an always-on background agent with a redesigned Desktop and Webapp, self-managing prompt caching, crash-surviving subagents, a unified /mcp control screen, and a plugin catalog that nearly tripled to 2,918 entries.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>Massive v1.0.0 Milestone:</strong> Released December 8, 2026 on NousResearch/hermes-agent (269,270 GitHub stars and 61,435 forks), v1.0.0 rolls up v0.23.1–v0.23.6 across ~22,110 commits, ~5,345 merged PRs, ~3,340 closed issues, and ~2,300 contributors.</li>
+        
+        <li><strong>Always-On Runtime &amp; Redesigned UI:</strong> A redesigned Desktop and Webapp now opens by default with auto-discovered Hermes Cloud machines, start-at-login background execution, hot-loaded messaging channels without gateway restarts, and graceful updates that wait for live turns to finish.</li>
+        
+        <li><strong>Self-Managing Prompt Cache &amp; Crash-Safe Subagents:</strong> Default prompt_caching.cache_ttl: auto keeps prompt caches warm only while keep-alives beat re-sending (showing a live countdown in the status bar), compacts idle chats before expiry, shares caches across sibling subagents, and lets crashed subagents resume in their own git worktree via delegation.auto_resume.</li>
+        
+        <li><strong>Unified /mcp Picker &amp; 2,918-Entry Plugin Market:</strong> Type /mcp (or hermes mcp) to toggle individual MCP tools live, heal restarted servers, and authenticate against Google, Microsoft Entra, and monday.com; meanwhile the Hermes Market catalog expanded from 1,051 to 2,918 entries (with 20 Verified vendor plugins including NVIDIA, Obsidian, Apify, and Together).</li>
+        
+        <li><strong>Watch Out For (Limitations &amp; Breaking Changes):</strong> v1.0.0 shipped with two waived CI test-harness failures (moved Gemini provider e2e, a meta-ai catalog egress flake, and a Windows x64 update-folder check), removes the default 250-step subagent cap (set delegation.max_iterations to bound token spend), rejects legacy X-Webhook-Signature headers with 401 (requiring X-Webhook-Signature-V2 + X-Webhook-Timestamp), and extracts six messaging platforms plus ByteRover/RetainDB into plugins.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>On December 8, 2026, Nous Research published Hermes Agent v1.0.0 — The Olympus Release (https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0) on its flagship Python repository (https://github.com/NousResearch/hermes-agent), which now sits at 269,270 stars and 61,435 forks. Rolling up patches v0.23.1 through v0.23.6, the release spans roughly 22,110 commits, 5,345 merged pull requests, 18,380 changed files, and 2,300 contributors since v0.23.0. The headline shift is operational permanence: a redesigned Desktop and Webapp workspace (single navigation rail, machine/agent/project sidebar, split views, and an Inbox for scheduled-job outputs) ships as the default alongside auto-discovered Hermes Cloud machines, start-at-login background execution, hot-reloaded messaging channels across 20+ platforms, and polite updates that wait for active work before restarting. Under the hood, Hermes introduces a self-managing prompt cache (prompt_caching.cache_ttl: auto, defaulting to 1 hour for interactive chats and 5 minutes for subagents/cron) that sends keep-alives only while they save money and shares cached prompts across sibling OpenAI and Claude subagents. Background subagents now survive gateway restarts or crashes in their own git worktree via delegate_task(action=&#34;continue&#34;) or delegation.auto_resume: true, and lose their old 250-step ceiling by default. On the tooling and security front, v1.0.0 adds a three-screen /mcp control plane with self-healing reconnects and exponential backoff, trims ~2,600 prompt tokens per request via on-demand Tool Search, runs local terminal commands ~2x faster (~15 ms vs. ~30 ms) by keeping secrets in memory rather than disk snapshots, blocks unattended background turns from merging or pushing to main/master by default, adds opt-in remote-to-local Desktop execution, shrinks Desktop downloads by ~200 MiB by fetching Chromium on first browser use, and expands the plugin catalog from 1,051 to 2,918 entries with 20 Verified vendor plugins (including NVIDIA Compass/NVFLARE/Switchyard, Obsidian, Apify, Together, Fish Audio, and Tripo3D).</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Self-hosted AI agents have historically struggled to graduate from brittle terminal scripts into always-on personal infrastructure: long chats blow up token budgets when prompt caches expire, gateway updates kill mid-flight tasks, and multi-agent worktrees vanish after a crash. Hermes Agent v1.0.0 directly attacks those production failure modes while remaining model-agnostic—listing Gemini 4 Neon/Hydrogen/Carbon, GPT-6.2 Astra/Sol, Claude Mythos 5.2, Amazon Ergo 1.0, and local Qwen4 35B-A3B out of the box, plus one-question free onboarding and one-command migration from OpenClaw, Claude Code, Codex CLI, and Cursor. Its hardened MCP control plane and self-healing server connections also echo the broader late-2026 push toward standardized agent infrastructure seen in OpenAI&#39;s mcpfs filesystem bridge (https://subb7.github.io/techpulse-wire/posts/openai-mcpfs-mount-mcp-servers-read-only-linux-filesystem.html), the Interoperable Context consortium (https://subb7.github.io/techpulse-wire/posts/interoperable-context-openai-microsoft-nvidia-notion-agent-standards.html), and Google&#39;s A2UI 1.0 generative UI protocol (https://subb7.github.io/techpulse-wire/posts/google-a2ui-1-0-generative-ui-protocol-bidirectional-rpc-jira.html). Equally notable is the security posture: by preventing unattended cron or webhook turns from merging or pushing to main and stripping invisible Unicode from MCP tool outputs, Nous Research is codifying practical guardrails for agents that run while nobody is watching.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Hermes Agent v1.0.0 vs. OpenClaw &amp; IDE-Bound Coding Agents <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Dimension</th><th>Hermes Agent v1.0.0 (Nous Research)</th><th>OpenClaw (Open-Source Personal Agent)</th><th>IDE / CLI Coding Agents (Claude Code, Codex CLI)</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Deployment Model</td><td>Always-on Desktop/Webapp daemon, CLI/TUI, VPS, or Hermes Cloud with remote-to-local control</td><td>Self-hosted personal assistant on local machine, server, or VPS</td><td>Session-based terminal or IDE coding sessions</td></tr>
+            
+            <tr><td>Prompt Cache &amp; Token Control</td><td>Auto-managed cache TTL (1h interactive / 5m subagents), live countdown, ~2,600 fewer tokens/req</td><td>Provider-dependent caching; relies on standard session management</td><td>Built-in provider-native caching tied to single vendor</td></tr>
+            
+            <tr><td>Subagent Durability</td><td>Crash/restart resumable in isolated git worktrees (delegation.auto_resume); uncapped steps by default</td><td>Multi-channel task routing without native worktree auto-resume</td><td>Subagents scoped to active CLI/IDE process lifecycle</td></tr>
+            
+            <tr><td>Model &amp; Plugin Ecosystem</td><td>Model-agnostic (300+ via Nous Portal, APIs, local); 2,918 catalog plugins (20 Verified)</td><td>Model-agnostic with large community skill marketplace</td><td>Tied primarily to native vendor frontier models</td></tr>
+            
+            <tr><td>Migration &amp; Onboarding</td><td>One-question setup with free start; hermes import-agent migrates OpenClaw, Claude Code, Codex &amp; Cursor</td><td>Manual config for providers and messaging channels</td><td>Vendor account/API key required upfront</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>If you run autonomous routines, multi-machine bot teams, or long-lived coding subagents across multiple model providers, Hermes Agent v1.0.0 is worth evaluating as a unified runtime—especially because hermes import-agent previews and imports existing OpenClaw, Claude Code, Codex CLI, or Cursor setups without locking you into one lab. Before deploying unattended schedules in production, explicitly set delegation.max_iterations so uncapped subagents cannot run away with token spend, migrate any custom webhook triggers to X-Webhook-Signature-V2 + X-Webhook-Timestamp, and keep remote-to-local Desktop execution on &#39;Ask every time&#39; while auditing third-party catalog plugins.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Install Hermes Agent v1.0.0, Manage MCP &amp; Import Existing Agent Setups</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. CLI-only install on Linux, macOS, or WSL2 (Desktop bundle available on nousresearch.com)
+curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+
+# Windows (native PowerShell):
+# iex (irm https://hermes-agent.nousresearch.com/install.ps1)
+
+# 2. One-question onboarding (pick free model or Nous Portal OAuth)
+hermes setup
+
+# 3. Inspect &amp; toggle MCP servers/tools live from one screen
+hermes mcp
+
+# 4. Preview &amp; migrate an existing OpenClaw, Claude Code, Codex, or Cursor setup
+hermes plugins install agent-importers
+hermes import-agent openclaw --dry-run
+
+# 5. Optional: verify fallback providers &amp; set a safety step cap for subagents
+hermes fallback check --live
+# In config.yaml: set delegation.max_iterations and delegation.auto_resume: true</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>What is the biggest operational upgrade in Hermes Agent v1.0.0 (&#39;The Olympus Release&#39;)?</h3>
+          <p>v1.0.0 turns Hermes into an always-on background platform: it ships a redesigned Desktop and Webapp by default, auto-discovers Hermes Cloud machines, starts at login on new installs, hot-loads messaging channels without restarting the gateway, defers update restarts until active turns finish, and lets crashed subagents resume in their own git worktree.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How does Hermes Agent v1.0.0&#39;s self-managing prompt cache save token costs?</h3>
+          <p>With prompt_caching.cache_ttl: auto enabled by default (1 hour for interactive chats, 5 minutes for subagents and cron runs), Hermes tracks provider cache expiry, sends lightweight keep-alives only while doing so is cheaper than re-sending the prompt, compacts idle chats before expiry, and shares cached prompts across sibling OpenAI and Claude subagents—plus it trims ~2,600 tokens per request by loading fewer tool schemas upfront.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Can I migrate my existing OpenClaw, Claude Code, Codex CLI, or Cursor setup into Hermes?</h3>
+          <p>Yes. During fresh onboarding, hermes setup detects ~/.openclaw, ~/.claude, ~/.codex, ~/.cursor, Grok Bot, and OpenBot and offers to install the official agent-importers plugin. You can also run hermes import-agent with --dry-run at any time to preview exactly what will be imported before touching disk.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What breaking changes or caveats should existing users check before upgrading to v1.0.0?</h3>
+          <p>Generic webhooks must switch from X-Webhook-Signature (now rejected with HTTP 401) to X-Webhook-Signature-V2 plus X-Webhook-Timestamp; subagents no longer have a 250-step cap unless you configure delegation.max_iterations; six messaging platforms (Feishu/Lark, Weixin, QQ Bot, DingTalk, WeCom, Yuanbao) and ByteRover/RetainDB memory moved into plugins; and hermes dashboard / hermes serve are deprecated in favor of the gateway-backed Webapp and Desktop.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Hermes Agent</span><span class="tag">#Nous Research</span><span class="tag">#Open-Source Agents</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0" target="_blank" rel="noopener">Nous Research (GitHub Release v1.0.0)</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="google-a2ui-1-0-generative-ui-protocol-bidirectional-rpc-jira.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">Google Ships A2UI 1.0 Stable: Open Generative UI Protocol Adds Bidirectional Agent-Renderer RPCs, Native SDKs &amp; Jira Integration</span>
+          <span class="related-meta">Dec 08, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="interoperable-context-openai-microsoft-nvidia-notion-agent-standards.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">OpenAI, Microsoft, NVIDIA &amp; Notion Launch Interoperable Context Consortium for Portable AI Agent Skills, Plugins &amp; Instructions</span>
+          <span class="related-meta">Dec 08, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="ant-group-ling-3-2-flash-open-weights-mit-560b-moe-deepswe.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Ant Group Open-Sources Ling-3.2-Flash Under MIT: 560B Multimodal Hybrid-Linear MoE (25B Active) With 1M Context &amp; 72.1% on DeepSWE</span>
+          <span class="related-meta">Dec 08, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0" target="_blank" rel="noopener">Official GitHub Release: Hermes Agent v1.0.0 — The Olympus Release ↗</a></li>
+          
+          <li><a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">Official GitHub Repository: NousResearch/hermes-agent ↗</a></li>
+          
+          <li><a href="https://hermes-agent.nousresearch.com/docs/getting-started/installation" target="_blank" rel="noopener">Official Documentation: Hermes Agent Installation Guide ↗</a></li>
+          
+          <li><a href="https://hermes-agent.nousresearch.com/compare" target="_blank" rel="noopener">Official Comparison: Hermes Agent vs. OpenClaw, Claude Code &amp; Codex ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>

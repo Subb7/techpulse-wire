@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Nous Research Ships Hermes Agent v1.0.0 &#x27;Olympus&#x27;: Always-On Desktop Daemon, Self-Managing Prompt Cache &amp; 2,918 Plugins</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/nous-research-hermes-agent-v1-0-olympus-release-always-on-mcp-plugins.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/nous-research-hermes-agent-v1-0-olympus-release-always-on-mcp-plugins.html</guid>
+      <pubDate>2026-12-08T19:25:00Z</pubDate>
+      <description>Nous Research has released Hermes Agent v1.0.0 (&#x27;The Olympus Release&#x27;) on December 8, 2026, capping roughly 22,110 commits and 5,345 merged PRs since v0.23.0 on a GitHub repository now exceeding 269,000 stars. The milestone turns Hermes into an always-on background agent with a redesigned Desktop and Webapp, self-managing prompt caching, crash-surviving subagents, a unified /mcp control screen, and a plugin catalog that nearly tripled to 2,918 entries.</description>
+      <category>trending-repos</category>
+    </item>
+    <item>
       <title>Google Ships A2UI 1.0 Stable: Open Generative UI Protocol Adds Bidirectional Agent-Renderer RPCs, Native SDKs &amp; Jira Integration</title>
       <link>https://subb7.github.io/techpulse-wire/posts/google-a2ui-1-0-generative-ui-protocol-bidirectional-rpc-jira.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/google-a2ui-1-0-generative-ui-protocol-bidirectional-rpc-jira.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-01T18:00:00Z</pubDate>
       <description>Model Context Protocol (MCP) servers turn standalone chatbots into autonomous coding and workflow systems that read repos, open PRs, and ship updates.</description>
       <category>ai-agents</category>
-    </item>
-    <item>
-      <title>Open-Source AI App Builders Surge on GitHub as Free Alternatives to Closed SaaS</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/trending-github-repos-open-source-ai-radar.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/trending-github-repos-open-source-ai-radar.html</guid>
-      <pubDate>2026-12-01T17:00:00Z</pubDate>
-      <description>Local open-source builders like Dyad are gaining rapid traction among developers seeking full code ownership and support for Gemini, Claude, and local models.</description>
-      <category>trending-repos</category>
     </item>
   </channel>
 </rss>

@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-08 13:03 UTC",
-  "count": 31,
+  "generated_at": "2026-12-08 19:25 UTC",
+  "count": 32,
   "articles": [
+    {
+      "id": "2026-12-08-nous-research-hermes-agent-v1-0-olympus-release",
+      "slug": "nous-research-hermes-agent-v1-0-olympus-release-always-on-mcp-plugins",
+      "category": "trending-repos",
+      "category_name": "Trending Repos",
+      "source_type": "github",
+      "title": "Nous Research Ships Hermes Agent v1.0.0 'Olympus': Always-On Desktop Daemon, Self-Managing Prompt Cache & 2,918 Plugins",
+      "summary": "Nous Research has released Hermes Agent v1.0.0 ('The Olympus Release') on December 8, 2026, capping roughly 22,110 commits and 5,345 merged PRs since v0.23.0 on a GitHub repository now exceeding 269,000 stars. The milestone turns Hermes into an always-on background agent with a redesigned Desktop and Webapp, self-managing prompt caching, crash-surviving subagents, a unified /mcp control screen, and a plugin catalog that nearly tripled to 2,918 entries.",
+      "tags": [
+        "Hermes Agent",
+        "Nous Research",
+        "Open-Source Agents"
+      ],
+      "source_name": "Nous Research (GitHub Release v1.0.0)",
+      "source_url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0",
+      "published_at": "2026-12-08T19:25:00Z",
+      "display_date": "Dec 08, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/nous-research-hermes-agent-v1-0-olympus-release-always-on-mcp-plugins.html"
+    },
     {
       "id": "2026-12-08-google-a2ui-1-0-generative-ui-protocol",
       "slug": "google-a2ui-1-0-generative-ui-protocol-bidirectional-rpc-jira",
