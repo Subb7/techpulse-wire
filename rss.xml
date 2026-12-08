@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>OpenAI, Microsoft, NVIDIA &amp; Notion Launch Interoperable Context Consortium for Portable AI Agent Skills, Plugins &amp; Instructions</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/interoperable-context-openai-microsoft-nvidia-notion-agent-standards.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/interoperable-context-openai-microsoft-nvidia-notion-agent-standards.html</guid>
+      <pubDate>2026-12-08T06:55:00Z</pubDate>
+      <description>OpenAI, Microsoft, NVIDIA, and Notion have published the Interoperable Context joint commitment and working group, pledging to adopt, extend, and co-develop shared formats so teams can move knowledge bases, instructions, skills, and plugins across AI agents without rebuilding workflows. Naming MCP, AGENTS.md, Agent Skills, and Agent Plugins as the starting foundation, the effort explicitly leaves chat histories, memories, and personalization private—while shipping today as a statement of direction without a new spec or Anthropic and Google among initial signatories.</description>
+      <category>ai-agents</category>
+    </item>
+    <item>
       <title>Ant Group Open-Sources Ling-3.2-Flash Under MIT: 560B Multimodal Hybrid-Linear MoE (25B Active) With 1M Context &amp; 72.1% on DeepSWE</title>
       <link>https://subb7.github.io/techpulse-wire/posts/ant-group-ling-3-2-flash-open-weights-mit-560b-moe-deepswe.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/ant-group-ling-3-2-flash-open-weights-mit-560b-moe-deepswe.html</guid>
