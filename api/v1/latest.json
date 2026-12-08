@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-08 00:41 UTC",
-  "count": 29,
+  "generated_at": "2026-12-08 06:58 UTC",
+  "count": 30,
   "articles": [
+    {
+      "id": "2026-12-08-interoperable-context-openai-microsoft-nvidia-notion",
+      "slug": "interoperable-context-openai-microsoft-nvidia-notion-agent-standards",
+      "category": "ai-agents",
+      "category_name": "Agents & Automation",
+      "source_type": "blog",
+      "title": "OpenAI, Microsoft, NVIDIA & Notion Launch Interoperable Context Consortium for Portable AI Agent Skills, Plugins & Instructions",
+      "summary": "OpenAI, Microsoft, NVIDIA, and Notion have published the Interoperable Context joint commitment and working group, pledging to adopt, extend, and co-develop shared formats so teams can move knowledge bases, instructions, skills, and plugins across AI agents without rebuilding workflows. Naming MCP, AGENTS.md, Agent Skills, and Agent Plugins as the starting foundation, the effort explicitly leaves chat histories, memories, and personalization private—while shipping today as a statement of direction without a new spec or Anthropic and Google among initial signatories.",
+      "tags": [
+        "Interoperable Context",
+        "Agent Standards",
+        "MCP & AGENTS.md"
+      ],
+      "source_name": "Reuters / Bloomberg & PYMNTS",
+      "source_url": "https://www.thehindu.com/sci-tech/technology/nvidia-openai-microsoft-to-form-consortium-to-make-ai-agents-interoperable/article71789883.ece",
+      "published_at": "2026-12-08T06:55:00Z",
+      "display_date": "Dec 08, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/interoperable-context-openai-microsoft-nvidia-notion-agent-standards.html"
+    },
     {
       "id": "2026-12-08-ant-group-ling-3-2-flash",
       "slug": "ant-group-ling-3-2-flash-open-weights-mit-560b-moe-deepswe",
