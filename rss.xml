@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Ant Group Open-Sources Ling-3.2-Flash Under MIT: 560B Multimodal Hybrid-Linear MoE (25B Active) With 1M Context &amp; 72.1% on DeepSWE</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/ant-group-ling-3-2-flash-open-weights-mit-560b-moe-deepswe.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/ant-group-ling-3-2-flash-open-weights-mit-560b-moe-deepswe.html</guid>
+      <pubDate>2026-12-08T00:40:00Z</pubDate>
+      <description>Ant Group&#x27;s inclusionAI has published ungated MIT-licensed open weights for Ling-3.2-flash on Hugging Face, a 560B-parameter native multimodal Mixture-of-Experts model activating 25B parameters per token across a 1M-token context window. Shipping as a 574.7 GB FP8 checkpoint with day-one SGLang and vLLM serving recipes, it jumps to 72.1% on DeepSWE, 19.1% on Terminal-Bench-Science 0.1, and 92.1 on OmniDocBench 1.5.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>Cohere Launches Transcribe 2 (2B) &amp; Transcribe 2 Nano (450M) Under Apache 2.0: 4.39% English WER, 10 ms Word Timestamps &amp; 8,120x Real-Time vLLM Serving</title>
       <link>https://subb7.github.io/techpulse-wire/posts/cohere-transcribe-2-nano-open-weight-asr-timestamps-vllm.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/cohere-transcribe-2-nano-open-weight-asr-timestamps-vllm.html</guid>
