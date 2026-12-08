@@ -1,0 +1,139 @@
+{
+  "id": "2026-12-08-ant-group-ling-3-2-flash",
+  "slug": "ant-group-ling-3-2-flash-open-weights-mit-560b-moe-deepswe",
+  "category": "ai-models",
+  "source_type": "github",
+  "title": "Ant Group Open-Sources Ling-3.2-Flash Under MIT: 560B Multimodal Hybrid-Linear MoE (25B Active) With 1M Context & 72.1% on DeepSWE",
+  "summary": "Ant Group's inclusionAI has published ungated MIT-licensed open weights for Ling-3.2-flash on Hugging Face, a 560B-parameter native multimodal Mixture-of-Experts model activating 25B parameters per token across a 1M-token context window. Shipping as a 574.7 GB FP8 checkpoint with day-one SGLang and vLLM serving recipes, it jumps to 72.1% on DeepSWE, 19.1% on Terminal-Bench-Science 0.1, and 92.1 on OmniDocBench 1.5.",
+  "tldr": [
+    {
+      "label": "Ungated 560B / 25B-Active MIT Open Weights",
+      "text": "Published on December 7, 2026 at inclusionAI/Ling-3.2-flash, the checkpoint ships ungated under the MIT license as 54 pre-quantized FP8 (F8_E4M3) safetensors shards totaling 574.7 GB, handling native text, image, and video inputs across a 1M-token context window."
+    },
+    {
+      "label": "Hybrid-Linear 7:1 MoE Architecture",
+      "text": "Ling-3.2-flash pairs 63 KDA linear-attention layers with 9 Gated MLA layers (7:1 ratio), 4 dense layers, and 512 routed experts plus 1 shared expert (8 active per token, ~4.5% of weights), with multi-token prediction (MTP) weights bundled in the checkpoint and thinking mode enabled by default."
+    },
+    {
+      "label": "Major Agentic Coding & Science Jumps",
+      "text": "Per the model card, DeepSWE rises +12.4 points from 59.7% (Ling-3.1-flash-1019) to 72.1%, Terminal-Bench-Science 0.1 climbs more than 4x from 4.3% to 19.1%, and Artificial Analysis Intelligence Index v5.0.2 increases from 30 to 33."
+    },
+    {
+      "label": "Standout Document & Multimodal Office Scores",
+      "text": "Ling-3.2-flash posts 92.1 on OmniDocBench 1.5 (highest among 7 compared models), nearly doubles GDP.pdf all-pass compliance from 12.6% to 24.8%, earns 1,534 Elo on AA-Briefcase v1.1 (vs. 1,448 for GLM-5.3-Flash), and scores 85.86 on Vision2Web and 85.63 on AndroidWorld."
+    },
+    {
+      "label": "Watch Out For (Limitations)",
+      "text": "Full 1M-context serving requires 8x 141 GB-class GPUs (H200/H20-3e) or a 4-GPU Blackwell node (B300/GB300); the card publishes no GPQA Diamond or HLE pure text-reasoning rows, links no full technical report on training data/compute, and early social claims of beating DeepSeek-V4-Flash lack a matching DeepSeek score on the card."
+    }
+  ],
+  "what_happened": "On December 7, 2026, Ant Group's inclusionAI quietly uploaded and announced open weights for Ling-3.2-flash (https://huggingface.co/inclusionAI/Ling-3.2-flash) under the permissive MIT license—roughly a month after the model first became callable via Ant's hosted API on November 5. The ungated Hugging Face repository contains 71 files including 54 pre-quantized FP8 (F8_E4M3) safetensors shards totaling 574.7 GB (listed as 573B tensors on Hugging Face, 560B total parameters with 25B active per token). Under the hood, the bailing_moe_v3_vl architecture combines 63 KDA linear-attention layers with 9 Gated MLA layers in a 7:1 ratio alongside 4 dense layers, 512 routed experts plus 1 shared expert (8 routed experts firing per token), 64 attention heads, a 4,096 hidden size, and a 157,184-token vocabulary supporting native text, image, and video inputs up to 1 million tokens. Multi-token prediction (MTP) weights are included in the checkpoint (disabled by default), and thinking mode is active by default. Compared against its MIT predecessor Ling-3.1-flash-1019, the model card reports substantial gains on multi-step coding, science, and document workflows: DeepSWE climbs from 59.7% to 72.1%, Terminal-Bench-Science 0.1 jumps from 4.3% to 19.1%, GDP.pdf all-pass compliance nearly doubles from 12.6% to 24.8%, and the Artificial Analysis Intelligence Index v5.0.2 rises from 30 to 33. On multimodal and office-agent tasks, it records 92.1 on OmniDocBench 1.5, 1,534 Elo on AA-Briefcase v1.1 (versus 1,448 for GLM-5.3-Flash at max effort), 85.86 on Vision2Web, and 85.63 on AndroidWorld.",
+  "why_it_matters": "Ling-3.2-flash fills a distinct middle tier in December 2026's open-weight MoE lineup—sitting cleanly between single-GPU multimodal models like Alibaba's Qwen4-35B-A3B (https://subb7.github.io/techpulse-wire/posts/alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html) at 61.8% DeepSWE and massive frontier coding MoEs like Amazon's 1.1T-parameter Ergo (https://subb7.github.io/techpulse-wire/posts/amazon-ergo-open-weights-1-1t-moe-coding-agent-model.html) at 55B active parameters. By activating only ~4.5% of its weights (25B) with a 7:1 linear-to-MLA attention ratio, Ant Group keeps long-context serving fast enough for multi-GPU enterprise clusters while delivering strong document parsing (92.1 on OmniDocBench 1.5, competing directly with specialized parsers like IBM Granite Docling V2 at https://subb7.github.io/techpulse-wire/posts/ibm-granite-docling-v2-open-2b-500m-doclang-document-ai.html) and multimodal UI/office automation. Independent analysts at explainx.ai and OrcaRouter note an important nuance, however: Ling-3.2-flash publishes zero GPQA Diamond or Humanity's Last Exam (HLE) scores, signaling that its real-world edge is concentrated in visual/document parsing, UI grounding, and repo-level coding rather than pure text reasoning.",
+  "comparison": {
+    "title": "Ling-3.2-Flash vs. Ling-3.1-Flash, Qwen4-35B-A3B & Amazon Ergo",
+    "headers": [
+      "Dimension",
+      "Ling-3.2-Flash (MIT)",
+      "Ling-3.1-Flash-1019 (MIT)",
+      "Qwen4-35B-A3B (Apache 2.0)",
+      "Amazon Ergo (Open Weights)"
+    ],
+    "rows": [
+      [
+        "Total / Active Params",
+        "560B total / 25B active (574.7 GB FP8)",
+        "560B total / 25B active (573.8 GB)",
+        "35B main / 3.8B active (+20.5B N-gram)",
+        "1.1T total / 55B active"
+      ],
+      [
+        "Attention & Context",
+        "63 KDA linear + 9 Gated MLA (7:1); 1M context",
+        "MoE; 1M context",
+        "Gated DeltaNet + Sparse Attn; 1M context",
+        "MoE; 1M context"
+      ],
+      [
+        "Modalities",
+        "Native text, image & video",
+        "Native multimodal",
+        "Native text, image & video",
+        "Text / agentic coding"
+      ],
+      [
+        "DeepSWE / Coding",
+        "72.1% on DeepSWE; 19.1% Terminal-Bench-Sci",
+        "59.7% DeepSWE; 4.3% Terminal-Bench-Sci",
+        "61.8% on DeepSWE v1.1",
+        "Top U.S. open-weight coding MoE"
+      ],
+      [
+        "Serving Footprint",
+        "8x 141 GB (H200/H20-3e) or 4x Blackwell (1M ctx)",
+        "8x datacenter GPUs",
+        "Single consumer GPU (32 GB / 16 GB + RAM)",
+        "Multi-GPU cluster or AWS Bedrock Trainium3"
+      ]
+    ]
+  },
+  "builder_takeaway": "If your team already operates an 8x H200/H100 or 4x Blackwell cluster for document-heavy office agents, multimodal UI automation, or repository-scale SWE tasks, Ling-3.2-flash is an immediately usable MIT-licensed upgrade with day-one SGLang and vLLM OpenAI-compatible serving. Before swapping it into production over Ling-3.1-flash or Qwen3.8/Qwen4, benchmark it on your own long-context retrieval and pure text-reasoning prompts—and treat unverified third-party comparisons (such as DeepSeek-V4-Flash science claims) cautiously until independent leaderboards publish side-by-side runs.",
+  "quick_start": {
+    "label": "Serve Ling-3.2-Flash via Official SGLang Docker Image or vLLM Source Build",
+    "code": "# Option A: Official SGLang Docker image (see docs.sglang.io/cookbook/autoregressive/InclusionAI/Ling-3.2-flash)\ndocker pull lmsysorg/sglang:ling-3.2-flash\n\n# Option B: Prepare vLLM from main for inclusionAI/Ling-3.2-flash (8x H200 or 4x Blackwell for 1M ctx)\npip install uv\nuv venv ~/my_ling_env\nsource ~/my_ling_env/bin/activate\ngit clone https://github.com/vllm-project/vllm.git\ncd vllm\nVLLM_USE_PRECOMPILED=1 uv pip install --editable . --torch-backend=auto\n\n# Query the OpenAI-compatible endpoint (supports text, image_url, and video_url blocks)\n# Recommended sampling from model card: temperature=1.0, top_k=20, top_p=0.95"
+  },
+  "faqs": [
+    {
+      "q": "What are the parameter count and license of Ant Group's Ling-3.2-flash?",
+      "a": "Ling-3.2-flash is a 560-billion-parameter native multimodal Mixture-of-Experts model that activates 25 billion parameters per token (~4.5%). It is released ungated on Hugging Face (inclusionAI/Ling-3.2-flash) under the permissive MIT license as 54 pre-quantized FP8 safetensors shards totaling 574.7 GB."
+    },
+    {
+      "q": "How much did Ling-3.2-flash improve over Ling-3.1-flash-1019?",
+      "a": "According to inclusionAI's model card, DeepSWE rises from 59.7% to 72.1%, Terminal-Bench-Science 0.1 jumps more than 4x from 4.3% to 19.1%, GDP.pdf all-pass compliance nearly doubles from 12.6% to 24.8%, and its Artificial Analysis Intelligence Index v5.0.2 score increases from 30 to 33."
+    },
+    {
+      "q": "What GPU hardware is needed to self-host Ling-3.2-flash?",
+      "a": "Because the pre-quantized FP8 checkpoint is 574.7 GB, the recommended recipe for full 1M-token context uses eight 141 GB-class GPUs (such as NVIDIA H200 or H20-3e) or a four-GPU Blackwell node (B300 or GB300). Eight 80 GB GPUs can also serve the model at shorter context lengths via SGLang or vLLM."
+    },
+    {
+      "q": "What are the main caveats or missing benchmarks for Ling-3.2-flash?",
+      "a": "The model card does not publish pure text-reasoning benchmarks like GPQA Diamond or HLE, does not link a full technical report detailing training data and compute, and lists no third-party hosted API provider yet. Independent reviewers also note that early social claims of beating DeepSeek-V4-Flash on Terminal-Bench-Science are not backed by a DeepSeek comparison score on the card."
+    }
+  ],
+  "resources": [
+    {
+      "label": "Hugging Face Open Weights: inclusionAI/Ling-3.2-flash (MIT, 574.7 GB FP8)",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash"
+    },
+    {
+      "label": "Official SGLang Serving Cookbook: InclusionAI/Ling-3.2-flash",
+      "url": "https://docs.sglang.io/cookbook/autoregressive/InclusionAI/Ling-3.2-flash"
+    },
+    {
+      "label": "Independent Open-Weights Analysis: OrcaRouter (Dec 8, 2026)",
+      "url": "https://www.orcarouter.ai/blog/ling-3-2-flash-open-weights"
+    },
+    {
+      "label": "Independent Comparison: OrcaRouter (Ling-3.2-flash vs. Qwen3.8 Flash)",
+      "url": "https://www.orcarouter.ai/blog/ling-3-2-flash-vs-qwen-3-8-flash"
+    },
+    {
+      "label": "Independent Technical Breakdown: explainx.ai (Benchmarks & Unverified Claims)",
+      "url": "https://explainx.ai/blog/ling-3-2-flash-open-weights-mit-560b-deepswe-72-terminal-bench-science-december-2026"
+    },
+    {
+      "label": "Independent Summary: CellCog (Ling-3.2-flash Explained)",
+      "url": "https://cellcog.ai/blog/ling-3-2-flash/"
+    }
+  ],
+  "tags": [
+    "Ling-3.2-Flash",
+    "Open Weights",
+    "Multimodal MoE"
+  ],
+  "image_url": "",
+  "youtube_id": "",
+  "source_name": "inclusionAI / Hugging Face & OrcaRouter",
+  "source_url": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+  "published_at": "2026-12-08T00:40:00Z",
+  "read_minutes": 6
+}
