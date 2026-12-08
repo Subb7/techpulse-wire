@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Google Ships A2UI 1.0 Stable: Open Generative UI Protocol Adds Bidirectional Agent-Renderer RPCs, Native SDKs &amp; Jira Integration</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/google-a2ui-1-0-generative-ui-protocol-bidirectional-rpc-jira.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/google-a2ui-1-0-generative-ui-protocol-bidirectional-rpc-jira.html</guid>
+      <pubDate>2026-12-08T13:05:00Z</pubDate>
+      <description>Google has released A2UI 1.0, the first stable version of its open-source JSON protocol that lets AI agents return native interactive screens—forms, charts, and pickers—across React, Angular, Lit, Flutter, and SwiftUI instead of walls of text. Highlighted across InfoQ and AI Weekly on December 7–8, 2026, v1.0 adds bidirectional function calls, mixed component catalogs, and MCP Apps compatibility, with Atlassian wiring it into Jira alongside early builds from Alation, Bloomberg, and ByteDance.</description>
+      <category>ai-tools</category>
+    </item>
+    <item>
       <title>OpenAI, Microsoft, NVIDIA &amp; Notion Launch Interoperable Context Consortium for Portable AI Agent Skills, Plugins &amp; Instructions</title>
       <link>https://subb7.github.io/techpulse-wire/posts/interoperable-context-openai-microsoft-nvidia-notion-agent-standards.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/interoperable-context-openai-microsoft-nvidia-notion-agent-standards.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-01T17:00:00Z</pubDate>
       <description>Local open-source builders like Dyad are gaining rapid traction among developers seeking full code ownership and support for Gemini, Claude, and local models.</description>
       <category>trending-repos</category>
-    </item>
-    <item>
-      <title>Why Focused AI Tool Guides &amp; Developer Briefs Outperform Broad Tech News</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/ai-tools-launches-builder-monetization.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/ai-tools-launches-builder-monetization.html</guid>
-      <pubDate>2026-12-01T16:00:00Z</pubDate>
-      <description>Small businesses and engineering teams are actively adopting generative AI tools, driving high-intent demand for concise comparisons and hands-on workflows.</description>
-      <category>ai-tools</category>
     </item>
   </channel>
 </rss>

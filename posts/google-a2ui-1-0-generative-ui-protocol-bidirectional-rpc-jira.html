@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Google Ships A2UI 1.0 Stable: Open Generative UI Protocol Adds Bidirectional Agent-Renderer RPCs, Native SDKs &amp; Jira Integration — TechPulse Wire</title>
+  <meta name="description" content="Google has released A2UI 1.0, the first stable version of its open-source JSON protocol that lets AI agents return native interactive screens—forms, charts, and pickers—across React, Angular, Lit, Flutter, and SwiftUI instead of walls of text. Highlighted across InfoQ and AI Weekly on December 7–8, 2026, v1.0 adds bidirectional function calls, mixed component catalogs, and MCP Apps compatibility, with Atlassian wiring it into Jira alongside early builds from Alation, Bloomberg, and ByteDance." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/google-a2ui-1-0-generative-ui-protocol-bidirectional-rpc-jira.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Google Ships A2UI 1.0 Stable: Open Generative UI Protocol Adds Bidirectional Agent-Renderer RPCs, Native SDKs &amp; Jira Integration" />
+  <meta property="og:description" content="Google has released A2UI 1.0, the first stable version of its open-source JSON protocol that lets AI agents return native interactive screens—forms, charts, and pickers—across React, Angular, Lit, Flutter, and SwiftUI instead of walls of text. Highlighted across InfoQ and AI Weekly on December 7–8, 2026, v1.0 adds bidirectional function calls, mixed component catalogs, and MCP Apps compatibility, with Atlassian wiring it into Jira alongside early builds from Alation, Bloomberg, and ByteDance." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/google-a2ui-1-0-generative-ui-protocol-bidirectional-rpc-jira.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Google Ships A2UI 1.0 Stable: Open Generative UI Protocol Adds Bidirectional Agent-Renderer RPCs, Native SDKs & Jira Integration",
+  "description": "Google has released A2UI 1.0, the first stable version of its open-source JSON protocol that lets AI agents return native interactive screens—forms, charts, and pickers—across React, Angular, Lit, Flutter, and SwiftUI instead of walls of text. Highlighted across InfoQ and AI Weekly on December 7–8, 2026, v1.0 adds bidirectional function calls, mixed component catalogs, and MCP Apps compatibility, with Atlassian wiring it into Jira alongside early builds from Alation, Bloomberg, and ByteDance.",
+  "datePublished": "2026-12-08T13:05:00Z",
+  "dateModified": "2026-12-08T13:05:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/google-a2ui-1-0-generative-ui-protocol-bidirectional-rpc-jira.html"
+  },
+  "articleSection": "AI Tools",
+  "keywords": "Google A2UI 1.0, Generative UI, MCP Apps",
+  "citation": "https://developers.googleblog.com/a2ui-10-build-delightful-fast-reliable-agentic-experiences/"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the headline new feature in Google's A2UI 1.0 release?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A2UI 1.0 introduces bidirectional remote procedure calls via callRendererFunction and callAgentFunction messages with dedicated response envelopes. That lets interactive screens—like a reservation or flight picker—check live availability directly without routing every interaction back through the chat stream."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does A2UI 1.0 prevent AI agents from executing unsafe UI code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A2UI transmits pure declarative JSON (application/a2ui+json) rather than executable HTML or JSX. Every component and function must be registered in the host app's catalog with explicit allowedCallers permissions (defaulting to rendererOnly), sensitive values stay bound server-side away from the LLM, and sensitive actions like openUrl require requiresUserActivation from a real user gesture."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which UI frameworks, agent SDKs, and enterprise apps support A2UI 1.0?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Official open-source renderers ship for React, Angular, Lit, Flutter, and SwiftUI, with Jetpack Compose currently at v0.9.1 and v1.0 listed as coming soon. Agent SDKs are available in Python, TypeScript, and Dart, web/Flutter renderers work inside MCP Apps (including Claude and Gemini), and Atlassian (Jira), Alation, ByteDance (Lynx), and Bloomberg are already building with A2UI."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the main caveats or breaking changes when upgrading to A2UI 1.0?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An open GitHub issue notes that the Python Agent SDK does not yet include helper methods for v1.0 bidirectional function calls, requiring manual RPC plumbing. Teams migrating from v0.9.1 must also update the MIME type to application/a2ui+json, set protocolVersion to 1.0 on catalogs, rename client/server to renderer/agent, add the @ prefix to dynamic bindings, include value on updateDataModel, and remove theme fields from createSurface."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-tools">AI Tools</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #8b5cf6">AI Tools</span>
+      <span class="badge video-badge">★ Open Source</span>
+      <span class="meta-dot">Dec 08, 2026 · 6 min read</span>
+    </div>
+
+    <h1>Google Ships A2UI 1.0 Stable: Open Generative UI Protocol Adds Bidirectional Agent-Renderer RPCs, Native SDKs &amp; Jira Integration</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/google-a2ui-1-0-generative-ui-protocol-bidirectional-rpc-jira.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Google has released A2UI 1.0, the first stable version of its open-source JSON protocol that lets AI agents return native interactive screens—forms, charts, and pickers—across React, Angular, Lit, Flutter, and SwiftUI instead of walls of text. Highlighted across InfoQ and AI Weekly on December 7–8, 2026, v1.0 adds bidirectional function calls, mixed component catalogs, and MCP Apps compatibility, with Atlassian wiring it into Jira alongside early builds from Alation, Bloomberg, and ByteDance.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>First Stable Declarative Generative UI Spec:</strong> Led by Google at github.com/a2ui-project/a2ui and a2ui.org, A2UI 1.0 streams pure JSON payloads (createSurface, updateComponents, updateDataModel, deleteSurface) so each host app renders agent responses using its own native design system rather than executable JSX or HTML.</li>
+        
+        <li><strong>Bidirectional Agent ↔ Renderer RPCs:</strong> Moving past v0.9&#39;s one-way calls, v1.0 adds typed callRendererFunction and callAgentFunction messages with dedicated response envelopes—letting a picker or form verify availability on the spot without round-tripping through the chat stream.</li>
+        
+        <li><strong>Catalog-Enforced Security &amp; MCP Apps Support:</strong> Agents never transmit executable code; catalogs declare per-function allowedCallers (rendererOnly by default, agentOnly, or rendererOrAgent), enforce requiresUserActivation on actions like openUrl, keep sensitive values bound server-side, and run inside MCP Apps hosts such as Claude and Gemini.</li>
+        
+        <li><strong>Real Enterprise Adoption Across Stacks:</strong> Atlassian is integrating A2UI interactive cards into Jira work items for agent follow-ups, Alation renders Data Products metric cards inside Claude via A2UI + MCP Apps, ByteDance built an A2UI renderer for Lynx, and Bloomberg is building with the protocol.</li>
+        
+        <li><strong>Watch Out For (Limitations):</strong> An open GitHub issue flags that the Python Agent SDK lacks helper abstractions for v1.0 bidirectional RPC plumbing, Jetpack Compose and Gemini Enterprise remain on v0.9.1 (v1.0 coming soon), migrating from 0.9.1 brings breaking changes (application/a2ui+json MIME type, @ binding prefix, renderer/agent renames), and reviewers warn poorly audited catalogs could invite UI impersonation.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Covered by InfoQ on December 7, 2026 (https://www.infoq.com/news/2026/12/google-a2ui-1/) and AI Weekly on December 8 (https://aiweekly.co/alerts/google-ships-a2ui-10-atlassian-wires-protocol-into-jira) following Google&#39;s official developer launch (https://developers.googleblog.com/a2ui-10-build-delightful-fast-reliable-agentic-experiences/), the open-source A2UI protocol (https://github.com/a2ui-project/a2ui/blob/main/specification/v1_0/docs/a2ui_protocol.md) has reached version 1.0—its first stable release for agent-driven generative user interfaces. Rather than streaming raw HTML or JSX, an A2UI agent emits a JSON stream across four core messages (createSurface, updateComponents, updateDataModel, and deleteSurface), allowing host applications to render interactive forms, charts, and pickers natively at full speed. Version 1.0 introduces bidirectional remote procedure calls via callRendererFunction, callAgentFunction, rendererFunctionResponse, and agentFunctionResponse messages validated against runtime catalog definitions; single-message UI instantiation inside createSurface; mixed component catalogs on a single surface; built-in accessibility; and decoupled branding (banning hardcoded theme objects on createSurface so host apps control visual styling). Official open-source renderers ship for React, Angular, Lit, Flutter, and SwiftUI—plus Agent SDKs in Python (with A2UI Macros), TypeScript, and Dart—while web and Flutter renderers also run inside MCP Apps hosts like Claude and Gemini. Early production deployments include Atlassian embedding interactive A2UI follow-up cards inside Jira work items, Alation rendering metric cards and charts inside Claude, ByteDance shipping an A2UI renderer for Lynx, and Bloomberg building on the protocol.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Most AI agents in late 2026 still force users through terminal-style walls of text whenever a workflow requires structured approvals, multi-field forms, or visual data inspection. A2UI 1.0 tackles that bottleneck with a strict pure-JSON, catalog-whitelisted contract—giving enterprises native fidelity across web, iOS, and desktop without exposing clients to arbitrary LLM-generated code execution. Crucially, A2UI pairs directly with Model Context Protocol (MCP) Apps and broader interoperability initiatives like the Interoperable Context consortium (https://subb7.github.io/techpulse-wire/posts/interoperable-context-openai-microsoft-nvidia-notion-agent-standards.html), complementing local data-visualization assistants like Datasette Agent (https://subb7.github.io/techpulse-wire/posts/datasette-agent-open-source-ai-assistant-sqlite-annotated-charts.html) and interactive browser harnesses such as HKUDS Game-Anything (https://subb7.github.io/techpulse-wire/posts/hkuds-game-anything-agent-harness-playable-games-rl-environments.html). On Hacker News, developers explicitly compared A2UI against Streaming MDX (such as OpenAI&#39;s GPT-6 Intelligent UI approach): while smaller LLMs often emit Markdown + JSX fluently, MDX binds apps to a JavaScript runtime and widens the security surface, whereas A2UI keeps UI descriptions declarative JSON that renders natively across SwiftUI, Flutter, and web frameworks alike.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>A2UI 1.0 vs. Streaming MDX &amp; Plain-Text / Tool-Only Agent UIs <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Dimension</th><th>Google A2UI 1.0 (Open Protocol)</th><th>Streaming MDX (Markdown + JSX)</th><th>Plain-Text / Markdown Agent Chat</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Wire Format</td><td>Pure JSON stream (application/a2ui+json) with @-prefixed protocol keys</td><td>Markdown mixed with inline JSX components and hooks</td><td>Unstructured text / static Markdown tables</td></tr>
+            
+            <tr><td>Native Platform Support</td><td>React, Angular, Lit, Flutter, SwiftUI (Jetpack Compose v1.0 soon); works inside MCP Apps</td><td>Bound primarily to JavaScript / React web runtimes</td><td>Universal, but no interactive controls</td></tr>
+            
+            <tr><td>Live UI Interactivity</td><td>Bidirectional RPCs (callRendererFunction / callAgentFunction) without chat round-trips</td><td>Client-side React hooks / custom inline handlers</td><td>Requires new natural-language turn per edit</td></tr>
+            
+            <tr><td>Security Model</td><td>No executable code on wire; catalog allowedCallers + requiresUserActivation + server-side data binding</td><td>Embedding JSX expands sandboxing and code-execution surface</td><td>Minimal UI attack surface</td></tr>
+            
+            <tr><td>Current Maturity Gaps</td><td>Python SDK lacks v1.0 RPC helpers; Jetpack Compose &amp; Gemini Enterprise still on v0.9.1</td><td>Strong LLM generation fluency even on smaller models, but vendor-specific dialects</td><td>Zero migration cost, poor UX for forms &amp; approvals</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>If you are building enterprise agents that need human approvals, structured form collection, or live data cards across web and mobile—or inside Claude and Gemini via MCP Apps—A2UI 1.0 is now stable enough to adopt as your UI contract. Start with the TypeScript or Flutter renderer on a tightly scoped component catalog (explicitly setting &#34;protocolVersion&#34;: &#34;1.0&#34; and auditing allowedCallers and requiresUserActivation), and if you build in Python, budget a small wrapper layer for v1.0 bidirectional RPC correlation until the Python SDK adds first-class helpers.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>A2UI 1.0 Wire Payload &amp; v0.9.1 → v1.0 Migration Checklist</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Clone the official A2UI v1.0 specification, renderers &amp; Agent SDKs
+git clone https://github.com/a2ui-project/a2ui.git
+cd a2ui
+
+# 2. v1.0 Catalog &amp; MIME-Type Requirements (breaking changes from v0.9.1):
+#    - Content-Type: application/a2ui+json  (replaces application/json+a2ui)
+#    - Catalog header MUST include: &#34;protocolVersion&#34;: &#34;1.0&#34; (otherwise defaults to 0.9)
+#    - Roles renamed: &#34;client&#34;/&#34;server&#34; -&gt; &#34;renderer&#34;/&#34;agent&#34;
+#    - Dynamic bindings use the &#39;@&#39; prefix; updateDataModel requires a &#39;value&#39; field
+#    - Do NOT pass &#39;theme&#39; inside createSurface (invalid in v1.0; styling is native)
+
+# 3. Example Catalog Function Security Declaration (JSON):
+#    &#34;openUrl&#34;: { &#34;allowedCallers&#34;: &#34;rendererOnly&#34;, &#34;requiresUserActivation&#34;: true }</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>What is the headline new feature in Google&#39;s A2UI 1.0 release?</h3>
+          <p>A2UI 1.0 introduces bidirectional remote procedure calls via callRendererFunction and callAgentFunction messages with dedicated response envelopes. That lets interactive screens—like a reservation or flight picker—check live availability directly without routing every interaction back through the chat stream.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How does A2UI 1.0 prevent AI agents from executing unsafe UI code?</h3>
+          <p>A2UI transmits pure declarative JSON (application/a2ui+json) rather than executable HTML or JSX. Every component and function must be registered in the host app&#39;s catalog with explicit allowedCallers permissions (defaulting to rendererOnly), sensitive values stay bound server-side away from the LLM, and sensitive actions like openUrl require requiresUserActivation from a real user gesture.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Which UI frameworks, agent SDKs, and enterprise apps support A2UI 1.0?</h3>
+          <p>Official open-source renderers ship for React, Angular, Lit, Flutter, and SwiftUI, with Jetpack Compose currently at v0.9.1 and v1.0 listed as coming soon. Agent SDKs are available in Python, TypeScript, and Dart, web/Flutter renderers work inside MCP Apps (including Claude and Gemini), and Atlassian (Jira), Alation, ByteDance (Lynx), and Bloomberg are already building with A2UI.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What are the main caveats or breaking changes when upgrading to A2UI 1.0?</h3>
+          <p>An open GitHub issue notes that the Python Agent SDK does not yet include helper methods for v1.0 bidirectional function calls, requiring manual RPC plumbing. Teams migrating from v0.9.1 must also update the MIME type to application/a2ui+json, set protocolVersion to 1.0 on catalogs, rename client/server to renderer/agent, add the @ prefix to dynamic bindings, include value on updateDataModel, and remove theme fields from createSurface.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Google A2UI 1.0</span><span class="tag">#Generative UI</span><span class="tag">#MCP Apps</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://developers.googleblog.com/a2ui-10-build-delightful-fast-reliable-agentic-experiences/" target="_blank" rel="noopener">Google Developers / InfoQ &amp; AI Weekly</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="interoperable-context-openai-microsoft-nvidia-notion-agent-standards.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">OpenAI, Microsoft, NVIDIA &amp; Notion Launch Interoperable Context Consortium for Portable AI Agent Skills, Plugins &amp; Instructions</span>
+          <span class="related-meta">Dec 08, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="ant-group-ling-3-2-flash-open-weights-mit-560b-moe-deepswe.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Ant Group Open-Sources Ling-3.2-Flash Under MIT: 560B Multimodal Hybrid-Linear MoE (25B Active) With 1M Context &amp; 72.1% on DeepSWE</span>
+          <span class="related-meta">Dec 08, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="cohere-transcribe-2-nano-open-weight-asr-timestamps-vllm.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">Cohere Launches Transcribe 2 (2B) &amp; Transcribe 2 Nano (450M) Under Apache 2.0: 4.39% English WER, 10 ms Word Timestamps &amp; 8,120x Real-Time vLLM Serving</span>
+          <span class="related-meta">Dec 07, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://developers.googleblog.com/a2ui-10-build-delightful-fast-reliable-agentic-experiences/" target="_blank" rel="noopener">Official Google Developers Blog: A2UI 1.0 Launch Announcement ↗</a></li>
+          
+          <li><a href="https://github.com/a2ui-project/a2ui/blob/main/specification/v1_0/docs/a2ui_protocol.md" target="_blank" rel="noopener">Official GitHub Spec: a2ui-project/a2ui v1.0 Protocol Documentation ↗</a></li>
+          
+          <li><a href="https://www.infoq.com/news/2026/12/google-a2ui-1/" target="_blank" rel="noopener">InfoQ (Dec 7, 2026): Google Releases A2UI 1.0 with Bidirectional Function Calls ↗</a></li>
+          
+          <li><a href="https://aiweekly.co/alerts/google-ships-a2ui-10-atlassian-wires-protocol-into-jira" target="_blank" rel="noopener">AI Weekly (Dec 8, 2026): Google Ships A2UI 1.0, Atlassian Wires Protocol Into Jira ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
