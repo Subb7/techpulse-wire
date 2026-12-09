@@ -1,0 +1,129 @@
+{
+  "id": "2026-12-09-red-hat-ai-3-6-openshell-mcp-gateway",
+  "slug": "red-hat-ai-3-6-openshell-agent-sandbox-mcp-gateway-llm-d",
+  "category": "ai-agents",
+  "source_type": "blog",
+  "title": "Red Hat AI 3.6 Brings Autonomous Agents Under Enterprise Control: OpenShell Sandboxes, MCP Gateway GA & llm-d Disaggregated Inference",
+  "summary": "Announced December 8–9, 2026 ahead of its rollout later this month, Red Hat AI 3.6 turns Red Hat's enterprise AI platform into a unified control plane for autonomous agents. The release debuts OpenShell (Technology Preview) for isolated, credential-safe agent sandboxes, promotes MCP Gateway and MCP server lifecycle management to General Availability, and brings llm-d batch inference, prefill-decode disaggregation, and Amazon EKS scheduling to production.",
+  "tags": [
+    "Red Hat AI 3.6",
+    "OpenShell Sandbox",
+    "MCP Gateway"
+  ],
+  "source_name": "Red Hat Newsroom, Help Net Security & Techzine",
+  "source_url": "https://www.redhat.com/en/about/press-releases/red-hat-brings-autonomous-ai-agents-under-enterprise-control-red-hat-ai-36",
+  "published_at": "2026-12-09T19:20:00Z",
+  "display_date": "Dec 09, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "OpenShell Agent Sandboxes (Tech Preview)",
+      "text": "Runs existing agent frameworks inside isolated execution environments with delegated identities, browser-based administrative controls, and disconnected (air-gapped) deployment support. IT teams define allowed files, services, and programs while the platform handles credentials for approved connections without exposing secrets to the agent."
+    },
+    {
+      "label": "MCP Gateway & Server Lifecycle (GA)",
+      "text": "MCP Gateway reaches General Availability to screen Model Context Protocol traffic, validate caller identities, and apply content guardrails at the infrastructure layer—paired with a central approved tool registry and full lifecycle management covering ownership, versioning, and retirement workflows."
+    },
+    {
+      "label": "Unified MaaS, AI Gateway & Multi-Cluster Routing",
+      "text": "Models-as-a-Service (MaaS) adds built-in guardrails, a self-service model discovery portal, and external model registration (GA), while Technology Preview updates introduce AI Gateway cross-provider API translation and multi-cluster MaaS with geofencing and per-organization/user/model usage tracking."
+    },
+    {
+      "label": "llm-d Production Inference & Evaluation Hub (GA)",
+      "text": "Batch inference (packing background agent jobs onto spare GPU capacity alongside live traffic) and prefill-decode disaggregation (on OpenShift with NVIDIA over InfiniBand) hit GA via llm-d, intelligent scheduling extends to Amazon EKS, vLLM-Omni (preview) unifies text/speech/image serving with day-0 NVIDIA Vera Rubin and ConnectX-9 support, and the Evaluation Gallery adds scheduled adversarial red-teaming."
+    },
+    {
+      "label": "Watch Out For (Limitations)",
+      "text": "Red Hat AI 3.6 is slated to ship later in December 2026 rather than as an immediate download, and several headline capabilities—including OpenShell, AI Gateway API translation, multi-cluster MaaS, and vLLM-Omni—launch in Technology Preview without full production SLAs. It is also built for enterprise Kubernetes/OpenShift and EKS platform teams, making it heavier than lightweight developer sandboxes."
+    }
+  ],
+  "what_happened": "Announced by Red Hat on December 8 and showcased across its December 9–10 Red Hat AI Elevate technical sessions alongside coverage in Help Net Security, Techzine, and SecurityBrief, Red Hat AI 3.6 expands Red Hat OpenShift AI and Red Hat AI Enterprise into a dedicated operational control plane for autonomous agents. The centerpiece for agent builders is OpenShell (Technology Preview), a sandbox runtime that executes existing agent frameworks inside isolated boundaries where platform teams specify exact directories, network services, and programs an agent can touch—while keeping live credentials managed by the platform rather than exposed inside the agent's context. Alongside OpenShell, Red Hat promoted its MCP Gateway and MCP lifecycle management to General Availability, validating caller identities, screening tool traffic with guardrails, and tracking every MCP server's owner, version, and deprecation schedule in a central registry. On the model and compute layer, Red Hat AI 3.6 adds GA external model registration and built-in guardrails to Models-as-a-Service (MaaS), previews an AI Gateway that translates API requests across providers plus multi-cluster MaaS with geofencing for sovereign and telco operators, and brings llm-d batch inference and prefill-decode disaggregation to GA (with intelligent inference scheduling now extending to Amazon EKS). The release also previews vLLM-Omni for unified text, speech, and image serving, adds day-0 support for NVIDIA Vera Rubin and ConnectX-9 networking, and ships a GA Evaluation Gallery with six curated benchmark areas and scheduled adversarial red-team testing for dated compliance audit trails.",
+  "why_it_matters": "Moving from chat copilots to autonomous agents creates an immediate infrastructure problem: agents hold live credentials, invoke external APIs, mutate production state, and generate bursts of background inference calls. Across the ecosystem, three distinct isolation layers are crystallizing in the same week—lightweight Linux host-guest adapters like OpenAI's mcpfs (https://subb7.github.io/techpulse-wire/posts/openai-mcpfs-mount-mcp-servers-read-only-linux-filesystem.html) for developer VMs, hardware-enforced PC micro-VMs like HP Wolf for AI announced December 9 for corporate endpoints, and now Red Hat AI 3.6's cluster-level OpenShell and MCP Gateway for hybrid cloud and air-gapped enterprise deployments. Just as importantly, Red Hat pairs agent containment with production inference economics: by making llm-d batch inference and prefill-decode disaggregation GA, platform teams can run asynchronous multi-step agent loops on idle GPU capacity alongside latency-sensitive interactive traffic rather than provisioning separate clusters. Paired with the Interoperable Context push around MCP and portable agent skills (https://subb7.github.io/techpulse-wire/posts/interoperable-context-openai-microsoft-nvidia-notion-agent-standards.html) and always-on agent daemons like Hermes Agent v1.0.0 (https://subb7.github.io/techpulse-wire/posts/nous-research-hermes-agent-v1-0-olympus-release-always-on-mcp-plugins.html), infrastructure-level MCP governance and credential delegation are quickly becoming baseline requirements for shipping agents into regulated industries.",
+  "comparison": {
+    "title": "Enterprise Cluster vs. Developer VM vs. Endpoint PC: Three Agent Isolation Models (Dec 2026)",
+    "headers": [
+      "Dimension",
+      "Red Hat AI 3.6 (OpenShell + MCP Gateway)",
+      "OpenAI mcpfs (Apache 2.0)",
+      "HP Wolf for AI (Announced Dec 9)"
+    ],
+    "rows": [
+      [
+        "Target Layer",
+        "Enterprise hybrid cloud & Kubernetes (OpenShift, Amazon EKS, air-gapped clusters)",
+        "Developer Linux hosts & sandboxed QEMU guest VMs",
+        "Corporate Windows x64 commercial PCs (below-OS endpoint layer)"
+      ],
+      [
+        "Isolation & Credential Model",
+        "OpenShell isolated runtime sandboxes with delegated identities; platform manages credentials without exposing them to agents",
+        "Mounts MCP servers as read-only Linux FUSE 3 / virtio-fs; host credentials stay outside guest VM",
+        "Hardware-enforced micro-VM per agent below the OS to contain rogue actions and prompt-injection fallout"
+      ],
+      [
+        "MCP & Tool Governance",
+        "MCP Gateway (GA) screens traffic, validates caller identity, enforces guardrails, and tracks server owners/versions/retirement",
+        "Exposes MCP resources/skills via cat/grep and tools as executable Bash scripts with SHA-256 verification",
+        "Blocks unapproved shadow AI tools and restricts local data/system reach via IT endpoint policies"
+      ],
+      [
+        "Inference & Audit Stack",
+        "Built-in MaaS, llm-d batch + prefill-decode disaggregation (GA), Evaluation Gallery + scheduled red-teaming (GA)",
+        "Runtime-agnostic; pairs with any local or cloud model/harness",
+        "Endpoint visibility into AI behavior on PCs; no server-side inference engine"
+      ],
+      [
+        "Availability & Maturity",
+        "Rolling out later Dec 2026; MCP Gateway & llm-d are GA, OpenShell & multi-cluster MaaS are Tech Preview",
+        "Available now on GitHub (Rust workspace)",
+        "Free Community Edition sandbox expected Dec 2026; full commercial release planned for 2027"
+      ]
+    ]
+  },
+  "builder_takeaway": "If your team runs OpenShift, Amazon EKS, or regulated hybrid-cloud workloads, start by adopting the GA components in Red Hat AI 3.6 first: move scattered MCP tool integrations behind MCP Gateway with explicit server owners and version policies, wire llm-d batch inference so background agent workflows soak up spare GPU capacity, and set up recurring Evaluation Gallery and adversarial red-team runs before promoting agent changes. Treat OpenShell, AI Gateway API translation, multi-cluster MaaS, and vLLM-Omni as staging-environment evaluations until they graduate from Technology Preview, and keep your agent code framework-agnostic so it can run inside OpenShell without lock-in.",
+  "quick_start": null,
+  "faq": [
+    {
+      "question": "What is OpenShell in Red Hat AI 3.6?",
+      "answer": "OpenShell is a Technology Preview sandbox runtime in Red Hat AI 3.6 that runs existing AI agent frameworks inside isolated execution environments. Administrators define which files, network services, and programs an agent can access, while the platform handles credentials for approved connections without exposing them directly to the agent."
+    },
+    {
+      "question": "Which Red Hat AI 3.6 features are Generally Available (GA) versus Technology Preview?",
+      "answer": "Generally Available features include MCP Gateway, MCP server lifecycle management, external model registration and guardrails in Models-as-a-Service (MaaS), llm-d batch inference, prefill-decode disaggregation on OpenShift with NVIDIA over InfiniBand, intelligent scheduling on Amazon EKS, and the Evaluation Gallery with scheduled adversarial red-team testing. OpenShell, AI Gateway cross-provider API translation, multi-cluster MaaS, and vLLM-Omni launch in Technology Preview."
+    },
+    {
+      "question": "Does Red Hat AI 3.6 require Red Hat OpenShift, or does it support other Kubernetes platforms?",
+      "answer": "While OpenShift remains the core platform for features like prefill-decode disaggregation over InfiniBand and multi-cluster MaaS, Red Hat AI 3.6 extends intelligent inference scheduling via llm-d to Amazon EKS and other supported Kubernetes platforms."
+    },
+    {
+      "question": "When is Red Hat AI 3.6 available?",
+      "answer": "Red Hat announced AI 3.6 on December 8, 2026 alongside its December 9–10 Red Hat AI Elevate virtual showcase, stating that the release is expected to roll out later in December 2026."
+    }
+  ],
+  "resources": [
+    {
+      "label": "Official Red Hat Press Release: Red Hat Brings Autonomous AI Agents Under Enterprise Control with Red Hat AI 3.6",
+      "url": "https://www.redhat.com/en/about/press-releases/red-hat-brings-autonomous-ai-agents-under-enterprise-control-red-hat-ai-36"
+    },
+    {
+      "label": "Official Red Hat Blog: AI Agents Are Reshaping Enterprise Applications — OpenShell & MCP Gateway Deep Dive",
+      "url": "https://www.redhat.com/en/blog/ai-agents-are-reshaping-enterprise-applications-red-hat-ai-evolving-them"
+    },
+    {
+      "label": "Official Red Hat Blog: Evaluation Gallery — Curated, Repeatable Model Evaluation in Red Hat AI 3.6",
+      "url": "https://www.redhat.com/en/blog/evaluation-gallery-curated-repeatable-model-evaluation"
+    },
+    {
+      "label": "Help Net Security (Dec 9, 2026): Red Hat AI 3.6 Adds Sandboxes and Access Controls for Autonomous Agents",
+      "url": "https://www.helpnetsecurity.com/2026/12/09/red-hat-ai-3-6/"
+    },
+    {
+      "label": "Techzine Global (Dec 9, 2026): Red Hat AI 3.6 Runs Autonomous Agents in a Sandbox",
+      "url": "https://www.techzine.eu/news/infrastructure/146434/red-hat-ai-3-6-runs-autonomous-agents-in-a-sandbox/"
+    },
+    {
+      "label": "HP Newsroom (Dec 9, 2026): HP Launches HP Wolf for AI (Endpoint Micro-VM Comparison Reference)",
+      "url": "https://www.hp.com/us-en/newsroom/press-releases/2026/hp-wolf-security-amplify-news.html"
+    }
+  ]
+}
