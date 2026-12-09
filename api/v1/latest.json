@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-09 13:18 UTC",
-  "count": 35,
+  "generated_at": "2026-12-09 19:17 UTC",
+  "count": 36,
   "articles": [
+    {
+      "id": "2026-12-09-red-hat-ai-3-6-openshell-mcp-gateway",
+      "slug": "red-hat-ai-3-6-openshell-agent-sandbox-mcp-gateway-llm-d",
+      "category": "ai-agents",
+      "category_name": "Agents & Automation",
+      "source_type": "blog",
+      "title": "Red Hat AI 3.6 Brings Autonomous Agents Under Enterprise Control: OpenShell Sandboxes, MCP Gateway GA & llm-d Disaggregated Inference",
+      "summary": "Announced December 8–9, 2026 ahead of its rollout later this month, Red Hat AI 3.6 turns Red Hat's enterprise AI platform into a unified control plane for autonomous agents. The release debuts OpenShell (Technology Preview) for isolated, credential-safe agent sandboxes, promotes MCP Gateway and MCP server lifecycle management to General Availability, and brings llm-d batch inference, prefill-decode disaggregation, and Amazon EKS scheduling to production.",
+      "tags": [
+        "Red Hat AI 3.6",
+        "OpenShell Sandbox",
+        "MCP Gateway"
+      ],
+      "source_name": "Red Hat Newsroom, Help Net Security & Techzine",
+      "source_url": "https://www.redhat.com/en/about/press-releases/red-hat-brings-autonomous-ai-agents-under-enterprise-control-red-hat-ai-36",
+      "published_at": "2026-12-09T19:20:00Z",
+      "display_date": "Dec 09, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/red-hat-ai-3-6-openshell-agent-sandbox-mcp-gateway-llm-d.html"
+    },
     {
       "id": "2026-12-09-sai2fast-zword-rust-decompiler-mcp",
       "slug": "zword-rust-reverse-engineering-engine-mcp-server-ai-agents",

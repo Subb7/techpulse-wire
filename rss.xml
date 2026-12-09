@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Red Hat AI 3.6 Brings Autonomous Agents Under Enterprise Control: OpenShell Sandboxes, MCP Gateway GA &amp; llm-d Disaggregated Inference</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/red-hat-ai-3-6-openshell-agent-sandbox-mcp-gateway-llm-d.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/red-hat-ai-3-6-openshell-agent-sandbox-mcp-gateway-llm-d.html</guid>
+      <pubDate>2026-12-09T19:20:00Z</pubDate>
+      <description>Announced December 8–9, 2026 ahead of its rollout later this month, Red Hat AI 3.6 turns Red Hat&#x27;s enterprise AI platform into a unified control plane for autonomous agents. The release debuts OpenShell (Technology Preview) for isolated, credential-safe agent sandboxes, promotes MCP Gateway and MCP server lifecycle management to General Availability, and brings llm-d batch inference, prefill-decode disaggregation, and Amazon EKS scheduling to production.</description>
+      <category>ai-agents</category>
+    </item>
+    <item>
       <title>Zword Surges Past 1,500 GitHub Stars in 48 Hours: Apache 2.0 Rust Reverse Engineering Engine &amp; MCP Server Built for AI Agents</title>
       <link>https://subb7.github.io/techpulse-wire/posts/zword-rust-reverse-engineering-engine-mcp-server-ai-agents.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/zword-rust-reverse-engineering-engine-mcp-server-ai-agents.html</guid>
@@ -234,14 +242,6 @@
       <guid>https://subb7.github.io/techpulse-wire/posts/mistral-ai-clipstral-multimodal-embed-open-image-video-text-search.html</guid>
       <pubDate>2026-12-02T13:00:00Z</pubDate>
       <description>Mistral AI open-sourced Mistral Multimodal Embed (codenamed Clipstral), a 1.24-billion-parameter dual encoder under Apache 2.0 that maps images, 16-frame video clips, and multilingual text into a single shared 1,024-dimensional embedding space. Evaluated across 37 zero-shot benchmarks, it leads all open-weight encoders up to 4B parameters on both image retrieval (80.2 mean R@1) and video retrieval (64.0 mean R@1) while indexing media collections on a single NVIDIA H100 GPU.</description>
-      <category>ai-models</category>
-    </item>
-    <item>
-      <title>Amazon Releases Ergo: 1.1T Open-Weight MoE Model Built for Agentic Coding</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/amazon-ergo-open-weights-1-1t-moe-coding-agent-model.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/amazon-ergo-open-weights-1-1t-moe-coding-agent-model.html</guid>
-      <pubDate>2026-12-02T07:10:00Z</pubDate>
-      <description>Amazon Frontier Model Research (FMR) open-sourced Amazon Ergo, a 1.1-trillion-parameter Mixture-of-Experts (MoE) model with 55B active parameters per token and a 1M-token context window for software engineering and long-horizon agents. Served on AWS Trainium3 in Amazon Bedrock at $1/$3 per million input/output tokens (400+ tok/s, or 2,200 tok/s in Trainium3SR Turbo preview) and downloadable on Hugging Face with day-one vLLM and SGLang support, it ranks first among U.S. open-weight models across seven reported coding benchmarks.</description>
       <category>ai-models</category>
     </item>
   </channel>
