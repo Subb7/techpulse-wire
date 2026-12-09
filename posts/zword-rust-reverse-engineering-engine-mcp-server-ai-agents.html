@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Zword Surges Past 1,500 GitHub Stars in 48 Hours: Apache 2.0 Rust Reverse Engineering Engine &amp; MCP Server Built for AI Agents — TechPulse Wire</title>
+  <meta name="description" content="Created on December 7, 2026 under the Apache 2.0 license, sai2fast/zword has crossed 1,500 GitHub stars and 173 forks by turning whole-binary decompilation into a compact, byte-backed CLI (zword) and MCP server (zword-mcp) for Claude Code, Claude Desktop, and Cursor. In the project&#39;s self-reported benchmarks, Zword decompiles 8 binaries in ~61 seconds under 60 MB peak RAM versus ~40 minutes and 2.9 GB for headless Ghidra 12.2—though roughly 1 in 4 tested functions still missed exact execution equivalence." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/zword-rust-reverse-engineering-engine-mcp-server-ai-agents.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Zword Surges Past 1,500 GitHub Stars in 48 Hours: Apache 2.0 Rust Reverse Engineering Engine &amp; MCP Server Built for AI Agents" />
+  <meta property="og:description" content="Created on December 7, 2026 under the Apache 2.0 license, sai2fast/zword has crossed 1,500 GitHub stars and 173 forks by turning whole-binary decompilation into a compact, byte-backed CLI (zword) and MCP server (zword-mcp) for Claude Code, Claude Desktop, and Cursor. In the project&#39;s self-reported benchmarks, Zword decompiles 8 binaries in ~61 seconds under 60 MB peak RAM versus ~40 minutes and 2.9 GB for headless Ghidra 12.2—though roughly 1 in 4 tested functions still missed exact execution equivalence." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/zword-rust-reverse-engineering-engine-mcp-server-ai-agents.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Zword Surges Past 1,500 GitHub Stars in 48 Hours: Apache 2.0 Rust Reverse Engineering Engine & MCP Server Built for AI Agents",
+  "description": "Created on December 7, 2026 under the Apache 2.0 license, sai2fast/zword has crossed 1,500 GitHub stars and 173 forks by turning whole-binary decompilation into a compact, byte-backed CLI (zword) and MCP server (zword-mcp) for Claude Code, Claude Desktop, and Cursor. In the project's self-reported benchmarks, Zword decompiles 8 binaries in ~61 seconds under 60 MB peak RAM versus ~40 minutes and 2.9 GB for headless Ghidra 12.2—though roughly 1 in 4 tested functions still missed exact execution equivalence.",
+  "datePublished": "2026-12-09T13:20:00Z",
+  "dateModified": "2026-12-09T13:20:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/zword-rust-reverse-engineering-engine-mcp-server-ai-agents.html"
+  },
+  "articleSection": "Trending Repos",
+  "keywords": "Zword, Rust MCP, Reverse Engineering",
+  "citation": "https://github.com/sai2fast/zword"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is sai2fast/zword and how does it work with AI agents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Zword is an Apache 2.0 reverse engineering engine written in Rust that decompiles compiled binaries into compact, typed C pseudocode with byte-level provenance labels. It ships a CLI (zword) and a native Model Context Protocol server (zword-mcp) so agents like Claude Code, Claude Desktop, and Cursor can query functions, callers, and pseudocode directly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Have Zword's speed and accuracy benchmarks against Ghidra been independently verified?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. The headline figures (~61 seconds and <60 MB RAM vs. ~40 minutes and 2.9 GB for headless Ghidra 12.2, plus 1,203/1,600 execution-equivalent functions) are self-reported by the project author. Builders should validate Zword on familiar binaries and compare results with established tools before relying on it in production."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which binary formats and CPU architectures does Zword support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Zword analyzes ELF, PE, Mach-O, .NET, Android DEX, Java, WebAssembly, Apple firmware, archives, and console formats across x86-64, AArch64, ARM, RISC-V, PowerPC, MIPS, and other architectures."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the system requirements to install Zword?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Installing from source via Cargo requires Rust 1.98 or newer. On Windows, you also need MSVC Build Tools or MinGW-w64 installed before running cargo install --locked --path . --bin zword --bin zword-mcp."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#trending-repos">Trending Repos</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #ef4444">Trending Repos</span>
+      <span class="badge video-badge">★ Open Source</span>
+      <span class="meta-dot">Dec 09, 2026 · 6 min read</span>
+    </div>
+
+    <h1>Zword Surges Past 1,500 GitHub Stars in 48 Hours: Apache 2.0 Rust Reverse Engineering Engine &amp; MCP Server Built for AI Agents</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/zword-rust-reverse-engineering-engine-mcp-server-ai-agents.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Created on December 7, 2026 under the Apache 2.0 license, sai2fast/zword has crossed 1,500 GitHub stars and 173 forks by turning whole-binary decompilation into a compact, byte-backed CLI (zword) and MCP server (zword-mcp) for Claude Code, Claude Desktop, and Cursor. In the project&#39;s self-reported benchmarks, Zword decompiles 8 binaries in ~61 seconds under 60 MB peak RAM versus ~40 minutes and 2.9 GB for headless Ghidra 12.2—though roughly 1 in 4 tested functions still missed exact execution equivalence.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>Agent-Native Binary Analysis &amp; MCP:</strong> Written in Rust under the Apache 2.0 license, Zword ships a CLI (zword) and native MCP server (zword-mcp) with one-command auto-registration (zword-mcp setup) for Claude Code, Claude Desktop, and Cursor, keeping responses concise for LLM context windows with byte-level provenance labels separating observed bytes from inferences.</li>
+        
+        <li><strong>Broad Format &amp; Architecture Coverage:</strong> Supports ELF, PE, Mach-O, .NET, Android DEX, Java, WebAssembly, Apple firmware, archives, and console formats across x86-64, AArch64, ARM, RISC-V, PowerPC, and MIPS, recovering functions, callers/callees, strings, imports/exports, structs, arrays, switches, and typed C pseudocode.</li>
+        
+        <li><strong>39x Faster &amp; 41x Lighter Than Ghidra (Self-Reported):</strong> Across an 8-binary suite, the author reports ~61 seconds and &lt;60 MB peak RAM for Zword versus ~40 minutes and 2.9 GB for headless Ghidra 12.2 (and 383 MB for Borer). Individual runs hit 0.96 s for GNU tar (1,038 functions), 0.61 s for Windows Notepad (522 functions), and 21 s for shell32.dll (~34,000 functions) versus 11 minutes in Ghidra.</li>
+        
+        <li><strong>Cleaner C Pseudocode &amp; Execution Checks:</strong> On a 1,600-function execution test, 1,203 Zword functions matched the original binary on every tested input (versus 974 for Ghidra and 918 for Borer), emitting fewer gotos (92 vs. 142), fewer unknown values (22 vs. 102), zero DAT_ placeholders (vs. 248), and answering 47/47 single-call agent evaluation queries.</li>
+        
+        <li><strong>Watch Out For (Limitations):</strong> All speed, memory, and accuracy numbers are self-reported with no independent third-party reproduction yet. Even in the author&#39;s own 1,600-function test, roughly one in four functions (397 of 1,600) failed exact input-output equivalence, building from source requires Rust 1.98+ (plus MSVC Build Tools or MinGW-w64 on Windows), and Zword does not replace Ghidra&#39;s interactive GUI or mature plugin ecosystem.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Within 48 hours of its creation on December 7, 2026, the Apache 2.0 Rust repository sai2fast/zword (https://github.com/sai2fast/zword) surged past 1,500 GitHub stars and 173 forks, drawing rapid coverage across TLDR, explainx.ai, and Open Intelligence on December 8–9. Unlike traditional reverse engineering suites designed around heavy desktop GUIs, Zword is engineered specifically for coding and security agents that need fast, bounded, verifiable binary answers inside limited context windows. It compiles into two native binaries—a terminal CLI (zword) and a Model Context Protocol server (zword-mcp)—analyzing ELF, PE, Mach-O, .NET, Android DEX, Java, WebAssembly, Apple firmware, archives, and console binaries across x86-64, AArch64, ARM, RISC-V, PowerPC, and MIPS. Instead of dumping thousands of raw disassembly lines into a prompt, Zword returns compact typed C pseudocode (with recovered structs, arrays, switches, and loops) alongside explicit provenance tags distinguishing facts read directly from the original bytes from inferred symbols. In the repository&#39;s self-reported benchmarks against headless Ghidra 12.2 and Borer, Zword decompiled an 8-binary suite in roughly 61 seconds while staying below 60 MB peak RAM—compared with ~40 minutes and 2.9 GB for Ghidra (and 383 MB for Borer). On five real-world binaries totaling 34,063 functions, it finished in ~18 seconds with zero output failures—including 0.96 seconds for GNU tar (1,038 functions), 0.61 seconds for Windows Notepad (522 functions), and 21 seconds for Windows shell32.dll (~34,000 functions, vs. 11 minutes in Ghidra). In a 1,600-function execution-equivalence check, 1,203 Zword outputs agreed with the original binary across all tested inputs versus 974 for Ghidra and 918 for Borer.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Reverse engineering has long been one of the hardest workflows to wire into AI coding agents: headless Ghidra consumes gigabytes of RAM, takes minutes per binary, and emits verbose output peppered with DAT_ placeholders that rapidly exhaust model context windows. By pairing a sub-60 MB Rust core with a native MCP server and byte-backed provenance, Zword follows the exact architectural pattern making Rust-native agent tools break out on GitHub—similar to how Forma replaced headless Blender with a 1.7 MB Rust 3D engine and 4-tool MCP server (https://subb7.github.io/techpulse-wire/posts/forma-pure-rust-headless-3d-modeling-engine-mcp-server-ai-agents.html). The timing is also notable for security engineering teams: as AI-driven vulnerability auditing moves from source repositories into compiled firmware and binaries—alongside open-source security harnesses like Intuit and OpenAI&#39;s NightFalcon (https://subb7.github.io/techpulse-wire/posts/intuit-openai-nightfalcon-open-source-agentic-security-harness.html) and defensive cyber-agent RL stacks like Hugging Face&#39;s TRL UltraCyber (https://subb7.github.io/techpulse-wire/posts/huggingface-trl-ultracyber-qwen4-defensive-cyber-agent-rl.html)—a lightweight Apache 2.0 binary analysis engine means ordinary laptops and CI runners can inspect compiled artifacts continuously without spinning up heavy Java analysis servers. At the same time, Zword&#39;s own numbers underscore why automated binary analysis still requires verification: with roughly 25% of decompiled functions failing exact input-output equivalence and no independent third-party benchmark audit yet, agents should treat pseudocode as a fast hypothesis layer backed by original bytes rather than ground truth.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Zword vs. Ghidra 12.2 (Headless) &amp; Borer (Project Self-Reported Benchmarks) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Dimension</th><th>sai2fast/zword (Rust)</th><th>Ghidra 12.2 (Headless)</th><th>Borer</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>License &amp; Architecture</td><td>Apache 2.0; native Rust CLI + MCP server (zword-mcp)</td><td>Apache 2.0; Java-based desktop GUI &amp; headless analyzer</td><td>Native binary analysis tool</td></tr>
+            
+            <tr><td>8-Binary Suite Speed</td><td>~61 seconds (self-reported)</td><td>~40 minutes (~39x slower)</td><td>Not reported in 8-binary summary</td></tr>
+            
+            <tr><td>Peak Memory (8-Binary Suite)</td><td>&lt;60 MB</td><td>2.9 GB (~41x+ higher)</td><td>383 MB</td></tr>
+            
+            <tr><td>Execution Equivalence (1,600 Functions)</td><td>1,203 / 1,600 (~75.2%)</td><td>974 / 1,600 (~60.9%)</td><td>918 / 1,600 (~57.4%)</td></tr>
+            
+            <tr><td>Output Cleanliness &amp; Agent Fit</td><td>92 gotos, 22 unknowns, 0 DAT_ placeholders, 17-line median; native MCP + byte provenance</td><td>142 gotos, 102 unknowns, 248 DAT_ placeholders, 21.5-line median; rich interactive GUI &amp; plugins</td><td>Lower execution-equivalence rate in author test</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>If you build security-review agents, firmware triage pipelines, or malware/dependency inspection tools inside Claude Code, Claude Desktop, or Cursor, clone sai2fast/zword and benchmark it against binaries you already know well before trusting it on unfamiliar targets. Use zword-mcp setup to wire the MCP server into your local IDE agent, inspect provenance labels carefully to separate byte-verified facts from inferred types, and cross-check any high-stakes vulnerability finding against disassembly or Ghidra given that ~1 in 4 functions still diverged in execution testing.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Build Zword From Source (Rust 1.98+), Register MCP &amp; Inspect a Binary via CLI</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Clone and install both CLI (zword) and MCP server (zword-mcp) — requires Rust 1.98+
+git clone https://github.com/sai2fast/zword.git
+cd zword
+cargo install --locked --path . --bin zword --bin zword-mcp
+
+# 2. Auto-detect and register zword-mcp with Claude Code, Claude Desktop, and Cursor
+zword-mcp setup
+
+# 3. Or inspect a binary directly from the terminal (results cache locally)
+zword find-function ./app parse_header
+zword callers ./app parse_header</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>What is sai2fast/zword and how does it work with AI agents?</h3>
+          <p>Zword is an Apache 2.0 reverse engineering engine written in Rust that decompiles compiled binaries into compact, typed C pseudocode with byte-level provenance labels. It ships a CLI (zword) and a native Model Context Protocol server (zword-mcp) so agents like Claude Code, Claude Desktop, and Cursor can query functions, callers, and pseudocode directly.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Have Zword&#39;s speed and accuracy benchmarks against Ghidra been independently verified?</h3>
+          <p>Not yet. The headline figures (~61 seconds and &lt;60 MB RAM vs. ~40 minutes and 2.9 GB for headless Ghidra 12.2, plus 1,203/1,600 execution-equivalent functions) are self-reported by the project author. Builders should validate Zword on familiar binaries and compare results with established tools before relying on it in production.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Which binary formats and CPU architectures does Zword support?</h3>
+          <p>Zword analyzes ELF, PE, Mach-O, .NET, Android DEX, Java, WebAssembly, Apple firmware, archives, and console formats across x86-64, AArch64, ARM, RISC-V, PowerPC, MIPS, and other architectures.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What are the system requirements to install Zword?</h3>
+          <p>Installing from source via Cargo requires Rust 1.98 or newer. On Windows, you also need MSVC Build Tools or MinGW-w64 installed before running cargo install --locked --path . --bin zword --bin zword-mcp.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Zword</span><span class="tag">#Rust MCP</span><span class="tag">#Reverse Engineering</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://github.com/sai2fast/zword" target="_blank" rel="noopener">GitHub (sai2fast) &amp; explainx.ai</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="hugging-face-post-quantum-ssh-host-key-rotation-dec-9-2026.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">Hugging Face Rolls Out Post-Quantum SSH on the Hub: Host Keys Rotate Dec 9 at 09:00 UTC (What Breaks &amp; How to Fix CI)</span>
+          <span class="related-meta">Dec 09, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="meta-muse-ember-1-1-sparse-attention-1m-context-30-percent-price-cut.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Meta Releases Muse Ember 1.1: 1M-Context Multimodal Subagent Model With Sparse Attention, 30% Price Cut &amp; Zero Long-Context Surcharge</span>
+          <span class="related-meta">Dec 09, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="nous-research-hermes-agent-v1-0-olympus-release-always-on-mcp-plugins.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Nous Research Ships Hermes Agent v1.0.0 &#39;Olympus&#39;: Always-On Desktop Daemon, Self-Managing Prompt Cache &amp; 2,918 Plugins</span>
+          <span class="related-meta">Dec 08, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://github.com/sai2fast/zword" target="_blank" rel="noopener">Official GitHub Repository: sai2fast/zword (Apache 2.0, Rust CLI &amp; MCP Server) ↗</a></li>
+          
+          <li><a href="https://explainx.ai/blog/zword-rust-reverse-engineering-engine-mcp-ai-agents-ghidra-benchmark-december-2026" target="_blank" rel="noopener">explainx.ai Technical Review: zword — Rust Decompiler for AI Agents, 61s vs. Ghidra 40 min (Dec 9, 2026) ↗</a></li>
+          
+          <li><a href="https://medium.com/open-intelligence/the-missing-reverse-engineering-tool-for-ai-agents-8f7d7263ce90" target="_blank" rel="noopener">Open Intelligence (Medium): The Missing Reverse Engineering Tool for AI Agents (Dec 9, 2026) ↗</a></li>
+          
+          <li><a href="https://tldr.tech/story/2ec7bccd-8610-45e0-8f16-871a15be6bff" target="_blank" rel="noopener">TLDR Newsletter Feature: sai2fast/zword — Reverse Engineering Engine for AI Agents ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>

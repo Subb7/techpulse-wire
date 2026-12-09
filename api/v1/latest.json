@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-09 06:43 UTC",
-  "count": 34,
+  "generated_at": "2026-12-09 13:18 UTC",
+  "count": 35,
   "articles": [
+    {
+      "id": "2026-12-09-sai2fast-zword-rust-decompiler-mcp",
+      "slug": "zword-rust-reverse-engineering-engine-mcp-server-ai-agents",
+      "category": "trending-repos",
+      "category_name": "Trending Repos",
+      "source_type": "github",
+      "title": "Zword Surges Past 1,500 GitHub Stars in 48 Hours: Apache 2.0 Rust Reverse Engineering Engine & MCP Server Built for AI Agents",
+      "summary": "Created on December 7, 2026 under the Apache 2.0 license, sai2fast/zword has crossed 1,500 GitHub stars and 173 forks by turning whole-binary decompilation into a compact, byte-backed CLI (zword) and MCP server (zword-mcp) for Claude Code, Claude Desktop, and Cursor. In the project's self-reported benchmarks, Zword decompiles 8 binaries in ~61 seconds under 60 MB peak RAM versus ~40 minutes and 2.9 GB for headless Ghidra 12.2—though roughly 1 in 4 tested functions still missed exact execution equivalence.",
+      "tags": [
+        "Zword",
+        "Rust MCP",
+        "Reverse Engineering"
+      ],
+      "source_name": "GitHub (sai2fast) & explainx.ai",
+      "source_url": "https://github.com/sai2fast/zword",
+      "published_at": "2026-12-09T13:20:00Z",
+      "display_date": "Dec 09, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/zword-rust-reverse-engineering-engine-mcp-server-ai-agents.html"
+    },
     {
       "id": "2026-12-09-hugging-face-post-quantum-ssh",
       "slug": "hugging-face-post-quantum-ssh-host-key-rotation-dec-9-2026",
