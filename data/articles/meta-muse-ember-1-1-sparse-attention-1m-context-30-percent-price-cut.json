@@ -1,0 +1,143 @@
+{
+  "id": "2026-12-09-meta-muse-ember-1-1",
+  "slug": "meta-muse-ember-1-1-sparse-attention-1m-context-30-percent-price-cut",
+  "category": "ai-models",
+  "source_type": "blog",
+  "title": "Meta Releases Muse Ember 1.1: 1M-Context Multimodal Subagent Model With Sparse Attention, 30% Price Cut & Zero Long-Context Surcharge",
+  "summary": "Meta has launched Muse Ember 1.1, a lightweight proprietary multimodal execution model featuring a 1,048,576-token context window, 524,288-token max output, and a rebuilt sparse-attention serving stack that eliminates the 3x >200K surcharge. Free through December 15 on Meta's Model API, Muse Code, and OpenRouter, it drops list pricing 30% to $0.07/$0.35 per million tokens ($0.002 cached) while cutting estimated per-task agent costs roughly in half.",
+  "tldr": [
+    {
+      "label": "30% Lower Token Rates & Zero >200K Surcharge",
+      "text": "Free through December 15, 2026 on Meta's Model API, Muse Code, and OpenRouter (meta/muse-ember-1.1:free), after which list pricing reverts to $0.07 input / $0.35 output per million tokens (down 30% from Ember 1.0's $0.10/$0.50), cached input reads drop 50% to $0.002/M, and the previous 3x long-context premium above 200K tokens is removed."
+    },
+    {
+      "label": "Sparse-Attention Long-Context Economics",
+      "text": "Meta rebuilt serving with sparse attention so a 256K-token prompt costs roughly the same per generated token as a 48K-token prompt on Ember 1.0. Relative to Ember 1.0 at 32K (1.0x), Ember 1.0 scaled to 3.5x at 256K and 11.9x at 1M, whereas Ember 1.1 holds at 1.0x at 256K and 1.9x at 1M."
+    },
+    {
+      "label": "Full Multimodal & Agentic Spec Sheet",
+      "text": "Model ID muse-ember-1.1 accepts text, image, video, audio, and PDF inputs across a 1,048,576-token context window (524,288-token max output) with configurable reasoning effort ('minimal' to 'max'), tool calling, structured outputs, computer use, and search grounding across Responses, Chat Completions, and Messages endpoints."
+    },
+    {
+      "label": "Pareto Gains vs. Haiku 5.5 & GPT-6 Luna",
+      "text": "On Meta's Artificial Analysis cost-to-intelligence plot at max reasoning, Muse Ember 1.1 scores 40.8 at $0.077 per task versus Muse Ember 1.0 (34.2 at $0.116), Claude Haiku 5.5 (36.5 at $0.411), and GPT-6 Luna (27.9 at $0.152). Live OpenRouter telemetry shows Meta serving at 332 tok/s P50 with a 0.10% tool-call error rate."
+    },
+    {
+      "label": "Watch Out For (Limitations)",
+      "text": "Weights, parameter count, and training details remain closed/proprietary. Claude Haiku 5.5 still leads on FrontierCode 2.0.1-AA (34.9 vs. 29.7), Meta's comparison excludes Chinese open-weights rivals, and Plotly's independent DataAnalyticsBench test (38/43 at $0.80/run) found GPT-6 Luna (38/43 at $0.13) and Particle-1 (40/43 at $0.35) cheaper on agentic analytics."
+    }
+  ],
+  "what_happened": "On December 8, 2026, Meta released Muse Ember 1.1 (model ID muse-ember-1.1, documented at https://dev.meta.ai/docs/muse-ember), an architectural and pricing overhaul of its smallest proprietary Muse execution model launched a month earlier. Engineered specifically for high-volume agent loops, coding subtasks, long-document extraction, and multimodal batch processing, Muse Ember 1.1 accepts text, image, video, audio, and PDF inputs across a 1,048,576-token context window with up to 524,288 output tokens and tunable reasoning effort from 'minimal' to 'max' (defaulting to 'max'). It exposes Responses, Chat Completions, and Anthropic-compatible Messages endpoints and supports tool calling, structured outputs, computer use, and search grounding. The headline engineering change is a rebuilt sparse-attention serving architecture that flattens long-context compute scaling: Meta reports that a 256K-token prompt now costs about as much per generated token as a 48K-token prompt did on Muse Ember 1.0, holding serving cost at 1.0x at 256K and 1.9x at 1M relative to Ember 1.0's 32K baseline (versus Ember 1.0's 3.5x at 256K and 11.9x at 1M). Meta is passing those savings directly to developers: access is free through December 15, 2026 via Meta's Model API, Muse Code, and OpenRouter (meta/muse-ember-1.1:free, hosted by Meta and Google Vertex), after which list rates settle at $0.07 per million uncached input tokens and $0.35 per million output tokens (a 30% cut from $0.10/$0.50), cached input reads drop 50% to $0.002 per million tokens, and the previous 3x surcharge on prompts exceeding 200,000 tokens is eliminated entirely. On Meta's Artificial Analysis cost-to-intelligence comparison at max reasoning, Muse Ember 1.1 plots at 40.8 intelligence for $0.077 per task—ahead of Muse Ember 1.0 (34.2 at $0.116), Claude Haiku 5.5 (36.5 at $0.411), and GPT-6 Luna (27.9 at $0.152).",
+  "why_it_matters": "In production agentic deployments, the dominant bill is rarely a single frontier planning prompt—it is the hundreds of repeated tool calls, terminal runs, file lookups, and long-context retries fired off behind the scenes. Meta explicitly positions Muse Ember 1.1 for the planner-executor split: let a larger model like Muse Wonder or Muse Spark handle high-level planning while Muse Ember 1.1 executes high-volume subagent work at flat 1M-context pricing and $0.002/M cached reads. Early production traffic on OpenRouter already validates that pattern, with agent harnesses like Kilo Code (11.7B tokens), Nous Research's Hermes Agent (6.05B tokens—covered in our Hermes Agent v1.0 release breakdown at https://subb7.github.io/techpulse-wire/posts/nous-research-hermes-agent-v1-0-olympus-release-always-on-mcp-plugins.html), and Claude Code (3.47B tokens) running heavy volume through the free window at 332 tok/s P50 on Meta's endpoints with a 78.80% average cache hit rate. At the same time, independent testing keeps expectations grounded: The New Stack notes that Anthropic's Claude Haiku 5.5 still leads on repository-merge coding in FrontierCode 2.0.1-AA (34.9 vs. 29.7) and that Meta's benchmarks omit open-weight Chinese contenders such as Ant Group's MIT-licensed Ling-3.2-flash (https://subb7.github.io/techpulse-wire/posts/ant-group-ling-3-2-flash-open-weights-mit-560b-moe-deepswe.html) and Alibaba's Qwen4-35B-A3B (https://subb7.github.io/techpulse-wire/posts/alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html). Meanwhile, Plotly's independent DataAnalyticsBench evaluation (43 real-world agentic analytics questions) confirmed Ember 1.1 is faster and cheaper than Ember 1.0 (38/43 in 18s median at $0.80/run vs. 38/43 in 28s at $1.04/run), yet still trailed GPT-6 Luna (38/43 at $0.13) and Particle-1 (40/43 at $0.35) on analytics cost-efficiency.",
+  "comparison": {
+    "title": "Muse Ember 1.1 vs. Muse Ember 1.0, Claude Haiku 5.5 & GPT-6 Luna",
+    "headers": [
+      "Dimension",
+      "Meta Muse Ember 1.1",
+      "Meta Muse Ember 1.0",
+      "Claude Haiku 5.5",
+      "OpenAI GPT-6 Luna"
+    ],
+    "rows": [
+      [
+        "Weights & Access",
+        "Proprietary (Meta API, Muse Code, OpenRouter; free thru Dec 15)",
+        "Proprietary (Meta Model API)",
+        "Proprietary (Anthropic API)",
+        "Proprietary (OpenAI API)"
+      ],
+      [
+        "List Pricing (Uncached / Cached)",
+        "$0.07 in / $0.35 out; $0.002 cached (flat to 1M ctx)",
+        "$0.10 in / $0.50 out; $0.004 cached (3x >200K)",
+        "Higher tier ($0.411/task on AA plot)",
+        "Lower analytics run cost ($0.152/task on AA plot)"
+      ],
+      [
+        "Context & Modalities",
+        "1,048,576 in / 524,288 out; text, image, video, audio, PDF",
+        "1M context; multimodal (3x surcharge >200K)",
+        "Multimodal proprietary API",
+        "Multimodal proprietary API"
+      ],
+      [
+        "Artificial Analysis (Max Effort)",
+        "40.8 Intelligence at $0.077/task",
+        "34.2 Intelligence at $0.116/task",
+        "36.5 Intelligence at $0.411/task",
+        "27.9 Intelligence at $0.152/task"
+      ],
+      [
+        "Known Independent Caveats",
+        "29.7 FrontierCode; 38/43 ($0.80) on Plotly DataAnalyticsBench",
+        "38/43 ($1.04, 28s median) on Plotly DataAnalyticsBench",
+        "Leads FrontierCode 2.0.1-AA (34.9 vs. 29.7)",
+        "38/43 ($0.13/run) on Plotly DataAnalyticsBench"
+      ]
+    ]
+  },
+  "builder_takeaway": "Take advantage of the free week through December 15, 2026 to benchmark muse-ember-1.1 against your actual production agent logs—specifically long-context coding subtasks (>200K tokens), repeated tool-calling loops, and high-volume document or image extraction where $0.002/M cached reads and zero long-context surcharge dramatically compress monthly API spend. Keep a stronger planner (or Claude Haiku 5.5 for hard single-shot repo merges) in your router for complex architecture tasks, and if your primary workload is agentic SQL/data analytics or requires self-hosted open weights, compare it directly against GPT-6 Luna, Particle-1, or open-weight MoEs before committing.",
+  "quick_start": {
+    "label": "Test Muse Ember 1.1 Free (Through Dec 15, 2026) via OpenRouter Chat Completions API",
+    "code": "# Run Muse Ember 1.1 via OpenRouter (free through Dec 15, 2026; model ID: meta/muse-ember-1.1:free)\n# On Meta's native Model API, use model ID: muse-ember-1.1\ncurl https://openrouter.ai/api/v1/chat/completions \\\n  -H \"Authorization: Bearer $OPENROUTER_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"model\": \"meta/muse-ember-1.1:free\",\n    \"messages\": [\n      {\n        \"role\": \"user\",\n        \"content\": \"Summarize the architectural bottlenecks in this 250K-token codebase and propose a minimal diff.\"\n      }\n    ]\n  }'"
+  },
+  "faqs": [
+    {
+      "q": "What is the pricing for Meta Muse Ember 1.1 after the free week?",
+      "a": "Muse Ember 1.1 is free through December 15, 2026 on Meta's Model API, Muse Code, and OpenRouter (meta/muse-ember-1.1:free). After that, list pricing is $0.07 per million uncached input tokens and $0.35 per million output tokens (30% lower than Ember 1.0's $0.10/$0.50), with cached input reads cut 50% to $0.002 per million tokens and zero surcharge for prompts over 200K tokens."
+    },
+    {
+      "q": "Is Meta Muse Ember 1.1 open-source or open-weights?",
+      "a": "No. Unlike Meta's earlier open-weight releases, Muse Ember 1.1 is a proprietary model with closed weights. Meta has not disclosed its parameter count or training data, and access is strictly via Meta's Model API, Muse Code, and cloud partners such as OpenRouter and Google Vertex."
+    },
+    {
+      "q": "How did Meta eliminate the long-context price surcharge on Muse Ember 1.1?",
+      "a": "Meta rebuilt the serving architecture using sparse attention so longer inputs add far less compute per generated token. According to Meta's scaling benchmarks, a 256K-token prompt on Ember 1.1 costs roughly the same per generated token as a 48K-token prompt on Ember 1.0, allowing Meta to offer flat pricing across the entire 1,048,576-token context window."
+    },
+    {
+      "q": "Does Muse Ember 1.1 beat Claude Haiku 5.5 and GPT-6 Luna on every benchmark?",
+      "a": "No. While Muse Ember 1.1 leads on Meta's Artificial Analysis cost-to-intelligence plot (40.8 at $0.077/task vs. Haiku 5.5's 36.5 at $0.411 and GPT-6 Luna's 27.9 at $0.152), Claude Haiku 5.5 still leads on FrontierCode 2.0.1-AA (34.9 vs. 29.7), and Plotly's independent DataAnalyticsBench found GPT-6 Luna ($0.13/run) and Particle-1 ($0.35/run) delivered better cost-accuracy than Ember 1.1 ($0.80/run)."
+    }
+  ],
+  "resources": [
+    {
+      "label": "Official Documentation: Meta Model API — Muse Ember (Specs, Model IDs & Endpoints)",
+      "url": "https://dev.meta.ai/docs/muse-ember"
+    },
+    {
+      "label": "OpenRouter Live Provider Telemetry & Free Endpoint: meta/muse-ember-1.1:free",
+      "url": "https://openrouter.ai/meta/muse-ember-1.1:free"
+    },
+    {
+      "label": "VentureBeat Launch Report: Meta Launches Muse Ember 1.1, Cutting Per-Task Costs in Half (Dec 8, 2026)",
+      "url": "https://venturebeat.com/technology/meta-launches-updated-small-proprietary-model-muse-ember-1-1-cutting-per-task-costs-in-half"
+    },
+    {
+      "label": "Independent Benchmark: Plotly DataAnalyticsBench Results for Muse Ember 1.1 (Dec 8, 2026)",
+      "url": "https://plotly.com/blog/meta-muse-ember-1-1-plotly-data-analytics-bench/"
+    },
+    {
+      "label": "The New Stack Analysis: Meta's Cheapest AI Model Just Got 30% Cheaper (Dec 8, 2026)",
+      "url": "https://thenewstack.io/muse-ember-price-cut/"
+    },
+    {
+      "label": "Benchmark & Pricing Breakdown: explainx.ai (Muse Ember 1.1 vs. Haiku 5.5 & GPT-6 Luna)",
+      "url": "https://explainx.ai/blog/muse-ember-1-1-meta-price-cut-benchmarks-vs-haiku-5-5-gpt-6-luna-december-2026"
+    },
+    {
+      "label": "PYMNTS Coverage: Meta Targets Business Workflows With Efficiency-Focused Muse Ember 1.1",
+      "url": "https://www.pymnts.com/news/artificial-intelligence/2026/meta-targets-business-workflows-with-efficiency-focused-muse-ember-1-1-model/"
+    }
+  ],
+  "tags": [
+    "Meta Muse Ember 1.1",
+    "Sparse Attention",
+    "Subagent Models"
+  ],
+  "image_url": "",
+  "youtube_id": "",
+  "source_name": "Meta Model API, VentureBeat & Plotly",
+  "source_url": "https://dev.meta.ai/docs/muse-ember",
+  "published_at": "2026-12-09T00:45:00Z",
+  "read_minutes": 6
+}
