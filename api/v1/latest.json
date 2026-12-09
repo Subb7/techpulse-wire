@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-09 00:45 UTC",
-  "count": 33,
+  "generated_at": "2026-12-09 06:43 UTC",
+  "count": 34,
   "articles": [
+    {
+      "id": "2026-12-09-hugging-face-post-quantum-ssh",
+      "slug": "hugging-face-post-quantum-ssh-host-key-rotation-dec-9-2026",
+      "category": "ai-tools",
+      "category_name": "AI Tools",
+      "source_type": "blog",
+      "title": "Hugging Face Rolls Out Post-Quantum SSH on the Hub: Host Keys Rotate Dec 9 at 09:00 UTC (What Breaks & How to Fix CI)",
+      "summary": "On December 9, 2026 at 09:00 UTC, Hugging Face rotates SSH host keys across hf.co, ssh.hf.space, and ssh.hf.jobs while deploying hybrid post-quantum key exchange (mlkem768x25519-sha256) and optional ssh-mldsa44-ed25519 account keys. HTTPS remotes and API tokens are unaffected, but Git-over-SSH developers and CI/CD pipelines must update known_hosts manually and retire SHA-1 RSA and DSA clients.",
+      "tags": [
+        "Hugging Face",
+        "Post-Quantum SSH",
+        "Developer Infrastructure"
+      ],
+      "source_name": "Hugging Face Blog & Quantum Zeitgeist",
+      "source_url": "https://huggingface.co/blog/ssh-post-quantum",
+      "published_at": "2026-12-09T06:45:00Z",
+      "display_date": "Dec 09, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/hugging-face-post-quantum-ssh-host-key-rotation-dec-9-2026.html"
+    },
     {
       "id": "2026-12-09-meta-muse-ember-1-1",
       "slug": "meta-muse-ember-1-1-sparse-attention-1m-context-30-percent-price-cut",

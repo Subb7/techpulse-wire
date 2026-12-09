@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Hugging Face Rolls Out Post-Quantum SSH on the Hub: Host Keys Rotate Dec 9 at 09:00 UTC (What Breaks &amp; How to Fix CI) — TechPulse Wire</title>
+  <meta name="description" content="On December 9, 2026 at 09:00 UTC, Hugging Face rotates SSH host keys across hf.co, ssh.hf.space, and ssh.hf.jobs while deploying hybrid post-quantum key exchange (mlkem768x25519-sha256) and optional ssh-mldsa44-ed25519 account keys. HTTPS remotes and API tokens are unaffected, but Git-over-SSH developers and CI/CD pipelines must update known_hosts manually and retire SHA-1 RSA and DSA clients." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/hugging-face-post-quantum-ssh-host-key-rotation-dec-9-2026.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Hugging Face Rolls Out Post-Quantum SSH on the Hub: Host Keys Rotate Dec 9 at 09:00 UTC (What Breaks &amp; How to Fix CI)" />
+  <meta property="og:description" content="On December 9, 2026 at 09:00 UTC, Hugging Face rotates SSH host keys across hf.co, ssh.hf.space, and ssh.hf.jobs while deploying hybrid post-quantum key exchange (mlkem768x25519-sha256) and optional ssh-mldsa44-ed25519 account keys. HTTPS remotes and API tokens are unaffected, but Git-over-SSH developers and CI/CD pipelines must update known_hosts manually and retire SHA-1 RSA and DSA clients." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/hugging-face-post-quantum-ssh-host-key-rotation-dec-9-2026.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Hugging Face Rolls Out Post-Quantum SSH on the Hub: Host Keys Rotate Dec 9 at 09:00 UTC (What Breaks & How to Fix CI)",
+  "description": "On December 9, 2026 at 09:00 UTC, Hugging Face rotates SSH host keys across hf.co, ssh.hf.space, and ssh.hf.jobs while deploying hybrid post-quantum key exchange (mlkem768x25519-sha256) and optional ssh-mldsa44-ed25519 account keys. HTTPS remotes and API tokens are unaffected, but Git-over-SSH developers and CI/CD pipelines must update known_hosts manually and retire SHA-1 RSA and DSA clients.",
+  "datePublished": "2026-12-09T06:45:00Z",
+  "dateModified": "2026-12-09T06:45:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/hugging-face-post-quantum-ssh-host-key-rotation-dec-9-2026.html"
+  },
+  "articleSection": "AI Tools",
+  "keywords": "Hugging Face, Post-Quantum SSH, Developer Infrastructure",
+  "citation": "https://huggingface.co/blog/ssh-post-quantum"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Hugging Face's December 9 SSH host key rotation affect HTTPS clones or API tokens?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Only SSH connections to hf.co (remotes starting with git@hf.co:), ssh.hf.space (Spaces), and ssh.hf.jobs (Jobs) are affected. HTTPS remotes (https://huggingface.co/) and Hugging Face access tokens continue working with zero changes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Hugging Face warn against using ssh-keyscan to fix the host key warning?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because ssh-keyscan fetches whatever public key responds over the network without cryptographic authentication, making it vulnerable to a man-in-the-middle attack during a rotation. Hugging Face advises copying the verified known_hosts lines directly from its official blog post (https://huggingface.co/blog/ssh-post-quantum) and keeping StrictHostKeyChecking=yes enabled."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will my existing RSA or Ed25519 SSH key stop working on Hugging Face?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No—Ed25519, ECDSA, and RSA keys of any size keep working as long as your SSH client signs RSA with SHA-2 (rsa-sha2-256 or rsa-sha2-512), which every OpenSSH client since version 7.2 (2016) does automatically. Only legacy clients forcing SHA-1 RSA signatures (ssh-rsa) or DSA (ssh-dss) keys are refused."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need OpenSSH 10.6 to keep using Git over SSH with Hugging Face?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. OpenSSH 10.6 or later is only required if you want to generate and use an optional post-quantum ssh-mldsa44-ed25519 user key or verify the post-quantum host key line. Older OpenSSH clients ignore the ssh-mldsa44-ed25519 host key entries and authenticate using the classical host keys in the rotated set."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-tools">AI Tools</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #8b5cf6">AI Tools</span>
+      
+      <span class="meta-dot">Dec 09, 2026 · 6 min read</span>
+    </div>
+
+    <h1>Hugging Face Rolls Out Post-Quantum SSH on the Hub: Host Keys Rotate Dec 9 at 09:00 UTC (What Breaks &amp; How to Fix CI)</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/hugging-face-post-quantum-ssh-host-key-rotation-dec-9-2026.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">On December 9, 2026 at 09:00 UTC, Hugging Face rotates SSH host keys across hf.co, ssh.hf.space, and ssh.hf.jobs while deploying hybrid post-quantum key exchange (mlkem768x25519-sha256) and optional ssh-mldsa44-ed25519 account keys. HTTPS remotes and API tokens are unaffected, but Git-over-SSH developers and CI/CD pipelines must update known_hosts manually and retire SHA-1 RSA and DSA clients.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>Live Cutover Today (Dec 9, 2026 at 09:00 UTC):</strong> Hugging Face rotates SSH host keys on hf.co (Git over SSH), ssh.hf.space (Spaces), and ssh.hf.jobs (Jobs) to new key sets that include post-quantum ssh-mldsa44-ed25519 host keys alongside classical keys. Unupdated SSH clients and CI runners will fail with &#39;REMOTE HOST IDENTIFICATION HAS CHANGED!&#39;.</li>
+        
+        <li><strong>Three-Layer Post-Quantum Upgrade:</strong> All three endpoints already serve hybrid post-quantum key exchange mlkem768x25519-sha256 (NIST FIPS 203 ML-KEM-768 + X25519, live since Dec 3, 2026) to counter &#39;harvest now, decrypt later&#39; capture, and accept optional ssh-mldsa44-ed25519 user keys (live since Dec 7, 2026, requiring OpenSSH 10.6+).</li>
+        
+        <li><strong>Legacy Crypto Dropped, Modern Keys Safe:</strong> The Hub stops accepting RSA signatures using SHA-1 (ssh-rsa) and DSA (ssh-dss) keys. Modern Ed25519, ECDSA, and SHA-2 RSA signatures (rsa-sha2-256 / rsa-sha2-512, default since OpenSSH 7.2 in 2016) continue working, and HTTPS (https://huggingface.co/) plus access tokens are completely unaffected.</li>
+        
+        <li><strong>Manual known_hosts Pinning Required:</strong> Hugging Face servers do not support OpenSSH&#39;s UpdateHostKeys extension, and Hugging Face explicitly warns against running unauthenticated ssh-keyscan. Teams must pin the published host keys from huggingface.co/blog/ssh-post-quantum while keeping StrictHostKeyChecking=yes.</li>
+        
+        <li><strong>Watch Out For (Limitations):</strong> Full post-quantum user key authentication (ssh-mldsa44-ed25519) requires OpenSSH 10.6 or newer, which many older Linux CI base images and enterprise laptops do not ship yet; running ssh-keygen -R &lt;host&gt; deletes all entries for that host (including pre-pinned new keys) if executed carelessly after cutover, and legacy Git/SSH libraries pinned to SHA-1 RSA will break silently until upgraded.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>On December 8, 2026, Hugging Face published its post-quantum SSH rollout plan (https://huggingface.co/blog/ssh-post-quantum) ahead of a scheduled host key rotation on Wednesday, December 9, 2026 at 09:00 UTC across all three Hub SSH endpoints: hf.co (Git over SSH), ssh.hf.space (Spaces), and ssh.hf.jobs (Jobs). The rollout spans three distinct cryptographic layers. First, since December 3, 2026, all three endpoints have offered the hybrid post-quantum key exchange algorithm mlkem768x25519-sha256, combining NIST FIPS 203 ML-KEM-768 with classical X25519 so recorded session traffic cannot be decrypted later by a future quantum adversary (&#39;harvest now, decrypt later&#39;). Second, since December 7, 2026, users on OpenSSH 10.6 or later can optionally generate and upload hybrid post-quantum ssh-mldsa44-ed25519 account keys in their Hugging Face SSH settings. Third, at 09:00 UTC on December 9, Hugging Face rotates the server host keys for hf.co, ssh.hf.space, and ssh.hf.jobs to new sets that pair classical host keys with post-quantum MLDSA44-ED25519 host keys, while simultaneously refusing RSA signatures with SHA-1 (ssh-rsa) and DSA (ssh-dss) keys. Older OpenSSH clients below 10.6 simply ignore the ssh-mldsa44-ed25519 host key lines and negotiate classical keys, and RSA keys of any size remain supported as long as the client signs with SHA-2 (rsa-sha2-256 or rsa-sha2-512, standard since OpenSSH 7.2 in 2016). Anyone connecting over HTTPS (https://huggingface.co/) or using Hugging Face API tokens is completely unaffected.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Hugging Face is foundational infrastructure for open-weight model distribution, datasets, Spaces deployments, and automated fine-tuning jobs—meaning a host key rotation on hf.co immediately touches production CI/CD pipelines, Docker build images, and developer laptops that have not been reconfigured in months. Beyond the immediate operational break for git@hf.co:, hf spaces ssh, and hf jobs ssh workflows, this rollout marks one of the first large-scale developer platform migrations to hybrid post-quantum SSH across both key exchange and host/user signatures. Crucially, Hugging Face draws a hard line on verification hygiene: because the Hub does not support OpenSSH&#39;s automatic UpdateHostKeys extension, teams cannot rely on silent client auto-updates—and Hugging Face explicitly warns against populating known_hosts with ssh-keyscan because its output is unauthenticated. That operational rigor echoes the broader shift toward cryptographic and runtime hardening across AI engineering stacks we have been tracking alongside agentic security harnesses like Intuit and OpenAI&#39;s NightFalcon (https://subb7.github.io/techpulse-wire/posts/intuit-openai-nightfalcon-open-source-agentic-security-harness.html) and defensive cyber-agent training pipelines such as Hugging Face&#39;s TRL UltraCyber release (https://subb7.github.io/techpulse-wire/posts/huggingface-trl-ultracyber-qwen4-defensive-cyber-agent-rl.html). For teams running automated model syncs or mounting external agent tools over constrained boundaries like OpenAI&#39;s mcpfs (https://subb7.github.io/techpulse-wire/posts/openai-mcpfs-mount-mcp-servers-read-only-linux-filesystem.html), treating cryptographic key rotations as deterministic, pinned infrastructure updates prevents both broken nightly builds and knee-jerk StrictHostKeyChecking=no workarounds that introduce real man-in-the-middle risk.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Hugging Face Hub Access Methods &amp; Cryptographic Layers After Dec 9, 2026 (09:00 UTC) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Layer / Access Path</th><th>Status After Dec 9, 2026 (09:00 UTC)</th><th>Algorithm / Protocol</th><th>Client Requirement</th><th>Action Required</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Key Exchange (KEX)</td><td>Active since Dec 3, 2026</td><td>mlkem768x25519-sha256 (ML-KEM-768 + X25519)</td><td>Modern OpenSSH supporting hybrid PQ KEX</td><td>None (negotiated automatically; verify via ssh -v)</td></tr>
+            
+            <tr><td>Server Host Keys (hf.co, ssh.hf.space, ssh.hf.jobs)</td><td>Rotated Dec 9, 2026 at 09:00 UTC</td><td>Classical keys + ssh-mldsa44-ed25519</td><td>All SSH clients (pre-10.6 uses classical lines)</td><td>Pin official keys from HF blog in known_hosts; remove old entries</td></tr>
+            
+            <tr><td>User Account SSH Keys (Optional PQ)</td><td>Active since Dec 7, 2026</td><td>ssh-mldsa44-ed25519 (optional) or Ed25519 / ECDSA / SHA-2 RSA</td><td>OpenSSH 10.6+ for PQ; OpenSSH &gt;= 7.2 for SHA-2 RSA</td><td>Optional upgrade; replace legacy SHA-1 RSA or DSA keys immediately</td></tr>
+            
+            <tr><td>Legacy ssh-rsa (SHA-1) &amp; ssh-dss (DSA)</td><td>Refused starting Dec 9, 2026</td><td>SHA-1 RSA signatures &amp; DSA</td><td>Deprecated / legacy SSH libraries</td><td>Upgrade SSH client/library or switch to Ed25519 key</td></tr>
+            
+            <tr><td>HTTPS Remotes &amp; API Tokens</td><td>Unchanged</td><td>HTTPS (https://huggingface.co/) + HF tokens</td><td>Any standard Git / HTTP client</td><td>No action required</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Run git remote -v across your active model repositories and CI/CD workflows today: if you see git@hf.co:, or if your jobs invoke hf spaces ssh or hf jobs ssh, pre-pin the official host keys published at https://huggingface.co/blog/ssh-post-quantum alongside your existing known_hosts entries before 09:00 UTC—and remove the retired keys afterward—while keeping StrictHostKeyChecking=yes enforced everywhere. Never patch a failing CI build with ssh-keyscan or StrictHostKeyChecking=no, audit older Docker images for libraries stuck on SHA-1 RSA signatures, and if your workstations already run OpenSSH 10.6+, test an optional ssh-mldsa44-ed25519 key to validate end-to-end post-quantum authentication ahead of wider ecosystem adoption.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Verify Your Remotes, Check Post-Quantum KEX &amp; Test Optional OpenSSH 10.6+ PQ Keys</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Check whether your repo uses Git over SSH (git@hf.co:) or unaffected HTTPS
+git remote -v
+
+# 2. After Dec 9, 2026 09:00 UTC: clear old entries, then paste the official host keys
+#    verbatim from https://huggingface.co/blog/ssh-post-quantum into ~/.ssh/known_hosts
+#    (Do NOT use unauthenticated ssh-keyscan; keep StrictHostKeyChecking=yes)
+ssh-keygen -R hf.co
+ssh-keygen -R ssh.hf.space
+ssh-keygen -R ssh.hf.jobs
+
+# 3. Inspect pinned fingerprints and confirm hybrid post-quantum key exchange
+ssh-keygen -l -F hf.co
+ssh -v -S none -T git@hf.co 2&gt;&amp;1 | grep &#34;kex: algorithm&#34;
+# Expected: mlkem768x25519-sha256
+
+# 4. Optional (requires OpenSSH 10.6+, check with `ssh -V`): generate &amp; test a PQ user key
+ssh-keygen -t mldsa44-ed25519 -C &#34;you@example.com&#34;
+# Upload ~/.ssh/id_mldsa44_ed25519.pub in your Hugging Face SSH settings, then test:
+ssh -v -S none -o IdentitiesOnly=yes -i ~/.ssh/id_mldsa44_ed25519 -T git@hf.co</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>Does Hugging Face&#39;s December 9 SSH host key rotation affect HTTPS clones or API tokens?</h3>
+          <p>No. Only SSH connections to hf.co (remotes starting with git@hf.co:), ssh.hf.space (Spaces), and ssh.hf.jobs (Jobs) are affected. HTTPS remotes (https://huggingface.co/) and Hugging Face access tokens continue working with zero changes.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Why does Hugging Face warn against using ssh-keyscan to fix the host key warning?</h3>
+          <p>Because ssh-keyscan fetches whatever public key responds over the network without cryptographic authentication, making it vulnerable to a man-in-the-middle attack during a rotation. Hugging Face advises copying the verified known_hosts lines directly from its official blog post (https://huggingface.co/blog/ssh-post-quantum) and keeping StrictHostKeyChecking=yes enabled.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Will my existing RSA or Ed25519 SSH key stop working on Hugging Face?</h3>
+          <p>No—Ed25519, ECDSA, and RSA keys of any size keep working as long as your SSH client signs RSA with SHA-2 (rsa-sha2-256 or rsa-sha2-512), which every OpenSSH client since version 7.2 (2016) does automatically. Only legacy clients forcing SHA-1 RSA signatures (ssh-rsa) or DSA (ssh-dss) keys are refused.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Do I need OpenSSH 10.6 to keep using Git over SSH with Hugging Face?</h3>
+          <p>No. OpenSSH 10.6 or later is only required if you want to generate and use an optional post-quantum ssh-mldsa44-ed25519 user key or verify the post-quantum host key line. Older OpenSSH clients ignore the ssh-mldsa44-ed25519 host key entries and authenticate using the classical host keys in the rotated set.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Hugging Face</span><span class="tag">#Post-Quantum SSH</span><span class="tag">#Developer Infrastructure</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://huggingface.co/blog/ssh-post-quantum" target="_blank" rel="noopener">Hugging Face Blog &amp; Quantum Zeitgeist</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="meta-muse-ember-1-1-sparse-attention-1m-context-30-percent-price-cut.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Meta Releases Muse Ember 1.1: 1M-Context Multimodal Subagent Model With Sparse Attention, 30% Price Cut &amp; Zero Long-Context Surcharge</span>
+          <span class="related-meta">Dec 09, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="nous-research-hermes-agent-v1-0-olympus-release-always-on-mcp-plugins.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Nous Research Ships Hermes Agent v1.0.0 &#39;Olympus&#39;: Always-On Desktop Daemon, Self-Managing Prompt Cache &amp; 2,918 Plugins</span>
+          <span class="related-meta">Dec 08, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="google-a2ui-1-0-generative-ui-protocol-bidirectional-rpc-jira.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">Google Ships A2UI 1.0 Stable: Open Generative UI Protocol Adds Bidirectional Agent-Renderer RPCs, Native SDKs &amp; Jira Integration</span>
+          <span class="related-meta">Dec 08, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://huggingface.co/blog/ssh-post-quantum" target="_blank" rel="noopener">Official Primary Source: Post-quantum SSH on the Hub — Hugging Face Blog (Dec 8, 2026) ↗</a></li>
+          
+          <li><a href="https://quantumzeitgeist.com/ssh-keys-hugging-face-hub/" target="_blank" rel="noopener">Quantum Zeitgeist: Hugging Face Enables Post-Quantum SSH Keys For Hub Access (Dec 9, 2026) ↗</a></li>
+          
+          <li><a href="https://mlq.ai/news/hugging-face-rotates-hub-ssh-host-keys-dec-9-for-post-quantum-rollout/" target="_blank" rel="noopener">MLQ.ai News: Hugging Face Rotates Hub SSH Host Keys on Dec. 9 for Post-Quantum Rollout (Dec 8, 2026) ↗</a></li>
+          
+          <li><a href="https://explainx.ai/blog/hugging-face-post-quantum-ssh-host-key-rotation-december-9-2026" target="_blank" rel="noopener">explainx.ai Technical Guide: Hugging Face SSH Host Key Change — What Breaks &amp; How to Fix CI (Dec 8, 2026) ↗</a></li>
+          
+          <li><a href="https://relvehq.com/blog/noise/hugging-face-post-quantum-ssh-keys-rotation" target="_blank" rel="noopener">Relve Analysis: Hugging Face Post-Quantum SSH Rolls Out Across hf.co, Spaces, and Jobs (Dec 8, 2026) ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>

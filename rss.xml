@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Hugging Face Rolls Out Post-Quantum SSH on the Hub: Host Keys Rotate Dec 9 at 09:00 UTC (What Breaks &amp; How to Fix CI)</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/hugging-face-post-quantum-ssh-host-key-rotation-dec-9-2026.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/hugging-face-post-quantum-ssh-host-key-rotation-dec-9-2026.html</guid>
+      <pubDate>2026-12-09T06:45:00Z</pubDate>
+      <description>On December 9, 2026 at 09:00 UTC, Hugging Face rotates SSH host keys across hf.co, ssh.hf.space, and ssh.hf.jobs while deploying hybrid post-quantum key exchange (mlkem768x25519-sha256) and optional ssh-mldsa44-ed25519 account keys. HTTPS remotes and API tokens are unaffected, but Git-over-SSH developers and CI/CD pipelines must update known_hosts manually and retire SHA-1 RSA and DSA clients.</description>
+      <category>ai-tools</category>
+    </item>
+    <item>
       <title>Meta Releases Muse Ember 1.1: 1M-Context Multimodal Subagent Model With Sparse Attention, 30% Price Cut &amp; Zero Long-Context Surcharge</title>
       <link>https://subb7.github.io/techpulse-wire/posts/meta-muse-ember-1-1-sparse-attention-1m-context-30-percent-price-cut.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/meta-muse-ember-1-1-sparse-attention-1m-context-30-percent-price-cut.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-02T01:00:00Z</pubDate>
       <description>Allen Institute for AI (Ai2) open-sourced DR-Tulu2-4B and the DR-Anything simulator, topping 9 of 10 open deep-research benchmarks at roughly $0.02 per query without distillation. Built on Qwen3.5-4B with reinforcement learning in simulated web environments, it cuts training search API bills from $4,548 down to $17.52 while delivering 5.25x faster rollout throughput.</description>
       <category>ai-agents</category>
-    </item>
-    <item>
-      <title>How Builders Run Autonomous AI Newsrooms at Zero Cost Using Multi-LLM Fallback Chains</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/welcome-techpulse-wire-ai-agents-repos-desk.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/welcome-techpulse-wire-ai-agents-repos-desk.html</guid>
-      <pubDate>2026-12-01T19:00:00Z</pubDate>
-      <description>Combining free-tier inference from Gemini, Groq, Mistral, OpenRouter, and Cerebras with scheduled static builds lets solo developers ship always-on AI publications without server bills.</description>
-      <category>ai-models</category>
     </item>
   </channel>
 </rss>
