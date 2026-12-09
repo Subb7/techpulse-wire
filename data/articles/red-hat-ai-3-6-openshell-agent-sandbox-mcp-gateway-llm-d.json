@@ -82,24 +82,6 @@
   },
   "builder_takeaway": "If your team runs OpenShift, Amazon EKS, or regulated hybrid-cloud workloads, start by adopting the GA components in Red Hat AI 3.6 first: move scattered MCP tool integrations behind MCP Gateway with explicit server owners and version policies, wire llm-d batch inference so background agent workflows soak up spare GPU capacity, and set up recurring Evaluation Gallery and adversarial red-team runs before promoting agent changes. Treat OpenShell, AI Gateway API translation, multi-cluster MaaS, and vLLM-Omni as staging-environment evaluations until they graduate from Technology Preview, and keep your agent code framework-agnostic so it can run inside OpenShell without lock-in.",
   "quick_start": null,
-  "faq": [
-    {
-      "question": "What is OpenShell in Red Hat AI 3.6?",
-      "answer": "OpenShell is a Technology Preview sandbox runtime in Red Hat AI 3.6 that runs existing AI agent frameworks inside isolated execution environments. Administrators define which files, network services, and programs an agent can access, while the platform handles credentials for approved connections without exposing them directly to the agent."
-    },
-    {
-      "question": "Which Red Hat AI 3.6 features are Generally Available (GA) versus Technology Preview?",
-      "answer": "Generally Available features include MCP Gateway, MCP server lifecycle management, external model registration and guardrails in Models-as-a-Service (MaaS), llm-d batch inference, prefill-decode disaggregation on OpenShift with NVIDIA over InfiniBand, intelligent scheduling on Amazon EKS, and the Evaluation Gallery with scheduled adversarial red-team testing. OpenShell, AI Gateway cross-provider API translation, multi-cluster MaaS, and vLLM-Omni launch in Technology Preview."
-    },
-    {
-      "question": "Does Red Hat AI 3.6 require Red Hat OpenShift, or does it support other Kubernetes platforms?",
-      "answer": "While OpenShift remains the core platform for features like prefill-decode disaggregation over InfiniBand and multi-cluster MaaS, Red Hat AI 3.6 extends intelligent inference scheduling via llm-d to Amazon EKS and other supported Kubernetes platforms."
-    },
-    {
-      "question": "When is Red Hat AI 3.6 available?",
-      "answer": "Red Hat announced AI 3.6 on December 8, 2026 alongside its December 9–10 Red Hat AI Elevate virtual showcase, stating that the release is expected to roll out later in December 2026."
-    }
-  ],
   "resources": [
     {
       "label": "Official Red Hat Press Release: Red Hat Brings Autonomous AI Agents Under Enterprise Control with Red Hat AI 3.6",
@@ -124,6 +106,24 @@
     {
       "label": "HP Newsroom (Dec 9, 2026): HP Launches HP Wolf for AI (Endpoint Micro-VM Comparison Reference)",
       "url": "https://www.hp.com/us-en/newsroom/press-releases/2026/hp-wolf-security-amplify-news.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is OpenShell in Red Hat AI 3.6?",
+      "a": "OpenShell is a Technology Preview sandbox runtime in Red Hat AI 3.6 that runs existing AI agent frameworks inside isolated execution environments. Administrators define which files, network services, and programs an agent can access, while the platform handles credentials for approved connections without exposing them directly to the agent."
+    },
+    {
+      "q": "Which Red Hat AI 3.6 features are Generally Available (GA) versus Technology Preview?",
+      "a": "Generally Available features include MCP Gateway, MCP server lifecycle management, external model registration and guardrails in Models-as-a-Service (MaaS), llm-d batch inference, prefill-decode disaggregation on OpenShift with NVIDIA over InfiniBand, intelligent scheduling on Amazon EKS, and the Evaluation Gallery with scheduled adversarial red-team testing. OpenShell, AI Gateway cross-provider API translation, multi-cluster MaaS, and vLLM-Omni launch in Technology Preview."
+    },
+    {
+      "q": "Does Red Hat AI 3.6 require Red Hat OpenShift, or does it support other Kubernetes platforms?",
+      "a": "While OpenShift remains the core platform for features like prefill-decode disaggregation over InfiniBand and multi-cluster MaaS, Red Hat AI 3.6 extends intelligent inference scheduling via llm-d to Amazon EKS and other supported Kubernetes platforms."
+    },
+    {
+      "q": "When is Red Hat AI 3.6 available?",
+      "a": "Red Hat announced AI 3.6 on December 8, 2026 alongside its December 9–10 Red Hat AI Elevate virtual showcase, stating that the release is expected to roll out later in December 2026."
     }
   ]
 }
