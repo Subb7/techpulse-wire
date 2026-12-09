@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Meta Releases Muse Ember 1.1: 1M-Context Multimodal Subagent Model With Sparse Attention, 30% Price Cut &amp; Zero Long-Context Surcharge</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/meta-muse-ember-1-1-sparse-attention-1m-context-30-percent-price-cut.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/meta-muse-ember-1-1-sparse-attention-1m-context-30-percent-price-cut.html</guid>
+      <pubDate>2026-12-09T00:45:00Z</pubDate>
+      <description>Meta has launched Muse Ember 1.1, a lightweight proprietary multimodal execution model featuring a 1,048,576-token context window, 524,288-token max output, and a rebuilt sparse-attention serving stack that eliminates the 3x &gt;200K surcharge. Free through December 15 on Meta&#x27;s Model API, Muse Code, and OpenRouter, it drops list pricing 30% to $0.07/$0.35 per million tokens ($0.002 cached) while cutting estimated per-task agent costs roughly in half.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>Nous Research Ships Hermes Agent v1.0.0 &#x27;Olympus&#x27;: Always-On Desktop Daemon, Self-Managing Prompt Cache &amp; 2,918 Plugins</title>
       <link>https://subb7.github.io/techpulse-wire/posts/nous-research-hermes-agent-v1-0-olympus-release-always-on-mcp-plugins.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/nous-research-hermes-agent-v1-0-olympus-release-always-on-mcp-plugins.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-01T19:00:00Z</pubDate>
       <description>Combining free-tier inference from Gemini, Groq, Mistral, OpenRouter, and Cerebras with scheduled static builds lets solo developers ship always-on AI publications without server bills.</description>
       <category>ai-models</category>
-    </item>
-    <item>
-      <title>AI Agents &amp; MCP Automation: Connecting LLMs Directly to GitHub and Live Tools</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/ai-agents-mcp-automation-workflows-guide.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/ai-agents-mcp-automation-workflows-guide.html</guid>
-      <pubDate>2026-12-01T18:00:00Z</pubDate>
-      <description>Model Context Protocol (MCP) servers turn standalone chatbots into autonomous coding and workflow systems that read repos, open PRs, and ship updates.</description>
-      <category>ai-agents</category>
     </item>
   </channel>
 </rss>

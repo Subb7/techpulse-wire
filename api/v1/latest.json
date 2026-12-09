@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-08 19:25 UTC",
-  "count": 32,
+  "generated_at": "2026-12-09 00:45 UTC",
+  "count": 33,
   "articles": [
+    {
+      "id": "2026-12-09-meta-muse-ember-1-1",
+      "slug": "meta-muse-ember-1-1-sparse-attention-1m-context-30-percent-price-cut",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "blog",
+      "title": "Meta Releases Muse Ember 1.1: 1M-Context Multimodal Subagent Model With Sparse Attention, 30% Price Cut & Zero Long-Context Surcharge",
+      "summary": "Meta has launched Muse Ember 1.1, a lightweight proprietary multimodal execution model featuring a 1,048,576-token context window, 524,288-token max output, and a rebuilt sparse-attention serving stack that eliminates the 3x >200K surcharge. Free through December 15 on Meta's Model API, Muse Code, and OpenRouter, it drops list pricing 30% to $0.07/$0.35 per million tokens ($0.002 cached) while cutting estimated per-task agent costs roughly in half.",
+      "tags": [
+        "Meta Muse Ember 1.1",
+        "Sparse Attention",
+        "Subagent Models"
+      ],
+      "source_name": "Meta Model API, VentureBeat & Plotly",
+      "source_url": "https://dev.meta.ai/docs/muse-ember",
+      "published_at": "2026-12-09T00:45:00Z",
+      "display_date": "Dec 09, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/meta-muse-ember-1-1-sparse-attention-1m-context-30-percent-price-cut.html"
+    },
     {
       "id": "2026-12-08-nous-research-hermes-agent-v1-0-olympus-release",
       "slug": "nous-research-hermes-agent-v1-0-olympus-release-always-on-mcp-plugins",
