@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-10 00:52 UTC",
-  "count": 37,
+  "generated_at": "2026-12-10 07:20 UTC",
+  "count": 38,
   "articles": [
+    {
+      "id": "2026-12-10-sfumato-ai-tela-cuda-minimax-h3-3gb-vram",
+      "slug": "sfumato-ai-tela-cuda-minimax-h3-3gb-vram-inference-engine",
+      "category": "trending-repos",
+      "category_name": "Trending Repos",
+      "source_type": "blog",
+      "title": "Sfumato AI's Tela Surges on GitHub: Zero-Python C++20/CUDA Engine Runs MiniMax-H3 Video & 16 MP Stills Down to 3 GB VRAM",
+      "summary": "Crossing 1,594 GitHub stars and spawning community studio wrappers within two weeks of launch, Sfumato AI's Tela replaces Python and node-graph overhead with a single C++20/CUDA binary for MiniMax-H3 video, audio, and 16.82 MP stills. Author benchmarks show 1.38x–1.60x faster dense inference than ComfyUI 0.45 and flat-VRAM streaming down to 3 GB VRAM—though teams should weigh its BUSL-1.1 license, pre-1.0 beta status, and 32 GiB system RAM floor.",
+      "tags": [
+        "Tela",
+        "MiniMax-H3",
+        "CUDA Inference"
+      ],
+      "source_name": "GitHub (sfumato-ai/tela), Hugging Face & explainx.ai",
+      "source_url": "https://github.com/sfumato-ai/tela",
+      "published_at": "2026-12-10T07:15:00Z",
+      "display_date": "Dec 10, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/sfumato-ai-tela-cuda-minimax-h3-3gb-vram-inference-engine.html"
+    },
     {
       "id": "2026-12-10-google-nano-banana-3-layers-svg-8k",
       "slug": "google-nano-banana-3-layered-image-model-svg-8k-api",

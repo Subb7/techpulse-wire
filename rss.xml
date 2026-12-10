@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Sfumato AI&#x27;s Tela Surges on GitHub: Zero-Python C++20/CUDA Engine Runs MiniMax-H3 Video &amp; 16 MP Stills Down to 3 GB VRAM</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/sfumato-ai-tela-cuda-minimax-h3-3gb-vram-inference-engine.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/sfumato-ai-tela-cuda-minimax-h3-3gb-vram-inference-engine.html</guid>
+      <pubDate>2026-12-10T07:15:00Z</pubDate>
+      <description>Crossing 1,594 GitHub stars and spawning community studio wrappers within two weeks of launch, Sfumato AI&#x27;s Tela replaces Python and node-graph overhead with a single C++20/CUDA binary for MiniMax-H3 video, audio, and 16.82 MP stills. Author benchmarks show 1.38x–1.60x faster dense inference than ComfyUI 0.45 and flat-VRAM streaming down to 3 GB VRAM—though teams should weigh its BUSL-1.1 license, pre-1.0 beta status, and 32 GiB system RAM floor.</description>
+      <category>trending-repos</category>
+    </item>
+    <item>
       <title>Google Releases Nano Banana 3 (gemini-nano-banana-3): Native RGBA Layer Decomposition, Editable SVGs &amp; 8K Upscaling at 2.1 Pricing</title>
       <link>https://subb7.github.io/techpulse-wire/posts/google-nano-banana-3-layered-image-model-svg-8k-api.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/google-nano-banana-3-layered-image-model-svg-8k-api.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-03T00:40:00Z</pubDate>
       <description>Prior Labs has launched TabPFN-4, scaling tabular in-context learning 10x from 1 million to 10 million training rows (up to 20.48 billion cells and 23,000 feature columns) in a single forward pass with zero per-dataset training or hyperparameter tuning. Powered by a subquadratic architecture and updated Thinking mode, TabPFN-4 finishes 10M-row benchmarks in 38 minutes and ranks #1 on BeyondArena 100k+ row datasets with a 1,560 Elo rating.</description>
       <category>ai-models</category>
-    </item>
-    <item>
-      <title>IBM Releases Granite Docling V2: Open 2B &amp; 500M Models for Single-Pass Document Conversion to DocLang</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/ibm-granite-docling-v2-open-2b-500m-doclang-document-ai.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/ibm-granite-docling-v2-open-2b-500m-doclang-document-ai.html</guid>
-      <pubDate>2026-12-02T19:25:00Z</pubDate>
-      <description>IBM Research and the Docling team have open-sourced Granite Docling V2 (2B and 500M) under the Apache 2.0 license, converting complex PDFs, scanned forms, tables, and formulas into structured DocLang markup in a single forward pass. Pooled across 20,502 pages from 10 benchmarks, the 2B model reaches 95.8% content accuracy at 10.1 pages/sec on a single H100 while the 500M density-routed variant hits 94.0% at 18.5 pages/sec.</description>
-      <category>ai-tools</category>
     </item>
   </channel>
 </rss>
