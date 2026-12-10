@@ -1,0 +1,131 @@
+{
+  "id": "2026-12-10-google-nano-banana-3-layers-svg-8k",
+  "slug": "google-nano-banana-3-layered-image-model-svg-8k-api",
+  "category": "ai-models",
+  "source_type": "blog",
+  "title": "Google Releases Nano Banana 3 (gemini-nano-banana-3): Native RGBA Layer Decomposition, Editable SVGs & 8K Upscaling at 2.1 Pricing",
+  "summary": "Rolling out globally across the Gemini API, Google Cloud, AI Studio, and creative tools like Adobe and Figma Weave, Google's Nano Banana 3 shifts image generation from flat pixels to editable production layers. Retaining Nano Banana 2.1's exact 1K–4K token pricing ($0.0336–$0.1134 per image, half on Batch), the GA model adds native alpha transparency, 3-to-6-layer RGBA decomposition, editable layered SVGs, binary mask edits, and direct 8K upscaling (~67 MP).",
+  "tags": [
+    "Nano Banana 3",
+    "Gemini API",
+    "Layered Image AI"
+  ],
+  "source_name": "Google Blog, Google Cloud Docs & Kingy AI",
+  "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+  "published_at": "2026-12-10T00:55:00Z",
+  "display_date": "Dec 10, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "Layers First, Not Flat Pixels",
+      "text": "Nano Banana 3 (gemini-nano-banana-3) can decompose a flat scene into registered RGBA PNG layers (clean inpainted background plus separate transparent foreground elements), generate native transparent cutouts, or export editable layered SVGs (task='SVG_LAYERING') with live text so teams can localize copy without regenerating the scene."
+    },
+    {
+      "label": "Precision Controls & 14-Image Context",
+      "text": "Supports up to 131,072 input tokens and 65,536 output tokens with up to 14 reference images, video, and PDFs, alongside prompt-driven HEX color codes, named font styling, and soft-mask or binary PNG mask editing (up to 2K) that leaves unmasked regions intact."
+    },
+    {
+      "label": "8K Upscaling at Flat 2.1 Base Pricing",
+      "text": "Standard Gemini API rates stay identical to Nano Banana 2.1 at 1K ($0.0336), 2K ($0.0504), and 4K ($0.1134 / 3,780 tokens), while adding a new 8K tier (8192x8192 square or 10880x6120 16:9, ~67 MP) at $0.3402 per image (11,340 tokens at $30/1M image output tokens). The Batch API cuts every tier in half."
+    },
+    {
+      "label": "Verified Gains Over 2.1 & Rivals",
+      "text": "In Google's reported evaluations, Nano Banana 3 Thinking climbs to 1,053 Elo on character consistency (up from 960 on 2.1), 1,053 on product consistency (vs. 979), 1,072 on mask and ink editing (vs. 972), and 1,093 on layered SVG. Independent testing by Kingy AI confirmed 3/3 clean transparent cutouts with only ~0.007%–0.008% pixel drift outside edited labels."
+    },
+    {
+      "label": "Watch Out For (Limitations)",
+      "text": "There is no free Gemini API tier—developers need a paid API key (free access is limited to the consumer Gemini app). On Google Cloud, requests must target locations/global (regional endpoints return HTTP 404), direct 8K upscaling requires at least a 2K input image, and multi-layer PNG decomposition is slower (Kingy AI measured a 76.4 s median vs. 28.8 s for SVGs)."
+    }
+  ],
+  "what_happened": "Google has launched Nano Banana 3 (model ID gemini-nano-banana-3) in General Availability across the Gemini API, Google Cloud (Vertex/Gemini for Business), Google AI Studio, Google Flow, the Gemini app, Google Pics, Workspace, and partner integrations including Adobe, Comfy, and Figma Weave. Rather than treating every prompt as a single flattened bitmap, Nano Banana 3 introduces production-oriented post-processing primitives directly inside the model: native RGBA alpha transparency for stickers and product cutouts, raster layer decomposition that splits a flat image into a clean inpainted background plus separate full-canvas transparent foreground layers, editable layered SVG output (task = 'SVG_LAYERING') with live text, and bounded soft-mask or binary PNG mask editing up to 2K. On the developer side, the model accepts up to 131,072 input tokens (text, up to 14 reference images, video, and PDFs), outputs up to 65,536 tokens, supports custom WIDTH x HEIGHT pixel dimensions, and adds direct composition-preserving upscaling (task = 'UPSCALE') up to 4K and 8K (~67 MP). It runs on both stateless generateContent calls and the stateful Interactions API for server-managed multi-turn editing and direct Cloud Storage output, with every image carrying imperceptible SynthID watermarking and C2PA Content Credentials.",
+  "why_it_matters": "For design systems, e-commerce catalogs, ad localization, and agentic creative pipelines, flat raster generation has always hit a wall at the last mile: changing one headline, tweaking a brand hex color, or animating a foreground object meant regenerating the entire frame and risking character or layout drift. By outputting registered RGBA layers and editable layered SVGs natively—while holding 1K, 2K, and 4K pricing flat against Nano Banana 2.1—Google turns image generation into a composable asset pipeline rather than a slot machine. Independent API benchmarking by Kingy AI (December 9, 2026) underscores why this matters in production: Nano Banana 3 held out-of-mask pixel drift to roughly 0.007%–0.008% compared to 0.81%–3.10% on GPT Image 2.6 Sunburst, while maintaining a 99-to-112 Elo lead on layered SVG and layer decomposition. Alongside Google's A2UI 1.0 release (https://subb7.github.io/techpulse-wire/posts/google-a2ui-1-0-generative-ui-protocol-bidirectional-rpc-jira.html) for structured interactive screens and Meta's Muse Ember 1.1 price drop (https://subb7.github.io/techpulse-wire/posts/meta-muse-ember-1-1-sparse-attention-1m-context-30-percent-price-cut.html) for high-volume subagent execution, the broader pattern is clear: frontier multimodal APIs are moving from raw media blobs to structured, low-cost, machine-editable primitives that downstream software and multimodal search stacks like Mistral's Clipstral (https://subb7.github.io/techpulse-wire/posts/mistral-ai-clipstral-multimodal-embed-open-image-video-text-search.html) can compose reliably.",
+  "comparison": {
+    "title": "Nano Banana 3 vs. Earlier Gemini Image Models: Specs & Standard API Rate Card (Dec 2026)",
+    "headers": [
+      "Model (ID)",
+      "Input / 1M Tok",
+      "1K / 2K / 4K Standard",
+      "8K Standard (Batch)",
+      "Key Output Capabilities"
+    ],
+    "rows": [
+      [
+        "Nano Banana 3 (gemini-nano-banana-3)",
+        "$1.50 ($0.75 Batch)",
+        "$0.0336 / $0.0504 / $0.1134",
+        "$0.3402 ($0.1701)",
+        "Native RGBA cutouts, raster layer decomposition, editable layered SVGs, binary masks, 8K upscale"
+      ],
+      [
+        "Nano Banana 2.1 (gemini-nano-banana-2.1)",
+        "$1.50",
+        "$0.0336 / $0.0504 / $0.1134",
+        "Not offered",
+        "Flat raster generation & editing up to 4K; Text, Image, Video inputs"
+      ],
+      [
+        "Nano Banana 2 (gemini-3.1-flash-image)",
+        "$0.50",
+        "$0.067 / $0.101 / $0.151",
+        "Not offered",
+        "Previous-gen Flash image workhorse; flat raster up to 4K"
+      ],
+      [
+        "Nano Banana Pro (gemini-3-pro-image)",
+        "$2.00",
+        "$0.134 / $0.134 / $0.240",
+        "Not offered",
+        "High-reasoning flat raster generation up to 4K; Text & Image inputs"
+      ]
+    ]
+  },
+  "builder_takeaway": "Use 2K ($0.0504 standard, $0.0252 batch) as your default production tier for web and app assets—it costs only 50% more than 1K and satisfies the minimum 2K input requirement if you later upscale a winning frame to 8K. Keep iterative brainstorming at 1K or 2K (drafting 10 concepts at 1K on Batch and upscaling only the single winner to 2K then 8K costs roughly $0.56 total versus $3.92 if you upscale all 10), route non-urgent catalog jobs to the 50%-off Batch API, and point all Google Cloud SDK clients explicitly to locations/global to avoid HTTP 404 errors.",
+  "quick_start": {
+    "label": "Install the Google Gen AI SDK & Initialize gemini-nano-banana-3 (Python)",
+    "code": "pip install --upgrade google-genai\n\npython3 - << 'EOF'\nfrom google import genai\n\n# Requires a paid Gemini API key (or Google Cloud global endpoint)\nMODEL_ID = \"gemini-nano-banana-3\"\nclient = genai.Client()\n\n# Stateful multi-turn session via Interactions API (or use generate_content)\ninteraction = client.interactions.create(\n    model=MODEL_ID,\n    input=\"Create a minimalist studio product icon of a matte cobalt coffee grinder on a transparent background.\",\n)\nprint(\"Interaction ID:\", interaction.id)\nEOF"
+  },
+  "resources": [
+    {
+      "label": "Official Google Blog: Nano Banana 3 Brings Precise Creative Control to Your Images",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+    },
+    {
+      "label": "Official Google Cloud Blog: Announcing Nano Banana 3 for Enterprise & Business",
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3"
+    },
+    {
+      "label": "Google Cloud Developer's Guide: Building With Nano Banana 3 & the Interactions API",
+      "url": "https://cloud.google.com/blog/topics/developers-practitioners/devs-guide-to-nano-banana-3"
+    },
+    {
+      "label": "Google Cloud Docs: Develop With Gemini Nano Banana 3 (Specs, Global Endpoint & Tasks)",
+      "url": "https://docs.cloud.google.com/gemini/platform/models/guides/gemini-nano-banana-3"
+    },
+    {
+      "label": "Kingy AI (Dec 9, 2026): Independent API Tests, Benchmarks, Layer Latency & Drift Measurements",
+      "url": "https://kingy.ai/blog/nano-banana-3/"
+    },
+    {
+      "label": "Apidog (Dec 9, 2026): Complete Nano Banana 3 API Rate Card, Batch Pricing & Upscale Budgets",
+      "url": "https://apidog.com/blog/nano-banana-3-pricing/"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is there a free Gemini API tier for Nano Banana 3 (gemini-nano-banana-3)?",
+      "a": "No. Google's Gemini API pricing lists Nano Banana 3 as paid-tier only—you need a paid Gemini API key or Google Cloud billing enabled. Free experimentation is available in the consumer Gemini app, and Google AI Pro or Ultra subscribers can access it in Google AI Studio and Google Flow."
+    },
+    {
+      "q": "How much does Nano Banana 3 cost per image across 1K, 2K, 4K, and 8K?",
+      "a": "At standard Gemini API rates ($30 per 1M image output tokens), fixed per-image output costs are $0.0336 at 1K (1,120 tokens), $0.0504 at 2K (1,680 tokens), $0.1134 at 4K (3,780 tokens), and $0.3402 at 8K (11,340 tokens). Input tokens cost $1.50/1M and text/thinking output costs $7.50/1M. The Batch API cuts all rates by 50%."
+    },
+    {
+      "q": "How does layer decomposition and editable SVG export work in Nano Banana 3?",
+      "a": "Nano Banana 3 can split a flat image into a clean, inpainted background layer plus separate transparent RGBA foreground layers aligned to the same canvas, or generate an editable layered SVG (task='SVG_LAYERING') with live text so teams can localize or restyle copy without another model call."
+    },
+    {
+      "q": "Why do Google Cloud requests to gemini-nano-banana-3 return HTTP 404?",
+      "a": "Per Google Cloud documentation, gemini-nano-banana-3 is served exclusively on the global endpoint (locations/global). Sending requests to regional or multi-region endpoints returns HTTP 404 NOT_FOUND."
+    }
+  ]
+}
