@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Google Releases Nano Banana 3 (gemini-nano-banana-3): Native RGBA Layer Decomposition, Editable SVGs &amp; 8K Upscaling at 2.1 Pricing</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/google-nano-banana-3-layered-image-model-svg-8k-api.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/google-nano-banana-3-layered-image-model-svg-8k-api.html</guid>
+      <pubDate>2026-12-10T00:55:00Z</pubDate>
+      <description>Rolling out globally across the Gemini API, Google Cloud, AI Studio, and creative tools like Adobe and Figma Weave, Google&#x27;s Nano Banana 3 shifts image generation from flat pixels to editable production layers. Retaining Nano Banana 2.1&#x27;s exact 1K–4K token pricing ($0.0336–$0.1134 per image, half on Batch), the GA model adds native alpha transparency, 3-to-6-layer RGBA decomposition, editable layered SVGs, binary mask edits, and direct 8K upscaling (~67 MP).</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>Red Hat AI 3.6 Brings Autonomous Agents Under Enterprise Control: OpenShell Sandboxes, MCP Gateway GA &amp; llm-d Disaggregated Inference</title>
       <link>https://subb7.github.io/techpulse-wire/posts/red-hat-ai-3-6-openshell-agent-sandbox-mcp-gateway-llm-d.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/red-hat-ai-3-6-openshell-agent-sandbox-mcp-gateway-llm-d.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-02T19:25:00Z</pubDate>
       <description>IBM Research and the Docling team have open-sourced Granite Docling V2 (2B and 500M) under the Apache 2.0 license, converting complex PDFs, scanned forms, tables, and formulas into structured DocLang markup in a single forward pass. Pooled across 20,502 pages from 10 benchmarks, the 2B model reaches 95.8% content accuracy at 10.1 pages/sec on a single H100 while the 500M density-routed variant hits 94.0% at 18.5 pages/sec.</description>
       <category>ai-tools</category>
-    </item>
-    <item>
-      <title>Mistral AI Releases Clipstral (Mistral Multimodal Embed): 1.24B Apache 2.0 Encoder for Unified Image, Video &amp; Text Search</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/mistral-ai-clipstral-multimodal-embed-open-image-video-text-search.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/mistral-ai-clipstral-multimodal-embed-open-image-video-text-search.html</guid>
-      <pubDate>2026-12-02T13:00:00Z</pubDate>
-      <description>Mistral AI open-sourced Mistral Multimodal Embed (codenamed Clipstral), a 1.24-billion-parameter dual encoder under Apache 2.0 that maps images, 16-frame video clips, and multilingual text into a single shared 1,024-dimensional embedding space. Evaluated across 37 zero-shot benchmarks, it leads all open-weight encoders up to 4B parameters on both image retrieval (80.2 mean R@1) and video retrieval (64.0 mean R@1) while indexing media collections on a single NVIDIA H100 GPU.</description>
-      <category>ai-models</category>
     </item>
   </channel>
 </rss>

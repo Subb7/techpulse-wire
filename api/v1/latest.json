@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-09 19:17 UTC",
-  "count": 36,
+  "generated_at": "2026-12-10 00:52 UTC",
+  "count": 37,
   "articles": [
+    {
+      "id": "2026-12-10-google-nano-banana-3-layers-svg-8k",
+      "slug": "google-nano-banana-3-layered-image-model-svg-8k-api",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "blog",
+      "title": "Google Releases Nano Banana 3 (gemini-nano-banana-3): Native RGBA Layer Decomposition, Editable SVGs & 8K Upscaling at 2.1 Pricing",
+      "summary": "Rolling out globally across the Gemini API, Google Cloud, AI Studio, and creative tools like Adobe and Figma Weave, Google's Nano Banana 3 shifts image generation from flat pixels to editable production layers. Retaining Nano Banana 2.1's exact 1K–4K token pricing ($0.0336–$0.1134 per image, half on Batch), the GA model adds native alpha transparency, 3-to-6-layer RGBA decomposition, editable layered SVGs, binary mask edits, and direct 8K upscaling (~67 MP).",
+      "tags": [
+        "Nano Banana 3",
+        "Gemini API",
+        "Layered Image AI"
+      ],
+      "source_name": "Google Blog, Google Cloud Docs & Kingy AI",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "published_at": "2026-12-10T00:55:00Z",
+      "display_date": "Dec 10, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/google-nano-banana-3-layered-image-model-svg-8k-api.html"
+    },
     {
       "id": "2026-12-09-red-hat-ai-3-6-openshell-mcp-gateway",
       "slug": "red-hat-ai-3-6-openshell-agent-sandbox-mcp-gateway-llm-d",
