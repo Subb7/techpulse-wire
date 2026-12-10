@@ -1,0 +1,151 @@
+{
+  "id": "2026-12-10-sfumato-ai-tela-cuda-minimax-h3-3gb-vram",
+  "slug": "sfumato-ai-tela-cuda-minimax-h3-3gb-vram-inference-engine",
+  "category": "trending-repos",
+  "source_type": "blog",
+  "title": "Sfumato AI's Tela Surges on GitHub: Zero-Python C++20/CUDA Engine Runs MiniMax-H3 Video & 16 MP Stills Down to 3 GB VRAM",
+  "summary": "Crossing 1,594 GitHub stars and spawning community studio wrappers within two weeks of launch, Sfumato AI's Tela replaces Python and node-graph overhead with a single C++20/CUDA binary for MiniMax-H3 video, audio, and 16.82 MP stills. Author benchmarks show 1.38x–1.60x faster dense inference than ComfyUI 0.45 and flat-VRAM streaming down to 3 GB VRAM—though teams should weigh its BUSL-1.1 license, pre-1.0 beta status, and 32 GiB system RAM floor.",
+  "tags": [
+    "Tela",
+    "MiniMax-H3",
+    "CUDA Inference"
+  ],
+  "source_name": "GitHub (sfumato-ai/tela), Hugging Face & explainx.ai",
+  "source_url": "https://github.com/sfumato-ai/tela",
+  "published_at": "2026-12-10T07:15:00Z",
+  "display_date": "Dec 10, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "Single C++20/CUDA Binary, Zero Python",
+      "text": "Built by Sfumato AI (the team behind Seppia Qwen4), sfumato-ai/tela packs MiniMax-H3 video, audio, and 16.82 MP still inference into one native binary with render, refmod, serve (OpenAI-compatible /v1/* HTTP API), doctor, and quantize subcommands, plus an agent skill and thin ComfyUI nodes."
+    },
+    {
+      "label": "3 GB VRAM Streaming & Pre-Calibrated INT4/NVFP4",
+      "text": "Pairs universal 11.8 GB MiniMax-H3-INT4 (14.7 GB W4A8) and Blackwell 12.8 GB NVFP4 weights with 4-bit Qwen3-VL 32B text encoders (85.8% smaller on disk, 3.8x–4.5x faster cold encode). Author RTX 4090 benchmarks stream down to 2.82 GiB peak VRAM (89.5 s vs. 75.9 s at 24 GB, +17.9%)."
+    },
+    {
+      "label": "Faster Cold Boot & Multi-Reference Video",
+      "text": "Self-reported dense INT8 runs (--spark off) measure 1.38x–1.60x faster than ComfyUI 0.45 with 2.7x–4.0x faster cold boot on RTX 4090. Supports up to 16 --ref reference videos with numbered audio tracks, 16 standalone voice tracks, flat-VRAM MultiDiffusion for 60 s+ clips, and FL2VA / pi-H3 1.5."
+    },
+    {
+      "label": "Rapid Community Ecosystem",
+      "text": "Launched November 29, 2026 and actively updated on December 10, Tela has reached 1,594 stars and 184 forks, already inspiring community GUIs (panxxpan/Tela-H3-Studio at 259 stars), ComfyUI plugins (dsAI-Q/comfyui-h3-Tela and ComfyUI-Mie-Tela), and a community RTX 20-series Turing fork."
+    },
+    {
+      "label": "Watch Out For (Limitations)",
+      "text": "Tela uses the source-available BUSL-1.1 license (free under $1M revenue/funding; commercial license required above $1M or for hosted APIs), is explicitly pre-1.0 beta ('do not consider it stable'), relies on self-reported author benchmarks not yet independently reproduced, lacks official RTX 20/A100/H100 support, and requires 32 GiB host RAM for 3–6 GB VRAM streaming."
+    }
+  ],
+  "what_happened": "Sfumato AI's sfumato-ai/tela repository has emerged as one of December 2026's fastest-moving local inference projects on GitHub, climbing to 1,594 stars and 184 forks with fresh commits on December 10. Built around the premise that 'Agents do not connect nodes with wires. They run code,' Tela strips out Python, PyTorch, and visual node-graph runtime overhead in favor of a standalone C++20/CUDA binary targeting the open MiniMax-H3 multimodal media family (text-to-video with synchronized audio, FL2VA, decoder-free pi-H3 1.5, and native 4–16 MP H3-Image stills). One executable covers rendering (render), reference-guided edits (refmod), an OpenAI-compatible HTTP server (serve on /v1/* endpoints), hardware diagnostics (doctor), and model quantization (quantize), alongside thin ComfyUI wrappers for visual workflows. Alongside the engine, Sfumato AI published pre-calibrated weights on Hugging Face—including the universal 11.8 GB MiniMax-H3-INT4 checkpoint (14.7 GB W4A8 across supported GPUs) and a 12.8 GB Blackwell NVFP4 build—paired with 4-bit Qwen3-VL 32B text encoders that shrink encoder disk usage by 85.8% and speed up cold prompt encoding by 3.8x–4.5x. On Blackwell sm_120/sm_121 GPUs, Tela can also load Comfy-Org's qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors directly, cutting pinned three-prompt encoding from 0.452 s to 0.260 s (1.74x) at 0.999904 cosine similarity. In author-reported dense INT8 benchmarks against ComfyUI 0.45 (--spark off), Tela runs 1.38x–1.60x faster (the repository tagline cites up to +81% in top configurations) with 2.7x–4.0x faster cold boots on an RTX 4090, while Blackwell sm_120 tests record 9.98 s (1.32x, 16.33 GiB VRAM) for 3-second 736x1312 FL2VA video with audio and 7.64 s (1.33x, 14.17 GiB VRAM) for a 16.82 MP (3552x4736) still.",
+  "why_it_matters": "Local video and high-resolution image generation has historically been trapped between two extremes: fragile Python/ComfyUI stacks that burn gigabytes of VRAM on framework overhead, or closed cloud APIs that charge per frame. Tela shows what happens when local media inference is engineered like a systems runtime rather than a Python script—mirroring the bare-metal execution trend we recently covered with Basalt v0.7.1 on Blackwell for local LLM serving (https://subb7.github.io/techpulse-wire/posts/basalt-v0-7-1-blackwell-local-inference-engine-qwen4-35b-a3b.html) and Unsloth's low-VRAM offloading techniques for local fine-tuning (https://subb7.github.io/techpulse-wire/posts/unsloth-v0-1-929-train-lora-on-gguf-exllamav3-strata-qwen4.html). For agentic pipelines, exposing MiniMax-H3 behind a single CLI and an OpenAI-compatible /v1/* HTTP server means coding or media agents can invoke multi-reference video renders (up to 16 --ref clips with numbered audio tracks and 16 standalone voice tracks) or 60 s+ flat-VRAM MultiDiffusion sequences deterministically without brittle node-graph JSON. At the same time, Tela provides a grounded local counterweight to cloud-first production image APIs like Google's Nano Banana 3 (https://subb7.github.io/techpulse-wire/posts/google-nano-banana-3-layered-image-model-svg-8k-api.html): teams willing to trade cloud elasticity for local GPU control can test 16.82 MP stills and synchronized audio-video on consumer cards—provided they respect the BUSL-1.1 commercial threshold and verify performance on their own hardware rather than taking README numbers at face value.",
+  "comparison": {
+    "title": "Tela Author-Reported VRAM Streaming Ladder (RTX 4090 & RTX 3090, Dense Mode)",
+    "headers": [
+      "GPU & VRAM Cap",
+      "Measured Peak VRAM",
+      "Render Time",
+      "Slowdown vs. 24 GB Base",
+      "Host RAM & Notes"
+    ],
+    "rows": [
+      [
+        "RTX 4090 — 24 GB (Base)",
+        "22.66 GiB",
+        "75.9 s",
+        "Baseline (50/50 resident)",
+        "Passes under 16 GiB host RAM cap (10.41 GiB peak RSS)"
+      ],
+      [
+        "RTX 4090 — 16 GB Cap",
+        "15.42 GiB",
+        "77.9 s",
+        "+2.6%",
+        "Streaming offload active"
+      ],
+      [
+        "RTX 4090 — 12 GB Cap",
+        "11.41 GiB",
+        "77.6 s",
+        "+2.3%",
+        "Near-flat latency penalty"
+      ],
+      [
+        "RTX 4090 — 8 GB Cap",
+        "7.43 GiB",
+        "77.4 s",
+        "+1.9%",
+        "Fits mainstream 8 GB consumer GPUs"
+      ],
+      [
+        "RTX 4090 — 6 GB Cap",
+        "5.36 GiB",
+        "76.8 s",
+        "+1.2%",
+        "Requires 32 GiB system RAM for 21 GB DiT offload"
+      ],
+      [
+        "RTX 4090 — 4 GB Cap",
+        "3.50 GiB",
+        "79.0 s",
+        "+4.1%",
+        "Requires 32 GiB system RAM"
+      ],
+      [
+        "RTX 4090 — 3 GB Cap",
+        "2.82 GiB",
+        "89.5 s",
+        "+17.9%",
+        "Requires 32 GiB system RAM; lowest tested VRAM floor"
+      ],
+      [
+        "RTX 3090 — 3 GB Cap",
+        "2.69 GiB",
+        "227.6 s (vs. 208.1 s base)",
+        "+9.4%",
+        "Ampere sm_86 streaming verification"
+      ]
+    ]
+  },
+  "builder_takeaway": "Before wiring Tela into any client or agency workflow, run three quick checks: first, confirm your GPU is officially supported (RTX 30/40/50 series sm_86/sm_89/sm_120, RTX PRO 6000, or DGX Spark—not RTX 20, A100, or H100) and that you have at least 32 GiB of system RAM if you plan to use 3–6 GB VRAM streaming. Second, review the BUSL-1.1 license terms—internal R&D and studios under $1M revenue/funding can use it free, but hosted APIs or larger commercial deployments require a license from Sfumato AI. Third, follow explainx.ai's security hygiene: inspect release archives or build from source instead of blindly piping an install script, then run `tela doctor` and benchmark one reference render against your existing ComfyUI setup before migrating pipelines.",
+  "quick_start": {
+    "label": "Inspect Hardware Readiness & Verify Supported Subcommands (After Installing a Verified Release)",
+    "code": "# 1. Inspect the official release archive or source code on GitHub before installing:\n#    https://github.com/sfumato-ai/tela\n\n# 2. Verify CUDA architecture (sm_86/sm_89/sm_120), VRAM, and host RAM:\ntela doctor\n\n# 3. Inspect CLI subcommands (render, refmod, serve, quantize) and flags:\ntela --help\ntela serve --help"
+  },
+  "resources": [
+    {
+      "label": "Official GitHub Repository: sfumato-ai/tela (C++20/CUDA Engine, Benchmarks & BUSL-1.1 License)",
+      "url": "https://github.com/sfumato-ai/tela"
+    },
+    {
+      "label": "Official Hugging Face Model: sfumato-ai/MiniMax-H3-INT4 (Pre-Calibrated 11.8 GB Weights)",
+      "url": "https://huggingface.co/sfumato-ai/MiniMax-H3-INT4"
+    },
+    {
+      "label": "explainx.ai (Dec 10, 2026): Tela CUDA Inference Engine — Claimed vs. Verified Technical Breakdown",
+      "url": "https://explainx.ai/blog/tela-sfumato-ai-cuda-inference-engine-minimax-h3-video-3gb-vram-comfyui-faster-claimed-vs-verified-december-2026"
+    },
+    {
+      "label": "Community Walkthrough (Dec 9, 2026): ComfyUI-Mie-Tela Local MiniMax-H3 Integration Demo",
+      "url": "https://www.youtube.com/watch?v=CyyQUMOqUro"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is Sfumato AI's Tela truly open source?",
+      "a": "No. Tela is source-available under the Business Source License 1.1 (BUSL-1.1), not an OSI-approved open-source license. It is free for organizations under $1M in revenue or funding, while larger commercial teams and hosted API providers require a commercial license."
+    },
+    {
+      "q": "Can Tela actually run MiniMax-H3 video generation on a 3 GB VRAM GPU?",
+      "a": "Author-reported RTX 4090 and RTX 3090 benchmarks show Tela streaming MiniMax-H3 down to 2.82 GiB and 2.69 GiB peak VRAM (+17.9% and +9.4% slower than 24 GB resident runs). However, 3 GB and 6 GB streaming modes offload the 21 GB DiT weights to host memory and require 32 GiB of system RAM, and independent third-party benchmark suites have not yet fully reproduced these numbers."
+    },
+    {
+      "q": "Which GPUs are officially supported by Tela?",
+      "a": "Tela officially supports NVIDIA RTX 30, 40, and 50 series GPUs (sm_86, sm_89, and Blackwell sm_120), RTX PRO 6000, and DGX Spark. It does not officially support RTX 20-series Turing cards (sm_75), A100, or H100 GPUs, though a community fork (wawo-123/tela-rtx20xx-sm75) targets Turing."
+    },
+    {
+      "q": "How does Tela differ from ComfyUI for AI agents and automated pipelines?",
+      "a": "Instead of requiring Python, PyTorch, and visual node-graph JSON, Tela ships as a single C++20/CUDA executable with render, refmod, quantize, doctor, and an OpenAI-compatible /v1/* HTTP server (serve), alongside an agent skill and optional thin ComfyUI nodes."
+    }
+  ]
+}
