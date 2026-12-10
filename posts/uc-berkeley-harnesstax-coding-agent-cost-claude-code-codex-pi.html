@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>UC Berkeley&#39;s HarnessTax Study Finds Coding-Agent Wrappers Inflate Costs Up to 5.1x With Almost Zero Accuracy Gain — TechPulse Wire</title>
+  <meta name="description" content="Trending on Hugging Face Daily Papers on December 10, 2026, UC Berkeley and Arena researchers (including Ion Stoica and Matei Zaharia) evaluated eight models across Claude Code, Codex CLI, and open-source Pi on four major coding benchmarks. Across 72 paired comparisons, success rates differed detectably in just 2 cases while costs diverged in 51—with a median 1.33x harness tax, up to 5.1x overhead from subagents and re-sent tool context, and a free CLI (uvx harnesstax) to audit your own sessions." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="UC Berkeley&#39;s HarnessTax Study Finds Coding-Agent Wrappers Inflate Costs Up to 5.1x With Almost Zero Accuracy Gain" />
+  <meta property="og:description" content="Trending on Hugging Face Daily Papers on December 10, 2026, UC Berkeley and Arena researchers (including Ion Stoica and Matei Zaharia) evaluated eight models across Claude Code, Codex CLI, and open-source Pi on four major coding benchmarks. Across 72 paired comparisons, success rates differed detectably in just 2 cases while costs diverged in 51—with a median 1.33x harness tax, up to 5.1x overhead from subagents and re-sent tool context, and a free CLI (uvx harnesstax) to audit your own sessions." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "UC Berkeley's HarnessTax Study Finds Coding-Agent Wrappers Inflate Costs Up to 5.1x With Almost Zero Accuracy Gain",
+  "description": "Trending on Hugging Face Daily Papers on December 10, 2026, UC Berkeley and Arena researchers (including Ion Stoica and Matei Zaharia) evaluated eight models across Claude Code, Codex CLI, and open-source Pi on four major coding benchmarks. Across 72 paired comparisons, success rates differed detectably in just 2 cases while costs diverged in 51—with a median 1.33x harness tax, up to 5.1x overhead from subagents and re-sent tool context, and a free CLI (uvx harnesstax) to audit your own sessions.",
+  "datePublished": "2026-12-10T13:20:00Z",
+  "dateModified": "2026-12-10T13:20:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html"
+  },
+  "articleSection": "Agents & Automation",
+  "keywords": "HarnessTax, Coding Agents, Agent Cost",
+  "citation": "https://arxiv.org/html/2612.05657v1"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the 'harness tax' in UC Berkeley's HarnessTax paper?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The harness tax is the extra API cost introduced by the coding-agent wrapper around a fixed model without a corresponding accuracy gain. Across 72 paired comparisons of Claude Code, Codex CLI, and Pi, costs differed detectably in 51 pairs (median 1.33x, up to 5.1x) while success rates differed in only 2."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do coding models perform better inside their own provider's official harness?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not on the benchmarks tested. Across 21 comparisons in HarnessTax, a model's native provider harness never led rival harnesses by a statistically detectable margin, and models frequently matched solve rates at lower cost inside a leaner harness like Pi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did Claude Code and Codex subagents increase costs so sharply?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Model providers bill input tokens on every turn. Re-sending long system prompts, unused tool definitions, and accumulated context—plus spawning extra subagent call loops—multiplied token volume, pushing Codex subagents to 3.0x cost on Terminal-Bench 2.0 and Claude Code to 5.1x Pi on SWE-bench Lite with GPT-5.6 Luna."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can developers measure harness overhead on their own coding-agent sessions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The UC Berkeley authors published a free analysis tool that breaks down where tokens go in your own agent runs. With uv installed, you can run `uvx harnesstax all --open` to inspect your local session cost split."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-agents">Agents &amp; Automation</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #14b8a6">Agents &amp; Automation</span>
+      
+      <span class="meta-dot">Dec 10, 2026 · 6 min read</span>
+    </div>
+
+    <h1>UC Berkeley&#39;s HarnessTax Study Finds Coding-Agent Wrappers Inflate Costs Up to 5.1x With Almost Zero Accuracy Gain</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Trending on Hugging Face Daily Papers on December 10, 2026, UC Berkeley and Arena researchers (including Ion Stoica and Matei Zaharia) evaluated eight models across Claude Code, Codex CLI, and open-source Pi on four major coding benchmarks. Across 72 paired comparisons, success rates differed detectably in just 2 cases while costs diverged in 51—with a median 1.33x harness tax, up to 5.1x overhead from subagents and re-sent tool context, and a free CLI (uvx harnesstax) to audit your own sessions.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>Cost Swings 51/72 Times, Accuracy Only 2/72:</strong> Evaluating 8 models across Claude Code, Codex CLI, and Pi on SWE-bench Lite, Terminal-Bench 2.0/4.0, and Terminal-Bench Science 0.1, UC Berkeley researchers found statistically detectable cost gaps in 51 of 72 comparisons, versus success-rate gaps in only 2 of 72.</li>
+        
+        <li><strong>Median 1.33x Tax, Up to 5.1x Overhead:</strong> In the 36 comparisons with statistically similar success rates (within 5% observed gap), costs varied by a median of 1.33x and up to 5.1x—peaking with Claude Code at 5.1x Pi on SWE-bench Lite (GPT-5.6 Luna) and 2.1x Pi on Terminal-Bench 4.0 (Claude Fable 5).</li>
+        
+        <li><strong>4-Tool Pi Dominates the Pareto Frontier:</strong> The minimalist open-source Pi harness—exposing only four tools—sat on the cost-success Pareto frontier on every benchmark. Meanwhile, a model&#39;s native provider harness never beat rival harnesses by a detectable margin across 21 comparisons.</li>
+        
+        <li><strong>Subagents &amp; Re-Sent Prompts Drive the Bill:</strong> Single-component ablations across five harness knobs showed enabling subagents in Codex tripled cost (3.0x on Terminal-Bench 2.0) with no accuracy gain. Most extra spend came from system prompts, unused tool definitions, and accumulated context re-sent on every API call.</li>
+        
+        <li><strong>Watch Out For (Limitations):</strong> Only 36 of 72 comparisons passed the authors&#39; stricter statistical equivalence test (ruling out accuracy gaps larger than ±10% at the 5% level), and results reflect automated coding benchmarks rather than interactive IDE ergonomics, security permissions, or team governance where heavier harnesses may still justify their overhead.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>A new UC Berkeley and Arena study—&#39;HarnessTax: How Much Does the Harness Matter for Coding Agents?&#39; (arXiv:2612.05657), authored by Melissa Z. Pan, Shuo Yang, Negar Arabzadeh, Wei-Lin Chiang, Ion Stoica, and Matei Zaharia and trending on Hugging Face Daily Papers on December 10, 2026—provides the first systematic measurement of how production coding-agent wrappers affect both solve rate and API spend. The team benchmarked eight models inside three production harnesses—Claude Code, Codex CLI, and the minimalist open-source Pi harness—across four suites: SWE-bench Lite, Terminal-Bench 2.0, Terminal-Bench 4.0, and Terminal-Bench Science 0.1. Holding the underlying model fixed across 72 paired comparisons, the harness rarely changed whether a task passed: statistically detectable success-rate differences emerged in just 2 of 72 comparisons. Billing told the opposite story, with detectable cost gaps in 51 of 72 comparisons. Across the 36 comparisons where success rates were statistically similar (all within 5% observed gap), the cost gap carried a median multiplier of 1.33x and reached up to 5.1x. On Terminal-Bench 4.0 with Claude Fable 5, Claude Code cost 2.1x as much as Pi with no statistically detectable accuracy edge; on SWE-bench Lite with GPT-5.6 Luna, Claude Code&#39;s subagent calls pushed costs to 5.1x Pi. Across 21 provider-matched checks, a model&#39;s first-party harness never beat third-party harnesses by a detectable margin. To isolate root causes, the researchers ablated five components one at a time—subagents, tool set, tool-output handling, and tool descriptions in Codex, plus compaction in Claude Code—finding that Codex subagents tripled cost (3.0x) on Terminal-Bench 2.0 without lifting accuracy, and no Codex tweak moved success rate detectably. Where rare solve-rate gaps did appear, the paper traced part of the difference to concrete system-level features such as handling large image inputs rather than prompt engineering or extra tools.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>For engineering leaders and solo builders budgeting coding-agent fleets, HarnessTax reframes the wrapper layer from a presumed accuracy multiplier into a primary cost-control surface. Because frontier APIs bill input tokens on every turn, re-sending bloated system prompts, unused tool schemas, and unchecked subagent transcripts compounds linearly with trajectory length. The findings line up squarely with Microsoft Research&#39;s recent FreeHand results (https://subb7.github.io/techpulse-wire/posts/microsoft-freehand-minimal-agent-harness-beats-codex-claude-code.html), where a minimal single-bash harness cut agent costs by 49% while outscoring first-party wrappers. At the same time, HarnessTax clarifies an important boundary when read alongside IBM Research&#39;s CUGA harness upgrades (https://subb7.github.io/techpulse-wire/posts/ibm-cuga-agent-harness-vakra-benchmark-open-weight-enterprise-agents.html): while targeted tool shortlisting and structured final-answer pipelines can rescue weaker or open-weight models on complex enterprise APIs, frontier coding models already handle core terminal workflows with just four basic tools. Pairing lean harnesses with low-cost execution models like Meta&#39;s Muse Ember 1.1 (https://subb7.github.io/techpulse-wire/posts/meta-muse-ember-1-1-sparse-attention-1m-context-30-percent-price-cut.html) gives teams two independent levers—trimming per-token price and eliminating unnecessary context tax—without waiting for the next model generation.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>HarnessTax (arXiv:2612.05657): Key Measured Cost &amp; Accuracy Findings Across 72 Comparisons <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Evaluation Dimension</th><th>Measured Result</th><th>Primary Driver / Context</th><th>Builder Implication</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Success-Rate Gaps (All 72 Pairs)</td><td>Detectable in 2 / 72 pairs</td><td>Rare gaps linked to system features (e.g., large image input handling)</td><td>Don&#39;t assume heavier wrappers raise benchmark accuracy</td></tr>
+            
+            <tr><td>Cost Gaps (All 72 Pairs)</td><td>Detectable in 51 / 72 pairs</td><td>Median 1.33x tax (up to 5.1x) where success rates are similar (36 pairs)</td><td>Audit wrapper token overhead before swapping models</td></tr>
+            
+            <tr><td>Claude Fable 5 on Terminal-Bench 4.0</td><td>Claude Code = 2.1x Pi cost</td><td>No statistically detectable gap in solve rate</td><td>Lean 4-tool harnesses preserve frontier model accuracy</td></tr>
+            
+            <tr><td>GPT-5.6 Luna on SWE-bench Lite</td><td>Claude Code = 5.1x Pi cost</td><td>Subagent calls drove most of the 5.1x overhead</td><td>Gate or disable subagents on routine single-repo tasks</td></tr>
+            
+            <tr><td>Codex Subagents Ablation (TB 2.0)</td><td>3.0x cost vs. base Codex</td><td>No statistically detectable improvement in success rate</td><td>Benchmark subagents before enabling them by default</td></tr>
+            
+            <tr><td>First-Party Provider Harness Lock-In</td><td>0 / 21 detectable wins</td><td>Models performed competitively outside their native harness</td><td>Mix best-value harnesses and models freely</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Treat your coding-agent harness as a measurable FinOps dependency rather than a black box. Run the UC Berkeley team&#39;s open CLI (`uvx harnesstax all --open`) against your own recent agent logs to see how much of your bill goes to static system prompts, unused MCP or built-in tool schemas, and subagent fan-out. For unattended CI, bug-fix, and terminal automation runs, default to a minimal toolset (like Pi&#39;s four-tool baseline), strip uncalled tool definitions from the static prefix, and keep subagents off unless a multi-repo task demonstrably requires parallel context isolation.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Audit Your Own Coding-Agent Session Cost Breakdown With the HarnessTax CLI</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># Requires uv (https://docs.astral.sh/uv/) installed locally
+# Runs the open HarnessTax analyzer across your local agent sessions and opens the report:
+uvx harnesstax all --open</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>What is the &#39;harness tax&#39; in UC Berkeley&#39;s HarnessTax paper?</h3>
+          <p>The harness tax is the extra API cost introduced by the coding-agent wrapper around a fixed model without a corresponding accuracy gain. Across 72 paired comparisons of Claude Code, Codex CLI, and Pi, costs differed detectably in 51 pairs (median 1.33x, up to 5.1x) while success rates differed in only 2.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Do coding models perform better inside their own provider&#39;s official harness?</h3>
+          <p>Not on the benchmarks tested. Across 21 comparisons in HarnessTax, a model&#39;s native provider harness never led rival harnesses by a statistically detectable margin, and models frequently matched solve rates at lower cost inside a leaner harness like Pi.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Why did Claude Code and Codex subagents increase costs so sharply?</h3>
+          <p>Model providers bill input tokens on every turn. Re-sending long system prompts, unused tool definitions, and accumulated context—plus spawning extra subagent call loops—multiplied token volume, pushing Codex subagents to 3.0x cost on Terminal-Bench 2.0 and Claude Code to 5.1x Pi on SWE-bench Lite with GPT-5.6 Luna.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How can developers measure harness overhead on their own coding-agent sessions?</h3>
+          <p>The UC Berkeley authors published a free analysis tool that breaks down where tokens go in your own agent runs. With uv installed, you can run `uvx harnesstax all --open` to inspect your local session cost split.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#HarnessTax</span><span class="tag">#Coding Agents</span><span class="tag">#Agent Cost</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://arxiv.org/html/2612.05657v1" target="_blank" rel="noopener">arXiv (2612.05657), Hugging Face Papers, explainx.ai &amp; MLQ.ai</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="sfumato-ai-tela-cuda-minimax-h3-3gb-vram-inference-engine.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Sfumato AI&#39;s Tela Surges on GitHub: Zero-Python C++20/CUDA Engine Runs MiniMax-H3 Video &amp; 16 MP Stills Down to 3 GB VRAM</span>
+          <span class="related-meta">Dec 10, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="google-nano-banana-3-layered-image-model-svg-8k-api.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Google Releases Nano Banana 3 (gemini-nano-banana-3): Native RGBA Layer Decomposition, Editable SVGs &amp; 8K Upscaling at 2.1 Pricing</span>
+          <span class="related-meta">Dec 10, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="red-hat-ai-3-6-openshell-agent-sandbox-mcp-gateway-llm-d.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">Red Hat AI 3.6 Brings Autonomous Agents Under Enterprise Control: OpenShell Sandboxes, MCP Gateway GA &amp; llm-d Disaggregated Inference</span>
+          <span class="related-meta">Dec 09, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://arxiv.org/html/2612.05657v1" target="_blank" rel="noopener">Primary Paper (arXiv:2612.05657): HarnessTax — How Much Does the Harness Matter for Coding Agents? ↗</a></li>
+          
+          <li><a href="https://huggingface.co/papers/2612.05657" target="_blank" rel="noopener">Hugging Face Daily Papers (Dec 10, 2026): HarnessTax Discussion &amp; Community Upvotes ↗</a></li>
+          
+          <li><a href="https://explainx.ai/blog/harnesstax-coding-agent-harness-cost-claude-code-codex-pi-berkeley-december-2026" target="_blank" rel="noopener">explainx.ai (Dec 9–10, 2026): HarnessTax Breakdown, Quick-Answer Table &amp; CLI Guide ↗</a></li>
+          
+          <li><a href="https://mlq.ai/news/harnesstax-study-coding-agent-wrappers-triple-costs-with-no-accuracy-gain/" target="_blank" rel="noopener">MLQ.ai (Dec 9–10, 2026): Coding Agent Wrappers Triple Costs With No Accuracy Gain ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>

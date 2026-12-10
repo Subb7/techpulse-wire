@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-10 07:20 UTC",
-  "count": 38,
+  "generated_at": "2026-12-10 13:28 UTC",
+  "count": 39,
   "articles": [
+    {
+      "id": "2026-12-10-uc-berkeley-harnesstax-coding-agents",
+      "slug": "uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi",
+      "category": "ai-agents",
+      "category_name": "Agents & Automation",
+      "source_type": "blog",
+      "title": "UC Berkeley's HarnessTax Study Finds Coding-Agent Wrappers Inflate Costs Up to 5.1x With Almost Zero Accuracy Gain",
+      "summary": "Trending on Hugging Face Daily Papers on December 10, 2026, UC Berkeley and Arena researchers (including Ion Stoica and Matei Zaharia) evaluated eight models across Claude Code, Codex CLI, and open-source Pi on four major coding benchmarks. Across 72 paired comparisons, success rates differed detectably in just 2 cases while costs diverged in 51—with a median 1.33x harness tax, up to 5.1x overhead from subagents and re-sent tool context, and a free CLI (uvx harnesstax) to audit your own sessions.",
+      "tags": [
+        "HarnessTax",
+        "Coding Agents",
+        "Agent Cost"
+      ],
+      "source_name": "arXiv (2612.05657), Hugging Face Papers, explainx.ai & MLQ.ai",
+      "source_url": "https://arxiv.org/html/2612.05657v1",
+      "published_at": "2026-12-10T13:20:00Z",
+      "display_date": "Dec 10, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html"
+    },
     {
       "id": "2026-12-10-sfumato-ai-tela-cuda-minimax-h3-3gb-vram",
       "slug": "sfumato-ai-tela-cuda-minimax-h3-3gb-vram-inference-engine",

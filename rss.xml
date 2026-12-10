@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>UC Berkeley&#x27;s HarnessTax Study Finds Coding-Agent Wrappers Inflate Costs Up to 5.1x With Almost Zero Accuracy Gain</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html</guid>
+      <pubDate>2026-12-10T13:20:00Z</pubDate>
+      <description>Trending on Hugging Face Daily Papers on December 10, 2026, UC Berkeley and Arena researchers (including Ion Stoica and Matei Zaharia) evaluated eight models across Claude Code, Codex CLI, and open-source Pi on four major coding benchmarks. Across 72 paired comparisons, success rates differed detectably in just 2 cases while costs diverged in 51—with a median 1.33x harness tax, up to 5.1x overhead from subagents and re-sent tool context, and a free CLI (uvx harnesstax) to audit your own sessions.</description>
+      <category>ai-agents</category>
+    </item>
+    <item>
       <title>Sfumato AI&#x27;s Tela Surges on GitHub: Zero-Python C++20/CUDA Engine Runs MiniMax-H3 Video &amp; 16 MP Stills Down to 3 GB VRAM</title>
       <link>https://subb7.github.io/techpulse-wire/posts/sfumato-ai-tela-cuda-minimax-h3-3gb-vram-inference-engine.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/sfumato-ai-tela-cuda-minimax-h3-3gb-vram-inference-engine.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-03T07:20:00Z</pubDate>
       <description>IBM Research has merged 15 open-source pull requests into cuga-project/cuga-agent (Apache 2.0), proving that agent harness engineering alone can boost an open-weight 120B model (GPT-OSS-120B) from 12% to 67.9% on VAKRA Tool Selection and from 19% to 52.8% on Multihop API tasks. By adding native function calling, a configurable tool shortlister, and a deterministic final-answer pipeline, CUGA outperforms a LangGraph ReAct baseline across all four VAKRA enterprise capabilities and even beats GPT-5.5 ReAct (33.4% vs. 28.8%) on policy-constrained multi-source tasks.</description>
       <category>trending-repos</category>
-    </item>
-    <item>
-      <title>Prior Labs Releases TabPFN-4: Tabular Foundation Model Processing 10M Rows in One Forward Pass</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/prior-labs-tabpfn-4-tabular-foundation-model-10m-rows-context.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/prior-labs-tabpfn-4-tabular-foundation-model-10m-rows-context.html</guid>
-      <pubDate>2026-12-03T00:40:00Z</pubDate>
-      <description>Prior Labs has launched TabPFN-4, scaling tabular in-context learning 10x from 1 million to 10 million training rows (up to 20.48 billion cells and 23,000 feature columns) in a single forward pass with zero per-dataset training or hyperparameter tuning. Powered by a subquadratic architecture and updated Thinking mode, TabPFN-4 finishes 10M-row benchmarks in 38 minutes and ranks #1 on BeyondArena 100k+ row datasets with a 1,560 Elo rating.</description>
-      <category>ai-models</category>
     </item>
   </channel>
 </rss>
