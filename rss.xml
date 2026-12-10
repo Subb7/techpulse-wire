@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Proton Launches Lumo Code &amp; Lumo API: Open-Source Rust Terminal Coding Agent With Client-Side Encryption, Local PII Masking &amp; Swiss/EU Inference</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/proton-lumo-code-open-source-private-terminal-agent-api.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/proton-lumo-code-open-source-private-terminal-agent-api.html</guid>
+      <pubDate>2026-12-10T19:45:00Z</pubDate>
+      <description>Launched December 10, 2026 by Swiss privacy provider Proton, Lumo Code (ProtonLumo/lumo-code, GPL-3.0, Rust) brings an open-source terminal coding agent to macOS, Windows, and Linux alongside an OpenAI-compatible Lumo API priced at $0.25/$1.00 (Lite) and $1.50/$5.00 (Max) per million tokens. Combining device-side request encryption, zero-access session storage, local `/privacy on` PII masking, hash-chained `lumo verify` audit logs, MCP/ACP integrations, and BYO-model support (OpenAI, Anthropic, Ollama, LM Studio), it gives privacy-sensitive engineering teams a verifiable alternative to US-hosted wrappers.</description>
+      <category>ai-tools</category>
+    </item>
+    <item>
       <title>UC Berkeley&#x27;s HarnessTax Study Finds Coding-Agent Wrappers Inflate Costs Up to 5.1x With Almost Zero Accuracy Gain</title>
       <link>https://subb7.github.io/techpulse-wire/posts/uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-03T13:05:00Z</pubDate>
       <description>The Allen Institute for AI (Ai2) has open-sourced MolmoWeb 2 in 4B, 9B, and 27B sizes under the Apache 2.0 license, shipping model weights, the 62,271-trajectory MolmoWebMix2 dataset, asynchronous GRPO reinforcement learning code, and a Chrome side-panel agent extension. Operating purely from browser screenshots without DOM or accessibility trees, MolmoWeb 2 27B reaches 94.2% on WebVoyager, 75.3% on Online-Mind2Web, and 46.0% perfect completion on Odysseys — edging Claude Opus 4.6 (44.5%).</description>
       <category>ai-agents</category>
-    </item>
-    <item>
-      <title>IBM Research Open-Sources CUGA Harness Upgrades: Jumping From 19% to 52.8% on VAKRA Multihop Without Changing the Model</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/ibm-cuga-agent-harness-vakra-benchmark-open-weight-enterprise-agents.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/ibm-cuga-agent-harness-vakra-benchmark-open-weight-enterprise-agents.html</guid>
-      <pubDate>2026-12-03T07:20:00Z</pubDate>
-      <description>IBM Research has merged 15 open-source pull requests into cuga-project/cuga-agent (Apache 2.0), proving that agent harness engineering alone can boost an open-weight 120B model (GPT-OSS-120B) from 12% to 67.9% on VAKRA Tool Selection and from 19% to 52.8% on Multihop API tasks. By adding native function calling, a configurable tool shortlister, and a deterministic final-answer pipeline, CUGA outperforms a LangGraph ReAct baseline across all four VAKRA enterprise capabilities and even beats GPT-5.5 ReAct (33.4% vs. 28.8%) on policy-constrained multi-source tasks.</description>
-      <category>trending-repos</category>
     </item>
   </channel>
 </rss>

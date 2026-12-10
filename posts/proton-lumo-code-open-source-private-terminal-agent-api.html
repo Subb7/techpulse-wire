@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Proton Launches Lumo Code &amp; Lumo API: Open-Source Rust Terminal Coding Agent With Client-Side Encryption, Local PII Masking &amp; Swiss/EU Inference — TechPulse Wire</title>
+  <meta name="description" content="Launched December 10, 2026 by Swiss privacy provider Proton, Lumo Code (ProtonLumo/lumo-code, GPL-3.0, Rust) brings an open-source terminal coding agent to macOS, Windows, and Linux alongside an OpenAI-compatible Lumo API priced at $0.25/$1.00 (Lite) and $1.50/$5.00 (Max) per million tokens. Combining device-side request encryption, zero-access session storage, local `/privacy on` PII masking, hash-chained `lumo verify` audit logs, MCP/ACP integrations, and BYO-model support (OpenAI, Anthropic, Ollama, LM Studio), it gives privacy-sensitive engineering teams a verifiable alternative to US-hosted wrappers." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/proton-lumo-code-open-source-private-terminal-agent-api.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Proton Launches Lumo Code &amp; Lumo API: Open-Source Rust Terminal Coding Agent With Client-Side Encryption, Local PII Masking &amp; Swiss/EU Inference" />
+  <meta property="og:description" content="Launched December 10, 2026 by Swiss privacy provider Proton, Lumo Code (ProtonLumo/lumo-code, GPL-3.0, Rust) brings an open-source terminal coding agent to macOS, Windows, and Linux alongside an OpenAI-compatible Lumo API priced at $0.25/$1.00 (Lite) and $1.50/$5.00 (Max) per million tokens. Combining device-side request encryption, zero-access session storage, local `/privacy on` PII masking, hash-chained `lumo verify` audit logs, MCP/ACP integrations, and BYO-model support (OpenAI, Anthropic, Ollama, LM Studio), it gives privacy-sensitive engineering teams a verifiable alternative to US-hosted wrappers." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/proton-lumo-code-open-source-private-terminal-agent-api.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Proton Launches Lumo Code & Lumo API: Open-Source Rust Terminal Coding Agent With Client-Side Encryption, Local PII Masking & Swiss/EU Inference",
+  "description": "Launched December 10, 2026 by Swiss privacy provider Proton, Lumo Code (ProtonLumo/lumo-code, GPL-3.0, Rust) brings an open-source terminal coding agent to macOS, Windows, and Linux alongside an OpenAI-compatible Lumo API priced at $0.25/$1.00 (Lite) and $1.50/$5.00 (Max) per million tokens. Combining device-side request encryption, zero-access session storage, local `/privacy on` PII masking, hash-chained `lumo verify` audit logs, MCP/ACP integrations, and BYO-model support (OpenAI, Anthropic, Ollama, LM Studio), it gives privacy-sensitive engineering teams a verifiable alternative to US-hosted wrappers.",
+  "datePublished": "2026-12-10T19:45:00Z",
+  "dateModified": "2026-12-10T19:45:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/proton-lumo-code-open-source-private-terminal-agent-api.html"
+  },
+  "articleSection": "AI Tools",
+  "keywords": "Lumo Code, Proton AI, Private Coding",
+  "citation": "https://proton.me/blog/lumo-code-api"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Proton Lumo Code free to use without a paid Proton subscription?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The Lumo Code CLI is open source (GPL-3.0) and works on all Lumo plans, including Free, if you bring your own API key from OpenAI, Anthropic, or OpenRouter—or run local models via Ollama or LM Studio. Accessing Proton's own Lumo API requires Lumo Ultra, Lumo Business, or Proton Visionary."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does the Proton Lumo API cost per million tokens?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Proton lists Lumo Lite at $0.25 per 1M input tokens ($0.03 cached) and $1.00 per 1M output tokens, and Lumo Max at $1.50 per 1M input tokens ($0.30 cached) and $5.00 per 1M output tokens. The new Lumo Ultra subscription includes $50 in monthly API credits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does `/privacy on` in Lumo Code actually protect?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enabling `/privacy on` scans outgoing prompts locally on your machine and swaps emails, phone numbers, payment cards, API keys, and custom terms you specify for placeholders before the request leaves your computer, then restores the originals in the response. It works with third-party models too, though external providers' own policies still govern anything sent to them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Lumo Code merge pull requests automatically in Hunting mode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. While Hunting mode monitors connected tools like Sentry, Grafana, CI pipelines, and support tickets—and can investigate bugs, test fixes in a separate checkout, and submit draft merge requests—Proton states that Lumo Code cannot merge changes on its own."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-tools">AI Tools</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #8b5cf6">AI Tools</span>
+      <span class="badge video-badge">★ Open Source</span>
+      <span class="meta-dot">Dec 10, 2026 · 6 min read</span>
+    </div>
+
+    <h1>Proton Launches Lumo Code &amp; Lumo API: Open-Source Rust Terminal Coding Agent With Client-Side Encryption, Local PII Masking &amp; Swiss/EU Inference</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/proton-lumo-code-open-source-private-terminal-agent-api.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Launched December 10, 2026 by Swiss privacy provider Proton, Lumo Code (ProtonLumo/lumo-code, GPL-3.0, Rust) brings an open-source terminal coding agent to macOS, Windows, and Linux alongside an OpenAI-compatible Lumo API priced at $0.25/$1.00 (Lite) and $1.50/$5.00 (Max) per million tokens. Combining device-side request encryption, zero-access session storage, local `/privacy on` PII masking, hash-chained `lumo verify` audit logs, MCP/ACP integrations, and BYO-model support (OpenAI, Anthropic, Ollama, LM Studio), it gives privacy-sensitive engineering teams a verifiable alternative to US-hosted wrappers.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>Open-Source Rust Terminal Agent (GPL-3.0):</strong> Originally built for Proton&#39;s internal engineering teams, Lumo Code (`ProtonLumo/lumo-code`) runs on macOS, Linux, and Windows to read codebases, edit files, run commands and tests, open interactive diff reviews (`ctrl+r`), and connect to editors like Zed via the Agent Client Protocol (`lumo acp`).</li>
+        
+        <li><strong>Client-Side Encryption &amp; Zero-Access Sessions:</strong> Prompts, source code, tool calls, and pasted images are encrypted on the developer&#39;s device before reaching Proton&#39;s no-logs inference servers in Switzerland and the EU. Saved sessions via `lumo login` use zero-access encryption, and `/privacy on` locally masks emails, phone numbers, payment cards, API keys, and custom terms before requests leave the machine.</li>
+        
+        <li><strong>OpenAI-Compatible Lumo API &amp; Clear Token Pricing:</strong> The new Lumo API supports streaming, multi-turn conversations, function calling, and image inputs with zero model training. Published pricing is $0.25 input / $0.03 cached / $1.00 output per 1M tokens for Lumo Lite, and $1.50 input / $0.30 cached / $5.00 output for Lumo Max, with the new Lumo Ultra tier including $50 in monthly API credits.</li>
+        
+        <li><strong>Model-Agnostic, MCP-Native &amp; Signed Audit Trails:</strong> Beyond Lumo 2.0 Max, Lumo Code connects to OpenAI, Anthropic, OpenRouter, Ollama, and LM Studio, supports MCP servers (GitHub, Jira, Slack, Sentry, Proton Mail) and `AGENTS.md` rules, ships a CI-watching Hunting mode that drafts (but never auto-merges) fixes, and records hash-chained traces verified by `lumo verify`.</li>
+        
+        <li><strong>Watch Out For (Limitations):</strong> Accessing Proton&#39;s own Lumo API requires a paid Lumo Ultra, Lumo Business, or Proton Visionary plan (though Lumo Code itself is free with BYO keys or local Ollama/LM Studio models). Routing requests to external providers still subjects traffic to those providers&#39; policies, GPL-3.0 copyleft terms restrict closed-source forks, and the freshly published repo has not yet undergone independent security audits or public SWE-bench evaluations.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>On December 10, 2026, Swiss privacy company Proton launched Lumo Code and the Lumo API, releasing the internal developer tooling its own engineering teams built as an open-source Rust project under the GNU General Public License v3.0 (`ProtonLumo/lumo-code`). Running natively on macOS (Apple Silicon and Intel), Linux (x86_64 and arm64), and Windows (x64, plus Arm via emulation), Lumo Code operates inside a local project directory to inspect repositories, edit files, update dependencies, execute shell commands, and run test suites under configurable permission modes ranging from read-only to auto-edit. Developers can press `ctrl+r` to inspect session diffs and attach line-specific review comments that feed directly back to the agent, while every session generates a hash-chained, cryptographically signed activity log auditable via `lumo verify`. On the security side, requests sent to Proton&#39;s default Lumo 2.0 Max model are encrypted on the user&#39;s device for Proton&#39;s no-logs inference servers in Switzerland and the EU, and sessions saved with `lumo login` use zero-access encryption. Toggling `/privacy on` replaces sensitive strings—such as API keys, email addresses, phone numbers, card numbers, and user-defined terms—with local placeholders before a prompt leaves the workstation, restoring them in responses. Alongside the terminal agent, Proton opened the OpenAI-compatible Lumo API with streaming, tool calling, and image inputs, publishing transparent per-million-token rates for Lumo Lite ($0.25 input, $0.03 cached, $1.00 output) and Lumo Max ($1.50 input, $0.30 cached, $5.00 output) and introducing Lumo Ultra with $50 in monthly API credits. Lumo Code also supports Model Context Protocol (MCP) integrations (GitHub, Jira, Slack, Sentry, Proton Mail), `AGENTS.md` instructions, Agent Client Protocol (`lumo acp`) for editors like Zed, third-party or local backends (OpenAI, Anthropic, OpenRouter, Ollama, LM Studio), and a background Hunting mode that monitors errors and failed CI runs to prepare tested draft merge requests without auto-merging.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>For European enterprises, regulated industries, and founders building proprietary software, the biggest blocker to adopting terminal coding agents has been IP exposure and jurisdictional risk—not capability. Lumo Code directly targets that gap by pairing a verifiable open-source Rust binary with Swiss/EU no-logs inference, local PII redaction, and signed session traces. Its timing is especially notable alongside UC Berkeley&#39;s HarnessTax study (https://subb7.github.io/techpulse-wire/posts/uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html) and Microsoft Research&#39;s FreeHand release (https://subb7.github.io/techpulse-wire/posts/microsoft-freehand-minimal-agent-harness-beats-codex-claude-code.html), both of which showed that frontier models do not need to stay locked inside a single vendor&#39;s proprietary wrapper to deliver strong coding accuracy. By supporting MCP, `AGENTS.md`, and the Agent Client Protocol out of the box, Lumo Code also plugs cleanly into the cross-tool portability wave highlighted by the Interoperable Context Consortium (https://subb7.github.io/techpulse-wire/posts/interoperable-context-openai-microsoft-nvidia-notion-agent-standards.html)—letting teams switch between Proton&#39;s Swiss-hosted Lumo Max, local Ollama weights, or external frontier APIs without rewriting their repository rules or editor workflows.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Proton Lumo Code &amp; Lumo API: Core Capabilities, Pricing &amp; Deployment Trade-Offs <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Component / Dimension</th><th>Verified Specification</th><th>Privacy &amp; Control Mechanism</th><th>Builder Trade-Off / Note</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Lumo Code CLI (`ProtonLumo/lumo-code`)</td><td>Open-source Rust binary (GPL-3.0); macOS, Linux, Windows</td><td>Device-side request encryption, configurable permission modes, `ctrl+r` diff review</td><td>Free on all plans with BYO API key; GPL-3.0 limits proprietary forks</td></tr>
+            
+            <tr><td>Lumo API — Lumo Lite</td><td>$0.25 input / $0.03 cached / $1.00 output per 1M tokens</td><td>Swiss/EU no-logs servers; zero training on API requests</td><td>Requires Lumo Ultra, Lumo Business, or Proton Visionary plan</td></tr>
+            
+            <tr><td>Lumo API — Lumo Max</td><td>$1.50 input / $0.30 cached / $5.00 output per 1M tokens</td><td>OpenAI-compatible endpoint; streaming, tool calling, image inputs</td><td>Lumo Ultra includes $50/month in API credits; no public SWE-bench score yet</td></tr>
+            
+            <tr><td>Local Privacy Mode &amp; Audit Trail</td><td>`/privacy on` PII masking + `lumo verify` signed logs</td><td>Replaces keys, emails, cards &amp; custom terms locally; hash-chained trace</td><td>Works with third-party models, but external provider policies still apply</td></tr>
+            
+            <tr><td>Ecosystem &amp; Model Backends</td><td>MCP, `AGENTS.md`, ACP (`lumo acp` for Zed), Hunting mode</td><td>Hunting tests patches in separate checkout; never auto-merges</td><td>Supports Lumo 2.0 Max, OpenAI, Anthropic, OpenRouter, Ollama &amp; LM Studio</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Install Lumo Code with Proton&#39;s checksum-verified installer to evaluate a privacy-first terminal agent on your own repositories—either paired with a local Ollama/LM Studio model for 100% air-gapped coding or with a Lumo Ultra API key for Swiss/EU cloud inference. Turn on `/privacy on` whenever routing prompts through external providers so secrets and customer PII are stripped before leaving your workstation, and wire `lumo verify` into regulated code-review workflows when you need cryptographic proof of what an agent touched.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Install Proton Lumo Code &amp; Verify Checksum (macOS / Linux / Windows)</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># macOS (Apple Silicon / Intel) and Linux (x86_64 / arm64):
+curl -fsSL https://lumo.protondownload.com/code/latest/install.sh | sh
+
+# Windows PowerShell (x64 or Arm via emulation):
+# irm https://lumo.protondownload.com/code/latest/install.ps1 | iex
+
+# Sign in to Proton Lumo (for zero-access encrypted sessions) or configure a BYO provider:
+lumo login
+
+# Inside your repo: toggle local PII masking with /privacy on, review diffs with ctrl+r,
+# or verify a signed, hash-chained session trace:
+lumo verify</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>Is Proton Lumo Code free to use without a paid Proton subscription?</h3>
+          <p>Yes. The Lumo Code CLI is open source (GPL-3.0) and works on all Lumo plans, including Free, if you bring your own API key from OpenAI, Anthropic, or OpenRouter—or run local models via Ollama or LM Studio. Accessing Proton&#39;s own Lumo API requires Lumo Ultra, Lumo Business, or Proton Visionary.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How much does the Proton Lumo API cost per million tokens?</h3>
+          <p>Proton lists Lumo Lite at $0.25 per 1M input tokens ($0.03 cached) and $1.00 per 1M output tokens, and Lumo Max at $1.50 per 1M input tokens ($0.30 cached) and $5.00 per 1M output tokens. The new Lumo Ultra subscription includes $50 in monthly API credits.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What does `/privacy on` in Lumo Code actually protect?</h3>
+          <p>Enabling `/privacy on` scans outgoing prompts locally on your machine and swaps emails, phone numbers, payment cards, API keys, and custom terms you specify for placeholders before the request leaves your computer, then restores the originals in the response. It works with third-party models too, though external providers&#39; own policies still govern anything sent to them.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Can Lumo Code merge pull requests automatically in Hunting mode?</h3>
+          <p>No. While Hunting mode monitors connected tools like Sentry, Grafana, CI pipelines, and support tickets—and can investigate bugs, test fixes in a separate checkout, and submit draft merge requests—Proton states that Lumo Code cannot merge changes on its own.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Lumo Code</span><span class="tag">#Proton AI</span><span class="tag">#Private Coding</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://proton.me/blog/lumo-code-api" target="_blank" rel="noopener">Proton Blog, GitHub (ProtonLumo/lumo-code), It&#39;s FOSS &amp; Emergent</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">UC Berkeley&#39;s HarnessTax Study Finds Coding-Agent Wrappers Inflate Costs Up to 5.1x With Almost Zero Accuracy Gain</span>
+          <span class="related-meta">Dec 10, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="sfumato-ai-tela-cuda-minimax-h3-3gb-vram-inference-engine.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Sfumato AI&#39;s Tela Surges on GitHub: Zero-Python C++20/CUDA Engine Runs MiniMax-H3 Video &amp; 16 MP Stills Down to 3 GB VRAM</span>
+          <span class="related-meta">Dec 10, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="google-nano-banana-3-layered-image-model-svg-8k-api.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Google Releases Nano Banana 3 (gemini-nano-banana-3): Native RGBA Layer Decomposition, Editable SVGs &amp; 8K Upscaling at 2.1 Pricing</span>
+          <span class="related-meta">Dec 10, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://proton.me/blog/lumo-code-api" target="_blank" rel="noopener">Official Proton Blog (Dec 10, 2026): Lumo Code and API — Private AI for Coding and Building ↗</a></li>
+          
+          <li><a href="https://github.com/ProtonLumo/lumo-code" target="_blank" rel="noopener">Official GitHub Repository: ProtonLumo/lumo-code (GPL-3.0, Rust) ↗</a></li>
+          
+          <li><a href="https://proton.me/lumo/api" target="_blank" rel="noopener">Official Lumo API Documentation &amp; Token Pricing (Lite vs. Max) ↗</a></li>
+          
+          <li><a href="https://itsfoss.com/news/proton-lumo-code-api-launch/" target="_blank" rel="noopener">It&#39;s FOSS (Dec 10, 2026): Proton&#39;s New Open Source Coding Agent Runs on Linux Too ↗</a></li>
+          
+          <li><a href="https://emergent.sh/news/proton-lumo-code-private-open-source-terminal" target="_blank" rel="noopener">Emergent News Desk (Dec 10, 2026): Proton Lumo Code Private Open-Source Terminal Coding Agent ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>

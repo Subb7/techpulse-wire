@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-10 13:28 UTC",
-  "count": 39,
+  "generated_at": "2026-12-10 19:49 UTC",
+  "count": 40,
   "articles": [
+    {
+      "id": "2026-12-10-proton-lumo-code-lumo-api",
+      "slug": "proton-lumo-code-open-source-private-terminal-agent-api",
+      "category": "ai-tools",
+      "category_name": "AI Tools",
+      "source_type": "github",
+      "title": "Proton Launches Lumo Code & Lumo API: Open-Source Rust Terminal Coding Agent With Client-Side Encryption, Local PII Masking & Swiss/EU Inference",
+      "summary": "Launched December 10, 2026 by Swiss privacy provider Proton, Lumo Code (ProtonLumo/lumo-code, GPL-3.0, Rust) brings an open-source terminal coding agent to macOS, Windows, and Linux alongside an OpenAI-compatible Lumo API priced at $0.25/$1.00 (Lite) and $1.50/$5.00 (Max) per million tokens. Combining device-side request encryption, zero-access session storage, local `/privacy on` PII masking, hash-chained `lumo verify` audit logs, MCP/ACP integrations, and BYO-model support (OpenAI, Anthropic, Ollama, LM Studio), it gives privacy-sensitive engineering teams a verifiable alternative to US-hosted wrappers.",
+      "tags": [
+        "Lumo Code",
+        "Proton AI",
+        "Private Coding"
+      ],
+      "source_name": "Proton Blog, GitHub (ProtonLumo/lumo-code), It's FOSS & Emergent",
+      "source_url": "https://proton.me/blog/lumo-code-api",
+      "published_at": "2026-12-10T19:45:00Z",
+      "display_date": "Dec 10, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/proton-lumo-code-open-source-private-terminal-agent-api.html"
+    },
     {
       "id": "2026-12-10-uc-berkeley-harnesstax-coding-agents",
       "slug": "uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi",
