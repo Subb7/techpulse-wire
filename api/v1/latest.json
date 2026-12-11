@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-11 00:45 UTC",
-  "count": 41,
+  "generated_at": "2026-12-11 06:56 UTC",
+  "count": 42,
   "articles": [
+    {
+      "id": "2026-12-11-sakana-ai-autosim-coding-agents-physics-simulators",
+      "slug": "sakana-ai-autosim-coding-agents-executable-physics-simulators",
+      "category": "ai-agents",
+      "category_name": "Agents & Automation",
+      "source_type": "github",
+      "title": "Sakana AI Open-Sources AutoSim: Coding Agents Write Executable Physics Simulators From Data, Beating Neural Baselines on 9 of 20 Benchmarks",
+      "summary": "Released under Apache 2.0 by Sakana AI (arXiv:2612.11280v1), AutoSim (@sakana-ai/autosim) is a programmatic regression framework where coding agents iteratively write, evaluate, and refine complete Julia or Python physics simulators directly from observed trajectories. Across 20 physical datasets and 7 baselines, AutoSim achieved the lowest median long-horizon prediction error on 9 of 20 benchmarks with 1.9-second median CPU rollouts—while running across 7 coding agent harnesses including Claude Code, Codex CLI, Gemini CLI, OpenCode, Pi, Cursor CLI, and Antigravity.",
+      "tags": [
+        "Sakana AI",
+        "AutoSim",
+        "Coding Agents"
+      ],
+      "source_name": "Sakana AI GitHub, arXiv:2612.11280v1, MarkTechPost & Emergent",
+      "source_url": "https://github.com/SakanaAI/AutoSim",
+      "published_at": "2026-12-11T06:55:00Z",
+      "display_date": "Dec 11, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/sakana-ai-autosim-coding-agents-executable-physics-simulators.html"
+    },
     {
       "id": "2026-12-11-google-gemini-transcribe-1-live-api",
       "slug": "google-gemini-transcribe-1-live-speech-to-text-api",

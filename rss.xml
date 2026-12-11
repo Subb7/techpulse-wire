@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Sakana AI Open-Sources AutoSim: Coding Agents Write Executable Physics Simulators From Data, Beating Neural Baselines on 9 of 20 Benchmarks</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/sakana-ai-autosim-coding-agents-executable-physics-simulators.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/sakana-ai-autosim-coding-agents-executable-physics-simulators.html</guid>
+      <pubDate>2026-12-11T06:55:00Z</pubDate>
+      <description>Released under Apache 2.0 by Sakana AI (arXiv:2612.11280v1), AutoSim (@sakana-ai/autosim) is a programmatic regression framework where coding agents iteratively write, evaluate, and refine complete Julia or Python physics simulators directly from observed trajectories. Across 20 physical datasets and 7 baselines, AutoSim achieved the lowest median long-horizon prediction error on 9 of 20 benchmarks with 1.9-second median CPU rollouts—while running across 7 coding agent harnesses including Claude Code, Codex CLI, Gemini CLI, OpenCode, Pi, Cursor CLI, and Antigravity.</description>
+      <category>ai-agents</category>
+    </item>
+    <item>
       <title>Google Launches Gemini Transcribe 1 &amp; Transcribe Live 1: 2.2% WER Batch Audio (Up to 8 Hours), #1 Voice Arena Streaming &amp; 37% Lower Pricing</title>
       <link>https://subb7.github.io/techpulse-wire/posts/google-gemini-transcribe-1-live-speech-to-text-api.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/google-gemini-transcribe-1-live-speech-to-text-api.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-04T00:45:00Z</pubDate>
       <description>Intuit and OpenAI have open-sourced NightFalcon (intuit/NightFalcon) under the Apache 2.0 license, an agentic security-review harness that runs an enforced nine-phase workflow inside Claude Code, OpenAI Codex, and Cursor to catch business-logic flaws across multi-repository microservices. Tested internally at Intuit with OpenAI Daybreak Red and Daybreak Blue models, NightFalcon achieved an 87% confirmed vulnerability rate across closed findings — uncovering cross-service authorization gaps, excessive permissions, and missing authentication while exporting SARIF, JSON, and interactive HTML executive reports.</description>
       <category>trending-repos</category>
-    </item>
-    <item>
-      <title>NVIDIA Open-Sources Kumo Engine: Rust DiskGraph Accelerator for Training GNNs on 50B-Node Relational Databases via NVMe</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/nvidia-kumo-engine-open-source-diskgraph-gnn-relational-databases.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/nvidia-kumo-engine-open-source-diskgraph-gnn-relational-databases.html</guid>
-      <pubDate>2026-12-03T18:35:00Z</pubDate>
-      <description>NVIDIA has open-sourced Kumo Engine (kumo-engine 1.2.0) under the Apache 2.0 license, enabling data science and AI agent teams to train Graph Neural Networks (GNNs) directly on multi-terabyte relational databases without manual feature engineering or fitting the graph in RAM. Powered by a Rust-based DiskGraph core that memory-maps linked tables onto local NVMe SSDs, Kumo Engine retrieves 1 million 2-hop neighborhoods in 5.3 seconds (8.8x faster than prepared DuckDB 2.0.0) and scales smoothly to 50-billion-node, 175.5-billion-edge commerce graphs on a single server.</description>
-      <category>ai-tools</category>
     </item>
   </channel>
 </rss>
