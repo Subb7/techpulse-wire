@@ -1,0 +1,126 @@
+{
+  "id": "2026-12-11-google-gemini-transcribe-1-live-api",
+  "slug": "google-gemini-transcribe-1-live-speech-to-text-api",
+  "category": "ai-models",
+  "source_type": "blog",
+  "title": "Google Launches Gemini Transcribe 1 & Transcribe Live 1: 2.2% WER Batch Audio (Up to 8 Hours), #1 Voice Arena Streaming & 37% Lower Pricing",
+  "summary": "Released December 10, 2026 as the first models under Google's new Gemini Audio naming system, Gemini Transcribe 1 (gemini-transcribe-1) and Gemini Transcribe Live 1 (gemini-transcribe-live-1) bring higher-accuracy batch and real-time speech-to-text to the Gemini API, Google AI Studio, and Google Cloud. Cutting batch API pricing 37% to $1.25/$7.50 per 1M tokens (~$0.0032/min) with 2.2% Artificial Analysis WER across 93 languages and up to 8-hour audio, the pair adds #1 Voice Arena streaming accuracy across 88 languages, 1,000-term custom vocabulary biasing, and Smart voice-editing modes.",
+  "tags": [
+    "Gemini Transcribe 1",
+    "Speech-to-Text",
+    "Voice Agents"
+  ],
+  "source_name": "Google Blog, Google DeepMind, Google AI Studio & LiteLLM",
+  "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+  "published_at": "2026-12-11T00:30:00Z",
+  "display_date": "Dec 11, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "Two Dedicated Gemini Audio Models (GA):",
+      "text": "Google shipped `gemini-transcribe-1` (Interactions API & `generateContent`) for pre-recorded audio up to 8 hours across 93 languages and `gemini-transcribe-live-1` (Gemini Live API over WebSocket) for low-latency streaming across 88 languages—succeeding Gemini 3.5 Transcribe and powering YouTube automatic captions."
+    },
+    {
+      "label": "Verified Benchmark Gains (2.2% Batch WER, #1 Streaming):",
+      "text": "On Artificial Analysis, `gemini-transcribe-1` drops non-streaming WER to 2.2% (down from 2.6% on Gemini 3.5 Transcribe) while `gemini-transcribe-live-1` hits 2.6% streaming WER (#3 overall). On Voice Arena, Transcribe Live 1 ranks #1 for streaming WER and entity accuracy across all seven evaluated accents, and both models score below 5% WER/CER on 19 of 25 major FLEURS languages."
+    },
+    {
+      "label": "37% Lower Batch Pricing & Transparent Token Rates:",
+      "text": "Paid-tier rates for `gemini-transcribe-1` drop 37% to $1.25 per 1M audio input tokens and $7.50 per 1M text output tokens (~$0.0032/min). Streaming `gemini-transcribe-live-1` is priced at $2.50 per 1M audio input tokens and $15.00 per 1M text output tokens (blended estimate ~$0.0064/min or $0.38/hour), with a free Google AI Studio tier for prototyping."
+    },
+    {
+      "label": "Built for Production Voice Agents & Long-Form Media:",
+      "text": "Both models support automatic BCP-47 language detection, code-switching, up to 1,000 custom vocabulary terms, and `SMART` mode disfluency clean-up plus multi-turn voice editing. Transcribe Live 1 targets 8 kHz telephony and short noisy alphanumeric replies (sub-second latency, <420 ms in partner tests), while Transcribe 1 adds force-aligned word timestamps and up to 8-speaker diarization."
+    },
+    {
+      "label": "Watch Out For (Limitations):",
+      "text": "Both models are proprietary and API-only—no open weights for offline or air-gapped deployments. Batch speaker diarization is capped at recordings under 15 minutes (not the full 8-hour window), Live API sessions cap continuous streaming at 10 minutes without diarization or word-level timestamps, `SMART` mode edits text and cannot combine with word annotations, and Google notes custom vocabulary works best up to 100 terms."
+    }
+  ],
+  "what_happened": "On December 10, 2026, Google launched Gemini Transcribe 1 (`gemini-transcribe-1`) and Gemini Transcribe Live 1 (`gemini-transcribe-live-1`) into general availability across Google AI Studio, the Gemini API, and Google Cloud. Marking the first releases under Google's new Gemini Audio naming scheme, the pair replaces `gemini-3.5-transcribe` and `gemini-3.5-transcribe-live` with dedicated architectures for two core speech workloads. `gemini-transcribe-1` handles pre-recorded batch audio up to 8 hours in a single request (1,048,576-token context window, 262,144 max output tokens) across 93 languages, adding force-aligned word-level timestamps, speaker diarization for up to 8 speakers on recordings under 15 minutes, automatic BCP-47 language tagging with code-switching, and up to 1,000 custom vocabulary terms. On Artificial Analysis, it lowers non-streaming word error rate (WER) from 2.6% to 2.2% while cutting paid-tier API pricing 37% to $1.25 per 1M audio input tokens and $7.50 per 1M text output tokens (~$0.0032/min). Its streaming sibling, `gemini-transcribe-live-1`, runs over the Gemini Live API WebSocket for real-time cascaded voice agents and 8 kHz telephony / 16 kHz PCM phone calls across 88 languages, ranking #1 on Voice Arena for streaming WER and entity accuracy across all seven evaluated accents and reaching 2.6% streaming WER on Artificial Analysis. Paid-tier streaming is billed at $2.50 per 1M audio input tokens and $15.00 per 1M text output tokens (an estimated blended rate of ~$0.0064/min or $0.38/hour at 25 audio tokens/sec and 175 text tokens/min). Both models also ship a `SMART` transcription mode alongside `VERBATIM` to remove filler words, format lists, and support multi-turn voice editing (`source_text` up to 64 KiB on Live API), while Google Cloud deployments inherit enterprise controls including Data Residency, CMEK, VPC-SC, and AXT.",
+  "why_it_matters": "Speech-to-text accuracy on messy real-world audio—8 kHz phone lines, rapid alphanumeric confirmation codes, domain jargon, and code-switching—is where production voice agents usually break. By pairing sub-second #1 Voice Arena streaming accuracy with a 37% price cut on 8-hour batch transcription, Google is compressing the cost of high-precision ASR to roughly $0.19/hour (batch) and $0.38/hour (live streaming). For builders designing cascaded voice pipelines, this creates a clear split-stack choice: teams that need open-weight, self-hosted, or air-gapped transcription can reach for Apache 2.0 releases like Cohere Transcribe 2 (https://subb7.github.io/techpulse-wire/posts/cohere-transcribe-2-nano-open-weight-asr-timestamps-vllm.html), while teams shipping global 80+ language voice agents on managed cloud infrastructure can pair `gemini-transcribe-live-1` with fast execution models like Meta's Muse Ember 1.1 (https://subb7.github.io/techpulse-wire/posts/meta-muse-ember-1-1-sparse-attention-1m-context-30-percent-price-cut.html). Coming the same week as Google's Nano Banana 3 layered image model (https://subb7.github.io/techpulse-wire/posts/google-nano-banana-3-layered-image-model-svg-8k-api.html), the release also cements Google's shift toward the unified Interactions API and specialized, task-tuned modality models.",
+  "comparison": {
+    "title": "Gemini Transcribe 1 vs. Gemini Transcribe Live 1 vs. Open-Weight Alternative",
+    "columns": [
+      "Model / Option",
+      "Workload & Limits",
+      "Verified Accuracy & Languages",
+      "Pricing & Trade-Off"
+    ],
+    "rows": [
+      [
+        "Gemini Transcribe 1 (`gemini-transcribe-1`)",
+        "Batch pre-recorded up to 8 hours (1M context); 8-speaker diarization (<15 min); word timestamps",
+        "2.2% non-streaming WER (Artificial Analysis); 93 languages; 19/25 FLEURS <5% WER/CER",
+        "$1.25/M input, $7.50/M output (~$0.0032/min, 37% cheaper than 3.5); proprietary API-only"
+      ],
+      [
+        "Gemini Transcribe Live 1 (`gemini-transcribe-live-1`)",
+        "Real-time WebSocket streaming (8 kHz/16 kHz PCM); 10-min max session; no diarization or word timestamps",
+        "#1 Voice Arena streaming WER & entity accuracy (7 accents); 2.6% AA streaming WER; 88 languages",
+        "$2.50/M input, $15.00/M output (~$0.0064/min or $0.38/hr estimate); strong on noisy alphanumerics"
+      ],
+      [
+        "Gemini 3.5 Transcribe (Predecessor)",
+        "Previous-gen batch & live ASR models (Aug 2026)",
+        "2.6% non-streaming WER on Artificial Analysis",
+        "$2.00/M input (batch) / $3.50/M input (live); superseded by drop-in Transcribe 1 upgrade"
+      ],
+      [
+        "Cohere Transcribe 2 (2B, Apache 2.0)",
+        "Self-hosted open weights (vLLM up to 8,120x real-time on H100); 10 ms word timestamps",
+        "4.39% English WER (Open ASR Leaderboard); 14 languages",
+        "Zero API fees & full on-prem privacy, but narrower language coverage and GPU ops required"
+      ]
+    ]
+  },
+  "builder_takeaway": "Drop `gemini-transcribe-1` into existing `gemini-3.5-transcribe` batch pipelines on the Interactions API or `generateContent` to immediately cut input costs by 37% and lower WER to 2.2%. For voice agents handling live 8 kHz phone calls, connect `gemini-transcribe-live-1` over the Gemini Live API with a focused `custom_vocabulary` list (ideally <=100 high-value product names or IDs), keep `mode: \"VERBATIM\"` for compliance transcripts, and reserve `mode: \"SMART\"` for dictation or note-taking UX where clean formatting matters more than exact filler words.",
+  "quick_start": {
+    "title": "Transcribe Pre-Recorded Audio With Gemini Transcribe 1 (Python Google GenAI SDK)",
+    "code": "# Install or upgrade the official Google GenAI Python SDK (>= 2.3.0 for Interactions API):\npip install -U google-genai\n\n# Set your API key from Google AI Studio:\nexport GEMINI_API_KEY=\"your_api_key_here\"\n\n# transcribe_quickstart.py (official Gemini API pattern):\npython3 - << 'EOF'\nfrom google import genai\n\nclient = genai.Client(http_options={\"api_version\": \"v1beta\"})\naudio_file = client.files.upload(file=\"path/to/sample.mp3\")\n\nresponse = client.interactions.create(\n    model=\"gemini-transcribe-1\",\n    input=[\n        {\n            \"type\": \"audio\",\n            \"uri\": audio_file.uri,\n            \"mime_type\": audio_file.mime_type,\n        }\n    ],\n)\nprint(response.output_text)\nEOF"
+  },
+  "resources": [
+    {
+      "label": "Official Google Blog (Dec 10, 2026): Accurate, Robust Transcription for Real-World Audio",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+    },
+    {
+      "label": "Official Google DeepMind Page: Gemini Audio AI Transcription & Benchmarks",
+      "url": "https://deepmind.google/models/gemini-audio/ai-transcription/"
+    },
+    {
+      "label": "Official Google AI Studio Docs: Audio Transcription (gemini-transcribe-1)",
+      "url": "https://aistudio.google.com/docs/transcribe"
+    },
+    {
+      "label": "Official Google AI Studio Docs: Live Transcription & Limitations (Gemini Live API)",
+      "url": "https://aistudio.google.com/docs/live-api/live-transcribe"
+    },
+    {
+      "label": "Official Gemini Developer API Pricing & Token-to-Minute Estimates",
+      "url": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "label": "Official Google Cloud Docs: Gemini Transcribe 1 Enterprise Security Controls",
+      "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/transcribe-1"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the difference between Gemini Transcribe 1 and Gemini Transcribe Live 1?",
+      "a": "Gemini Transcribe 1 (`gemini-transcribe-1`) is built for batch pre-recorded audio up to 8 hours across 93 languages, with force-aligned word-level timestamps and up to 8-speaker diarization (on recordings under 15 minutes). Gemini Transcribe Live 1 (`gemini-transcribe-live-1`) runs over WebSocket in the Gemini Live API for sub-second streaming across 88 languages, optimized for 8 kHz telephony, noisy short replies, and alphanumerics."
+    },
+    {
+      "q": "How much do Gemini Transcribe 1 and Gemini Transcribe Live 1 cost?",
+      "a": "On the paid tier, `gemini-transcribe-1` costs $1.25 per 1M audio input tokens and $7.50 per 1M text output tokens (roughly $0.0032/min, 37% lower than Gemini 3.5 Transcribe). `gemini-transcribe-live-1` costs $2.50 per 1M audio input tokens and $15.00 per 1M text output tokens—an estimated blended rate of ~$0.0064/min ($0.38/hour) based on 25 audio tokens/sec input and 175 text tokens/min output. Both also have a free tier in Google AI Studio."
+    },
+    {
+      "q": "Does Gemini Transcribe Live 1 support speaker diarization or word-level timestamps?",
+      "a": "No. Per Google's Live API documentation, `gemini-transcribe-live-1` emits utterance-level interim and finalized transcripts over sessions up to 10 minutes, without speaker diarization or word-level timestamps. For word-level timestamps or multi-speaker separation (up to 8 speakers on audio under 15 minutes), use the batch `gemini-transcribe-1` endpoint."
+    },
+    {
+      "q": "When should builders use VERBATIM mode versus SMART mode?",
+      "a": "Use `VERBATIM` (the default) for legal, medical, compliance, or audit logs where every spoken word matters—or whenever you need word-level annotations. Use `SMART` mode for dictation, meeting notes, and voice-editing UIs where you want the model to remove filler words ('ums', 'ahs'), format lists, and apply multi-turn voice corrections automatically."
+    }
+  ]
+}
