@@ -17,23 +17,23 @@
   "read_minutes": 6,
   "tldr": [
     {
-      "label": "Two Dedicated Gemini Audio Models (GA):",
+      "label": "Two Dedicated Gemini Audio Models (GA)",
       "text": "Google shipped `gemini-transcribe-1` (Interactions API & `generateContent`) for pre-recorded audio up to 8 hours across 93 languages and `gemini-transcribe-live-1` (Gemini Live API over WebSocket) for low-latency streaming across 88 languages—succeeding Gemini 3.5 Transcribe and powering YouTube automatic captions."
     },
     {
-      "label": "Verified Benchmark Gains (2.2% Batch WER, #1 Streaming):",
+      "label": "Verified Benchmark Gains (2.2% Batch WER, #1 Streaming)",
       "text": "On Artificial Analysis, `gemini-transcribe-1` drops non-streaming WER to 2.2% (down from 2.6% on Gemini 3.5 Transcribe) while `gemini-transcribe-live-1` hits 2.6% streaming WER (#3 overall). On Voice Arena, Transcribe Live 1 ranks #1 for streaming WER and entity accuracy across all seven evaluated accents, and both models score below 5% WER/CER on 19 of 25 major FLEURS languages."
     },
     {
-      "label": "37% Lower Batch Pricing & Transparent Token Rates:",
+      "label": "37% Lower Batch Pricing & Transparent Token Rates",
       "text": "Paid-tier rates for `gemini-transcribe-1` drop 37% to $1.25 per 1M audio input tokens and $7.50 per 1M text output tokens (~$0.0032/min). Streaming `gemini-transcribe-live-1` is priced at $2.50 per 1M audio input tokens and $15.00 per 1M text output tokens (blended estimate ~$0.0064/min or $0.38/hour), with a free Google AI Studio tier for prototyping."
     },
     {
-      "label": "Built for Production Voice Agents & Long-Form Media:",
+      "label": "Built for Production Voice Agents & Long-Form Media",
       "text": "Both models support automatic BCP-47 language detection, code-switching, up to 1,000 custom vocabulary terms, and `SMART` mode disfluency clean-up plus multi-turn voice editing. Transcribe Live 1 targets 8 kHz telephony and short noisy alphanumeric replies (sub-second latency, <420 ms in partner tests), while Transcribe 1 adds force-aligned word timestamps and up to 8-speaker diarization."
     },
     {
-      "label": "Watch Out For (Limitations):",
+      "label": "Watch Out For (Limitations)",
       "text": "Both models are proprietary and API-only—no open weights for offline or air-gapped deployments. Batch speaker diarization is capped at recordings under 15 minutes (not the full 8-hour window), Live API sessions cap continuous streaming at 10 minutes without diarization or word-level timestamps, `SMART` mode edits text and cannot combine with word annotations, and Google notes custom vocabulary works best up to 100 terms."
     }
   ],
@@ -41,12 +41,6 @@
   "why_it_matters": "Speech-to-text accuracy on messy real-world audio—8 kHz phone lines, rapid alphanumeric confirmation codes, domain jargon, and code-switching—is where production voice agents usually break. By pairing sub-second #1 Voice Arena streaming accuracy with a 37% price cut on 8-hour batch transcription, Google is compressing the cost of high-precision ASR to roughly $0.19/hour (batch) and $0.38/hour (live streaming). For builders designing cascaded voice pipelines, this creates a clear split-stack choice: teams that need open-weight, self-hosted, or air-gapped transcription can reach for Apache 2.0 releases like Cohere Transcribe 2 (https://subb7.github.io/techpulse-wire/posts/cohere-transcribe-2-nano-open-weight-asr-timestamps-vllm.html), while teams shipping global 80+ language voice agents on managed cloud infrastructure can pair `gemini-transcribe-live-1` with fast execution models like Meta's Muse Ember 1.1 (https://subb7.github.io/techpulse-wire/posts/meta-muse-ember-1-1-sparse-attention-1m-context-30-percent-price-cut.html). Coming the same week as Google's Nano Banana 3 layered image model (https://subb7.github.io/techpulse-wire/posts/google-nano-banana-3-layered-image-model-svg-8k-api.html), the release also cements Google's shift toward the unified Interactions API and specialized, task-tuned modality models.",
   "comparison": {
     "title": "Gemini Transcribe 1 vs. Gemini Transcribe Live 1 vs. Open-Weight Alternative",
-    "columns": [
-      "Model / Option",
-      "Workload & Limits",
-      "Verified Accuracy & Languages",
-      "Pricing & Trade-Off"
-    ],
     "rows": [
       [
         "Gemini Transcribe 1 (`gemini-transcribe-1`)",
@@ -72,12 +66,18 @@
         "4.39% English WER (Open ASR Leaderboard); 14 languages",
         "Zero API fees & full on-prem privacy, but narrower language coverage and GPU ops required"
       ]
+    ],
+    "headers": [
+      "Model / Option",
+      "Workload & Limits",
+      "Verified Accuracy & Languages",
+      "Pricing & Trade-Off"
     ]
   },
   "builder_takeaway": "Drop `gemini-transcribe-1` into existing `gemini-3.5-transcribe` batch pipelines on the Interactions API or `generateContent` to immediately cut input costs by 37% and lower WER to 2.2%. For voice agents handling live 8 kHz phone calls, connect `gemini-transcribe-live-1` over the Gemini Live API with a focused `custom_vocabulary` list (ideally <=100 high-value product names or IDs), keep `mode: \"VERBATIM\"` for compliance transcripts, and reserve `mode: \"SMART\"` for dictation or note-taking UX where clean formatting matters more than exact filler words.",
   "quick_start": {
-    "title": "Transcribe Pre-Recorded Audio With Gemini Transcribe 1 (Python Google GenAI SDK)",
-    "code": "# Install or upgrade the official Google GenAI Python SDK (>= 2.3.0 for Interactions API):\npip install -U google-genai\n\n# Set your API key from Google AI Studio:\nexport GEMINI_API_KEY=\"your_api_key_here\"\n\n# transcribe_quickstart.py (official Gemini API pattern):\npython3 - << 'EOF'\nfrom google import genai\n\nclient = genai.Client(http_options={\"api_version\": \"v1beta\"})\naudio_file = client.files.upload(file=\"path/to/sample.mp3\")\n\nresponse = client.interactions.create(\n    model=\"gemini-transcribe-1\",\n    input=[\n        {\n            \"type\": \"audio\",\n            \"uri\": audio_file.uri,\n            \"mime_type\": audio_file.mime_type,\n        }\n    ],\n)\nprint(response.output_text)\nEOF"
+    "code": "# Install or upgrade the official Google GenAI Python SDK (>= 2.3.0 for Interactions API):\npip install -U google-genai\n\n# Set your API key from Google AI Studio:\nexport GEMINI_API_KEY=\"your_api_key_here\"\n\n# transcribe_quickstart.py (official Gemini API pattern):\npython3 - << 'EOF'\nfrom google import genai\n\nclient = genai.Client(http_options={\"api_version\": \"v1beta\"})\naudio_file = client.files.upload(file=\"path/to/sample.mp3\")\n\nresponse = client.interactions.create(\n    model=\"gemini-transcribe-1\",\n    input=[\n        {\n            \"type\": \"audio\",\n            \"uri\": audio_file.uri,\n            \"mime_type\": audio_file.mime_type,\n        }\n    ],\n)\nprint(response.output_text)\nEOF",
+    "label": "Transcribe Pre-Recorded Audio With Gemini Transcribe 1 (Python Google GenAI SDK)"
   },
   "resources": [
     {
