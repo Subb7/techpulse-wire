@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-11 12:52 UTC",
-  "count": 43,
+  "generated_at": "2026-12-11 19:16 UTC",
+  "count": 44,
   "articles": [
+    {
+      "id": "openai-gpt-6-3-astra-native-audio-video-24-hour-persistent-mode",
+      "slug": "openai-gpt-6-3-astra-native-audio-video-24-hour-persistent-mode",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "blog",
+      "title": "OpenAI Launches GPT-6.3 Astra With Native Audio-Video Perception and 24-Hour Persistent Mode",
+      "summary": "Three weeks after GPT-6.2 Astra drew developer pushback, OpenAI ships GPT-6.3 Astra with native audio and video comprehension, 25% faster API serving, 3x ChatGPT usage limits, and an autonomous 24-hour Persistent mode across Codex and the Responses API.",
+      "tags": [
+        "GPT-6.3 Astra",
+        "Multimodal AI",
+        "Persistent Agents"
+      ],
+      "source_name": "OpenAI",
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "published_at": "2026-12-11T19:20:00Z",
+      "display_date": "Dec 11, 2026",
+      "read_minutes": 7,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/openai-gpt-6-3-astra-native-audio-video-24-hour-persistent-mode.html"
+    },
     {
       "id": "covex-neuron-open-source-vllm-nki-inference-engine-aws-trainium",
       "slug": "covex-neuron-open-source-vllm-nki-inference-engine-aws-trainium",

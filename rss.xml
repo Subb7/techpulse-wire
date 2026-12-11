@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>OpenAI Launches GPT-6.3 Astra With Native Audio-Video Perception and 24-Hour Persistent Mode</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/openai-gpt-6-3-astra-native-audio-video-24-hour-persistent-mode.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/openai-gpt-6-3-astra-native-audio-video-24-hour-persistent-mode.html</guid>
+      <pubDate>2026-12-11T19:20:00Z</pubDate>
+      <description>Three weeks after GPT-6.2 Astra drew developer pushback, OpenAI ships GPT-6.3 Astra with native audio and video comprehension, 25% faster API serving, 3x ChatGPT usage limits, and an autonomous 24-hour Persistent mode across Codex and the Responses API.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>Covex Neuron Hits 2,921 GitHub Stars in 6 Days as an Open-Source vLLM and NKI Kernel Stack for AWS Trainium</title>
       <link>https://subb7.github.io/techpulse-wire/posts/covex-neuron-open-source-vllm-nki-inference-engine-aws-trainium.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/covex-neuron-open-source-vllm-nki-inference-engine-aws-trainium.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-04T12:30:00Z</pubDate>
       <description>Alibaba&#x27;s Qwen Team has open-sourced Qwen4-35B-A3B under the Apache 2.0 license, bringing its next-generation hybrid Gated DeltaNet + Qwen Sparse Attention architecture into a single-GPU and on-device footprint with native text, image, and video understanding plus a 1,048,576-token context window. Activating roughly 3.8B of its 35B main parameters per token alongside 20.5B offloaded Per-Layer N-gram Embeddings (~56.8B stored total) and a 3.6x smaller native NVFP4 KV cache, Qwen4-35B-A3B scores 61.8% on DeepSWE v1.1 and 57.9% on AutomationBench-AA — beating dense Qwen3.8-27B on 10 of 12 benchmarks and trading blows with the 3x-larger Qwen3.8-Flash-Next.</description>
       <category>ai-models</category>
-    </item>
-    <item>
-      <title>Microsoft Research Open-Sources FreeHand: Minimal Bash-Only Agent Harness Beats Codex, Claude Code &amp; Gemini CLI Across All 11 Frontier Benchmarks at 49% Lower Cost</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/microsoft-freehand-minimal-agent-harness-beats-codex-claude-code.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/microsoft-freehand-minimal-agent-harness-beats-codex-claude-code.html</guid>
-      <pubDate>2026-12-04T07:00:00Z</pubDate>
-      <description>Microsoft Research (with Xi&#x27;an Jiaotong, Zhejiang, and Fudan Universities) has open-sourced FreeHand (microsoft/FreeHand, MIT license, freehand-ai on PyPI), a minimalist general-purpose agent harness built around a ~200-word runtime prompt, a single bash tool with model-chosen timeouts, self-editable conversation memory (transcript.json), and a per-turn cost meter. Evaluated across five benchmark suites and three frontier models (GPT-6 Astra, Claude Opus 5.5, and Gemini 4 Carbon), FreeHand outscored every model&#x27;s own first-party harness (OpenAI Codex, Claude Code, and Gemini CLI) in all 11 tested settings — averaging +5.1 points higher accuracy at 49% lower cost while running 17% to 62% faster.</description>
-      <category>ai-agents</category>
     </item>
   </channel>
 </rss>
