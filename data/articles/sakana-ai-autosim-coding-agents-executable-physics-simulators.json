@@ -1,0 +1,130 @@
+{
+  "id": "2026-12-11-sakana-ai-autosim-coding-agents-physics-simulators",
+  "slug": "sakana-ai-autosim-coding-agents-executable-physics-simulators",
+  "category": "ai-agents",
+  "source_type": "github",
+  "title": "Sakana AI Open-Sources AutoSim: Coding Agents Write Executable Physics Simulators From Data, Beating Neural Baselines on 9 of 20 Benchmarks",
+  "summary": "Released under Apache 2.0 by Sakana AI (arXiv:2612.11280v1), AutoSim (@sakana-ai/autosim) is a programmatic regression framework where coding agents iteratively write, evaluate, and refine complete Julia or Python physics simulators directly from observed trajectories. Across 20 physical datasets and 7 baselines, AutoSim achieved the lowest median long-horizon prediction error on 9 of 20 benchmarks with 1.9-second median CPU rollouts—while running across 7 coding agent harnesses including Claude Code, Codex CLI, Gemini CLI, OpenCode, Pi, Cursor CLI, and Antigravity.",
+  "tags": [
+    "Sakana AI",
+    "AutoSim",
+    "Coding Agents"
+  ],
+  "source_name": "Sakana AI GitHub, arXiv:2612.11280v1, MarkTechPost & Emergent",
+  "source_url": "https://github.com/SakanaAI/AutoSim",
+  "published_at": "2026-12-11T06:55:00Z",
+  "display_date": "Dec 11, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "Programmatic Regression Replaces Opaque Surrogates",
+      "text": "Instead of fitting black-box neural network weights to trajectory data, Sakana AI's Apache 2.0 `SakanaAI/AutoSim` (`@sakana-ai/autosim`, v0.1.0) tasks coding agents with writing complete, auditable Julia or Python physics simulation programs—exposing governing equations, boundary conditions, numerical discretizations, and fitted parameters as readable code."
+    },
+    {
+      "label": "Lowest Long-Horizon Error on 9 of 20 Physical Benchmarks",
+      "text": "Evaluated across 20 datasets (12 established PDE simulations, 3 constructed unfamiliar-equation systems, and 5 real-world recordings) against 7 baselines (U-Net, ConvNeXt U-Net, FNO, DISCO, PySR, SymTorch, ShinkaEvolve), AutoSim posted the lowest median final-step error on 9 of 20 datasets—ahead of ShinkaEvolve (6) and DISCO (3)—and led on 7 of 12 established simulations."
+    },
+    {
+      "label": "Fast CPU Inference, Expensive Agent Search",
+      "text": "Once discovered, a 32-step AutoSim rollout ran in a median 1.9 seconds on 8 CPU threads versus 6.6 seconds for DISCO on a GPU. The search itself is heavy: across 77 CPU-only runs, a 30-iteration search consumed a median 10 hours on 8 CPU cores and 90M provider-counted tokens (~10M uncached input/output; roughly 0.7M–1.8M tokens per iteration)."
+    },
+    {
+      "label": "Works Across 7 Coding Agent Harnesses & 4 Built-In Skills",
+      "text": "The TypeScript CLI supports Claude Code, Codex CLI, Gemini CLI, OpenCode, Pi, Cursor CLI, and Antigravity, with sensitivity tests showing no statistically significant difference across tested agents (`Friedman p = 0.075`). It ships 4 workflow skills (`quickstart`, `data preparation`, `search`, `literature`) plus a local viewer mapping equation terms directly to code lines."
+    },
+    {
+      "label": "Watch Out For (Limitations & Sandbox Risks)",
+      "text": "AutoSim runs coding agents with approval prompts disabled while retaining provider network access—requiring isolated machines for sensitive data. Candidate sandboxing via `bubblewrap` is Linux-only (macOS uses a weaker in-process Python guard, and Julia candidates require Linux with `bubblewrap`). It also trails ShinkaEvolve at short horizons (`t+4`: 6 vs. 8 wins), can produce slow rollouts (up to 588 seconds on one shear-flow run), and strong rollout scores do not guarantee the true physical law was recovered."
+    }
+  ],
+  "what_happened": "Sakana AI open-sourced AutoSim (`SakanaAI/AutoSim`, Apache 2.0) alongside the paper \"Programmatic Discovery of Physical Dynamics\" (`arXiv:2612.11280v1`, by Dennis G. Wilson, Robert Tjarko Lange, Aravinth Kulanthaivelu, and Stefania Druga). AutoSim reframes scientific surrogate modeling as programmatic regression: rather than training a neural network whose learned dynamics live inside millions of opaque weights, a coding agent iteratively writes and refines an executable Julia or Python simulator directly from observed physical data. Each search runs for up to 30 iterations in a four-stage loop: (1) Modification, where the agent proposes edits to governing equations, boundary conditions, numerical schemes, or parameter-fitting routines; (2) Isolated Evaluation, where the AutoSim harness—not the agent—executes the candidate program in an isolated process, fits parameters on training data, and scores held-out validation rollouts; (3) Analysis, where the agent records what improved and what failed; and (4) a Branching History that lets subsequent iterations build on or fork earlier candidates. Benchmarked across 20 physical datasets—12 established simulations (9 from The Well, 3 from RealPDEBench), 3 constructed systems with unfamiliar governing equations (fractional dispersion, regularized transport, and non-Euclidean transport), and 5 real-world observations (3 RealPDEBench recordings, ScalarFlow smoke plumes, and oil droplets)—AutoSim beat 7 learned and symbolic baselines (U-Net, ConvNeXt U-Net, FNO, DISCO, PySR, SymTorch, and ShinkaEvolve) on long-horizon final-step error in 9 of 20 datasets, ahead of ShinkaEvolve (6) and DISCO (3). On the 12 established simulations, its median terminal vRMSE beat all four neural baselines and ranked lowest overall on 7 of 12. Main runs used Sakana's Fugu-ultra via Codex generating Julia, and sensitivity tests with GPT-5.6-sol and Claude Opus 4.8 found no significant performance gap across agents (`Friedman p = 0.075`). The CLI (`@sakana-ai/autosim`) plugs into 7 coding agent harnesses—Claude Code, Codex CLI, Gemini CLI, OpenCode, Pi, Cursor CLI, and Antigravity—and ships 4 built-in skills (`quickstart`, `data preparation`, `search`, `literature`) plus an interactive local viewer that inspects rollouts, residuals, metrics, and a Code tab mapping each equation term to its implementation line.",
+  "why_it_matters": "AutoSim signals a shift in how coding agents are being deployed beyond software CRUD tasks: instead of treating an LLM as the runtime predictor, the agent acts as an automated scientist that compiles domain hypotheses into fast, inspectable, CPU-native code. Because a discovered simulator ran 32-step rollouts in a median 1.9 seconds on 8 CPU threads (versus 6.6 seconds for DISCO on a GPU), teams get transparent, auditable physics code that can be inspected, modified, and deployed without GPU inference clusters—provided the chosen discretization stays fast (AutoSim was slowest on 3 datasets, reaching 588 seconds on a single shear-flow rollout). Just as importantly, AutoSim puts concrete numbers on the real-world token economics of long-running agent loops: 90M provider-counted tokens (~10M uncached) and 10 hours on 8 CPU cores per 30-iteration search make harness efficiency a first-order engineering concern, echoing findings from UC Berkeley's HarnessTax benchmark across Claude Code, Codex CLI, and Pi (https://subb7.github.io/techpulse-wire/posts/uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html) and Microsoft's Freehand study on minimal agent harnesses (https://subb7.github.io/techpulse-wire/posts/microsoft-freehand-minimal-agent-harness-beats-codex-claude-code.html). Like DeepMind's Formal Papers effort in Lean 4 (https://subb7.github.io/techpulse-wire/posts/google-deepmind-formal-papers-paperlib-lean-4-megatheorems.html), AutoSim reinforces a growing rule for AI-for-science workflows: automated agents can accelerate hypothesis generation and code synthesis, but strict isolated evaluators and domain-expert verification remain non-negotiable because low validation error alone does not prove a recovered equation matches physical reality.",
+  "comparison": {
+    "title": "Sakana AI AutoSim vs. Neural Surrogates & Symbolic/Evolutionary Baselines",
+    "headers": [
+      "Approach / Method",
+      "Output Representation",
+      "Benchmark Performance (20 Datasets)",
+      "Compute, Speed & Trade-Offs"
+    ],
+    "rows": [
+      [
+        "Sakana AI AutoSim (Apache 2.0)",
+        "Executable Julia or Python physics simulator (equations + boundary conditions + solver)",
+        "Lowest median final-step error on 9/20 datasets (7/12 established sims); 6/20 at short horizon (`t+4`)",
+        "Median 1.9s CPU rollout (8 threads), but 588s worst-case; heavy search (~10 hrs on 8 CPU cores, ~90M tokens)"
+      ],
+      [
+        "ShinkaEvolve (Evolutionary Code Search)",
+        "Evolved programmatic models",
+        "Strongest at short horizon (`t+4`: 8/20 wins); 6/20 wins on long-horizon final-step error",
+        "Competitive programmatic baseline; leads short rollouts but trails AutoSim on terminal stability"
+      ],
+      [
+        "DISCO / Neural PDE Surrogates (U-Net, ConvNeXt U-Net, FNO)",
+        "Opaque neural network weights",
+        "DISCO led final-step error on 3/20 datasets; all 4 neural baselines trailed AutoSim's median terminal vRMSE on the 12 established sims",
+        "DISCO took median 6.6s on GPU for 32-step rollouts; requires GPU and offers no readable governing equations"
+      ],
+      [
+        "PySR & SymTorch (Symbolic Regression)",
+        "Closed-form symbolic expressions",
+        "Included among the 7 evaluated baselines; lagged AutoSim and ShinkaEvolve on full PDE simulator rollouts",
+        "Readable equations, but lacks full-program synthesis of boundary conditions and numerical discretization schemes"
+      ]
+    ]
+  },
+  "builder_takeaway": "Treat AutoSim as a Linux-first research harness: run it inside a dedicated Linux environment with `bubblewrap` enabled (required for read-only, network-isolated candidate execution and mandatory for Julia candidates), and never point it at a workstation holding sensitive credentials since it disables coding-agent approval prompts. Start with the bundled damped-wave example via `autosim doctor` to validate your local evaluator at zero API cost, budget carefully for ~0.7M–1.8M provider tokens per iteration (relying heavily on prompt caching), and always review the Code tab's equation-to-implementation mapping before trusting a simulator's physical interpretation.",
+  "quick_start": {
+    "label": "Install & Verify Sakana AI AutoSim Locally (Node.js >= 22.13, Linux Recommended With bubblewrap)",
+    "code": "# Prerequisites: macOS or Linux, Git, Node.js >= 22.13, uv or Python 3.10-3.14\n# Linux also requires bubblewrap (mandatory for full candidate isolation and Julia runs)\n\n# 1. Install the official AutoSim CLI globally:\nnpm install -g @sakana-ai/autosim\n\n# 2. Initialize local configuration and skills (quickstart, data preparation, search, literature):\nautosim setup\n\n# 3. Verify your local environment and bundled damped-wave evaluator (no model account needed):\nautosim doctor"
+  },
+  "resources": [
+    {
+      "label": "Official GitHub Repository: SakanaAI/AutoSim (Apache 2.0, CLI, Skills & Safety Docs)",
+      "url": "https://github.com/SakanaAI/AutoSim"
+    },
+    {
+      "label": "Official arXiv Paper (arXiv:2612.11280v1): Programmatic Discovery of Physical Dynamics",
+      "url": "https://arxiv.org/html/2612.11280v1"
+    },
+    {
+      "label": "Official Sakana AI Project Page: AutoSim Interactive Overview & Results",
+      "url": "https://pub.sakana.ai/autosim/"
+    },
+    {
+      "label": "MarkTechPost (Dec 11, 2026): Sakana AI Releases AutoSim—Coding Agents Write Simulators From Data",
+      "url": "https://www.marktechpost.com/2026/12/10/sakana-ai-autosim-agents-write-simulators-from-data/"
+    },
+    {
+      "label": "Emergent (Dec 11, 2026): Sakana AI AutoSim Writes Executable Physics Simulators",
+      "url": "https://emergent.sh/news/sakana-ai-autosim-writes-physics-simulators"
+    },
+    {
+      "label": "i10X Technical Breakdown: AutoSim Benchmarks, Token Budgets & Harness Support",
+      "url": "https://i10x.ai/news/sakana-ai-autosim-coding-agents-write-physics-simulators-from-data"
+    },
+    {
+      "label": "explainx.ai Analysis: AutoSim's 9-of-20 Benchmark Wins & Trade-Offs",
+      "url": "https://explainx.ai/blog/sakana-autosim-coding-agents-write-physics-simulators-9-of-20-datasets-december-2026"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is programmatic regression in Sakana AI's AutoSim?",
+      "a": "Programmatic regression uses a coding agent to synthesize a complete, executable simulation program (in Julia or Python)—covering governing equations, boundary conditions, numerical discretization, and fitted parameters—rather than training an opaque neural network surrogate. AutoSim evaluates each candidate in an isolated process against held-out validation rollouts across up to 30 iterations."
+    },
+    {
+      "q": "Which coding agents work with AutoSim, and does the choice of model change results?",
+      "a": "The `@sakana-ai/autosim` CLI supports 7 coding agent harnesses: Claude Code, Codex CLI, Gemini CLI, OpenCode, Pi, Cursor CLI, and Antigravity. While Sakana AI's main runs used Fugu-ultra through Codex generating Julia, sensitivity tests with GPT-5.6-sol and Claude Opus 4.8 showed no statistically significant performance difference across agents (`Friedman p = 0.075`)."
+    },
+    {
+      "q": "How much compute and API token budget does an AutoSim run require?",
+      "a": "Across 77 CPU-only benchmark runs, a 30-iteration search took a median of 10 hours on 8 CPU cores and consumed a median of 90M provider-counted tokens (~10M uncached input/output, or roughly 0.7M–1.8M mostly cached tokens per iteration with up to 3 agent calls per iteration). Once discovered, inference is fast: median 1.9 seconds on 8 CPU threads for a 32-step rollout, though complex schemes can take up to 588 seconds."
+    },
+    {
+      "q": "Is AutoSim safe to run on a personal laptop or macOS?",
+      "a": "Sakana AI explicitly warns that AutoSim runs coding agents with approval prompts disabled while the agent retains provider network access, so you should isolate it from sensitive files and credentials. Linux with `bubblewrap` is strongly recommended because it runs candidate programs read-only with no network and is required for Julia candidates; macOS only provides a weaker in-process Python guard."
+    }
+  ]
+}
