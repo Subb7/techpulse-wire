@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-10 19:49 UTC",
-  "count": 40,
+  "generated_at": "2026-12-11 00:45 UTC",
+  "count": 41,
   "articles": [
+    {
+      "id": "2026-12-11-google-gemini-transcribe-1-live-api",
+      "slug": "google-gemini-transcribe-1-live-speech-to-text-api",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "blog",
+      "title": "Google Launches Gemini Transcribe 1 & Transcribe Live 1: 2.2% WER Batch Audio (Up to 8 Hours), #1 Voice Arena Streaming & 37% Lower Pricing",
+      "summary": "Released December 10, 2026 as the first models under Google's new Gemini Audio naming system, Gemini Transcribe 1 (gemini-transcribe-1) and Gemini Transcribe Live 1 (gemini-transcribe-live-1) bring higher-accuracy batch and real-time speech-to-text to the Gemini API, Google AI Studio, and Google Cloud. Cutting batch API pricing 37% to $1.25/$7.50 per 1M tokens (~$0.0032/min) with 2.2% Artificial Analysis WER across 93 languages and up to 8-hour audio, the pair adds #1 Voice Arena streaming accuracy across 88 languages, 1,000-term custom vocabulary biasing, and Smart voice-editing modes.",
+      "tags": [
+        "Gemini Transcribe 1",
+        "Speech-to-Text",
+        "Voice Agents"
+      ],
+      "source_name": "Google Blog, Google DeepMind, Google AI Studio & LiteLLM",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+      "published_at": "2026-12-11T00:30:00Z",
+      "display_date": "Dec 11, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/google-gemini-transcribe-1-live-speech-to-text-api.html"
+    },
     {
       "id": "2026-12-10-proton-lumo-code-lumo-api",
       "slug": "proton-lumo-code-open-source-private-terminal-agent-api",
