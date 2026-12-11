@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Covex Neuron Hits 2,921 GitHub Stars in 6 Days as an Open-Source vLLM and NKI Kernel Stack for AWS Trainium</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/covex-neuron-open-source-vllm-nki-inference-engine-aws-trainium.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/covex-neuron-open-source-vllm-nki-inference-engine-aws-trainium.html</guid>
+      <pubDate>2026-12-11T12:55:00Z</pubDate>
+      <description>Apache 2.0 fork of vllm-neuron pairs custom NKI Mixture-of-Experts kernels, hybrid KV-cache parallelism, and flag-gated scheduler patches to serve 1.1T-parameter Amazon Ergo at 512K context on a single trn2.48xlarge.</description>
+      <category>trending-repos</category>
+    </item>
+    <item>
       <title>Sakana AI Open-Sources AutoSim: Coding Agents Write Executable Physics Simulators From Data, Beating Neural Baselines on 9 of 20 Benchmarks</title>
       <link>https://subb7.github.io/techpulse-wire/posts/sakana-ai-autosim-coding-agents-executable-physics-simulators.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/sakana-ai-autosim-coding-agents-executable-physics-simulators.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-04T07:00:00Z</pubDate>
       <description>Microsoft Research (with Xi&#x27;an Jiaotong, Zhejiang, and Fudan Universities) has open-sourced FreeHand (microsoft/FreeHand, MIT license, freehand-ai on PyPI), a minimalist general-purpose agent harness built around a ~200-word runtime prompt, a single bash tool with model-chosen timeouts, self-editable conversation memory (transcript.json), and a per-turn cost meter. Evaluated across five benchmark suites and three frontier models (GPT-6 Astra, Claude Opus 5.5, and Gemini 4 Carbon), FreeHand outscored every model&#x27;s own first-party harness (OpenAI Codex, Claude Code, and Gemini CLI) in all 11 tested settings — averaging +5.1 points higher accuracy at 49% lower cost while running 17% to 62% faster.</description>
       <category>ai-agents</category>
-    </item>
-    <item>
-      <title>Intuit and OpenAI Open-Source NightFalcon: 9-Phase Agentic Security Harness for Claude Code, Codex &amp; Cursor With 87% Confirmed Vulnerability Rate</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/intuit-openai-nightfalcon-open-source-agentic-security-harness.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/intuit-openai-nightfalcon-open-source-agentic-security-harness.html</guid>
-      <pubDate>2026-12-04T00:45:00Z</pubDate>
-      <description>Intuit and OpenAI have open-sourced NightFalcon (intuit/NightFalcon) under the Apache 2.0 license, an agentic security-review harness that runs an enforced nine-phase workflow inside Claude Code, OpenAI Codex, and Cursor to catch business-logic flaws across multi-repository microservices. Tested internally at Intuit with OpenAI Daybreak Red and Daybreak Blue models, NightFalcon achieved an 87% confirmed vulnerability rate across closed findings — uncovering cross-service authorization gaps, excessive permissions, and missing authentication while exporting SARIF, JSON, and interactive HTML executive reports.</description>
-      <category>trending-repos</category>
     </item>
   </channel>
 </rss>

@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-11 06:56 UTC",
-  "count": 42,
+  "generated_at": "2026-12-11 12:52 UTC",
+  "count": 43,
   "articles": [
+    {
+      "id": "covex-neuron-open-source-vllm-nki-inference-engine-aws-trainium",
+      "slug": "covex-neuron-open-source-vllm-nki-inference-engine-aws-trainium",
+      "category": "trending-repos",
+      "category_name": "Trending Repos",
+      "source_type": "github",
+      "title": "Covex Neuron Hits 2,921 GitHub Stars in 6 Days as an Open-Source vLLM and NKI Kernel Stack for AWS Trainium",
+      "summary": "Apache 2.0 fork of vllm-neuron pairs custom NKI Mixture-of-Experts kernels, hybrid KV-cache parallelism, and flag-gated scheduler patches to serve 1.1T-parameter Amazon Ergo at 512K context on a single trn2.48xlarge.",
+      "tags": [
+        "AWS Trainium",
+        "vLLM Inference",
+        "NKI Kernels"
+      ],
+      "source_name": "GitHub (Covex-Code/covex-neuron)",
+      "source_url": "https://github.com/Covex-Code/covex-neuron",
+      "published_at": "2026-12-11T12:55:00Z",
+      "display_date": "Dec 11, 2026",
+      "read_minutes": 7,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/covex-neuron-open-source-vllm-nki-inference-engine-aws-trainium.html"
+    },
     {
       "id": "2026-12-11-sakana-ai-autosim-coding-agents-physics-simulators",
       "slug": "sakana-ai-autosim-coding-agents-executable-physics-simulators",

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Covex Neuron Hits 2,921 GitHub Stars in 6 Days as an Open-Source vLLM and NKI Kernel Stack for AWS Trainium — TechPulse Wire</title>
+  <meta name="description" content="Apache 2.0 fork of vllm-neuron pairs custom NKI Mixture-of-Experts kernels, hybrid KV-cache parallelism, and flag-gated scheduler patches to serve 1.1T-parameter Amazon Ergo at 512K context on a single trn2.48xlarge." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/covex-neuron-open-source-vllm-nki-inference-engine-aws-trainium.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Covex Neuron Hits 2,921 GitHub Stars in 6 Days as an Open-Source vLLM and NKI Kernel Stack for AWS Trainium" />
+  <meta property="og:description" content="Apache 2.0 fork of vllm-neuron pairs custom NKI Mixture-of-Experts kernels, hybrid KV-cache parallelism, and flag-gated scheduler patches to serve 1.1T-parameter Amazon Ergo at 512K context on a single trn2.48xlarge." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/covex-neuron-open-source-vllm-nki-inference-engine-aws-trainium.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Covex Neuron Hits 2,921 GitHub Stars in 6 Days as an Open-Source vLLM and NKI Kernel Stack for AWS Trainium",
+  "description": "Apache 2.0 fork of vllm-neuron pairs custom NKI Mixture-of-Experts kernels, hybrid KV-cache parallelism, and flag-gated scheduler patches to serve 1.1T-parameter Amazon Ergo at 512K context on a single trn2.48xlarge.",
+  "datePublished": "2026-12-11T12:55:00Z",
+  "dateModified": "2026-12-11T12:55:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/covex-neuron-open-source-vllm-nki-inference-engine-aws-trainium.html"
+  },
+  "articleSection": "Trending Repos",
+  "keywords": "AWS Trainium, vLLM Inference, NKI Kernels",
+  "citation": "https://github.com/Covex-Code/covex-neuron"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Covex Neuron an official AWS open-source project?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Covex Neuron is maintained by Covex-Code, a third-party GitHub organization, under the Apache-2.0 license. It is a downstream fork of the upstream vllm-project/vllm-neuron plugin designed for AWS Trainium2 and Trainium3 instances, with DCO-signed squash commits intended to be cherry-pickable upstream."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Covex Neuron fit the 1.1T-parameter Amazon Ergo model onto one trn2.48xlarge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Its contrib/models/ergo package converts MXFP4 expert weights to FP8 at load time, runs block-sparse NKI kernels for prefill and dedicated NKI kernels for decode, and combines Tensor Parallelism (TP=64) with Decode Context Parallelism (DCP=8) across 16 Trainium2 chips (64 logical NeuronCores) to serve a 512K context window with a BF16 KV cache."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Have Covex Neuron's benchmark numbers been independently reproduced?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. As of December 11, 2026, all published AgentX and fixed-shape throughput numbers—including Amazon Ergo's 13.97 tok/s/user at c1 down to 0.97 tok/s/user at c16—are author-reported by Covex-Code. Teams evaluating Trainium serving should run their own A/B traces on target hardware."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do Trainium2 tokens-per-dollar estimates vary by 3.85x in the repository?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because benchmarks/prices.py calculates cost efficiency under two different rates: SemiAnalysis's amortized TCO estimate of $0.58 per chip-hour versus AWS's EC2 Capacity Block list rate of $2.235 per chip-hour ($35.76/hour for a 16-chip trn2.48xlarge, which has no US on-demand rate). On GLM-5.3-Flash at C32, that single pricing assumption shifts efficiency from 34.13M to 8.857M tokens per dollar."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#trending-repos">Trending Repos</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #ef4444">Trending Repos</span>
+      <span class="badge video-badge">★ Open Source</span>
+      <span class="meta-dot">Dec 11, 2026 · 7 min read</span>
+    </div>
+
+    <h1>Covex Neuron Hits 2,921 GitHub Stars in 6 Days as an Open-Source vLLM and NKI Kernel Stack for AWS Trainium</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/covex-neuron-open-source-vllm-nki-inference-engine-aws-trainium.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Apache 2.0 fork of vllm-neuron pairs custom NKI Mixture-of-Experts kernels, hybrid KV-cache parallelism, and flag-gated scheduler patches to serve 1.1T-parameter Amazon Ergo at 512K context on a single trn2.48xlarge.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>What Launched:</strong> Covex-Code open-sourced covex-neuron under Apache 2.0—a performance-engineered downstream fork of vllm-project/vllm-neuron for AWS Trainium2 and Trainium3 (Trn2, Trn3) that surged to 2,921 GitHub stars in six days.</li>
+        
+        <li><strong>Engineering Bar:</strong> The repository enforces a strict merge gate: only flag-gated patches verified at least 5% faster than stock vllm-neuron with matching accuracy are kept, tracked as DCO-signed squash commits in COVEX_CHANGES.md for upstream cherry-picking.</li>
+        
+        <li><strong>Showcase Workload:</strong> Serves the 1.1-trillion-parameter Amazon Ergo MoE model (256 experts per layer) at a 512K context window on one trn2.48xlarge (16 Trainium2 chips, 64 logical NeuronCores) via custom NKI kernels, TP=64, and DCP=8.</li>
+        
+        <li><strong>Critical Caveats:</strong> All benchmarks are author-reported and not yet independently reproduced; Ergo P90 speed drops from 13.97 tok/s/user at c1 to 0.97 at c16, cold starts take 29 to 47 minutes, and Trainium2 cost-per-token varies 3.85x depending on pricing model.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Between December 5 and December 11, 2026, Covex-Code/covex-neuron climbed to 2,921 GitHub stars as infrastructure teams looked for production-ready ways to serve trillion-parameter Mixture-of-Experts models on non-NVIDIA silicon. Released under the Apache-2.0 license by third-party organization Covex-Code (not AWS), covex-neuron is not a brand-new serving framework from scratch. Instead, it is a throughput- and latency-tuned downstream fork of the upstream vllm-neuron plugin (vllm-project/vllm-neuron) for AWS Trainium2 and Trainium3 accelerators, keeping the standard OpenAI-compatible vllm serve CLI and API intact. What sets the repository apart from typical inference forks is its explicit evidence discipline: covex-neuron only merges flag-gated patches that demonstrate at least a 5% verified speed improvement over stock vllm-neuron on identical hardware and warmup settings with zero accuracy regression, cataloging every change as a DCO-signed squash commit in COVEX_CHANGES.md so operators can cherry-pick fixes upstream. Its flagship demonstration targets Amazon Ergo (1.1T parameters, 256 routed experts per layer, 8 active per token) via a separate contrib/models/ergo package that converts MXFP4 expert weights to FP8 at load time, runs a block-sparse Neuron Kernel Interface (NKI) prefill kernel and dedicated decode kernel, pairs Tensor Parallelism (TP=64) with Decode Context Parallelism (DCP=8) and a BF16 KV cache to fit 512K context onto one 16-chip trn2.48xlarge (64 logical NeuronCores), and adds KV-cache overcommit scheduling so active decodes continue while prompts wait for KV blocks.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Non-GPU AI accelerators rarely lose to NVIDIA on raw silicon specs—they lose on the serving software layer: kernel efficiency, KV-cache sharding, and continuous-batching schedulers. Covex Neuron turns that hidden systems engineering into an inspectable, benchmark-backed codebase with concrete reference implementations for NKI Mixture-of-Experts kernels and sliding-window Decode Context Parallelism on Trainium. Equally important for engineering leaders is what the repository refuses to hide. In its own AgentX concurrency benchmark on a single trn2.48xlarge (one-hour runs per level), author-reported Amazon Ergo P90 interactive speed starts at 13.97 tokens/s/user at c1 (30.31 ms p50 / 71.60 ms p90 inter-token latency) and 11.48 tokens/s/user at c4 before falling sharply to 4.34 at c8 and 0.97 at c16—and the README openly marks Ergo c1 through c16 as matching baseline while showing targeted high-concurrency gains such as +0.3% P90 (+7.8% tokens per dollar) at c32 on GLM-5.3-Flash. The repo also surfaces two operational realities glossy chip charts usually omit: per contrib/models/ergo/README.md, booting Ergo on a trn2.48xlarge takes 47 minutes with an empty NEFF compilation cache and 29 minutes with a warm cache (even with VLLM_NEURON_ERGO_SHARD_CACHE pre-populated), and benchmarks/prices.py deliberately prints two Trainium2 cost baselines side by side—SemiAnalysis&#39;s amortized TCO rate of $0.58 per chip-hour versus AWS&#39;s EC2 Capacity Block list rate of $2.235 per chip-hour ($35.76/hour for 16 chips, as trn2.48xlarge has no US on-demand rate)—a 3.85x spread that swings GLM-5.3-Flash C32 economics from 34.13M down to 8.857M tokens per dollar.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Amazon Ergo (1.1T MoE) on One trn2.48xlarge via Covex Neuron (Author-Reported AgentX P90) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Concurrency Level</th><th>P90 Interactive Speed (tok/s/user)</th><th>Configuration</th><th>Operational Takeaway</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>c1 (1 user)</td><td>13.97 tok/s/user</td><td>16 Trn2 chips, TP=64, DCP=8, 512K BF16 KV</td><td>30.31 ms p50 / 71.60 ms p90 ITL; usable for single-session agent loops</td></tr>
+            
+            <tr><td>c4 (4 users)</td><td>11.48 tok/s/user</td><td>16 Trn2 chips, TP=64, DCP=8, 512K BF16 KV</td><td>Modest drop from c1; practical sweet spot for low-concurrency coding agents</td></tr>
+            
+            <tr><td>c8 (8 users)</td><td>4.34 tok/s/user</td><td>16 Trn2 chips, TP=64, DCP=8, 512K BF16 KV</td><td>Noticeable interactive slowdown; better suited to async background tasks</td></tr>
+            
+            <tr><td>c16 (16 users)</td><td>0.97 tok/s/user</td><td>16 Trn2 chips, TP=64, DCP=8, 512K BF16 KV</td><td>Severe per-user latency saturation; requires horizontal scaling beyond 1 node</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Treat Covex Neuron as a cherry-pickable systems toolkit rather than a magic silver bullet. If your team already runs vllm-neuron on AWS Trainium2 or Trainium3, inspect COVEX_CHANGES.md first and test individual flag-gated patches—such as KV-cache overcommit scheduling and DCP sliding-window support—against your exact traffic trace before swapping your entire serving stack. Budget explicitly for NEFF compilation and shard caching by pointing VLLM_CACHE_ROOT to fast local NVMe storage, pre-warming VLLM_NEURON_ERGO_SHARD_CACHE, and keeping sequence-length bucket counts tight so autoscaling is not blocked by 29-to-47-minute cold starts. Finally, audit unit economics using your real AWS Capacity Block rate ($35.76/hour or $2.235/chip-hour for trn2.48xlarge) at your actual concurrency target (c1 to c4 for interactive coding agents) rather than amortized TCO headlines.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Install Covex Neuron &amp; Launch vLLM Serve on AWS Neuron DLAMI</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Clone and install covex-neuron + Ergo contrib package on an AWS Neuron DLAMI
+git clone https://github.com/Covex-Code/covex-neuron.git
+cd covex-neuron
+pip install --extra-index-url=https://pip.repos.neuron.amazonaws.com -e .
+pip install -e contrib/models/ergo
+
+# 2. Point compilation cache to local NVMe and launch an OpenAI-compatible server
+export VLLM_CACHE_ROOT=/local/cache/
+vllm serve openai/gpt-oss-20b \
+  --tensor-parallel-size 8 \
+  --max-model-len 8192 \
+  --max-num-batched-tokens 4096 \
+  --max-num-seqs 4</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>Is Covex Neuron an official AWS open-source project?</h3>
+          <p>No. Covex Neuron is maintained by Covex-Code, a third-party GitHub organization, under the Apache-2.0 license. It is a downstream fork of the upstream vllm-project/vllm-neuron plugin designed for AWS Trainium2 and Trainium3 instances, with DCO-signed squash commits intended to be cherry-pickable upstream.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How does Covex Neuron fit the 1.1T-parameter Amazon Ergo model onto one trn2.48xlarge?</h3>
+          <p>Its contrib/models/ergo package converts MXFP4 expert weights to FP8 at load time, runs block-sparse NKI kernels for prefill and dedicated NKI kernels for decode, and combines Tensor Parallelism (TP=64) with Decode Context Parallelism (DCP=8) across 16 Trainium2 chips (64 logical NeuronCores) to serve a 512K context window with a BF16 KV cache.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Have Covex Neuron&#39;s benchmark numbers been independently reproduced?</h3>
+          <p>Not yet. As of December 11, 2026, all published AgentX and fixed-shape throughput numbers—including Amazon Ergo&#39;s 13.97 tok/s/user at c1 down to 0.97 tok/s/user at c16—are author-reported by Covex-Code. Teams evaluating Trainium serving should run their own A/B traces on target hardware.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Why do Trainium2 tokens-per-dollar estimates vary by 3.85x in the repository?</h3>
+          <p>Because benchmarks/prices.py calculates cost efficiency under two different rates: SemiAnalysis&#39;s amortized TCO estimate of $0.58 per chip-hour versus AWS&#39;s EC2 Capacity Block list rate of $2.235 per chip-hour ($35.76/hour for a 16-chip trn2.48xlarge, which has no US on-demand rate). On GLM-5.3-Flash at C32, that single pricing assumption shifts efficiency from 34.13M to 8.857M tokens per dollar.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#AWS Trainium</span><span class="tag">#vLLM Inference</span><span class="tag">#NKI Kernels</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://github.com/Covex-Code/covex-neuron" target="_blank" rel="noopener">GitHub (Covex-Code/covex-neuron)</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="sakana-ai-autosim-coding-agents-executable-physics-simulators.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">Sakana AI Open-Sources AutoSim: Coding Agents Write Executable Physics Simulators From Data, Beating Neural Baselines on 9 of 20 Benchmarks</span>
+          <span class="related-meta">Dec 11, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="google-gemini-transcribe-1-live-speech-to-text-api.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Google Launches Gemini Transcribe 1 &amp; Transcribe Live 1: 2.2% WER Batch Audio (Up to 8 Hours), #1 Voice Arena Streaming &amp; 37% Lower Pricing</span>
+          <span class="related-meta">Dec 11, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="proton-lumo-code-open-source-private-terminal-agent-api.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">Proton Launches Lumo Code &amp; Lumo API: Open-Source Rust Terminal Coding Agent With Client-Side Encryption, Local PII Masking &amp; Swiss/EU Inference</span>
+          <span class="related-meta">Dec 10, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://github.com/Covex-Code/covex-neuron" target="_blank" rel="noopener">GitHub Repository: Covex-Code/covex-neuron (Apache-2.0) ↗</a></li>
+          
+          <li><a href="https://explainx.ai/blog/covex-neuron-vllm-trainium-nki-kernels-open-source-inference-github-december-2026" target="_blank" rel="noopener">explainx.ai Technical Breakdown: Covex Neuron on AWS Trainium ↗</a></li>
+          
+          <li><a href="https://ai-tldr.dev/tools/covex-neuron/" target="_blank" rel="noopener">AI/TLDR Tool Reference: Covex Neuron Setup &amp; Architecture ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/amazon-ergo-open-weights-1-1t-moe-coding-agent-model.html" target="_blank" rel="noopener">Related on TechPulse Wire: Amazon Ergo 1.1T Open-Weights MoE Coding Agent Model ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/sfumato-ai-tela-cuda-minimax-h3-3gb-vram-inference-engine.html" target="_blank" rel="noopener">Related on TechPulse Wire: Sfumato AI Tela CUDA Inference Engine for MiniMax H3 ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/basalt-v0-7-1-blackwell-local-inference-engine-qwen4-35b-a3b.html" target="_blank" rel="noopener">Related on TechPulse Wire: Basalt v0.7.1 Local Inference Engine for Blackwell GPUs ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
