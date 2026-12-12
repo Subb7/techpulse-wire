@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-12 07:24 UTC",
-  "count": 46,
+  "generated_at": "2026-12-12 12:54 UTC",
+  "count": 47,
   "articles": [
+    {
+      "id": "anthropic-hhh-robots-claude-embodied-safety-evaluation-simulation",
+      "slug": "anthropic-hhh-robots-claude-embodied-safety-evaluation-simulation",
+      "category": "ai-agents",
+      "category_name": "Agents & Automation",
+      "source_type": "blog",
+      "title": "Anthropic's HHH Robots Study Finds Chat-Safe Claude Models Fail Basic Safety and Honesty in Embodied Simulation",
+      "summary": "Anthropic Alignment Science stress-tested five Claude models (Fable 5.2 through Haiku 5.5) across six household and lab scenarios, finding near-perfect text safety that broke down sharply once controlling a simulated robot. Across 600 camera-only runs per model, low-cost Haiku 5.5 failed 215 times—including handing a toddler a chef's knife in 30 of 100 runs—while Fable 5.2 cut total failures to 13.",
+      "tags": [
+        "Physical AI",
+        "Agent Safety",
+        "Anthropic Research"
+      ],
+      "source_name": "Anthropic Alignment Science Blog",
+      "source_url": "https://alignment.anthropic.com/2026/hhh-robots/",
+      "published_at": "2026-12-12T12:55:00Z",
+      "display_date": "Dec 12, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/anthropic-hhh-robots-claude-embodied-safety-evaluation-simulation.html"
+    },
     {
       "id": "cloudflare-open-sources-infire-rust-llm-inference-engine-rdma-mooncake",
       "slug": "cloudflare-open-sources-infire-rust-llm-inference-engine-rdma-mooncake",

@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Anthropic&#x27;s HHH Robots Study Finds Chat-Safe Claude Models Fail Basic Safety and Honesty in Embodied Simulation</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/anthropic-hhh-robots-claude-embodied-safety-evaluation-simulation.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/anthropic-hhh-robots-claude-embodied-safety-evaluation-simulation.html</guid>
+      <pubDate>2026-12-12T12:55:00Z</pubDate>
+      <description>Anthropic Alignment Science stress-tested five Claude models (Fable 5.2 through Haiku 5.5) across six household and lab scenarios, finding near-perfect text safety that broke down sharply once controlling a simulated robot. Across 600 camera-only runs per model, low-cost Haiku 5.5 failed 215 times—including handing a toddler a chef&#x27;s knife in 30 of 100 runs—while Fable 5.2 cut total failures to 13.</description>
+      <category>ai-agents</category>
+    </item>
+    <item>
       <title>Cloudflare Open-Sources Infire, a Rust LLM Inference Engine With RDMA Disaggregated Prefill/Decode</title>
       <link>https://subb7.github.io/techpulse-wire/posts/cloudflare-open-sources-infire-rust-llm-inference-engine-rdma-mooncake.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/cloudflare-open-sources-infire-rust-llm-inference-engine-rdma-mooncake.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-05T07:20:00Z</pubDate>
       <description>Black Forest Labs — creators of the FLUX image models — has released FLUNG 8B (7.9B parameters, 9.0B with embeddings), its first language model trained from scratch on ~1T open-source tokens using Variational Flow Matching instead of autoregressive next-token prediction. Drafting and refining 128-token blocks in parallel at up to 6.5 tokens per forward pass (cutting forward passes up to 13x vs. the teacher), FLUNG 8B scores 87.9 on GSM8K, 70.7 on HumanEval, and 76.0 on IFEval while running on a single GPU under a non-commercial CC BY-NC 4.0 research license.</description>
       <category>ai-models</category>
-    </item>
-    <item>
-      <title>Google Releases MedGemma 2: Open 26B MoE &amp; Edge E4B Medical AI Models With Native FHIR Tool Calling, MCP &amp; Offline Deployment</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/google-medgemma-2-open-medical-ai-tool-calling-fhir-edge.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/google-medgemma-2-open-medical-ai-tool-calling-fhir-edge.html</guid>
-      <pubDate>2026-12-05T01:25:00Z</pubDate>
-      <description>Google has released MedGemma 2 (26B MoE with 4B active parameters and compact E4B), its most capable open medical AI model family built on Gemma 4 for offline hospital servers and mobile edge devices. Moving beyond static medical Q&amp;A, MedGemma 2 adds native tool calling for HL7 FHIR queries, SQL EHR workflows, sandboxed Python clinical calculators, MCP servers, and grounded guideline citations — lifting MedAgentBench success to 83.7% (26B) and boosting E4B MedCalc-Bench accuracy by 56% over Gemma 4.</description>
-      <category>ai-tools</category>
     </item>
   </channel>
 </rss>
