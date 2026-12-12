@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Perplexity Adds a Managed Chromium Browser to Its Agent API With Accessibility-Tree Diffs and Code Mode — TechPulse Wire</title>
+  <meta name="description" content="Perplexity embeds a 23-function Chromium sandbox directly into its Agent API, letting frontier models read pages as diffed accessibility trees and script multi-step browser actions in JavaScript. On BU Bench V2.1, the harness lifts task completion 8.6 to 24.0 points over native vendor computer-use tools with zero per-call browser fees." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/perplexity-agent-api-chromium-browser-accessibility-tree-code-mode.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Perplexity Adds a Managed Chromium Browser to Its Agent API With Accessibility-Tree Diffs and Code Mode" />
+  <meta property="og:description" content="Perplexity embeds a 23-function Chromium sandbox directly into its Agent API, letting frontier models read pages as diffed accessibility trees and script multi-step browser actions in JavaScript. On BU Bench V2.1, the harness lifts task completion 8.6 to 24.0 points over native vendor computer-use tools with zero per-call browser fees." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/perplexity-agent-api-chromium-browser-accessibility-tree-code-mode.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Perplexity Adds a Managed Chromium Browser to Its Agent API With Accessibility-Tree Diffs and Code Mode",
+  "description": "Perplexity embeds a 23-function Chromium sandbox directly into its Agent API, letting frontier models read pages as diffed accessibility trees and script multi-step browser actions in JavaScript. On BU Bench V2.1, the harness lifts task completion 8.6 to 24.0 points over native vendor computer-use tools with zero per-call browser fees.",
+  "datePublished": "2026-12-12T00:55:00Z",
+  "dateModified": "2026-12-12T00:55:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/perplexity-agent-api-chromium-browser-accessibility-tree-code-mode.html"
+  },
+  "articleSection": "AI Tools",
+  "keywords": "Perplexity API, Browser Agents, Code Mode",
+  "citation": "https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is the Perplexity Agent API browser tool priced?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Perplexity charges no per-call fee for browser actions. Instead, you pay standard model token costs plus container sandbox time billed at $0.03 per started 20-minute block."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Perplexity use accessibility trees instead of screenshots by default?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Reading pages as a structured accessibility tree with element ref IDs lets scripts target buttons and form fields directly, receive only incremental diffs on re-reads, and handle failed clicks locally without extra vision-model turns—while still allowing on-demand screenshots when visual layout matters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How did Perplexity's browser harness compare to OpenAI, Anthropic, and Google computer-use tools?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Across 200 live-website tasks on BU Bench V2.1 using identical Chromium sandboxes, Perplexity's Agent API browser scored 75.1% vs 66.5% on GPT-6.2 Sol, 67.1% vs 54.3% on Claude Opus 5.5, and 73.5% vs 49.5% on Gemini 4 Neon, though at 17% to 43% higher per-task token cost."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can users watch or audit what the Perplexity browser agent is doing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Each browser action is logged in the API response as an mcp_call item (showing navigated URLs, eval_js code, and CDP commands), and a live-view request returns a short-lived iframe URL to stream the browser session in real time without exposing an API key."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-tools">AI Tools</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #8b5cf6">AI Tools</span>
+      
+      <span class="meta-dot">Dec 12, 2026 · 7 min read</span>
+    </div>
+
+    <h1>Perplexity Adds a Managed Chromium Browser to Its Agent API With Accessibility-Tree Diffs and Code Mode</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/perplexity-agent-api-chromium-browser-accessibility-tree-code-mode.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Perplexity embeds a 23-function Chromium sandbox directly into its Agent API, letting frontier models read pages as diffed accessibility trees and script multi-step browser actions in JavaScript. On BU Bench V2.1, the harness lifts task completion 8.6 to 24.0 points over native vendor computer-use tools with zero per-call browser fees.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>Text-First Chromium Sandbox:</strong> Adds a managed Chromium instance to POST /v1/agent via {&#34;type&#34;: &#34;browser&#34;} with 23 functions, structured accessibility-tree reads (re-reads return only page diffs), raw Chrome DevTools Protocol (CDP) access, and on-demand screenshots.</li>
+        
+        <li><strong>Code Mode Scripting:</strong> Pairing the browser with programmatic tool calling lets models write short JavaScript scripts that click, fill forms, switch tabs, and recover from failed clicks inside the sandbox without extra model round trips—completing a 106-action GitHub trending scrape in 16 steps for $0.14.</li>
+        
+        <li><strong>BU Bench V2.1 Gains:</strong> Across 200 live-website tasks, Perplexity&#39;s browser harness outperforms native vendor browser tools on GPT-6.2 Sol (75.1% vs 66.5%), Claude Opus 5.5 (67.1% vs 54.3%), and Gemini 4 Neon (73.5% vs 49.5%).</li>
+        
+        <li><strong>Pricing Model:</strong> No per-call fee for browser actions; usage is billed at the sandbox container rate of $0.03 per started 20-minute block plus standard model token charges, with optional unauthenticated short-lived iframe links to watch sessions live.</li>
+        
+        <li><strong>Watch Out For:</strong> Per-task token spend ran 17% to 43% higher than native vendor tools on BU Bench V2.1 ($0.60 vs $0.49 on GPT-6.2 Sol; $3.05 vs $2.60 on Gemini 4 Neon), accessibility trees shorten long text unless eval_js is called, and benchmarks used a local development build with a 70-minute per-task cap.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Perplexity has added a managed Chromium browser tool to its multi-provider Agent API, closing the gap between static search-and-fetch endpoints and interactive websites that require clicking configurators, submitting forms, or navigating multi-step chains before revealing data. Developers enable it by adding {&#34;type&#34;: &#34;browser&#34;} to the tools array on POST https://api.perplexity.ai/v1/agent without hosting or maintaining headless Chrome infrastructure. Inside the agent&#39;s container, the tool exposes 23 functions covering navigation, tab management, iframe targeting, form input, file uploads and downloads, on-demand screenshots, and raw Chrome DevTools Protocol commands. Rather than forcing vision models to inspect full-page screenshots after every click, the tool reads pages through browser_read_tree as a structured accessibility tree with stable ref IDs—and returns only incremental diffs when the same page is re-read. Combined with Code Mode (programmatic_tool_calling), models can emit compact JavaScript programs that execute dozens of browser interactions per turn, stream live sessions through short-lived iframe URLs, and record every action as an auditable mcp_call item.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Browser automation has become one of the sharpest battlegrounds in agent harness design. Screenshot-only computer-use loops burn vision tokens on every click and stall when a minor UI layout shifts, whereas text-first accessibility trees with diffed re-reads cut round-trip chatter while keeping screenshot fallback available for visual layouts. Perplexity&#39;s controlled evaluation on BU Bench V2.1 (200 live-website tasks using the same Chromium build, sandbox template, and judge) shows how much the harness alone moves accuracy: GPT-6.2 Sol climbed 8.6 percentage points (75.1% vs 66.5%), Claude Opus 5.5 jumped 12.8 points (67.1% vs 54.3%), and Gemini 4 Neon surged 24.0 points (73.5% vs 49.5%) over each provider&#39;s own browser tool. On DeepSearchQA (500 research questions), adding the browser lifted high-effort accuracy from 84.2% ($0.084/question) to 86.0% ($0.097/question) while triggering the browser on only 53 of 500 queries. The trade-off is clear: higher completion comes with 17% to 43% higher per-task token costs on BU Bench V2.1, making smart routing between cheap web search and full browser sessions essential.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>BU Bench V2.1 (200 Live-Website Tasks): Perplexity Agent API Browser vs. Vendor Browser Tools <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Model Tested</th><th>Perplexity Agent API Score</th><th>Perplexity Cost / Task</th><th>Vendor Browser Tool Score</th><th>Vendor Cost / Task</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>GPT-6.2 Sol</td><td>75.1%</td><td>$0.60</td><td>66.5% (OpenAI computer use)</td><td>$0.49</td></tr>
+            
+            <tr><td>Claude Opus 5.5</td><td>67.1%</td><td>$1.23</td><td>54.3% (Anthropic browser tool)</td><td>$0.86</td></tr>
+            
+            <tr><td>Gemini 4 Neon</td><td>73.5%</td><td>$3.05</td><td>49.5% (Gemini Computer Use)</td><td>$2.60</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Use Perplexity&#39;s browser tool selectively for workflows that static fetch cannot touch—such as dynamic pricing configurators, paginated dashboards, form-gated directories, or multi-hop research chains—while letting standard web search handle static pages so you do not pay unnecessary container and token overhead. For high-action scraping or multi-step QA tasks, pair {&#34;type&#34;: &#34;browser&#34;} with {&#34;type&#34;: &#34;programmatic_tool_calling&#34;} (Code Mode) so the model batches dozens of DOM actions in JavaScript inside the container instead of paying for a model turn on every click. If your agent downloads files, include the sandbox tool in the same request so the model can move artifacts from /home/user/downloads to /home/user/workspace and expose them via share_file. Finally, always inspect mcp_call logs in production—especially browser_eval_js and raw CDP calls, which can mutate page state—and keep hard max_steps budgets in place.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Perplexity Agent API Browser Quickstart (cURL)</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code>curl https://api.perplexity.ai/v1/agent \
+  -H &#34;Authorization: Bearer $PERPLEXITY_API_KEY&#34; \
+  -H &#34;Content-Type: application/json&#34; \
+  -d &#39;{
+    &#34;model&#34;: &#34;openai/gpt-6.2-sol&#34;,
+    &#34;input&#34;: &#34;Open https://example.com and tell me where the link on the page goes.&#34;,
+    &#34;tools&#34;: [{&#34;type&#34;: &#34;browser&#34;}],
+    &#34;max_steps&#34;: 10
+  }&#39; | jq</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>How is the Perplexity Agent API browser tool priced?</h3>
+          <p>Perplexity charges no per-call fee for browser actions. Instead, you pay standard model token costs plus container sandbox time billed at $0.03 per started 20-minute block.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Why does Perplexity use accessibility trees instead of screenshots by default?</h3>
+          <p>Reading pages as a structured accessibility tree with element ref IDs lets scripts target buttons and form fields directly, receive only incremental diffs on re-reads, and handle failed clicks locally without extra vision-model turns—while still allowing on-demand screenshots when visual layout matters.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How did Perplexity&#39;s browser harness compare to OpenAI, Anthropic, and Google computer-use tools?</h3>
+          <p>Across 200 live-website tasks on BU Bench V2.1 using identical Chromium sandboxes, Perplexity&#39;s Agent API browser scored 75.1% vs 66.5% on GPT-6.2 Sol, 67.1% vs 54.3% on Claude Opus 5.5, and 73.5% vs 49.5% on Gemini 4 Neon, though at 17% to 43% higher per-task token cost.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Can users watch or audit what the Perplexity browser agent is doing?</h3>
+          <p>Yes. Each browser action is logged in the API response as an mcp_call item (showing navigated URLs, eval_js code, and CDP commands), and a live-view request returns a short-lived iframe URL to stream the browser session in real time without exposing an API key.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Perplexity API</span><span class="tag">#Browser Agents</span><span class="tag">#Code Mode</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api" target="_blank" rel="noopener">Perplexity</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="openai-gpt-6-3-astra-native-audio-video-24-hour-persistent-mode.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">OpenAI Launches GPT-6.3 Astra With Native Audio-Video Perception and 24-Hour Persistent Mode</span>
+          <span class="related-meta">Dec 11, 2026 · 7 min read</span>
+        </a>
+        
+        <a class="related-card" href="covex-neuron-open-source-vllm-nki-inference-engine-aws-trainium.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Covex Neuron Hits 2,921 GitHub Stars in 6 Days as an Open-Source vLLM and NKI Kernel Stack for AWS Trainium</span>
+          <span class="related-meta">Dec 11, 2026 · 7 min read</span>
+        </a>
+        
+        <a class="related-card" href="sakana-ai-autosim-coding-agents-executable-physics-simulators.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">Sakana AI Open-Sources AutoSim: Coding Agents Write Executable Physics Simulators From Data, Beating Neural Baselines on 9 of 20 Benchmarks</span>
+          <span class="related-meta">Dec 11, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api" target="_blank" rel="noopener">Perplexity Blog: Introducing the browser in the Agent API ↗</a></li>
+          
+          <li><a href="https://docs.perplexity.ai/docs/agent-api/tools/browser" target="_blank" rel="noopener">Perplexity Docs: Agent API Browser Tool Reference ↗</a></li>
+          
+          <li><a href="https://docs.perplexity.ai/docs/agent-api/quickstart" target="_blank" rel="noopener">Perplexity Docs: Agent API Quickstart ↗</a></li>
+          
+          <li><a href="https://futurumgroup.com/insights/perplexity-adds-browser-to-agent-api-closing-the-web-interaction-gap/" target="_blank" rel="noopener">The Futurum Group: Perplexity Adds Browser to Agent API ↗</a></li>
+          
+          <li><a href="https://globalai.community/blog/perplexity-agent-api-browser" target="_blank" rel="noopener">Global AI Community: Perplexity&#39;s Agent API Browser Guide ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/ai2-molmoweb-2-open-visual-web-agents-reinforcement-learning.html" target="_blank" rel="noopener">Related: Ai2 MolmoWeb 2 Open Visual Web Agents ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html" target="_blank" rel="noopener">Related: UC Berkeley HarnessTax Coding Agent Cost Benchmark ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>

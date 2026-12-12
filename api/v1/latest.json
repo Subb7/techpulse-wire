@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-11 19:16 UTC",
-  "count": 44,
+  "generated_at": "2026-12-12 00:56 UTC",
+  "count": 45,
   "articles": [
+    {
+      "id": "perplexity-agent-api-chromium-browser-accessibility-tree-code-mode",
+      "slug": "perplexity-agent-api-chromium-browser-accessibility-tree-code-mode",
+      "category": "ai-tools",
+      "category_name": "AI Tools",
+      "source_type": "blog",
+      "title": "Perplexity Adds a Managed Chromium Browser to Its Agent API With Accessibility-Tree Diffs and Code Mode",
+      "summary": "Perplexity embeds a 23-function Chromium sandbox directly into its Agent API, letting frontier models read pages as diffed accessibility trees and script multi-step browser actions in JavaScript. On BU Bench V2.1, the harness lifts task completion 8.6 to 24.0 points over native vendor computer-use tools with zero per-call browser fees.",
+      "tags": [
+        "Perplexity API",
+        "Browser Agents",
+        "Code Mode"
+      ],
+      "source_name": "Perplexity",
+      "source_url": "https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api",
+      "published_at": "2026-12-12T00:55:00Z",
+      "display_date": "Dec 12, 2026",
+      "read_minutes": 7,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/perplexity-agent-api-chromium-browser-accessibility-tree-code-mode.html"
+    },
     {
       "id": "openai-gpt-6-3-astra-native-audio-video-24-hour-persistent-mode",
       "slug": "openai-gpt-6-3-astra-native-audio-video-24-hour-persistent-mode",

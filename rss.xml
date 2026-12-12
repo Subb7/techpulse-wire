@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Perplexity Adds a Managed Chromium Browser to Its Agent API With Accessibility-Tree Diffs and Code Mode</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/perplexity-agent-api-chromium-browser-accessibility-tree-code-mode.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/perplexity-agent-api-chromium-browser-accessibility-tree-code-mode.html</guid>
+      <pubDate>2026-12-12T00:55:00Z</pubDate>
+      <description>Perplexity embeds a 23-function Chromium sandbox directly into its Agent API, letting frontier models read pages as diffed accessibility trees and script multi-step browser actions in JavaScript. On BU Bench V2.1, the harness lifts task completion 8.6 to 24.0 points over native vendor computer-use tools with zero per-call browser fees.</description>
+      <category>ai-tools</category>
+    </item>
+    <item>
       <title>OpenAI Launches GPT-6.3 Astra With Native Audio-Video Perception and 24-Hour Persistent Mode</title>
       <link>https://subb7.github.io/techpulse-wire/posts/openai-gpt-6-3-astra-native-audio-video-24-hour-persistent-mode.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/openai-gpt-6-3-astra-native-audio-video-24-hour-persistent-mode.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-04T18:30:00Z</pubDate>
       <description>Forma (wrong-nebula/forma) has surged past 7,300 GitHub stars and 590 forks in two days by replacing headless Blender&#x27;s 953 MB desktop stack and brittle Python (bpy) scripts with a ~1.7 MB pure-Rust 3D modeling engine (~0.8 MB in WebAssembly), declarative pipe language (Forma-Pipe), and 4-tool MCP server. In the author&#x27;s 12-model evaluation across exact-dimension 3D modeling tasks, AI agents driving Forma cut mean completion tokens by 3.49x (up to 12.8x on Claude Opus 5.5) while lifting Pass@3 accuracy from 79.1% to 95.5% and producing 100% watertight meshes.</description>
       <category>trending-repos</category>
-    </item>
-    <item>
-      <title>Alibaba Open-Sources Qwen4-35B-A3B: Apache 2.0 Multimodal MoE With Native 1M Context, 3.8B Active Params &amp; NVFP4 KV Cache</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html</guid>
-      <pubDate>2026-12-04T12:30:00Z</pubDate>
-      <description>Alibaba&#x27;s Qwen Team has open-sourced Qwen4-35B-A3B under the Apache 2.0 license, bringing its next-generation hybrid Gated DeltaNet + Qwen Sparse Attention architecture into a single-GPU and on-device footprint with native text, image, and video understanding plus a 1,048,576-token context window. Activating roughly 3.8B of its 35B main parameters per token alongside 20.5B offloaded Per-Layer N-gram Embeddings (~56.8B stored total) and a 3.6x smaller native NVFP4 KV cache, Qwen4-35B-A3B scores 61.8% on DeepSWE v1.1 and 57.9% on AutomationBench-AA — beating dense Qwen3.8-27B on 10 of 12 benchmarks and trading blows with the 3x-larger Qwen3.8-Flash-Next.</description>
-      <category>ai-models</category>
     </item>
   </channel>
 </rss>
