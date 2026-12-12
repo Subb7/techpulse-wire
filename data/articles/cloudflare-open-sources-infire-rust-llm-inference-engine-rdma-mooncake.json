@@ -1,0 +1,122 @@
+{
+  "id": "cloudflare-open-sources-infire-rust-llm-inference-engine-rdma-mooncake",
+  "slug": "cloudflare-open-sources-infire-rust-llm-inference-engine-rdma-mooncake",
+  "category": "trending-repos",
+  "source_type": "github",
+  "title": "Cloudflare Open-Sources Infire, a Rust LLM Inference Engine With RDMA Disaggregated Prefill/Decode",
+  "summary": "Cloudflare released Infire under Apache 2.0, an internal Rust LLM inference engine using Mooncake RDMA transfers that posts up to 44% faster prefill TPS and 14% faster decode TPS than SGLang 0.5.18 on 8x H200 GPUs.",
+  "tags": [
+    "Rust Inference",
+    "RDMA Disaggregation",
+    "Open Source"
+  ],
+  "source_name": "Cloudflare Engineering Blog & GitHub",
+  "source_url": "https://blog.cloudflare.com/open-sourcing-infire/",
+  "published_at": "2026-12-12T07:25:00Z",
+  "display_date": "Dec 12, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "The Release",
+      "text": "Cloudflare open-sourced Infire (cloudflareresearch/infire) on December 11, 2026 under Apache 2.0, publishing the Rust-based LLM inference engine and Python API it originally built for Workers AI."
+    },
+    {
+      "label": "Verified Performance",
+      "text": "In Cloudflare's isolated 8x NVIDIA H200 benchmarks running Moonshot AI's Kimi K2.7 Code, Infire reached up to 44% faster prefill TPS and 14% faster decode TPS than SGLang 0.5.18 at higher concurrency."
+    },
+    {
+      "label": "RDMA Disaggregation",
+      "text": "Infire separates prefill and decode across dedicated GPU nodes using custom Rust bindings for the Mooncake Transfer Engine, moving FP8 KV cache directly between GPU memories over RDMA without CPU RAM staging."
+    },
+    {
+      "label": "Strategic Pivot",
+      "text": "Cloudflare is publishing Infire as a reference implementation rather than its future production stack, shifting new Workers AI deployments and efficiency work onto existing open-source engines like SGLang and vLLM."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "Infire requires CUDA 13.0+, supports only FP8 in disaggregated mode, lacks application-layer authentication between prefill and decode nodes (private networks only), and trails mainstream engines on newer model architectures."
+    }
+  ],
+  "what_happened": "On December 11, 2026, Cloudflare open-sourced Infire under the Apache License 2.0 at github.com/cloudflareresearch/infire. Authored by Sven Sauleau and originally developed internally to power Cloudflare Workers AI alongside sister research efforts Omni (scheduling and colocation) and Unweight (weight memory), Infire is a ground-up LLM inference engine written in Rust with a clean Python interface. What began as a single-GPU prototype for Llama 3.1 8B grew inside Cloudflare to serve Llama 4 Scout across 4x H100 GPUs and Moonshot AI's Kimi K2.7 Code across 8x NVIDIA H200 GPUs. In an isolated 8x H200 testbed modeled on production workloads, Cloudflare reported that Infire delivered up to roughly 44% higher prefill tokens per second—cutting time to first token—and roughly 14% higher decode tokens per second than SGLang 0.5.18 at higher concurrency levels. The engine's centerpiece is a three-process disaggregated prefill/decode architecture: infire-server-router handles OpenAI-compatible HTTP completions, request IDs, and sampling seeds, routing prompt processing to prefill nodes (infire-server --execution-mode=prefill, such as 8x H200 with TP4/PP2) and token generation to decode nodes (such as 8x H200 with TP8/PP1). Instead of copying KV cache through host CPU RAM, Infire wraps the C++ Mooncake Transfer Engine in custom Rust bindings so prefill and decode GPUs exchange KV cache directly over RDMA via advertised Mooncake IP:port endpoints.",
+  "why_it_matters": "Disaggregated prefill and decode has become essential for serving long-context, high-concurrency frontier models without letting compute-heavy prompt ingestion stall memory-bandwidth-bound token generation. Cloudflare's engineering write-up puts concrete numbers on the networking reality: for Kimi K2.7 Code across 8 H200 GPUs, a BF16 KV cache reaches roughly 4.50 GB at 8k prompt tokens and 144 GB at 256k tokens, which theoretically takes 11.2 ms and 360 ms to transfer across eight 400 Gb/s InfiniBand links. By restricting disaggregated mode to FP8, Infire halves both the KV cache footprint and ideal wire time. Just as important is the candid engineering lesson Cloudflare shared alongside the code release. Even with AI coding agents assisting development, keeping a bespoke inference engine caught up with rapid frontier architecture churn—such as Kimi jumping from K2.5 (1T parameters) to K2.7 and K3.1 Pro (2.8T parameters) with new attention patterns and data types—demanded too much human review, testing, and operational overhead. Cloudflare acknowledged that Infire is now a generation behind popular engines in model and serving feature coverage, and confirmed it will not deploy new Workers AI models on Infire, focusing instead on contributing efficiency gains directly to SGLang and vLLM.",
+  "comparison": {
+    "title": "Infire vs. Mainstream Open-Source LLM Inference Engines",
+    "headers": [
+      "Dimension",
+      "Cloudflare Infire (Apache 2.0)",
+      "SGLang 0.5.18 / vLLM Ecosystem"
+    ],
+    "rows": [
+      [
+        "Core Language & API",
+        "Rust engine with Python API and OpenAI-compatible router",
+        "Python orchestration with C++/CUDA kernels"
+      ],
+      [
+        "Disaggregated Prefill/Decode",
+        "Three-process router + Mooncake RDMA Rust bindings (FP8 only)",
+        "Broad production PD disaggregation and serving features"
+      ],
+      [
+        "8x H200 Kimi K2.7 Code Benchmark",
+        "Up to ~44% faster prefill TPS, ~14% faster decode TPS (Cloudflare-reported)",
+        "Baseline reference (SGLang 0.5.18)"
+      ],
+      [
+        "Model Breadth & Roadmap",
+        "Reference implementation (Llama 3.1 8B, Llama 4 Scout, Kimi K2.7 Code)",
+        "Active rapid support for new frontier architectures and dtypes"
+      ],
+      [
+        "Production Readiness",
+        "Research reference; no app-layer auth on PD endpoints (private network only)",
+        "Cloudflare's stated path forward for new Workers AI deployments"
+      ]
+    ]
+  },
+  "builder_takeaway": "Treat Infire as an unusually valuable open-source systems textbook rather than a drop-in replacement for vLLM or SGLang in production. If you are building custom Rust inference runtimes, writing FFI wrappers around the Mooncake Transfer Engine for GPU-to-GPU RDMA KV cache transfers, or studying how to decouple tensor/pipeline parallelism between prefill (TP4/PP2) and decode (TP8/PP1) pools, reading cloudflareresearch/infire will save months of trial and error. For production serving teams, however, Cloudflare's own strategic decision is the clearest takeaway: unless you control a narrow, fixed model lineup, maintaining a custom inference engine against weekly frontier architecture changes is a losing maintenance battle—build on SGLang or vLLM and borrow Infire's systems ideas instead. If you test Infire locally or in a lab cluster, verify you have the Rust toolchain, NVIDIA driver, and CUDA toolkit 13.0+, and strictly isolate disaggregated prefill/decode nodes on a private network because inter-node endpoints have no application-layer authentication.",
+  "quick_start": {
+    "label": "Infire Python API Quickstart (Requires Rust, NVIDIA Driver & CUDA 13.0+)",
+    "code": "import infire\n\nllm = infire.LLM.load(model_path=\"/models/Llama-3.1-8B-Instruct\")\nresponse = llm.chat(\n    \"Explain RoPE in one sentence.\",\n    infire.SamplingParams(max_tokens=80, temperature=0.6),\n)\nprint(response.text)\nprint(f\"Generated tokens: {response.usage.generated_tokens}\")"
+  },
+  "resources": [
+    {
+      "label": "Cloudflare Blog: Open-Sourcing Infire",
+      "url": "https://blog.cloudflare.com/open-sourcing-infire/"
+    },
+    {
+      "label": "GitHub: cloudflareresearch/infire (Apache 2.0)",
+      "url": "https://github.com/cloudflareresearch/infire"
+    },
+    {
+      "label": "The New Stack Coverage",
+      "url": "https://thenewstack.io/cloudflare-infire-inference-engine/"
+    },
+    {
+      "label": "Related: Covex Neuron vLLM & NKI Kernel Stack",
+      "url": "https://subb7.github.io/techpulse-wire/posts/covex-neuron-open-source-vllm-nki-inference-engine-aws-trainium.html"
+    },
+    {
+      "label": "Related: Red Hat AI 3.6 llm-d Disaggregated Inference",
+      "url": "https://subb7.github.io/techpulse-wire/posts/red-hat-ai-3-6-openshell-agent-sandbox-mcp-gateway-llm-d.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is Cloudflare Infire and what license does it use?",
+      "a": "Infire is an open-source LLM inference engine written in Rust with a Python API, originally built internally by Cloudflare for Workers AI. Cloudflare released the repository (cloudflareresearch/infire) on December 11, 2026 under the Apache License 2.0."
+    },
+    {
+      "q": "How fast is Infire compared to SGLang?",
+      "a": "In Cloudflare's isolated 8x NVIDIA H200 benchmarks running Kimi K2.7 Code, Infire achieved up to roughly 44% faster prefill TPS and 14% faster decode TPS than SGLang 0.5.18 at higher concurrency. These benchmarks are self-reported by Cloudflare on a production-like test setup."
+    },
+    {
+      "q": "How does Infire's disaggregated prefill/decode architecture work?",
+      "a": "Infire splits serving into three processes: infire-server-router for OpenAI-compatible HTTP requests, prefill infire-server nodes (--execution-mode=prefill), and decode infire-server nodes. Custom Rust bindings around the Mooncake Transfer Engine transfer FP8 KV cache directly between GPU memories over RDMA without staging through CPU RAM."
+    },
+    {
+      "q": "Should engineering teams replace vLLM or SGLang with Infire in production?",
+      "a": "No. Cloudflare explicitly positions Infire as a research reference implementation that lags newer engines in model and serving feature coverage, and confirmed it will not use Infire for new Workers AI model deployments, shifting its optimization work onto existing open-source engines like SGLang and vLLM."
+    }
+  ]
+}
