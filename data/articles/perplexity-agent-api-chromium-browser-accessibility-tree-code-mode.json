@@ -1,0 +1,128 @@
+{
+  "id": "perplexity-agent-api-chromium-browser-accessibility-tree-code-mode",
+  "slug": "perplexity-agent-api-chromium-browser-accessibility-tree-code-mode",
+  "category": "ai-tools",
+  "source_type": "blog",
+  "title": "Perplexity Adds a Managed Chromium Browser to Its Agent API With Accessibility-Tree Diffs and Code Mode",
+  "summary": "Perplexity embeds a 23-function Chromium sandbox directly into its Agent API, letting frontier models read pages as diffed accessibility trees and script multi-step browser actions in JavaScript. On BU Bench V2.1, the harness lifts task completion 8.6 to 24.0 points over native vendor computer-use tools with zero per-call browser fees.",
+  "tags": [
+    "Perplexity API",
+    "Browser Agents",
+    "Code Mode"
+  ],
+  "source_name": "Perplexity",
+  "source_url": "https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api",
+  "published_at": "2026-12-12T00:55:00Z",
+  "display_date": "Dec 12, 2026",
+  "read_minutes": 7,
+  "tldr": [
+    {
+      "label": "Text-First Chromium Sandbox",
+      "text": "Adds a managed Chromium instance to POST /v1/agent via {\"type\": \"browser\"} with 23 functions, structured accessibility-tree reads (re-reads return only page diffs), raw Chrome DevTools Protocol (CDP) access, and on-demand screenshots."
+    },
+    {
+      "label": "Code Mode Scripting",
+      "text": "Pairing the browser with programmatic tool calling lets models write short JavaScript scripts that click, fill forms, switch tabs, and recover from failed clicks inside the sandbox without extra model round trips—completing a 106-action GitHub trending scrape in 16 steps for $0.14."
+    },
+    {
+      "label": "BU Bench V2.1 Gains",
+      "text": "Across 200 live-website tasks, Perplexity's browser harness outperforms native vendor browser tools on GPT-6.2 Sol (75.1% vs 66.5%), Claude Opus 5.5 (67.1% vs 54.3%), and Gemini 4 Neon (73.5% vs 49.5%)."
+    },
+    {
+      "label": "Pricing Model",
+      "text": "No per-call fee for browser actions; usage is billed at the sandbox container rate of $0.03 per started 20-minute block plus standard model token charges, with optional unauthenticated short-lived iframe links to watch sessions live."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "Per-task token spend ran 17% to 43% higher than native vendor tools on BU Bench V2.1 ($0.60 vs $0.49 on GPT-6.2 Sol; $3.05 vs $2.60 on Gemini 4 Neon), accessibility trees shorten long text unless eval_js is called, and benchmarks used a local development build with a 70-minute per-task cap."
+    }
+  ],
+  "what_happened": "Perplexity has added a managed Chromium browser tool to its multi-provider Agent API, closing the gap between static search-and-fetch endpoints and interactive websites that require clicking configurators, submitting forms, or navigating multi-step chains before revealing data. Developers enable it by adding {\"type\": \"browser\"} to the tools array on POST https://api.perplexity.ai/v1/agent without hosting or maintaining headless Chrome infrastructure. Inside the agent's container, the tool exposes 23 functions covering navigation, tab management, iframe targeting, form input, file uploads and downloads, on-demand screenshots, and raw Chrome DevTools Protocol commands. Rather than forcing vision models to inspect full-page screenshots after every click, the tool reads pages through browser_read_tree as a structured accessibility tree with stable ref IDs—and returns only incremental diffs when the same page is re-read. Combined with Code Mode (programmatic_tool_calling), models can emit compact JavaScript programs that execute dozens of browser interactions per turn, stream live sessions through short-lived iframe URLs, and record every action as an auditable mcp_call item.",
+  "why_it_matters": "Browser automation has become one of the sharpest battlegrounds in agent harness design. Screenshot-only computer-use loops burn vision tokens on every click and stall when a minor UI layout shifts, whereas text-first accessibility trees with diffed re-reads cut round-trip chatter while keeping screenshot fallback available for visual layouts. Perplexity's controlled evaluation on BU Bench V2.1 (200 live-website tasks using the same Chromium build, sandbox template, and judge) shows how much the harness alone moves accuracy: GPT-6.2 Sol climbed 8.6 percentage points (75.1% vs 66.5%), Claude Opus 5.5 jumped 12.8 points (67.1% vs 54.3%), and Gemini 4 Neon surged 24.0 points (73.5% vs 49.5%) over each provider's own browser tool. On DeepSearchQA (500 research questions), adding the browser lifted high-effort accuracy from 84.2% ($0.084/question) to 86.0% ($0.097/question) while triggering the browser on only 53 of 500 queries. The trade-off is clear: higher completion comes with 17% to 43% higher per-task token costs on BU Bench V2.1, making smart routing between cheap web search and full browser sessions essential.",
+  "comparison": {
+    "title": "BU Bench V2.1 (200 Live-Website Tasks): Perplexity Agent API Browser vs. Vendor Browser Tools",
+    "headers": [
+      "Model Tested",
+      "Perplexity Agent API Score",
+      "Perplexity Cost / Task",
+      "Vendor Browser Tool Score",
+      "Vendor Cost / Task"
+    ],
+    "rows": [
+      [
+        "GPT-6.2 Sol",
+        "75.1%",
+        "$0.60",
+        "66.5% (OpenAI computer use)",
+        "$0.49"
+      ],
+      [
+        "Claude Opus 5.5",
+        "67.1%",
+        "$1.23",
+        "54.3% (Anthropic browser tool)",
+        "$0.86"
+      ],
+      [
+        "Gemini 4 Neon",
+        "73.5%",
+        "$3.05",
+        "49.5% (Gemini Computer Use)",
+        "$2.60"
+      ]
+    ]
+  },
+  "builder_takeaway": "Use Perplexity's browser tool selectively for workflows that static fetch cannot touch—such as dynamic pricing configurators, paginated dashboards, form-gated directories, or multi-hop research chains—while letting standard web search handle static pages so you do not pay unnecessary container and token overhead. For high-action scraping or multi-step QA tasks, pair {\"type\": \"browser\"} with {\"type\": \"programmatic_tool_calling\"} (Code Mode) so the model batches dozens of DOM actions in JavaScript inside the container instead of paying for a model turn on every click. If your agent downloads files, include the sandbox tool in the same request so the model can move artifacts from /home/user/downloads to /home/user/workspace and expose them via share_file. Finally, always inspect mcp_call logs in production—especially browser_eval_js and raw CDP calls, which can mutate page state—and keep hard max_steps budgets in place.",
+  "quick_start": {
+    "label": "Perplexity Agent API Browser Quickstart (cURL)",
+    "code": "curl https://api.perplexity.ai/v1/agent \\\n  -H \"Authorization: Bearer $PERPLEXITY_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"model\": \"openai/gpt-6.2-sol\",\n    \"input\": \"Open https://example.com and tell me where the link on the page goes.\",\n    \"tools\": [{\"type\": \"browser\"}],\n    \"max_steps\": 10\n  }' | jq"
+  },
+  "resources": [
+    {
+      "label": "Perplexity Blog: Introducing the browser in the Agent API",
+      "url": "https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api"
+    },
+    {
+      "label": "Perplexity Docs: Agent API Browser Tool Reference",
+      "url": "https://docs.perplexity.ai/docs/agent-api/tools/browser"
+    },
+    {
+      "label": "Perplexity Docs: Agent API Quickstart",
+      "url": "https://docs.perplexity.ai/docs/agent-api/quickstart"
+    },
+    {
+      "label": "The Futurum Group: Perplexity Adds Browser to Agent API",
+      "url": "https://futurumgroup.com/insights/perplexity-adds-browser-to-agent-api-closing-the-web-interaction-gap/"
+    },
+    {
+      "label": "Global AI Community: Perplexity's Agent API Browser Guide",
+      "url": "https://globalai.community/blog/perplexity-agent-api-browser"
+    },
+    {
+      "label": "Related: Ai2 MolmoWeb 2 Open Visual Web Agents",
+      "url": "https://subb7.github.io/techpulse-wire/posts/ai2-molmoweb-2-open-visual-web-agents-reinforcement-learning.html"
+    },
+    {
+      "label": "Related: UC Berkeley HarnessTax Coding Agent Cost Benchmark",
+      "url": "https://subb7.github.io/techpulse-wire/posts/uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How is the Perplexity Agent API browser tool priced?",
+      "a": "Perplexity charges no per-call fee for browser actions. Instead, you pay standard model token costs plus container sandbox time billed at $0.03 per started 20-minute block."
+    },
+    {
+      "q": "Why does Perplexity use accessibility trees instead of screenshots by default?",
+      "a": "Reading pages as a structured accessibility tree with element ref IDs lets scripts target buttons and form fields directly, receive only incremental diffs on re-reads, and handle failed clicks locally without extra vision-model turns—while still allowing on-demand screenshots when visual layout matters."
+    },
+    {
+      "q": "How did Perplexity's browser harness compare to OpenAI, Anthropic, and Google computer-use tools?",
+      "a": "Across 200 live-website tasks on BU Bench V2.1 using identical Chromium sandboxes, Perplexity's Agent API browser scored 75.1% vs 66.5% on GPT-6.2 Sol, 67.1% vs 54.3% on Claude Opus 5.5, and 73.5% vs 49.5% on Gemini 4 Neon, though at 17% to 43% higher per-task token cost."
+    },
+    {
+      "q": "Can users watch or audit what the Perplexity browser agent is doing?",
+      "a": "Yes. Each browser action is logged in the API response as an mcp_call item (showing navigated URLs, eval_js code, and CDP commands), and a live-view request returns a short-lived iframe URL to stream the browser session in real time without exposing an API key."
+    }
+  ]
+}
