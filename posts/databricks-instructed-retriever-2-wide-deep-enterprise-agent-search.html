@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Databricks Instructed-Retriever-2 Brings Wide &amp; Deep Agentic Search Across Enterprise Data at Up to 2x Faster Speeds — TechPulse Wire</title>
+  <meta name="description" content="Databricks released Instructed-Retriever-2 (IR2), a specialized small search sub-agent powering Genie Agents and Genie One across workspace tables, unstructured documents, and apps like Slack, Jira, Google Drive, and MCP connections. Using Wide &amp; Deep test-time scaling, IR2 achieves the highest overall score on Databricks&#39; IR Search Index while cutting median serving latency by ~77% and claiming up to 2x faster speed and 30x lower cost than frontier models." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/databricks-instructed-retriever-2-wide-deep-enterprise-agent-search.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Databricks Instructed-Retriever-2 Brings Wide &amp; Deep Agentic Search Across Enterprise Data at Up to 2x Faster Speeds" />
+  <meta property="og:description" content="Databricks released Instructed-Retriever-2 (IR2), a specialized small search sub-agent powering Genie Agents and Genie One across workspace tables, unstructured documents, and apps like Slack, Jira, Google Drive, and MCP connections. Using Wide &amp; Deep test-time scaling, IR2 achieves the highest overall score on Databricks&#39; IR Search Index while cutting median serving latency by ~77% and claiming up to 2x faster speed and 30x lower cost than frontier models." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/databricks-instructed-retriever-2-wide-deep-enterprise-agent-search.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Databricks Instructed-Retriever-2 Brings Wide & Deep Agentic Search Across Enterprise Data at Up to 2x Faster Speeds",
+  "description": "Databricks released Instructed-Retriever-2 (IR2), a specialized small search sub-agent powering Genie Agents and Genie One across workspace tables, unstructured documents, and apps like Slack, Jira, Google Drive, and MCP connections. Using Wide & Deep test-time scaling, IR2 achieves the highest overall score on Databricks' IR Search Index while cutting median serving latency by ~77% and claiming up to 2x faster speed and 30x lower cost than frontier models.",
+  "datePublished": "2026-12-12T18:35:00Z",
+  "dateModified": "2026-12-12T18:35:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/databricks-instructed-retriever-2-wide-deep-enterprise-agent-search.html"
+  },
+  "articleSection": "AI Tools",
+  "keywords": "Enterprise Search, Databricks, Agentic RAG",
+  "citation": "https://www.databricks.com/blog/instructed-retriever-2-frontier-quality-search-across-enterprise-data"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Databricks Instructed-Retriever-2 (IR2)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Instructed-Retriever-2 (IR2) is a small, fine-tuned agentic search model built by the Databricks AI Research Team. Main AI agents call it as a dedicated search tool to query, rank, and return concise evidence across workspace tables, unstructured documents, and enterprise apps like Slack, Jira, Google Drive, and MCP connections."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Wide & Deep test-time scaling work in IR2?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wide mode runs multiple search paths in parallel (adding roughly 0.5 seconds of latency), while Deep mode runs sequential follow-up searches conditioned on earlier hits (adding roughly 4 seconds per extra step). Databricks highlights 10x1 (wide only) for speed and 5x2 (wide plus 2-step deep) for maximum search quality."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does IR2 compare to Claude Opus 5.5, GPT-6.2 Sol, and Gemini 4 Neon?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On Databricks' IR Search Index, IR2 Wide & Deep 5x2 achieves the highest overall score and leads on both enterprise app search and workspace asset search. On unstructured content/document search, it scores 58.8—within 0.2 points of Claude Opus 5.5 and GPT-6.2 Sol and 1.1 points behind Gemini 4 Neon—while running roughly 4x faster than Gemini 4 Neon."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can teams run Instructed-Retriever-2 as an open-weight model outside Databricks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. IR2 is a closed-weight model deployed inside Databricks Genie Agents and Genie One. Enterprises that want to train a custom domain-specific version can use Databricks AI Runtime (AIR) GPU services or work with their Databricks account team."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-tools">AI Tools</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #8b5cf6">AI Tools</span>
+      
+      <span class="meta-dot">Dec 12, 2026 · 6 min read</span>
+    </div>
+
+    <h1>Databricks Instructed-Retriever-2 Brings Wide &amp; Deep Agentic Search Across Enterprise Data at Up to 2x Faster Speeds</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/databricks-instructed-retriever-2-wide-deep-enterprise-agent-search.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Databricks released Instructed-Retriever-2 (IR2), a specialized small search sub-agent powering Genie Agents and Genie One across workspace tables, unstructured documents, and apps like Slack, Jira, Google Drive, and MCP connections. Using Wide &amp; Deep test-time scaling, IR2 achieves the highest overall score on Databricks&#39; IR Search Index while cutting median serving latency by ~77% and claiming up to 2x faster speed and 30x lower cost than frontier models.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>The Release:</strong> The Databricks AI Research Team launched Instructed-Retriever-2 (IR2), a single fine-tuned small search model already powering Genie Agents and Genie One and processing billions of tokens per day alongside Databricks&#39; AI Parse and AI Decide specialized models.</li>
+        
+        <li><strong>Unified Enterprise Coverage:</strong> Instead of maintaining separate retrieval pipelines, one IR2 model searches three enterprise domains: structured workspace assets (tables and dashboards), unstructured documents (PDFs and files), and connected enterprise apps (Slack, Jira, Google Drive, and MCP connectors).</li>
+        
+        <li><strong>Wide &amp; Deep Scaling:</strong> Serving optimizations cut median latency by ~77% (1.5x faster than IR1), allowing IR2 to spend test-time compute via Wide parallel paths (~0.5s overhead) and Deep sequential follow-up queries (~4s per extra step).</li>
+        
+        <li><strong>Frontier-Grade Benchmarks:</strong> On Databricks&#39; IR Search Index, Wide &amp; Deep 10x1 matches Claude Sonnet 5.5 and Opus 5.5 while running 1.6x to 2x faster, and Wide &amp; Deep 5x2 posts the highest overall score—beating Claude Opus 5.5, GPT-6.2 Sol, and Gemini 4 Neon on enterprise and workspace asset search.</li>
+        
+        <li><strong>Watch Out For:</strong> Databricks has not published standalone per-query pricing, the IR Search Index mixes public and proprietary internal benchmarks with no independent reproduction yet, weights remain closed inside the Databricks ecosystem, and IR2 trails Gemini 4 Neon by 1.1 points on pure content search (58.8).</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>On December 11, 2026—with widespread engineering coverage following on December 12 across The Next Web, The Deep View, and TechGig—the Databricks AI Research Team announced Instructed-Retriever-2 (IR2), a compact, fine-tuned agentic search model designed to act as a dedicated retrieval tool inside larger AI agent loops. Rather than forcing a general-purpose frontier model to sift through noisy tool outputs and bloat its own context window, an orchestrating agent delegates search to IR2, which writes queries, ranks candidate matches, and returns only the highest-signal evidence. A single IR2 model covers three distinct enterprise data surfaces: structured workspace assets (Databricks tables and dashboards), unstructured content (passages inside stored documents, PDFs, and files), and connected enterprise apps including Slack, Jira, Google Drive, and MCP connections. Databricks reports that IR2 already powers search across Genie Agents and Genie One, handling billions of tokens per day since launch as part of its specialized small-model portfolio alongside AI Parse (document intelligence) and AI Decide (decision routing). On the training side, Databricks avoided massive pretraining runs in favor of a lightweight fine-tuning recipe: generating synthetic candidate questions from an enterprise intent ontology filtered by a discriminator model, keeping the training mixture compact so IR2 matches its base model on every IFEval instruction-following metric within confidence intervals, and pairing reranking with auxiliary hard-negative tasks to reject misleading lookalike records. Combined with serving optimizations that cut median inference latency by roughly 77%—making each call 1.5x faster than Instructed-Retriever-1—IR2 introduces Wide &amp; Deep test-time scaling: Wide mode executes parallel search paths for roughly 0.5 seconds of extra latency, while Deep mode issues sequential follow-up searches based on earlier findings at roughly 4 seconds per additional step.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Enterprise AI deployments routinely bottleneck on retrieval rather than reasoning: handing a giant frontier model raw Slack threads, Jira tickets, PDF chunks, and SQL table schemas drives up token spend, slows time-to-first-token, and degrades answer accuracy through context pollution. Databricks&#39; IR2 makes a concrete architectural argument for decoupling retrieval from orchestration. As Databricks Research Director Michael Bendersky told The Deep View, &#39;It&#39;s not just a cheap model that&#39;s good enough, but cheap and fast. It&#39;s actually a state-of-the-art model,&#39; framing the next phase of agent systems around general orchestrators calling specialized sub-agents. On Databricks&#39; IR Search Index, standard IR2 without Wide &amp; Deep already outperforms GPT-6 Luna, Claude Sonnet 5, Claude Haiku 5.5, GLM-5.3, and Qwen3.8-27B across every search domain at roughly half their latency or less. Turning on Wide &amp; Deep 10x1 (10 parallel paths, 1 step) matches Claude Sonnet 5.5 and Claude Opus 5.5 and beats GPT-6.2 Sol while running 1.6x to 2x faster at a small fraction of the cost. Stepping up to Wide &amp; Deep 5x2 (5 parallel paths, up to 2 sequential steps) delivers the highest overall IR Search Index score tested—leading Claude Opus 5.5, GPT-6.2 Sol, and Gemini 4 Neon on both enterprise app search and workspace asset search, while scoring 58.8 on content/document search (within 0.2 points of Opus 5.5 and GPT-6.2 Sol and 1.1 points behind Gemini 4 Neon, at roughly 4x Gemini 4 Neon&#39;s speed). For engineering leaders, the takeaway is clear: spending a small, predictable latency budget on parallelized retrieval with a specialist model can beat calling a monolithic frontier model directly.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Instructed-Retriever-2 (IR2) Modes vs. Frontier Baselines on Databricks IR Search Index <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Model / Search Configuration</th><th>Test-Time Scaling Profile</th><th>Search Quality vs. Frontier Baselines</th><th>Speed &amp; Cost Trade-Off</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Standard IR2 (Base Mode)</td><td>1 path x 1 step (no Wide &amp; Deep)</td><td>Beats GPT-6 Luna, Claude Sonnet 5, Haiku 5.5, GLM-5.3, and Qwen3.8-27B across all 3 domains</td><td>~77% lower median latency (1.5x faster than IR1); ~half the latency or less of compared models</td></tr>
+            
+            <tr><td>IR2 Wide &amp; Deep (10x1)</td><td>10 parallel Wide paths, 1 step (~0.5s added)</td><td>Matches Claude Sonnet 5.5 and Claude Opus 5.5; beats GPT-6.2 Sol overall</td><td>1.6x to 2x faster than frontier baselines at a small fraction of the cost (Databricks claims up to 30x cheaper)</td></tr>
+            
+            <tr><td>IR2 Wide &amp; Deep (5x2)</td><td>5 parallel paths, up to 2 sequential Deep steps (~4s per extra step)</td><td>Highest overall IR Search Index; #1 on enterprise apps &amp; workspace assets; 58.8 on content search</td><td>~4x faster than Gemini 4 Neon and faster than Claude Opus 5.5 and GPT-6.2 Sol</td></tr>
+            
+            <tr><td>Frontier Generalists (Opus 5.5, GPT-6.2 Sol, Gemini 4 Neon)</td><td>General-purpose single orchestrator / retrieval calls</td><td>Gemini 4 Neon leads pure content/document search by 1.1 points over IR2 5x2; Opus 5.5 &amp; GPT-6.2 Sol within 0.2 points</td><td>Higher per-query token cost and slower retrieval latency; no Databricks platform lock-in</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Treat retrieval as a dedicated, latency-budgeted sub-agent layer instead of dumping raw search results into your primary reasoning model. If your organization already runs on Databricks, IR2 is active inside Genie Agents and Genie One, and teams with proprietary schemas or domain jargon can fine-tune custom search models using Databricks AI Runtime (AIR) GPU services. If you build outside Databricks, replicate the core IR2 recipe on your own stack: fine-tune a small model with discriminator-filtered synthetic queries and hard negatives (verifying IFEval so you do not break instruction following), keep the retriever&#39;s output strictly curated so raw search payloads never touch the orchestrator&#39;s context window, and expose a configurable Wide (parallel query fan-out) vs. Deep (multi-hop follow-up) knob so latency-sensitive chats default to Wide while complex investigations trigger Deep hops. Before relying on Databricks&#39; headline 30x cost-reduction claim, benchmark IR2 against your own real Slack, Jira, SQL, and PDF queries—and track end-to-end cost per resolved user query rather than raw token price alone.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Wide &amp; Deep Retrieval Sub-Agent Pattern (Conceptual Orchestrator Loop)</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># Conceptual Wide &amp; Deep retrieval tool invoked by a main orchestrating agent
+from concurrent.futures import ThreadPoolExecutor
+
+def wide_and_deep_search(user_intent: str, width: int = 5, depth: int = 2) -&gt; list[dict]:
+    evidence_pool = []
+    frontier_context = user_intent
+
+    for hop in range(depth):  # Deep: sequential follow-up rounds (~4s/step in IR2)
+        queries = generate_diverse_queries(frontier_context, count=width)
+        with ThreadPoolExecutor(max_workers=width) as pool:  # Wide: parallel paths (~0.5s)
+            batch = list(pool.map(search_enterprise_connectors, queries))
+        ranked = rerank_with_hard_negative_filter(user_intent, batch)
+        evidence_pool.extend(ranked[:5])
+        if has_sufficient_evidence(user_intent, evidence_pool):
+            break
+        frontier_context = summarize_missing_gaps(user_intent, evidence_pool)
+
+    # Return only curated top evidence so raw hits never bloat the main agent context
+    return deduplicate_top_k(evidence_pool, k=8)</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>What is Databricks Instructed-Retriever-2 (IR2)?</h3>
+          <p>Instructed-Retriever-2 (IR2) is a small, fine-tuned agentic search model built by the Databricks AI Research Team. Main AI agents call it as a dedicated search tool to query, rank, and return concise evidence across workspace tables, unstructured documents, and enterprise apps like Slack, Jira, Google Drive, and MCP connections.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How does Wide &amp; Deep test-time scaling work in IR2?</h3>
+          <p>Wide mode runs multiple search paths in parallel (adding roughly 0.5 seconds of latency), while Deep mode runs sequential follow-up searches conditioned on earlier hits (adding roughly 4 seconds per extra step). Databricks highlights 10x1 (wide only) for speed and 5x2 (wide plus 2-step deep) for maximum search quality.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How does IR2 compare to Claude Opus 5.5, GPT-6.2 Sol, and Gemini 4 Neon?</h3>
+          <p>On Databricks&#39; IR Search Index, IR2 Wide &amp; Deep 5x2 achieves the highest overall score and leads on both enterprise app search and workspace asset search. On unstructured content/document search, it scores 58.8—within 0.2 points of Claude Opus 5.5 and GPT-6.2 Sol and 1.1 points behind Gemini 4 Neon—while running roughly 4x faster than Gemini 4 Neon.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Can teams run Instructed-Retriever-2 as an open-weight model outside Databricks?</h3>
+          <p>No. IR2 is a closed-weight model deployed inside Databricks Genie Agents and Genie One. Enterprises that want to train a custom domain-specific version can use Databricks AI Runtime (AIR) GPU services or work with their Databricks account team.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Enterprise Search</span><span class="tag">#Databricks</span><span class="tag">#Agentic RAG</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://www.databricks.com/blog/instructed-retriever-2-frontier-quality-search-across-enterprise-data" target="_blank" rel="noopener">Databricks AI Research Blog</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="anthropic-hhh-robots-claude-embodied-safety-evaluation-simulation.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">Anthropic&#39;s HHH Robots Study Finds Chat-Safe Claude Models Fail Basic Safety and Honesty in Embodied Simulation</span>
+          <span class="related-meta">Dec 12, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="cloudflare-open-sources-infire-rust-llm-inference-engine-rdma-mooncake.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Cloudflare Open-Sources Infire, a Rust LLM Inference Engine With RDMA Disaggregated Prefill/Decode</span>
+          <span class="related-meta">Dec 12, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="perplexity-agent-api-chromium-browser-accessibility-tree-code-mode.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">Perplexity Adds a Managed Chromium Browser to Its Agent API With Accessibility-Tree Diffs and Code Mode</span>
+          <span class="related-meta">Dec 12, 2026 · 7 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://www.databricks.com/blog/instructed-retriever-2-frontier-quality-search-across-enterprise-data" target="_blank" rel="noopener">Databricks AI Research: Instructed-Retriever-2 Technical Blog ↗</a></li>
+          
+          <li><a href="https://thenextweb.com/news/databricks-instructed-retriever-2-search-model-genie-agents" target="_blank" rel="noopener">The Next Web: Databricks Launches Instructed-Retriever-2 for Genie Agents ↗</a></li>
+          
+          <li><a href="https://www.thedeepview.com/articles/databricks-challenges-the-all-purpose-ai-model" target="_blank" rel="noopener">The Deep View: Databricks Challenges the All-Purpose AI Model ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/ibm-cuga-agent-harness-vakra-benchmark-open-weight-enterprise-agents.html" target="_blank" rel="noopener">Related: IBM CUGA Agent Harness &amp; VAKRA Enterprise Benchmark ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html" target="_blank" rel="noopener">Related: UC Berkeley HarnessTax Coding Agent Cost Study ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>

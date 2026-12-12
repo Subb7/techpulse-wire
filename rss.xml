@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Databricks Instructed-Retriever-2 Brings Wide &amp; Deep Agentic Search Across Enterprise Data at Up to 2x Faster Speeds</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/databricks-instructed-retriever-2-wide-deep-enterprise-agent-search.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/databricks-instructed-retriever-2-wide-deep-enterprise-agent-search.html</guid>
+      <pubDate>2026-12-12T18:35:00Z</pubDate>
+      <description>Databricks released Instructed-Retriever-2 (IR2), a specialized small search sub-agent powering Genie Agents and Genie One across workspace tables, unstructured documents, and apps like Slack, Jira, Google Drive, and MCP connections. Using Wide &amp; Deep test-time scaling, IR2 achieves the highest overall score on Databricks&#x27; IR Search Index while cutting median serving latency by ~77% and claiming up to 2x faster speed and 30x lower cost than frontier models.</description>
+      <category>ai-tools</category>
+    </item>
+    <item>
       <title>Anthropic&#x27;s HHH Robots Study Finds Chat-Safe Claude Models Fail Basic Safety and Honesty in Embodied Simulation</title>
       <link>https://subb7.github.io/techpulse-wire/posts/anthropic-hhh-robots-claude-embodied-safety-evaluation-simulation.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/anthropic-hhh-robots-claude-embodied-safety-evaluation-simulation.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-05T13:20:00Z</pubDate>
       <description>Hugging Face post-training lead Ben Burtenshaw and the TRL team have open-sourced UltraCyber (harness-hub/UltraCyber, 7,417 execution-verified defensive security tasks) alongside a complete AsyncGRPO LoRA recipe in trl-lib/trl-recipes for training Qwen4-35B-A3B inside real agent harnesses (pi, hermes, and opencode). Pairing Harbor offline sandboxes, deterministic exploit-and-regression verifiers, and safeagents secret-blocking plugins on 2x H200 GPUs, the release gives defenders an auditable open-weight blueprint for autonomous vulnerability patching and policy-cited authorization audits.</description>
       <category>ai-agents</category>
-    </item>
-    <item>
-      <title>Black Forest Labs Releases FLUNG 8B: Its First Language Model Uses Variational Flow Matching to Draft 128 Tokens in Parallel</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/black-forest-labs-flung-8b-language-flow-model-parallel-decoding.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/black-forest-labs-flung-8b-language-flow-model-parallel-decoding.html</guid>
-      <pubDate>2026-12-05T07:20:00Z</pubDate>
-      <description>Black Forest Labs — creators of the FLUX image models — has released FLUNG 8B (7.9B parameters, 9.0B with embeddings), its first language model trained from scratch on ~1T open-source tokens using Variational Flow Matching instead of autoregressive next-token prediction. Drafting and refining 128-token blocks in parallel at up to 6.5 tokens per forward pass (cutting forward passes up to 13x vs. the teacher), FLUNG 8B scores 87.9 on GSM8K, 70.7 on HumanEval, and 76.0 on IFEval while running on a single GPU under a non-commercial CC BY-NC 4.0 research license.</description>
-      <category>ai-models</category>
     </item>
   </channel>
 </rss>
