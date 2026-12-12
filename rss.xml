@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Cloudflare Open-Sources Infire, a Rust LLM Inference Engine With RDMA Disaggregated Prefill/Decode</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/cloudflare-open-sources-infire-rust-llm-inference-engine-rdma-mooncake.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/cloudflare-open-sources-infire-rust-llm-inference-engine-rdma-mooncake.html</guid>
+      <pubDate>2026-12-12T07:25:00Z</pubDate>
+      <description>Cloudflare released Infire under Apache 2.0, an internal Rust LLM inference engine using Mooncake RDMA transfers that posts up to 44% faster prefill TPS and 14% faster decode TPS than SGLang 0.5.18 on 8x H200 GPUs.</description>
+      <category>trending-repos</category>
+    </item>
+    <item>
       <title>Perplexity Adds a Managed Chromium Browser to Its Agent API With Accessibility-Tree Diffs and Code Mode</title>
       <link>https://subb7.github.io/techpulse-wire/posts/perplexity-agent-api-chromium-browser-accessibility-tree-code-mode.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/perplexity-agent-api-chromium-browser-accessibility-tree-code-mode.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-05T01:25:00Z</pubDate>
       <description>Google has released MedGemma 2 (26B MoE with 4B active parameters and compact E4B), its most capable open medical AI model family built on Gemma 4 for offline hospital servers and mobile edge devices. Moving beyond static medical Q&amp;A, MedGemma 2 adds native tool calling for HL7 FHIR queries, SQL EHR workflows, sandboxed Python clinical calculators, MCP servers, and grounded guideline citations — lifting MedAgentBench success to 83.7% (26B) and boosting E4B MedCalc-Bench accuracy by 56% over Gemma 4.</description>
       <category>ai-tools</category>
-    </item>
-    <item>
-      <title>Forma Hits 7,300+ GitHub Stars in 48 Hours: Pure-Rust Headless 3D Modeling Engine &amp; 4-Tool MCP Server Built for AI Agents</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/forma-pure-rust-headless-3d-modeling-engine-mcp-server-ai-agents.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/forma-pure-rust-headless-3d-modeling-engine-mcp-server-ai-agents.html</guid>
-      <pubDate>2026-12-04T18:30:00Z</pubDate>
-      <description>Forma (wrong-nebula/forma) has surged past 7,300 GitHub stars and 590 forks in two days by replacing headless Blender&#x27;s 953 MB desktop stack and brittle Python (bpy) scripts with a ~1.7 MB pure-Rust 3D modeling engine (~0.8 MB in WebAssembly), declarative pipe language (Forma-Pipe), and 4-tool MCP server. In the author&#x27;s 12-model evaluation across exact-dimension 3D modeling tasks, AI agents driving Forma cut mean completion tokens by 3.49x (up to 12.8x on Claude Opus 5.5) while lifting Pass@3 accuracy from 79.1% to 95.5% and producing 100% watertight meshes.</description>
-      <category>trending-repos</category>
     </item>
   </channel>
 </rss>

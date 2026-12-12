@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-12 00:56 UTC",
-  "count": 45,
+  "generated_at": "2026-12-12 07:24 UTC",
+  "count": 46,
   "articles": [
+    {
+      "id": "cloudflare-open-sources-infire-rust-llm-inference-engine-rdma-mooncake",
+      "slug": "cloudflare-open-sources-infire-rust-llm-inference-engine-rdma-mooncake",
+      "category": "trending-repos",
+      "category_name": "Trending Repos",
+      "source_type": "github",
+      "title": "Cloudflare Open-Sources Infire, a Rust LLM Inference Engine With RDMA Disaggregated Prefill/Decode",
+      "summary": "Cloudflare released Infire under Apache 2.0, an internal Rust LLM inference engine using Mooncake RDMA transfers that posts up to 44% faster prefill TPS and 14% faster decode TPS than SGLang 0.5.18 on 8x H200 GPUs.",
+      "tags": [
+        "Rust Inference",
+        "RDMA Disaggregation",
+        "Open Source"
+      ],
+      "source_name": "Cloudflare Engineering Blog & GitHub",
+      "source_url": "https://blog.cloudflare.com/open-sourcing-infire/",
+      "published_at": "2026-12-12T07:25:00Z",
+      "display_date": "Dec 12, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/cloudflare-open-sources-infire-rust-llm-inference-engine-rdma-mooncake.html"
+    },
     {
       "id": "perplexity-agent-api-chromium-browser-accessibility-tree-code-mode",
       "slug": "perplexity-agent-api-chromium-browser-accessibility-tree-code-mode",
