@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>GitHub Copilot Opens Decision Models in Public Preview Across SDK and Headless CLI</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/github-copilot-decision-models-public-preview-sdk-headless-cli.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/github-copilot-decision-models-public-preview-sdk-headless-cli.html</guid>
+      <pubDate>2026-12-13T06:45:00Z</pubDate>
+      <description>GitHub launches decision models (gpt-6-luna-decisions and microsoft-decision-1-1) in public preview across all Copilot plans via the Copilot SDK decisions.ask RPC and headless copilot -p --decision CLI, enabling single-pass boolean, multiple-choice, and rubric scoring with calibrated probabilities.</description>
+      <category>ai-tools</category>
+    </item>
+    <item>
       <title>OpenAI Posts 12 AI-Generated Math Manuscripts Claiming abc, Schanuel, and Dedekind ERH Proofs With Lean Formalizations</title>
       <link>https://subb7.github.io/techpulse-wire/posts/openai-math-december-12-abc-conjecture-schanuel-erh-lean.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/openai-math-december-12-abc-conjecture-schanuel-erh-lean.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-06T01:35:00Z</pubDate>
       <description>Unsloth has shipped v0.1.929-beta across Unsloth Desktop, Python, and Docker, enabling local AI builders to train llama.cpp LoRA adapters directly on downloaded GGUF files and load them straight back into chat. The release also adds ExLlamaV3 (native Windows NVIDIA support) and Strata inference engines, Dynamic v3.1 GGUFs for Alibaba&#x27;s Qwen4-35B-A3B starting at ~9.3 GB RAM/VRAM with automatic RAM-to-SSD Engram offloading, 4-bit AdamW (~1.06 bytes/param) and Muon optimizers, FP8 fine-tuning on L4/RTX 40 GPUs, and EmbeddingGemma 2 media search.</description>
       <category>ai-tools</category>
-    </item>
-    <item>
-      <title>Google DeepMind Open-Sources Formal Papers &amp; PaperLib: 27,940 AI-Generated Lean 4 Paper Formalizations Across 43 GitHub Repos</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/google-deepmind-formal-papers-paperlib-lean-4-megatheorems.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/google-deepmind-formal-papers-paperlib-lean-4-megatheorems.html</guid>
-      <pubDate>2026-12-05T18:55:00Z</pubDate>
-      <description>Google DeepMind has quietly open-sourced Formal Papers (google-deepmind/formal-papers) under the Apache 2.0 license, an open Lean 4 collection built on a shared PaperLib library spanning 27,940 AI-generated mathematical and computer science formalizations across 43 period-split repositories (from pre-1500 through 2026). Pairing strict sorry-free Lake builds with transparent megatheorem axioms tracked in formalization.yaml and sparse-checkout workflows, the release sets a new open-source baseline for machine-checked research — while explicitly warning builders to audit statements for AI translation errors.</description>
-      <category>trending-repos</category>
     </item>
   </channel>
 </rss>

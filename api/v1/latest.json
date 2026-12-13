@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-13 00:57 UTC",
-  "count": 49,
+  "generated_at": "2026-12-13 06:43 UTC",
+  "count": 50,
   "articles": [
+    {
+      "id": "2026-12-13-github-copilot-decision-models-public-preview-sdk-headless-cli",
+      "slug": "github-copilot-decision-models-public-preview-sdk-headless-cli",
+      "category": "ai-tools",
+      "category_name": "AI Tools",
+      "source_type": "blog",
+      "title": "GitHub Copilot Opens Decision Models in Public Preview Across SDK and Headless CLI",
+      "summary": "GitHub launches decision models (gpt-6-luna-decisions and microsoft-decision-1-1) in public preview across all Copilot plans via the Copilot SDK decisions.ask RPC and headless copilot -p --decision CLI, enabling single-pass boolean, multiple-choice, and rubric scoring with calibrated probabilities.",
+      "tags": [
+        "GitHub Copilot",
+        "Decision Models",
+        "AI Agents"
+      ],
+      "source_name": "GitHub Changelog",
+      "source_url": "https://github.blog/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+      "published_at": "2026-12-13T06:45:00Z",
+      "display_date": "Dec 13, 2026",
+      "read_minutes": 5,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/github-copilot-decision-models-public-preview-sdk-headless-cli.html"
+    },
     {
       "id": "openai-math-december-12-abc-conjecture-schanuel-erh-lean",
       "slug": "openai-math-december-12-abc-conjecture-schanuel-erh-lean",
