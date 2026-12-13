@@ -1,0 +1,132 @@
+{
+  "id": "2026-12-13-openjiuwen-fast-evolve-evotrias-coding-agents-algorithm-optimization",
+  "slug": "openjiuwen-fast-evolve-evotrias-coding-agents-algorithm-optimization",
+  "category": "ai-agents",
+  "source_type": "github",
+  "title": "openJiuwen Releases FAST-Evolve With EvoTrias Plugin: Separation-of-Powers Algorithm Optimization for Claude Code & OpenCode",
+  "summary": "Developed by Huawei's Taylor Lab under Apache 2.0, FAST-Evolve introduces the EvoTrias plugin that turns unmodified coding agents like Claude Code and OpenCode into multi-round algorithm evolution engines. By splitting search governance, code proposal, and private evaluation via MCP and runtime hooks, it sets SOTA on Frontier-CS while cutting token costs by 64%.",
+  "tags": [
+    "AI Agents",
+    "Coding Agents",
+    "MCP"
+  ],
+  "source_name": "GitHub (openJiuwen-ai/FAST-Evolve)",
+  "source_url": "https://github.com/openJiuwen-ai/FAST-Evolve",
+  "published_at": "2026-12-13T13:15:00Z",
+  "display_date": "Dec 13, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "Plugin-First Program Evolution",
+      "text": "FAST-Evolve's first tool, EvoTrias, attaches to existing coding agents (Claude Code and OpenCode) via skills, an MCP server, and runtime hooks without modifying the underlying agent."
+    },
+    {
+      "label": "Separation of Powers Architecture",
+      "text": "EvoTrias isolates three roles with typed contracts: Structured Governance manages search state and budgets, Open Proposal lets the coding agent write and debug code, and Protected Judgment hides evaluator source code behind runtime hooks."
+    },
+    {
+      "label": "64% Lower Token Cost & New SOTA",
+      "text": "On the 30-problem Frontier-CS benchmark, EvoTrias reaches a median score of 80.67 versus 67.14 for 4-agent CORAL, averaging $41.37 per 50-round run—64% less than CORAL-4's $115.10."
+    },
+    {
+      "label": "Proven on 680K-Line Production Code",
+      "text": "Beyond Math, ADRS, and Frontier-CS benchmarks, the team applied patch-based Open Proposal evolution to optimize Google's roughly 680,000-line open-source OR-Tools solver."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "Out-of-the-box support is currently limited to Claude Code and OpenCode (with strict evaluator permission hooks specifically documented for Claude Code), and multi-round runs still require a well-defined programmatic evaluator and real API budget (~$41 per 50 rounds)."
+    }
+  ],
+  "what_happened": "On December 13, 2026, openJiuwen's CoRSI team—developed by Taylor Lab at Huawei Technologies—officially released FAST-Evolve under the Apache 2.0 license on GitHub, alongside its flagship plugin EvoTrias and accompanying paper (arXiv:2611.15309, 'Where Autonomy Belongs: A Separation of Powers for Agentic Program Evolution'). Program evolution systems give an AI model an algorithmic problem and an automated evaluator, then iteratively generate, score, and refine candidate programs across dozens of rounds. In controlled experiments reported by InfoQ and Pandaily, the team found that handing the entire multi-round search loop to a standalone coding agent fails in three predictable ways: the search prematurely narrows to one or two local directions, token costs climb every round as the agent rereads an expanding history, and agents that can inspect fixed test cases overfit them—inflating benchmark scores without generalizing to unseen data. FAST-Evolve solves this with a 'separation of powers' plugin architecture. Structured Governance (an MCP-backed controller and skill) owns task budgets, parallel scheduling, experience retention, and branching decisions; Open Proposal leaves code authoring, execution, and debugging to unmodified Claude Code or OpenCode workers; and Protected Judgment keeps the evaluator's source code and test suites private behind a narrow result interface enforced by external runtime permission hooks.",
+  "why_it_matters": "As coding agents move from one-shot bug fixes to long-running algorithmic and systems optimization, harness architecture matters as much as raw model intelligence. In the paper's controlled evaluator-exposure study, letting an agent read the evaluator inflated original benchmark scores by +0.093 while out-of-distribution (OOD) performance moved only +0.009 (and dropped -0.020 in an exposed EvoTrias run), proving that prompt-only instructions cannot reliably stop reward hacking. By enforcing isolation at the runtime hook layer and moving search control out of the agent's context window into an external MCP governance layer, EvoTrias prevents context bloat and cuts 50-round token spend by 64% compared to a four-agent CORAL setup ($41.37 vs. $115.10) while lifting Frontier-CS median scores from 67.14 to 80.67. Just as importantly for engineering teams, the plugin pattern means you do not have to abandon your existing Claude Code or OpenCode environment—and patch-based Open Proposal already scales to industrial repositories like the 680,000-line OR-Tools solver.",
+  "comparison": {
+    "title": "FAST-Evolve (EvoTrias) vs. Multi-Agent & Unmanaged Coding Agent Evolution",
+    "headers": [
+      "Approach",
+      "Search & Budget Control",
+      "Evaluator Isolation",
+      "Frontier-CS Score & Cost",
+      "Best Fit"
+    ],
+    "rows": [
+      [
+        "FAST-Evolve / EvoTrias (Apache 2.0)",
+        "External Structured Governance controller via MCP + Skills",
+        "Private evaluator enforced by external runtime permission hooks",
+        "80.67 median score; $41.37 avg / 50 rounds (64% less than CORAL-4)",
+        "Long-horizon algorithm, kernel, and large-repo (up to 680K LOC) optimization with Claude Code or OpenCode"
+      ],
+      [
+        "CORAL (4-Agent Configuration)",
+        "Multi-agent coding loop coordination",
+        "Standard multi-agent workspace boundaries",
+        "67.14 median score; $115.10 avg / 50 rounds (same time budget)",
+        "Multi-agent research baselines without external MCP governance"
+      ],
+      [
+        "Standalone Coding Agent Loop",
+        "Self-managed inside expanding chat history",
+        "Prompt-only rules (agent can read tests and overfit)",
+        "Prone to early search collapse, rising token spend, and OOD overfitting",
+        "Short, interactive 1-to-3 round refactors and ad-hoc debugging"
+      ]
+    ]
+  },
+  "builder_takeaway": "If you are using Claude Code or OpenCode to optimize performance-critical code—such as solvers, scheduling heuristics, math kernels, or data-processing pipelines—stop running unbounded self-directed loops inside a single agent session. Start with FAST-Evolve's built-in Circle Packing benchmark to inspect how its skill, MCP controller, and read-only run dashboard (`runs/<run_id>/run_summary.md`) separate search state from code editing. When adapting EvoTrias to your own repository, invest most of your upfront effort in Protected Judgment: write a deterministic, fast evaluator with held-out validation cases and keep it outside the agent's readable workspace via runtime hooks so every fitness gain transfers cleanly to production traffic.",
+  "quick_start": {
+    "label": "Install EvoTrias & Run Circle Packing Evolution (Python 3.11+)",
+    "code": "# 1. Clone FAST-Evolve and install the EvoTrias plugin\ngit clone https://github.com/openJiuwen-ai/FAST-Evolve.git\npip install ./FAST-Evolve/evo_trias\npip install -r FAST-Evolve/benchmarks/requirements/math.txt\nevotrias --version\n\n# 2. Initialize a workspace and select your coding agent (Claude Code or OpenCode)\nmkdir my-workspace && cd my-workspace\nevotrias setup\n\n# 3. Copy the built-in Circle Packing task skill into your agent's skills directory\ncp -r ../FAST-Evolve/benchmarks/skills/circle-packing .claude/skills/\n# For OpenCode instead:\n# cp -r ../FAST-Evolve/benchmarks/skills/circle-packing .opencode/skills/\n\n# 4. Launch EvoTrias and trigger a parallel evolution run inside the session\nevotrias\n# In the agent session, enter:\n# /evolve evolve circle-packing, 2 initial directions, 2 in parallel, 10 tasks"
+  },
+  "resources": [
+    {
+      "label": "GitHub — openJiuwen-ai/FAST-Evolve (Official Apache 2.0 Repo)",
+      "url": "https://github.com/openJiuwen-ai/FAST-Evolve"
+    },
+    {
+      "label": "EvoTrias Official Documentation & Site",
+      "url": "https://evotrias.github.io/"
+    },
+    {
+      "label": "arXiv:2611.15309 — Where Autonomy Belongs: A Separation of Powers for Agentic Program Evolution",
+      "url": "https://arxiv.org/abs/2611.15309"
+    },
+    {
+      "label": "Pandaily — openJiuwen CoRSI Releases FAST-Evolve Toolchain With EvoTrias Plugin",
+      "url": "https://pandaily.com/openjiuwen-fast-evolve-evotrias-algorithm-optimization-coding-agents"
+    },
+    {
+      "label": "InfoQ — openJiuwen CoRSI Launches FAST-Evolve With Separation-of-Powers Architecture",
+      "url": "https://www.infoq.cn/article/My3VNkA7CfubpAhXgbKX"
+    },
+    {
+      "label": "TechPulse Wire — Sakana AI Open-Sources AutoSim for Executable Physics Simulators",
+      "url": "https://subb7.github.io/techpulse-wire/posts/sakana-ai-autosim-coding-agents-executable-physics-simulators.html"
+    },
+    {
+      "label": "TechPulse Wire — UC Berkeley HarnessTax Study on Coding-Agent Wrapper Costs",
+      "url": "https://subb7.github.io/techpulse-wire/posts/uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html"
+    },
+    {
+      "label": "TechPulse Wire — GitHub Copilot Decision Models in SDK & Headless CLI",
+      "url": "https://subb7.github.io/techpulse-wire/posts/github-copilot-decision-models-public-preview-sdk-headless-cli.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Do I need to switch away from Claude Code or OpenCode to use FAST-Evolve?",
+      "a": "No. EvoTrias installs as an external plugin using skills, an MCP server, and runtime hooks, driving your existing Claude Code or OpenCode setup without modifying the coding agent itself."
+    },
+    {
+      "q": "How does EvoTrias stop coding agents from cheating or overfitting benchmark tests?",
+      "a": "Rather than relying on prompt rules alone, EvoTrias enforces Protected Judgment outside the agent using runtime permission hooks that block reads to the evaluator's source code and test suites, returning only validity, fitness, and metrics through a narrow interface."
+    },
+    {
+      "q": "How much cheaper is FAST-Evolve compared to multi-agent program evolution baselines?",
+      "a": "On the 30-problem Frontier-CS benchmark under the same time budget, a 50-round EvoTrias run averaged $41.37 in token cost—64% lower than CORAL's four-agent configuration ($115.10)—while achieving a higher median score (80.67 vs. 67.14)."
+    },
+    {
+      "q": "Can FAST-Evolve optimize large real-world codebases rather than single-file puzzles?",
+      "a": "Yes. Beyond Math, ADRS, and Frontier-CS benchmarks, the authors demonstrated patch-based Open Proposal evolution on Google's ~680,000-line OR-Tools solver repository and reported practical performance gains on HarmonyOS and Ascend workloads."
+    }
+  ]
+}
