@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>OpenAI Posts 12 AI-Generated Math Manuscripts Claiming abc, Schanuel, and Dedekind ERH Proofs With Lean Formalizations</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/openai-math-december-12-abc-conjecture-schanuel-erh-lean.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/openai-math-december-12-abc-conjecture-schanuel-erh-lean.html</guid>
+      <pubDate>2026-12-13T01:05:00Z</pubDate>
+      <description>OpenAI added 12 manuscripts across families 382 to 384 to its public openai/math GitHub repository, claiming proofs of the abc conjecture, Schanuel&#x27;s conjecture, and the extended Riemann hypothesis for Dedekind zeta functions alongside partial Lean Comparator files and strict peer-review caveats.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>Databricks Instructed-Retriever-2 Brings Wide &amp; Deep Agentic Search Across Enterprise Data at Up to 2x Faster Speeds</title>
       <link>https://subb7.github.io/techpulse-wire/posts/databricks-instructed-retriever-2-wide-deep-enterprise-agent-search.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/databricks-instructed-retriever-2-wide-deep-enterprise-agent-search.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-05T18:55:00Z</pubDate>
       <description>Google DeepMind has quietly open-sourced Formal Papers (google-deepmind/formal-papers) under the Apache 2.0 license, an open Lean 4 collection built on a shared PaperLib library spanning 27,940 AI-generated mathematical and computer science formalizations across 43 period-split repositories (from pre-1500 through 2026). Pairing strict sorry-free Lake builds with transparent megatheorem axioms tracked in formalization.yaml and sparse-checkout workflows, the release sets a new open-source baseline for machine-checked research — while explicitly warning builders to audit statements for AI translation errors.</description>
       <category>trending-repos</category>
-    </item>
-    <item>
-      <title>Hugging Face Open-Sources UltraCyber &amp; TRL AsyncGRPO Recipe to Train Qwen4-35B-A3B Defensive Cyber Agents</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/huggingface-trl-ultracyber-qwen4-defensive-cyber-agent-rl.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/huggingface-trl-ultracyber-qwen4-defensive-cyber-agent-rl.html</guid>
-      <pubDate>2026-12-05T13:20:00Z</pubDate>
-      <description>Hugging Face post-training lead Ben Burtenshaw and the TRL team have open-sourced UltraCyber (harness-hub/UltraCyber, 7,417 execution-verified defensive security tasks) alongside a complete AsyncGRPO LoRA recipe in trl-lib/trl-recipes for training Qwen4-35B-A3B inside real agent harnesses (pi, hermes, and opencode). Pairing Harbor offline sandboxes, deterministic exploit-and-regression verifiers, and safeagents secret-blocking plugins on 2x H200 GPUs, the release gives defenders an auditable open-weight blueprint for autonomous vulnerability patching and policy-cited authorization audits.</description>
-      <category>ai-agents</category>
     </item>
   </channel>
 </rss>

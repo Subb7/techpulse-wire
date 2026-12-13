@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-12 18:33 UTC",
-  "count": 48,
+  "generated_at": "2026-12-13 00:57 UTC",
+  "count": 49,
   "articles": [
+    {
+      "id": "openai-math-december-12-abc-conjecture-schanuel-erh-lean",
+      "slug": "openai-math-december-12-abc-conjecture-schanuel-erh-lean",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "github",
+      "title": "OpenAI Posts 12 AI-Generated Math Manuscripts Claiming abc, Schanuel, and Dedekind ERH Proofs With Lean Formalizations",
+      "summary": "OpenAI added 12 manuscripts across families 382 to 384 to its public openai/math GitHub repository, claiming proofs of the abc conjecture, Schanuel's conjecture, and the extended Riemann hypothesis for Dedekind zeta functions alongside partial Lean Comparator files and strict peer-review caveats.",
+      "tags": [
+        "OpenAI",
+        "Lean 4",
+        "AI Math"
+      ],
+      "source_name": "OpenAI (openai/math on GitHub)",
+      "source_url": "https://github.com/openai/math/blob/main/history.md",
+      "published_at": "2026-12-13T01:05:00Z",
+      "display_date": "Dec 13, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/openai-math-december-12-abc-conjecture-schanuel-erh-lean.html"
+    },
     {
       "id": "databricks-instructed-retriever-2-wide-deep-enterprise-agent-search",
       "slug": "databricks-instructed-retriever-2-wide-deep-enterprise-agent-search",
