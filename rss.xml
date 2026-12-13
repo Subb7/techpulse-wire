@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Google DeepMind Releases AlphaFold Kinome: 154.7M Kinase Signaling Predictions Across 6 Species</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/google-deepmind-alphafold-kinome-154m-kinase-signaling-predictions.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/google-deepmind-alphafold-kinome-154m-kinase-signaling-predictions.html</guid>
+      <pubDate>2026-12-13T19:30:00Z</pubDate>
+      <description>Built on a frozen AlphaFold 3 trunk with LoRA adapters and a 16-head ensemble, AlphaFold Kinome predicts which serine/threonine kinase phosphorylates a given protein site in 3D space. DeepMind and EMBL-EBI have published 154,683,151 precomputed predictions across six species in the AlphaFold Database alongside a Science Skill for Google Antigravity.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>openJiuwen Releases FAST-Evolve With EvoTrias Plugin: Separation-of-Powers Algorithm Optimization for Claude Code &amp; OpenCode</title>
       <link>https://subb7.github.io/techpulse-wire/posts/openjiuwen-fast-evolve-evotrias-coding-agents-algorithm-optimization.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/openjiuwen-fast-evolve-evotrias-coding-agents-algorithm-optimization.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-06T13:30:00Z</pubDate>
       <description>The MIT-licensed Agent Skill RinDig/icm-architect gained ~2,810 GitHub stars in a single day during the week of December 6, 2026, crossing 6,690 stars by replacing multi-agent orchestration code with numbered folders and Markdown contracts. Built on the Interpretable Context Methodology (arXiv:2603.16021), it runs inside Codex, Gemini CLI, Claude Code, Hermes Agent, Cursor, and GitHub Copilot with zero framework dependencies.</description>
       <category>trending-repos</category>
-    </item>
-    <item>
-      <title>Amazon Releases Chronos-3: Apache 2.0 Time Series Foundation Model Family (25M–1.5B) Steered by Natural Language</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/amazon-chronos-3-time-series-foundation-model-natural-language-steering.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/amazon-chronos-3-time-series-foundation-model-natural-language-steering.html</guid>
-      <pubDate>2026-12-06T07:35:00Z</pubDate>
-      <description>Amazon has open-sourced Chronos-3 under the Apache 2.0 license in five sizes from 25M to 1.5B parameters, quadrupling context length to 32,768 steps and letting builders steer zero-shot forecasts with plain-text notes about holidays, store openings, or cloud failovers. Ranking first across fev-bench, GIFT-Eval, and TIME while cutting forecast error by ~30% on Amazon&#x27;s fev-text benchmark, Chronos-3 also adds a dedicated aggregation head for direct horizon totals, peaks, and minimums at roughly 12x the speed and 98% lower cost than direct LLM forecast revision.</description>
-      <category>ai-models</category>
     </item>
   </channel>
 </rss>

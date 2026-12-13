@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Google DeepMind Releases AlphaFold Kinome: 154.7M Kinase Signaling Predictions Across 6 Species — TechPulse Wire</title>
+  <meta name="description" content="Built on a frozen AlphaFold 3 trunk with LoRA adapters and a 16-head ensemble, AlphaFold Kinome predicts which serine/threonine kinase phosphorylates a given protein site in 3D space. DeepMind and EMBL-EBI have published 154,683,151 precomputed predictions across six species in the AlphaFold Database alongside a Science Skill for Google Antigravity." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/google-deepmind-alphafold-kinome-154m-kinase-signaling-predictions.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Google DeepMind Releases AlphaFold Kinome: 154.7M Kinase Signaling Predictions Across 6 Species" />
+  <meta property="og:description" content="Built on a frozen AlphaFold 3 trunk with LoRA adapters and a 16-head ensemble, AlphaFold Kinome predicts which serine/threonine kinase phosphorylates a given protein site in 3D space. DeepMind and EMBL-EBI have published 154,683,151 precomputed predictions across six species in the AlphaFold Database alongside a Science Skill for Google Antigravity." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/google-deepmind-alphafold-kinome-154m-kinase-signaling-predictions.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Google DeepMind Releases AlphaFold Kinome: 154.7M Kinase Signaling Predictions Across 6 Species",
+  "description": "Built on a frozen AlphaFold 3 trunk with LoRA adapters and a 16-head ensemble, AlphaFold Kinome predicts which serine/threonine kinase phosphorylates a given protein site in 3D space. DeepMind and EMBL-EBI have published 154,683,151 precomputed predictions across six species in the AlphaFold Database alongside a Science Skill for Google Antigravity.",
+  "datePublished": "2026-12-13T19:30:00Z",
+  "dateModified": "2026-12-13T19:30:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/google-deepmind-alphafold-kinome-154m-kinase-signaling-predictions.html"
+  },
+  "articleSection": "AI & Models",
+  "keywords": "AlphaFold, AI for Science, DeepMind",
+  "citation": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are AlphaFold Kinome's model weights and source code open source today?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. While 154,683,151 precomputed predictions across six species are freely available now in the EMBL-EBI AlphaFold Database under a non-commercial CC-BY-NC license, Google DeepMind stated in the preprint that full model code, weights, and methods will be released after peer-reviewed publication."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does AlphaFold Kinome cover tyrosine kinases as well as serine/threonine kinases?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This release covers serine and threonine kinases—which account for over 90% (and up to 98–99% in human cells) of phosphorylation events—across 372 active human Ser/Thr kinases. Tyrosine kinases are not included in this version."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Site Trust Score (ETD@10) and why does it matter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ETD@10 sums the model's calibrated pairwise probabilities P(k,s) across the top 10 candidate kinases and assigns each phosphosite to one of five tiers (Very Low to Very High). In DeepMind's human evaluation, median true-kinase rank improved from 51 in the lowest tier to 5 in the Very High tier, and abstaining on Very Low sites retained 89.8% of sites while filtering out noisy mass-spectrometry artifacts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can AlphaFold Kinome predictions prove that two proteins interact inside a living cell?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. AlphaFold Kinome scores 3D biochemical compatibility between a kinase and a target site, but living cells also require both proteins to be expressed in the same tissue, compartment, and timeframe. That is why DeepMind paired the database release with an AlphaFold Kinome Science Skill in Google Antigravity to cross-reference 3D predictions with expression, localization, and disease datasets."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-models">AI &amp; Models</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #3b82f6">AI &amp; Models</span>
+      
+      <span class="meta-dot">Dec 13, 2026 · 6 min read</span>
+    </div>
+
+    <h1>Google DeepMind Releases AlphaFold Kinome: 154.7M Kinase Signaling Predictions Across 6 Species</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/google-deepmind-alphafold-kinome-154m-kinase-signaling-predictions.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Built on a frozen AlphaFold 3 trunk with LoRA adapters and a 16-head ensemble, AlphaFold Kinome predicts which serine/threonine kinase phosphorylates a given protein site in 3D space. DeepMind and EMBL-EBI have published 154,683,151 precomputed predictions across six species in the AlphaFold Database alongside a Science Skill for Google Antigravity.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>From Static Structures to Cellular Wiring:</strong> AlphaFold Kinome extends AlphaFold 3 to model full-length kinases, target substrates, and Mg2+/ADP cofactors together in 3D—tackling the more than 95% of known phosphosites that still lack an identified upstream kinase.</li>
+        
+        <li><strong>Nearly 3x Tighter Candidate Shortlists:</strong> On DeepMind&#39;s held-out human benchmark (617 unseen sites across 372 active Ser/Thr kinases), AlphaFold Kinome achieves a median true-kinase rank (MTKR) of 12.0 versus 33.0 for Kinase Library wet-lab peptide screens and 44.0 for KolossuS (ESM2-15B).</li>
+        
+        <li><strong>Zero-Shot Generalization &amp; Live-Cell Proof:</strong> Trained only on human and mouse data, the model transfers zero-shot to fission yeast (S. pombe, 109 kinases) with an MTKR of 4, and live-cell Ark1 shutoff experiments with Sir Paul Nurse&#39;s lab at the Francis Crick Institute confirmed 11 previously unannotated substrates (median rank 1.5).</li>
+        
+        <li><strong>154.7M Free Non-Commercial Predictions:</strong> In partnership with EMBL-EBI, 154,683,151 kinase-site predictions across 548,045 sites and 1,303 kinases in six species (human, mouse, fruit fly, nematode worm, budding yeast, and fission yeast) are now live in the AlphaFold Database under a CC-BY-NC license.</li>
+        
+        <li><strong>Watch Out For:</strong> Top-10 accuracy on the held-out human benchmark is 47.00% (meaning over half of true kinases still rank outside the top 10), tyrosine kinases are not covered, and model code and weights will not be released until after peer-reviewed publication.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Google DeepMind, in collaboration with EMBL&#39;s European Bioinformatics Institute (EMBL-EBI) and the Francis Crick Institute, has released AlphaFold Kinome (AFK), a molecular biology model built on AlphaFold 3 that predicts which protein kinase attaches a phosphate tag to a specific protein site. While mass spectrometry has cataloged hundreds of thousands of in vivo phosphorylation sites, scientists still do not know which kinase regulates more than 95% of them across species. Existing short-peptide screening libraries test isolated amino-acid motifs rather than full-length 3D proteins, missing distal docking interactions and conformational effects. AlphaFold Kinome addresses this by freezing the AlphaFold 3 trunk, injecting low-rank adapters (LoRA) across every trunk layer, and modeling the kinase, full-length substrate, and catalytic Mg2+ and ADP cofactors within 768-token crops (retaining the catalytic domain plus 7 flanking residues around the phosphosite). A 16-head ensemble reads kinase-substrate interface attention (routing 4 heads during training and all 16 at inference) to output both a pairwise interaction probability P(k,s) and a calibrated site-level trust score (ETD@10) sorted into five confidence tiers from Very Low to Very High. Training combined roughly 15,000 curated human and mouse pairs from GPS 6.0 with approximately 4,400 self-trained pairs from cell-extract mass-spectrometry screens. Alongside the preprint (&#39;Structure-based prediction of kinase signalling across evolution&#39;), DeepMind and EMBL-EBI published 154,683,151 precomputed predictions across six species in the AlphaFold Database and shipped an AlphaFold Kinome Science Skill for Google Antigravity.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>AlphaFold 2 and AlphaFold 3 solved static protein structure and complex geometry, but understanding disease mechanisms like cancer requires mapping dynamic signaling networks—knowing which enzyme flips which molecular switch. By cutting the median candidate shortlist from 33 kinases (wet-lab peptide screens) down to 12 across 372 human serine/threonine kinases—and down to a median rank of 5 in the Very High trust tier—AlphaFold Kinome turns months of blind wet-lab screening into focused, testable hypotheses. Equally important for practical research workflows is its built-in abstention signal: on human mass-spectrometry datasets, Very Low trust scores correlated with noisy lab detections, allowing biologists to skip the lowest-confidence tier while still retaining 89.8% of sites. Because the model learns 3D catalytic physics rather than memorizing human sequence motifs, it transferred zero-shot across over a billion years of evolutionary divergence to fission yeast—ranking 33 of 42 annotated pathway links (79%) in the top 5 and helping Francis Crick researchers validate 16 Ark1-dependent sites across 14 proteins in live cells (ranking Ark1 first for 8 of 16 sites). Pairing these precomputed predictions with agentic tools like Google Antigravity&#39;s Structural Biology plugin also points toward how AI-for-science is evolving: combining 3D structural priors with gene expression, cellular localization, and cancer mutation datasets to build testable pathway hypotheses automatically.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>AlphaFold Kinome vs. Peptide Screens, Protein Language Models &amp; Base AlphaFold 3 (Held-Out Human Benchmark: 617 Sites, 372 Ser/Thr Kinases) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Method</th><th>Core Approach</th><th>MTKR (Lower Is Better)</th><th>Top-10 Accuracy (Acc@10)</th><th>auCDF@25</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>AlphaFold Kinome (DeepMind)</td><td>Frozen AlphaFold 3 trunk + LoRA + 16-head 3D ensemble (with Mg2+/ADP)</td><td>12.0 (5 in Very High tier)</td><td>47.00%</td><td>0.4458</td></tr>
+            
+            <tr><td>Kinase Library PSSMs</td><td>Wet-lab synthetic peptide screens (303 Ser/Thr + 75+ Tyr kinases)</td><td>33.0 (31 on 310-kinase subset)</td><td>29.98%</td><td>0.2800</td></tr>
+            
+            <tr><td>KolossuS (ESM2-15B)</td><td>Protein language model scoring kinase + 15-mer site sequence</td><td>44.0</td><td>21.56%</td><td>0.2459</td></tr>
+            
+            <tr><td>DARKIN Baseline (ESM1v)</td><td>Zero-shot protein language model benchmark on site sequences</td><td>46.0</td><td>23.01%</td><td>0.2524</td></tr>
+            
+            <tr><td>AF3-Pairformer Probe</td><td>Linear/probe readout on unmodified AlphaFold 3 representations</td><td>100.0</td><td>13.13%</td><td>0.1382</td></tr>
+            
+            <tr><td>AF3-iPAE (Zero-Shot)</td><td>Unmodified AlphaFold 3 interface predicted aligned error</td><td>131.0</td><td>7.78%</td><td>0.0718</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Computational biologists and biotech AI teams do not need to wait for open weights to start using AlphaFold Kinome today: all 154.7M predictions across human, mouse, fruit fly, nematode worm, budding yeast, and fission yeast are queryable by UniProtKB ID directly in the EMBL-EBI AlphaFold Database for non-commercial research. Build your downstream analysis around the two calibrated scores rather than raw rankings alone—filter out Very Low trust sites to avoid chasing mass-spectrometry artifacts, and combine the top-ranked kinases with tissue expression and subcellular localization data (because 3D biochemical compatibility still requires both proteins to co-occur in the same cellular compartment). If you are building scientific research agents, explore the AlphaFold Kinome skill inside Google Antigravity&#39;s Structural Biology plugin alongside DeepMind&#39;s public `science-skills` repository to chain AlphaFold Database lookups with cancer genomics or pathway databases.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Query AlphaFold Database Entries by UniProt ID &amp; Explore DeepMind Science Skills</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Fetch AlphaFold Database metadata for a human protein (e.g., TP53 / UniProt P04637)
+curl -s &#34;https://alphafold.ebi.ac.uk/api/prediction/P04637&#34; | python3 -m json.tool | head -n 30
+
+# 2. Browse AlphaFold Kinome ranked kinase shortlists &amp; 3D phosphosites in the web portal:
+# https://alphafold.ebi.ac.uk/entry/P04637
+
+# 3. Clone Google DeepMind&#39;s official Science Skills repository for agentic AFDB workflows
+git clone https://github.com/google-deepmind/science-skills.git
+ls science-skills/skills/alphafold_database_fetch_and_analyze</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>Are AlphaFold Kinome&#39;s model weights and source code open source today?</h3>
+          <p>Not yet. While 154,683,151 precomputed predictions across six species are freely available now in the EMBL-EBI AlphaFold Database under a non-commercial CC-BY-NC license, Google DeepMind stated in the preprint that full model code, weights, and methods will be released after peer-reviewed publication.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Does AlphaFold Kinome cover tyrosine kinases as well as serine/threonine kinases?</h3>
+          <p>No. This release covers serine and threonine kinases—which account for over 90% (and up to 98–99% in human cells) of phosphorylation events—across 372 active human Ser/Thr kinases. Tyrosine kinases are not included in this version.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What is the Site Trust Score (ETD@10) and why does it matter?</h3>
+          <p>ETD@10 sums the model&#39;s calibrated pairwise probabilities P(k,s) across the top 10 candidate kinases and assigns each phosphosite to one of five tiers (Very Low to Very High). In DeepMind&#39;s human evaluation, median true-kinase rank improved from 51 in the lowest tier to 5 in the Very High tier, and abstaining on Very Low sites retained 89.8% of sites while filtering out noisy mass-spectrometry artifacts.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Can AlphaFold Kinome predictions prove that two proteins interact inside a living cell?</h3>
+          <p>No. AlphaFold Kinome scores 3D biochemical compatibility between a kinase and a target site, but living cells also require both proteins to be expressed in the same tissue, compartment, and timeframe. That is why DeepMind paired the database release with an AlphaFold Kinome Science Skill in Google Antigravity to cross-reference 3D predictions with expression, localization, and disease datasets.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#AlphaFold</span><span class="tag">#AI for Science</span><span class="tag">#DeepMind</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/" target="_blank" rel="noopener">Google DeepMind Blog</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="openjiuwen-fast-evolve-evotrias-coding-agents-algorithm-optimization.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">openJiuwen Releases FAST-Evolve With EvoTrias Plugin: Separation-of-Powers Algorithm Optimization for Claude Code &amp; OpenCode</span>
+          <span class="related-meta">Dec 13, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="github-copilot-decision-models-public-preview-sdk-headless-cli.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">GitHub Copilot Opens Decision Models in Public Preview Across SDK and Headless CLI</span>
+          <span class="related-meta">Dec 13, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="openai-math-december-12-abc-conjecture-schanuel-erh-lean.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">OpenAI Posts 12 AI-Generated Math Manuscripts Claiming abc, Schanuel, and Dedekind ERH Proofs With Lean Formalizations</span>
+          <span class="related-meta">Dec 13, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/" target="_blank" rel="noopener">Google DeepMind Blog — AlphaFold Kinome: Mapping the Internal Wiring of the Cell ↗</a></li>
+          
+          <li><a href="https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/Structure-based%20prediction%20of%20kinase%20signalling%20across%20evolution.pdf" target="_blank" rel="noopener">Official Preprint PDF — Structure-Based Prediction of Kinase Signalling Across Evolution ↗</a></li>
+          
+          <li><a href="https://alphafold.ebi.ac.uk/" target="_blank" rel="noopener">EMBL-EBI AlphaFold Protein Structure Database (154.7M Kinome Predictions) ↗</a></li>
+          
+          <li><a href="https://www.embl.org/news/science-technology/alphafold-database-to-integrate-kinase-data/" target="_blank" rel="noopener">EMBL-EBI Announcement — AlphaFold Database to Integrate Kinase Data ↗</a></li>
+          
+          <li><a href="https://www.marktechpost.com/2026/12/13/google-deepmind-alphafold-kinome-kinase-signaling-predictions/" target="_blank" rel="noopener">MarkTechPost — Google DeepMind Releases AlphaFold Kinome: 154M Kinase Predictions Across 6 Species ↗</a></li>
+          
+          <li><a href="https://github.com/google-deepmind/science-skills" target="_blank" rel="noopener">GitHub — google-deepmind/science-skills (Official Scientific Agent Skills) ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/google-medgemma-2-open-medical-ai-tool-calling-fhir-edge.html" target="_blank" rel="noopener">TechPulse Wire — Google Releases MedGemma 2 Open Medical AI Models With Native FHIR &amp; MCP ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/google-deepmind-formal-papers-paperlib-lean-4-megatheorems.html" target="_blank" rel="noopener">TechPulse Wire — Google DeepMind Open-Sources Formal Papers &amp; PaperLib (27,940 Lean 4 Formalizations) ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/sakana-ai-autosim-coding-agents-executable-physics-simulators.html" target="_blank" rel="noopener">TechPulse Wire — Sakana AI Open-Sources AutoSim for Executable Physics Simulators ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
