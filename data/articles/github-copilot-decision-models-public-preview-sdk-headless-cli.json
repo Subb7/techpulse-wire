@@ -1,0 +1,131 @@
+{
+  "id": "2026-12-13-github-copilot-decision-models-public-preview-sdk-headless-cli",
+  "slug": "github-copilot-decision-models-public-preview-sdk-headless-cli",
+  "category": "ai-tools",
+  "source_type": "blog",
+  "title": "GitHub Copilot Opens Decision Models in Public Preview Across SDK and Headless CLI",
+  "summary": "GitHub launches decision models (gpt-6-luna-decisions and microsoft-decision-1-1) in public preview across all Copilot plans via the Copilot SDK decisions.ask RPC and headless copilot -p --decision CLI, enabling single-pass boolean, multiple-choice, and rubric scoring with calibrated probabilities.",
+  "tags": [
+    "GitHub Copilot",
+    "Decision Models",
+    "AI Agents"
+  ],
+  "source_name": "GitHub Changelog",
+  "source_url": "https://github.blog/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+  "published_at": "2026-12-13T06:45:00Z",
+  "display_date": "Dec 13, 2026",
+  "read_minutes": 5,
+  "tldr": [
+    {
+      "label": "Single-Pass Routing & Scoring",
+      "text": "Decision models answer structured yes-no, multiple-choice, and rubric scoring questions in one forward pass, returning calibrated probabilities for every answer without spending a full conversational chat turn."
+    },
+    {
+      "label": "Two Specialized Models Available",
+      "text": "Discoverable via models.list, the public preview includes OpenAI's gpt-6-luna-decisions (powered by gpt-6-luna) and Microsoft's microsoft-decision-1-1 (built on Gemma 4 26B A4, scoring 78.8% average accuracy across 102 held-out benchmarks)."
+    },
+    {
+      "label": "SDK Batching & Headless CLI",
+      "text": "The Copilot SDK exposes the decisions.ask RPC for up to 32 structured questions over shared context per request, while scripts and CI workflows can invoke copilot -p with --decision and piped stdin for concise text or JSONL output."
+    },
+    {
+      "label": "Every Copilot Plan Included",
+      "text": "Public preview access is enabled across all GitHub Copilot plans for programmatic and headless automation, following GitHub's December 7 Copilot Fusion and December 10 Programmatic Tool Calling releases."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "Decision models do not appear in interactive Copilot Chat model pickers, Copilot SDK caps batching at 32 questions per call (versus 400 on OpenAI's direct /v1/decisions API), and BYOK self-hosted decision endpoints are not yet supported."
+    }
+  ],
+  "what_happened": "On December 12, 2026, GitHub announced the public preview of decision models across the Copilot SDK and headless Copilot CLI for all GitHub Copilot plans. Instead of forcing agentic workflows and automation scripts to prompt a full generative chat model just to classify an issue, pick a tool, check escalation rules, or score an output, developers can now call purpose-built decision models that evaluate structured yes-no, multiple-choice, and rubric scoring questions in a single pass with probability scores attached to each candidate answer. In the Copilot SDK (transitioning to Microsoft Copilot SDK under microsoft/copilot-sdk v2.0.12), builders query available decision models with client.rpc.models.list({})—including gpt-6-luna-decisions and microsoft-decision-1-1—and send up to 32 structured questions against shared context in one client.rpc.decisions.ask() call, complete with a tied flag when multiple score levels share the top probability. For shell scripts, skills, and CI/CD pipelines, GitHub added the --decision option (supporting boolean or multiple-choice prompts) to headless copilot -p, accepting piped standard input as shared context and emitting concise text or JSONL via --output-format=json.",
+  "why_it_matters": "Agentic coding and operations workflows spend a surprising share of their latency and token budget on lightweight control-flow calls—triaging pull requests, deciding whether to escalate a support ticket, choosing which sub-agent or tool to invoke, or running LLM-as-a-judge checks. Running a frontier generative model for every binary or multi-class branch adds conversational overhead, brittle JSON parsing, and avoidable cost. Pairing OpenAI's gpt-6-luna (which OpenAI documents as roughly 10x faster than the Responses API on its native Decisions API) with Microsoft-Decision-1.1 (a Gemma 4 26B A4-based model with a custom inference engine that is more than 2x faster than v1 and led 7 of 9 capability categories across 102 held-out benchmarks totaling over 385,000 questions) directly inside Copilot turns GitHub's developer harness into a tiered runtime. Combined with Copilot Fusion (December 7) and Programmatic Tool Calling (December 10), GitHub is clearly separating fast probabilistic control planes from expensive frontier code synthesis.",
+  "comparison": {
+    "title": "Decision Models in Copilot vs. Direct Decision APIs & Standard Chat Turns",
+    "headers": [
+      "Option",
+      "Access Surface",
+      "Questions / Call",
+      "Output Contract",
+      "Best Fit"
+    ],
+    "rows": [
+      [
+        "GitHub Copilot Decision Models",
+        "Copilot SDK (decisions.ask) & headless CLI (copilot -p --decision)",
+        "Up to 32 structured questions over shared context",
+        "Typed boolean, choice, or rubric scores with probabilities & tied flag (text/JSONL)",
+        "Copilot agents, GitHub Actions triage, and local CLI scripts on any Copilot plan"
+      ],
+      [
+        "OpenAI Decisions API (gpt-6-luna)",
+        "Direct REST API (POST /v1/decisions)",
+        "Up to 400 questions per request (up from 200 in beta)",
+        "Typed answers + probabilities; ~10x faster than Responses API; supports text, images, input_json",
+        "High-volume standalone backends needing prompt caching and multimodal inputs"
+      ],
+      [
+        "Microsoft Foundry (Microsoft-Decision-1.1)",
+        "Azure / Microsoft Foundry GA endpoint",
+        "Structured decision batching",
+        "Calibrated probabilities on Gemma 4 26B A4 custom engine; 78.8% avg across 102 benchmarks",
+        "Enterprise Azure workloads needing calibrated, low-latency multi-class routing"
+      ],
+      [
+        "Standard Generative Chat Turn",
+        "Interactive chat or chat completions API",
+        "Unstructured prompt (fragile multi-question batching)",
+        "Free-form tokens requiring JSON schema enforcement and extra output tokens",
+        "Open-ended code synthesis, debugging, and architectural reasoning"
+      ]
+    ]
+  },
+  "builder_takeaway": "Audit your agent loops, GitHub Actions workflows, and evaluation harnesses for places where you currently call a full chat model just to return true/false, route to a tool, or score an output against a rubric—those are immediate drop-in candidates for decisions.ask or copilot -p --decision. Because the SDK evaluates up to 32 questions over the same shared context in a single pass, pack related guardrails (for example, security escalation, label routing, and PR readiness checks) into one batched request rather than fanning out separate LLM calls. Pay close attention to the probability distribution and the SDK's tied flag so uncertain classifications fall back gracefully to human review or a heavier reasoning model. Finally, remember two operational boundaries when scripting headless CLI runs: repository hooks are disabled by default in copilot -p mode unless you explicitly set GITHUB_COPILOT_PROMPT_MODE_REPO_HOOKS=true, and decision models are strictly programmatic—they will not appear in interactive IDE chat pickers.",
+  "quick_start": {
+    "label": "Headless CLI Decision Check & SDK Discovery",
+    "code": "# 1. Pipe shared context into headless Copilot CLI with --decision (JSONL output)\ncat pr_diff.txt | copilot -p \"Does this change touch authentication or billing logic?\" \\\n  --decision --output-format=json\n\n# 2. Discover available decision models & query decisions.ask via Copilot SDK (v2.0.12+)\n// const models = await client.rpc.models.list({});\n// Look for: gpt-6-luna-decisions, microsoft-decision-1-1\n// Send up to 32 structured yes-no, multiple-choice, or rubric questions over shared context:\n// const result = await client.rpc.decisions.ask({ model: \"gpt-6-luna-decisions\", ... });\n\n# Note: In CI/scripts, repo hooks stay disabled in copilot -p mode unless opted in:\n# export GITHUB_COPILOT_PROMPT_MODE_REPO_HOOKS=true"
+  },
+  "resources": [
+    {
+      "label": "GitHub Changelog — Decision Models in GitHub Copilot (Official)",
+      "url": "https://github.blog/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/"
+    },
+    {
+      "label": "Microsoft / GitHub Copilot SDK Repository (v2.0.12)",
+      "url": "https://github.com/microsoft/copilot-sdk"
+    },
+    {
+      "label": "OpenAI API Docs — Decisions API & gpt-6-luna Guide",
+      "url": "https://developers.openai.com/api/docs/guides/decisions"
+    },
+    {
+      "label": "Microsoft Foundry Blog — Introducing Microsoft-Decision-1.1",
+      "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-microsoft-decision-1-1-build-faster-more-efficient-ai-applications-w/4573877"
+    },
+    {
+      "label": "TechPulse Wire — UC Berkeley HarnessTax Coding Agent Cost Study",
+      "url": "https://subb7.github.io/techpulse-wire/posts/uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html"
+    },
+    {
+      "label": "TechPulse Wire — Microsoft Freehand Minimal Agent Harness",
+      "url": "https://subb7.github.io/techpulse-wire/posts/microsoft-freehand-minimal-agent-harness-beats-codex-claude-code.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which decision models are available in GitHub Copilot's public preview?",
+      "a": "GitHub's changelog highlights gpt-6-luna-decisions (from OpenAI) and microsoft-decision-1-1 (Microsoft's Gemma 4 26B A4-based decision model), both discoverable programmatically via the Copilot SDK models.list RPC."
+    },
+    {
+      "q": "Can I select decision models inside the GitHub Copilot Chat UI picker?",
+      "a": "No. GitHub explicitly limits decision models to programmatic and headless workflows via the Copilot SDK (decisions.ask) and Copilot CLI (copilot -p --decision); they do not appear in interactive model pickers."
+    },
+    {
+      "q": "How many questions can I evaluate in a single Copilot SDK decision call?",
+      "a": "The Copilot SDK decisions.ask RPC supports up to 32 structured yes-no, multiple-choice, or rubric scoring questions over shared context in one request, returning calibrated probabilities for each answer."
+    },
+    {
+      "q": "Which GitHub Copilot plans have access to decision models?",
+      "a": "Decision models are available in public preview across all GitHub Copilot plans for programmatic SDK and headless CLI use."
+    }
+  ]
+}
