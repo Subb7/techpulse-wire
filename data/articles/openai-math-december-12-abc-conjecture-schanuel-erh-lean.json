@@ -1,0 +1,132 @@
+{
+  "id": "openai-math-december-12-abc-conjecture-schanuel-erh-lean",
+  "slug": "openai-math-december-12-abc-conjecture-schanuel-erh-lean",
+  "category": "ai-models",
+  "source_type": "github",
+  "title": "OpenAI Posts 12 AI-Generated Math Manuscripts Claiming abc, Schanuel, and Dedekind ERH Proofs With Lean Formalizations",
+  "summary": "OpenAI added 12 manuscripts across families 382 to 384 to its public openai/math GitHub repository, claiming proofs of the abc conjecture, Schanuel's conjecture, and the extended Riemann hypothesis for Dedekind zeta functions alongside partial Lean Comparator files and strict peer-review caveats.",
+  "tags": [
+    "OpenAI",
+    "Lean 4",
+    "AI Math"
+  ],
+  "source_name": "OpenAI (openai/math on GitHub)",
+  "source_url": "https://github.com/openai/math/blob/main/history.md",
+  "published_at": "2026-12-13T01:05:00Z",
+  "display_date": "Dec 13, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "What Dropped",
+      "text": "On December 12, 2026, OpenAI pushed 12 AI-generated manuscripts (dated December 11) in families 382, 383, and 384 to github.com/openai/math, expanding the public archive to 748 manuscripts across 379 families."
+    },
+    {
+      "label": "Headline Claims",
+      "text": "The batch claims proofs of Schanuel's conjecture and algebraic independence of odd zeta values (family 382), an explicit bound for the abc conjecture alongside Vojta and Zilber-Pink results (family 383), and a roughly 145-page proof of the extended Riemann hypothesis for Dedekind zeta functions (family 384)."
+    },
+    {
+      "label": "Formal Verification",
+      "text": "OpenAI pairs each family with Lean formalization notes and Comparator statements (such as ExtendedRiemannHypothesis.lean and HeckeArtin.lean), though across the full repository only about 42% of top-line results are formalized in Lean."
+    },
+    {
+      "label": "Lab Race Context",
+      "text": "OpenAI's history.md explicitly notes that Anthropic mathematician Levent Alpoge announced Claude-assisted results on overlapping family 383 and 384 problems on December 7 by sharing formal Lean problem statements."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "Zero independent mathematicians have verified or signed off on any of the 12 papers yet; OpenAI labels the repo raw research data, notes the abc Lean statement file was modified from Formal Conjectures, and previously withdrew 3 earlier manuscripts from its initial 722-paper release."
+    }
+  ],
+  "what_happened": "On December 12, 2026, OpenAI committed twelve new mathematical preprints and companion Lean documentation to its public openai/math GitHub repository. Produced by an unnamed internal OpenAI model and organized into families 382, 383, and 384 in history.md, the release extends the company's November 24 work on the Euclidean geometry of tensors into what it calls arithmetic tensor geometry. Family 382 consists of eight transcendence manuscripts covering Schanuel's conjecture, the p-adic Schanuel conjecture, algebraic independence of odd zeta values, the Mumford-Tate conjecture for abelian varieties, and the Leopoldt and Gross-Kuz'min conjectures. Family 383 contains three Diophantine manuscripts: The abc conjecture (giving an explicit upper bound c <= K_epsilon * rad(abc)^(1+epsilon) for coprime positive integers with a + b = c, plus a rational-epsilon algorithm), Vojta's conjecture and strong Bombieri-Lang, and effective Zilber-Pink for mixed Shimura varieties. Family 384 is a single roughly 145-page manuscript claiming that all nontrivial zeros of the Dedekind zeta function of every number field lie on the critical line, whose rational case recovers the classical Riemann hypothesis. OpenAI's changelog includes a direct footnote acknowledging that Anthropic mathematician Levent Alpoge and a colleague announced Claude-assisted results on several of the same family 383 and 384 problems on December 7, 2026, while emphasizing that OpenAI published its own tensor-geometry approach independently.",
+  "why_it_matters": "Whether these manuscripts survive expert scrutiny or expose subtle formalization gaps, the December 12 drop marks a turning point in how frontier AI labs publish and audit machine-generated mathematics. Unlike traditional arXiv preprints, OpenAI ships LaTeX sources, Lean formalization scope documents (lean/docs/383.md and lean/docs/384.md), and Comparator statement files designed to check that Lean proofs derive target statements using only Lean's three standard axioms (propext, Quot.sound, and Classical.choice). At the same time, independent coverage from MLQ.ai, AI Weekly, and Munder Difflin highlights the central bottleneck of AI-assisted formal math: a passing proof checker only guarantees internal consistency of the formalized statement, not that the Lean definition faithfully matches the classical conjecture or the English PDF. With both OpenAI and Anthropic now publicly racing on Millennium-scale number theory using Lean as the verification substrate, auditing formal statement definitions and catching subtle axiom or translation mismatches is becoming just as critical as generating the proofs themselves.",
+  "comparison": {
+    "title": "OpenAI math Repository December 12 Drop: Families 382 to 384",
+    "headers": [
+      "Family",
+      "Manuscripts",
+      "Headline Claims",
+      "Lean & Comparator Scope",
+      "Key Verification Caveat"
+    ],
+    "rows": [
+      [
+        "Family 382: Transcendence",
+        "8 papers (incl. 21-page Schanuel preprint)",
+        "Arithmetic tensor geometry, Schanuel & p-adic Schanuel, odd zeta independence, Mumford-Tate, Leopoldt & Gross-Kuz'min",
+        "Lean covers complex/p-adic Schanuel, e and pi independence, four exponentials, and odd zeta values",
+        "General tensor bounds, monodromy theorem, Mumford-Tate, and real exponential decidability are not covered in Lean"
+      ],
+      [
+        "Family 383: Diophantine Problems",
+        "3 papers (abc, Vojta/Bombieri-Lang, Zilber-Pink)",
+        "Explicit abc bound c <= K_e rad(abc)^(1+e), abc over all number fields, effective Vojta truncated height inequality",
+        "Catalogue lists OAI.NumberTheory.ABC.abc and Vojta/Lang geometric results in lean/docs/383.md",
+        "Formal abc statement file notes it was modified from Formal Conjectures; requires human audit of definitions"
+      ],
+      [
+        "Family 384: Dedekind Zeta ERH",
+        "1 paper (~145 pages)",
+        "Extended Riemann hypothesis for Dedekind zeta functions of all number fields, classical RH, GRH, Hecke & Artin L-functions",
+        "Comparator links point to ExtendedRiemannHypothesis.lean and HeckeArtin.lean in lean/docs/384.md",
+        "No independent mathematician has verified the 145-page proof or confirmed statement fidelity against classical RH"
+      ]
+    ]
+  },
+  "builder_takeaway": "AI engineers and formal-verification teams should treat openai/math as a live blueprint for hybrid LLM-plus-proof-assistant workflows rather than settled mathematical truth. If you are building automated reasoning or verification pipelines, separate proof generation from specification auditing: run automated checkers like Lean Comparator to enforce zero sorry placeholders and restrict axioms to propext, Quot.sound, and Classical.choice, then require an independent human or cross-model review of the exact formal statement definitions before trusting any headline claim. Because OpenAI explicitly warns that unformalized results could have issues and previously withdrew three earlier manuscripts from the same archive, downstream research tools should track commit history in history.md and flag formalization coverage per theorem rather than citing preprint titles at face value.",
+  "quick_start": {
+    "label": "Clone openai/math, inspect the December 12 changelog and Lean scope docs, and rebuild the abc preprint PDF",
+    "code": "# 1. Shallow-clone OpenAI's public math repository\ngit clone --depth 1 https://github.com/openai/math.git\ncd math\n\n# 2. Inspect the December 12 changelog and Lean formalization scopes\nhead -n 80 history.md\ncat lean/docs/383.md\ncat lean/docs/384.md\n\n# 3. Rebuild the abc conjecture PDF from LaTeX source (requires TeX Live / latexmk)\ncd preprints/The-abc-conjecture-December-11-2026/build\nlatexmk -pdf -halt-on-error -interaction=nonstopmode main.tex"
+  },
+  "resources": [
+    {
+      "label": "OpenAI math Changelog (history.md on GitHub)",
+      "url": "https://github.com/openai/math/blob/main/history.md"
+    },
+    {
+      "label": "Lean Formalization Scope: Family 383 (abc, Vojta, Zilber-Pink)",
+      "url": "https://github.com/openai/math/blob/main/lean/docs/383.md"
+    },
+    {
+      "label": "Lean Formalization Scope: Family 384 (Dedekind Zeta ERH)",
+      "url": "https://github.com/openai/math/blob/main/lean/docs/384.md"
+    },
+    {
+      "label": "The abc Conjecture Preprint README on GitHub",
+      "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/README.md"
+    },
+    {
+      "label": "MLQ.ai: OpenAI Posts Claimed Proofs of Schanuel's and abc Conjectures",
+      "url": "https://mlq.ai/news/openai-posts-claimed-proofs-of-schanuels-and-abc-conjectures/"
+    },
+    {
+      "label": "AI Weekly: OpenAI Posts 12 Preprints Claiming abc, Schanuel, Riemann Proofs",
+      "url": "https://aiweekly.co/alerts/openai-posts-12-preprints-claiming-abc-schanuel-riemann-proofs"
+    },
+    {
+      "label": "TechPulse Wire: Google DeepMind Open-Sources Formal Papers and Paperlib for Lean 4",
+      "url": "https://subb7.github.io/techpulse-wire/posts/google-deepmind-formal-papers-paperlib-lean-4-megatheorems.html"
+    },
+    {
+      "label": "TechPulse Wire: OpenAI Launches GPT-6.3 Astra With Native Audio-Video Perception and 24-Hour Persistent Mode",
+      "url": "https://subb7.github.io/techpulse-wire/posts/openai-gpt-6-3-astra-native-audio-video-24-hour-persistent-mode.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Has OpenAI officially proven the abc conjecture or the Riemann hypothesis?",
+      "a": "No. OpenAI describes the 12 December 12 manuscripts in openai/math as raw research data rather than peer-reviewed papers, and no independent mathematician or external Lean verification group has confirmed the proofs or verified that the formal statements match the classical conjectures."
+    },
+    {
+      "q": "What is included in OpenAI's December 12, 2026 math repository update?",
+      "a": "The update adds 12 manuscripts across three families: eight transcendence papers in family 382 (including Schanuel's conjecture and odd zeta value independence), three Diophantine papers in family 383 (abc conjecture, Vojta's conjecture, and effective Zilber-Pink), and one roughly 145-page paper in family 384 on the extended Riemann hypothesis for Dedekind zeta functions."
+    },
+    {
+      "q": "What does Lean Comparator verify in openai/math, and what does it miss?",
+      "a": "Comparator checks that a Lean proof derives a specified formal theorem statement using only Lean's three standard axioms (propext, Quot.sound, and Classical.choice). It does not automatically prove that the formalized Lean statement matches the mathematical definitions in the English PDF, and roughly 58% of top-line results across the broader repository remain unformalized."
+    },
+    {
+      "q": "How does this release relate to Anthropic's December 7 math announcement?",
+      "a": "OpenAI's history.md notes that Anthropic mathematician Levent Alpoge and a colleague announced Claude-assisted results on overlapping family 383 and 384 problems on December 7, 2026 by sharing formal Lean problem statements. OpenAI stated it released its own independent manuscripts to highlight its arithmetic tensor geometry approach."
+    }
+  ]
+}
