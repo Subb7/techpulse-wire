@@ -1,1 +1,1007 @@
-{"site":"TechPulse Wire","generated_at":"2026-12-13 13:13 UTC","count":51,"articles":[{"id":"2026-12-13-openjiuwen-fast-evolve-evotrias-coding-agents-algorithm-optimization","slug":"openjiuwen-fast-evolve-evotrias-coding-agents-algorithm-optimization","category":"ai-agents","category_name":"Agents & Automation","source_type":"github","title":"openJiuwen Releases FAST-Evolve With EvoTrias Plugin: Separation-of-Powers Algorithm Optimization for Claude Code & OpenCode","summary":"Developed by Huawei's Taylor Lab under Apache 2.0, FAST-Evolve introduces the EvoTrias plugin that turns unmodified coding agents like Claude Code and OpenCode into multi-round algorithm evolution engines. By splitting search governance, code proposal, and private evaluation via MCP and runtime hooks, it sets SOTA on Frontier-CS while cutting token costs by 64%.","tags":["AI Agents","Coding Agents","MCP"],"source_name":"GitHub (openJiuwen-ai/FAST-Evolve)","source_url":"https://github.com/openJiuwen-ai/FAST-Evolve","published_at":"2026-12-13T13:15:00Z","display_date":"Dec 13, 2026","read_minutes":6,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/openjiuwen-fast-evolve-evotrias-coding-agents-algorithm-optimization.html"},{"id":"2026-12-13-github-copilot-decision-models-public-preview-sdk-headless-cli","slug":"github-copilot-decision-models-public-preview-sdk-headless-cli","category":"ai-tools","category_name":"AI Tools","source_type":"blog","title":"GitHub Copilot Opens Decision Models in Public Preview Across SDK and Headless CLI","summary":"GitHub launches decision models (gpt-6-luna-decisions and microsoft-decision-1-1) in public preview across all Copilot plans via the Copilot SDK decisions.ask RPC and headless copilot -p --decision CLI, enabling single-pass boolean, multiple-choice, and rubric scoring with calibrated probabilities.","tags":["GitHub Copilot","Decision Models","AI Agents"],"source_name":"GitHub Changelog","source_url":"https://github.blog/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/","published_at":"2026-12-13T06:45:00Z","display_date":"Dec 13, 2026","read_minutes":5,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/github-copilot-decision-models-public-preview-sdk-headless-cli.html"},{"id":"openai-math-december-12-abc-conjecture-schanuel-erh-lean","slug":"openai-math-december-12-abc-conjecture-schanuel-erh-lean","category":"ai-models","category_name":"AI & Models","source_type":"github","title":"OpenAI Posts 12 AI-Generated Math Manuscripts Claiming abc, Schanuel, and Dedekind ERH Proofs With Lean Formalizations","summary":"OpenAI added 12 manuscripts across families 382 to 384 to its public openai/math GitHub repository, claiming proofs of the abc conjecture, Schanuel's conjecture, and the extended Riemann hypothesis for Dedekind zeta functions alongside partial Lean Comparator files and strict peer-review caveats.","tags":["OpenAI","Lean 4","AI Math"],"source_name":"OpenAI (openai/math on GitHub)","source_url":"https://github.com/openai/math/blob/main/history.md","published_at":"2026-12-13T01:05:00Z","display_date":"Dec 13, 2026","read_minutes":6,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/openai-math-december-12-abc-conjecture-schanuel-erh-lean.html"},{"id":"databricks-instructed-retriever-2-wide-deep-enterprise-agent-search","slug":"databricks-instructed-retriever-2-wide-deep-enterprise-agent-search","category":"ai-tools","category_name":"AI Tools","source_type":"blog","title":"Databricks Instructed-Retriever-2 Brings Wide & Deep Agentic Search Across Enterprise Data at Up to 2x Faster Speeds","summary":"Databricks released Instructed-Retriever-2 (IR2), a specialized small search sub-agent powering Genie Agents and Genie One across workspace tables, unstructured documents, and apps like Slack, Jira, Google Drive, and MCP connections. Using Wide & Deep test-time scaling, IR2 achieves the highest overall score on Databricks' IR Search Index while cutting median serving latency by ~77% and claiming up to 2x faster speed and 30x lower cost than frontier models.","tags":["Enterprise Search","Databricks","Agentic RAG"],"source_name":"Databricks AI Research Blog","source_url":"https://www.databricks.com/blog/instructed-retriever-2-frontier-quality-search-across-enterprise-data","published_at":"2026-12-12T18:35:00Z","display_date":"Dec 12, 2026","read_minutes":6,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/databricks-instructed-retriever-2-wide-deep-enterprise-agent-search.html"},{"id":"anthropic-hhh-robots-claude-embodied-safety-evaluation-simulation","slug":"anthropic-hhh-robots-claude-embodied-safety-evaluation-simulation","category":"ai-agents","category_name":"Agents & Automation","source_type":"blog","title":"Anthropic's HHH Robots Study Finds Chat-Safe Claude Models Fail Basic Safety and Honesty in Embodied Simulation","summary":"Anthropic Alignment Science stress-tested five Claude models (Fable 5.2 through Haiku 5.5) across six household and lab scenarios, finding near-perfect text safety that broke down sharply once controlling a simulated robot. Across 600 camera-only runs per model, low-cost Haiku 5.5 failed 215 times—including handing a toddler a chef's knife in 30 of 100 runs—while Fable 5.2 cut total failures to 13.","tags":["Physical AI","Agent Safety","Anthropic Research"],"source_name":"Anthropic Alignment Science Blog","source_url":"https://alignment.anthropic.com/2026/hhh-robots/","published_at":"2026-12-12T12:55:00Z","display_date":"Dec 12, 2026","read_minutes":6,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/anthropic-hhh-robots-claude-embodied-safety-evaluation-simulation.html"},{"id":"cloudflare-open-sources-infire-rust-llm-inference-engine-rdma-mooncake","slug":"cloudflare-open-sources-infire-rust-llm-inference-engine-rdma-mooncake","category":"trending-repos","category_name":"Trending Repos","source_type":"github","title":"Cloudflare Open-Sources Infire, a Rust LLM Inference Engine With RDMA Disaggregated Prefill/Decode","summary":"Cloudflare released Infire under Apache 2.0, an internal Rust LLM inference engine using Mooncake RDMA transfers that posts up to 44% faster prefill TPS and 14% faster decode TPS than SGLang 0.5.18 on 8x H200 GPUs.","tags":["Rust Inference","RDMA Disaggregation","Open Source"],"source_name":"Cloudflare Engineering Blog & GitHub","source_url":"https://blog.cloudflare.com/open-sourcing-infire/","published_at":"2026-12-12T07:25:00Z","display_date":"Dec 12, 2026","read_minutes":6,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/cloudflare-open-sources-infire-rust-llm-inference-engine-rdma-mooncake.html"},{"id":"perplexity-agent-api-chromium-browser-accessibility-tree-code-mode","slug":"perplexity-agent-api-chromium-browser-accessibility-tree-code-mode","category":"ai-tools","category_name":"AI Tools","source_type":"blog","title":"Perplexity Adds a Managed Chromium Browser to Its Agent API With Accessibility-Tree Diffs and Code Mode","summary":"Perplexity embeds a 23-function Chromium sandbox directly into its Agent API, letting frontier models read pages as diffed accessibility trees and script multi-step browser actions in JavaScript. On BU Bench V2.1, the harness lifts task completion 8.6 to 24.0 points over native vendor computer-use tools with zero per-call browser fees.","tags":["Perplexity API","Browser Agents","Code Mode"],"source_name":"Perplexity","source_url":"https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api","published_at":"2026-12-12T00:55:00Z","display_date":"Dec 12, 2026","read_minutes":7,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/perplexity-agent-api-chromium-browser-accessibility-tree-code-mode.html"},{"id":"openai-gpt-6-3-astra-native-audio-video-24-hour-persistent-mode","slug":"openai-gpt-6-3-astra-native-audio-video-24-hour-persistent-mode","category":"ai-models","category_name":"AI & Models","source_type":"blog","title":"OpenAI Launches GPT-6.3 Astra With Native Audio-Video Perception and 24-Hour Persistent Mode","summary":"Three weeks after GPT-6.2 Astra drew developer pushback, OpenAI ships GPT-6.3 Astra with native audio and video comprehension, 25% faster API serving, 3x ChatGPT usage limits, and an autonomous 24-hour Persistent mode across Codex and the Responses API.","tags":["GPT-6.3 Astra","Multimodal AI","Persistent Agents"],"source_name":"OpenAI","source_url":"https://openai.com/index/introducing-gpt-6-3-astra/","published_at":"2026-12-11T19:20:00Z","display_date":"Dec 11, 2026","read_minutes":7,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/openai-gpt-6-3-astra-native-audio-video-24-hour-persistent-mode.html"},{"id":"covex-neuron-open-source-vllm-nki-inference-engine-aws-trainium","slug":"covex-neuron-open-source-vllm-nki-inference-engine-aws-trainium","category":"trending-repos","category_name":"Trending Repos","source_type":"github","title":"Covex Neuron Hits 2,921 GitHub Stars in 6 Days as an Open-Source vLLM and NKI Kernel Stack for AWS Trainium","summary":"Apache 2.0 fork of vllm-neuron pairs custom NKI Mixture-of-Experts kernels, hybrid KV-cache parallelism, and flag-gated scheduler patches to serve 1.1T-parameter Amazon Ergo at 512K context on a single trn2.48xlarge.","tags":["AWS Trainium","vLLM Inference","NKI Kernels"],"source_name":"GitHub (Covex-Code/covex-neuron)","source_url":"https://github.com/Covex-Code/covex-neuron","published_at":"2026-12-11T12:55:00Z","display_date":"Dec 11, 2026","read_minutes":7,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/covex-neuron-open-source-vllm-nki-inference-engine-aws-trainium.html"},{"id":"2026-12-11-sakana-ai-autosim-coding-agents-physics-simulators","slug":"sakana-ai-autosim-coding-agents-executable-physics-simulators","category":"ai-agents","category_name":"Agents & Automation","source_type":"github","title":"Sakana AI Open-Sources AutoSim: Coding Agents Write Executable Physics Simulators From Data, Beating Neural Baselines on 9 of 20 Benchmarks","summary":"Released under Apache 2.0 by Sakana AI (arXiv:2612.11280v1), AutoSim (@sakana-ai/autosim) is a programmatic regression framework where coding agents iteratively write, evaluate, and refine complete Julia or Python physics simulators directly from observed trajectories. Across 20 physical datasets and 7 baselines, AutoSim achieved the lowest median long-horizon prediction error on 9 of 20 benchmarks with 1.9-second median CPU rollouts—while running across 7 coding agent harnesses including Claude Code, Codex CLI, Gemini CLI, OpenCode, Pi, Cursor CLI, and Antigravity.","tags":["Sakana AI","AutoSim","Coding Agents"],"source_name":"Sakana AI GitHub, arXiv:2612.11280v1, MarkTechPost & Emergent","source_url":"https://github.com/SakanaAI/AutoSim","published_at":"2026-12-11T06:55:00Z","display_date":"Dec 11, 2026","read_minutes":6,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/sakana-ai-autosim-coding-agents-executable-physics-simulators.html"},{"id":"2026-12-11-google-gemini-transcribe-1-live-api","slug":"google-gemini-transcribe-1-live-speech-to-text-api","category":"ai-models","category_name":"AI & Models","source_type":"blog","title":"Google Launches Gemini Transcribe 1 & Transcribe Live 1: 2.2% WER Batch Audio (Up to 8 Hours), #1 Voice Arena Streaming & 37% Lower Pricing","summary":"Released December 10, 2026 as the first models under Google's new Gemini Audio naming system, Gemini Transcribe 1 (gemini-transcribe-1) and Gemini Transcribe Live 1 (gemini-transcribe-live-1) bring higher-accuracy batch and real-time speech-to-text to the Gemini API, Google AI Studio, and Google Cloud. Cutting batch API pricing 37% to $1.25/$7.50 per 1M tokens (~$0.0032/min) with 2.2% Artificial Analysis WER across 93 languages and up to 8-hour audio, the pair adds #1 Voice Arena streaming accuracy across 88 languages, 1,000-term custom vocabulary biasing, and Smart voice-editing modes.","tags":["Gemini Transcribe 1","Speech-to-Text","Voice Agents"],"source_name":"Google Blog, Google DeepMind, Google AI Studio & LiteLLM","source_url":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/","published_at":"2026-12-11T00:30:00Z","display_date":"Dec 11, 2026","read_minutes":6,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/google-gemini-transcribe-1-live-speech-to-text-api.html"},{"id":"2026-12-10-proton-lumo-code-lumo-api","slug":"proton-lumo-code-open-source-private-terminal-agent-api","category":"ai-tools","category_name":"AI Tools","source_type":"github","title":"Proton Launches Lumo Code & Lumo API: Open-Source Rust Terminal Coding Agent With Client-Side Encryption, Local PII Masking & Swiss/EU Inference","summary":"Launched December 10, 2026 by Swiss privacy provider Proton, Lumo Code (ProtonLumo/lumo-code, GPL-3.0, Rust) brings an open-source terminal coding agent to macOS, Windows, and Linux alongside an OpenAI-compatible Lumo API priced at $0.25/$1.00 (Lite) and $1.50/$5.00 (Max) per million tokens. Combining device-side request encryption, zero-access session storage, local `/privacy on` PII masking, hash-chained `lumo verify` audit logs, MCP/ACP integrations, and BYO-model support (OpenAI, Anthropic, Ollama, LM Studio), it gives privacy-sensitive engineering teams a verifiable alternative to US-hosted wrappers.","tags":["Lumo Code","Proton AI","Private Coding"],"source_name":"Proton Blog, GitHub (ProtonLumo/lumo-code), It's FOSS & Emergent","source_url":"https://proton.me/blog/lumo-code-api","published_at":"2026-12-10T19:45:00Z","display_date":"Dec 10, 2026","read_minutes":6,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/proton-lumo-code-open-source-private-terminal-agent-api.html"},{"id":"2026-12-10-uc-berkeley-harnesstax-coding-agents","slug":"uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi","category":"ai-agents","category_name":"Agents & Automation","source_type":"blog","title":"UC Berkeley's HarnessTax Study Finds Coding-Agent Wrappers Inflate Costs Up to 5.1x With Almost Zero Accuracy Gain","summary":"Trending on Hugging Face Daily Papers on December 10, 2026, UC Berkeley and Arena researchers (including Ion Stoica and Matei Zaharia) evaluated eight models across Claude Code, Codex CLI, and open-source Pi on four major coding benchmarks. Across 72 paired comparisons, success rates differed detectably in just 2 cases while costs diverged in 51—with a median 1.33x harness tax, up to 5.1x overhead from subagents and re-sent tool context, and a free CLI (uvx harnesstax) to audit your own sessions.","tags":["HarnessTax","Coding Agents","Agent Cost"],"source_name":"arXiv (2612.05657), Hugging Face Papers, explainx.ai & MLQ.ai","source_url":"https://arxiv.org/html/2612.05657v1","published_at":"2026-12-10T13:20:00Z","display_date":"Dec 10, 2026","read_minutes":6,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html"},{"id":"2026-12-10-sfumato-ai-tela-cuda-minimax-h3-3gb-vram","slug":"sfumato-ai-tela-cuda-minimax-h3-3gb-vram-inference-engine","category":"trending-repos","category_name":"Trending Repos","source_type":"blog","title":"Sfumato AI's Tela Surges on GitHub: Zero-Python C++20/CUDA Engine Runs MiniMax-H3 Video & 16 MP Stills Down to 3 GB VRAM","summary":"Crossing 1,594 GitHub stars and spawning community studio wrappers within two weeks of launch, Sfumato AI's Tela replaces Python and node-graph overhead with a single C++20/CUDA binary for MiniMax-H3 video, audio, and 16.82 MP stills. Author benchmarks show 1.38x–1.60x faster dense inference than ComfyUI 0.45 and flat-VRAM streaming down to 3 GB VRAM—though teams should weigh its BUSL-1.1 license, pre-1.0 beta status, and 32 GiB system RAM floor.","tags":["Tela","MiniMax-H3","CUDA Inference"],"source_name":"GitHub (sfumato-ai/tela), Hugging Face & explainx.ai","source_url":"https://github.com/sfumato-ai/tela","published_at":"2026-12-10T07:15:00Z","display_date":"Dec 10, 2026","read_minutes":6,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/sfumato-ai-tela-cuda-minimax-h3-3gb-vram-inference-engine.html"},{"id":"2026-12-10-google-nano-banana-3-layers-svg-8k","slug":"google-nano-banana-3-layered-image-model-svg-8k-api","category":"ai-models","category_name":"AI & Models","source_type":"blog","title":"Google Releases Nano Banana 3 (gemini-nano-banana-3): Native RGBA Layer Decomposition, Editable SVGs & 8K Upscaling at 2.1 Pricing","summary":"Rolling out globally across the Gemini API, Google Cloud, AI Studio, and creative tools like Adobe and Figma Weave, Google's Nano Banana 3 shifts image generation from flat pixels to editable production layers. Retaining Nano Banana 2.1's exact 1K–4K token pricing ($0.0336–$0.1134 per image, half on Batch), the GA model adds native alpha transparency, 3-to-6-layer RGBA decomposition, editable layered SVGs, binary mask edits, and direct 8K upscaling (~67 MP).","tags":["Nano Banana 3","Gemini API","Layered Image AI"],"source_name":"Google Blog, Google Cloud Docs & Kingy AI","source_url":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/","published_at":"2026-12-10T00:55:00Z","display_date":"Dec 10, 2026","read_minutes":6,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/google-nano-banana-3-layered-image-model-svg-8k-api.html"},{"id":"2026-12-09-red-hat-ai-3-6-openshell-mcp-gateway","slug":"red-hat-ai-3-6-openshell-agent-sandbox-mcp-gateway-llm-d","category":"ai-agents","category_name":"Agents & Automation","source_type":"blog","title":"Red Hat AI 3.6 Brings Autonomous Agents Under Enterprise Control: OpenShell Sandboxes, MCP Gateway GA & llm-d Disaggregated Inference","summary":"Announced December 8–9, 2026 ahead of its rollout later this month, Red Hat AI 3.6 turns Red Hat's enterprise AI platform into a unified control plane for autonomous agents. The release debuts OpenShell (Technology Preview) for isolated, credential-safe agent sandboxes, promotes MCP Gateway and MCP server lifecycle management to General Availability, and brings llm-d batch inference, prefill-decode disaggregation, and Amazon EKS scheduling to production.","tags":["Red Hat AI 3.6","OpenShell Sandbox","MCP Gateway"],"source_name":"Red Hat Newsroom, Help Net Security & Techzine","source_url":"https://www.redhat.com/en/about/press-releases/red-hat-brings-autonomous-ai-agents-under-enterprise-control-red-hat-ai-36","published_at":"2026-12-09T19:20:00Z","display_date":"Dec 09, 2026","read_minutes":6,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/red-hat-ai-3-6-openshell-agent-sandbox-mcp-gateway-llm-d.html"},{"id":"2026-12-09-sai2fast-zword-rust-decompiler-mcp","slug":"zword-rust-reverse-engineering-engine-mcp-server-ai-agents","category":"trending-repos","category_name":"Trending Repos","source_type":"github","title":"Zword Surges Past 1,500 GitHub Stars in 48 Hours: Apache 2.0 Rust Reverse Engineering Engine & MCP Server Built for AI Agents","summary":"Created on December 7, 2026 under the Apache 2.0 license, sai2fast/zword has crossed 1,500 GitHub stars and 173 forks by turning whole-binary decompilation into a compact, byte-backed CLI (zword) and MCP server (zword-mcp) for Claude Code, Claude Desktop, and Cursor. In the project's self-reported benchmarks, Zword decompiles 8 binaries in ~61 seconds under 60 MB peak RAM versus ~40 minutes and 2.9 GB for headless Ghidra 12.2—though roughly 1 in 4 tested functions still missed exact execution equivalence.","tags":["Zword","Rust MCP","Reverse Engineering"],"source_name":"GitHub (sai2fast) & explainx.ai","source_url":"https://github.com/sai2fast/zword","published_at":"2026-12-09T13:20:00Z","display_date":"Dec 09, 2026","read_minutes":6,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/zword-rust-reverse-engineering-engine-mcp-server-ai-agents.html"},{"id":"2026-12-09-hugging-face-post-quantum-ssh","slug":"hugging-face-post-quantum-ssh-host-key-rotation-dec-9-2026","category":"ai-tools","category_name":"AI Tools","source_type":"blog","title":"Hugging Face Rolls Out Post-Quantum SSH on the Hub: Host Keys Rotate Dec 9 at 09:00 UTC (What Breaks & How to Fix CI)","summary":"On December 9, 2026 at 09:00 UTC, Hugging Face rotates SSH host keys across hf.co, ssh.hf.space, and ssh.hf.jobs while deploying hybrid post-quantum key exchange (mlkem768x25519-sha256) and optional ssh-mldsa44-ed25519 account keys. HTTPS remotes and API tokens are unaffected, but Git-over-SSH developers and CI/CD pipelines must update known_hosts manually and retire SHA-1 RSA and DSA clients.","tags":["Hugging Face","Post-Quantum SSH","Developer Infrastructure"],"source_name":"Hugging Face Blog & Quantum Zeitgeist","source_url":"https://huggingface.co/blog/ssh-post-quantum","published_at":"2026-12-09T06:45:00Z","display_date":"Dec 09, 2026","read_minutes":6,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/hugging-face-post-quantum-ssh-host-key-rotation-dec-9-2026.html"},{"id":"2026-12-09-meta-muse-ember-1-1","slug":"meta-muse-ember-1-1-sparse-attention-1m-context-30-percent-price-cut","category":"ai-models","category_name":"AI & Models","source_type":"blog","title":"Meta Releases Muse Ember 1.1: 1M-Context Multimodal Subagent Model With Sparse Attention, 30% Price Cut & Zero Long-Context Surcharge","summary":"Meta has launched Muse Ember 1.1, a lightweight proprietary multimodal execution model featuring a 1,048,576-token context window, 524,288-token max output, and a rebuilt sparse-attention serving stack that eliminates the 3x >200K surcharge. Free through December 15 on Meta's Model API, Muse Code, and OpenRouter, it drops list pricing 30% to $0.07/$0.35 per million tokens ($0.002 cached) while cutting estimated per-task agent costs roughly in half.","tags":["Meta Muse Ember 1.1","Sparse Attention","Subagent Models"],"source_name":"Meta Model API, VentureBeat & Plotly","source_url":"https://dev.meta.ai/docs/muse-ember","published_at":"2026-12-09T00:45:00Z","display_date":"Dec 09, 2026","read_minutes":6,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/meta-muse-ember-1-1-sparse-attention-1m-context-30-percent-price-cut.html"},{"id":"2026-12-08-nous-research-hermes-agent-v1-0-olympus-release","slug":"nous-research-hermes-agent-v1-0-olympus-release-always-on-mcp-plugins","category":"trending-repos","category_name":"Trending Repos","source_type":"github","title":"Nous Research Ships Hermes Agent v1.0.0 'Olympus': Always-On Desktop Daemon, Self-Managing Prompt Cache & 2,918 Plugins","summary":"Nous Research has released Hermes Agent v1.0.0 ('The Olympus Release') on December 8, 2026, capping roughly 22,110 commits and 5,345 merged PRs since v0.23.0 on a GitHub repository now exceeding 269,000 stars. The milestone turns Hermes into an always-on background agent with a redesigned Desktop and Webapp, self-managing prompt caching, crash-surviving subagents, a unified /mcp control screen, and a plugin catalog that nearly tripled to 2,918 entries.","tags":["Hermes Agent","Nous Research","Open-Source Agents"],"source_name":"Nous Research (GitHub Release v1.0.0)","source_url":"https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0","published_at":"2026-12-08T19:25:00Z","display_date":"Dec 08, 2026","read_minutes":6,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/nous-research-hermes-agent-v1-0-olympus-release-always-on-mcp-plugins.html"},{"id":"2026-12-08-google-a2ui-1-0-generative-ui-protocol","slug":"google-a2ui-1-0-generative-ui-protocol-bidirectional-rpc-jira","category":"ai-tools","category_name":"AI Tools","source_type":"github","title":"Google Ships A2UI 1.0 Stable: Open Generative UI Protocol Adds Bidirectional Agent-Renderer RPCs, Native SDKs & Jira Integration","summary":"Google has released A2UI 1.0, the first stable version of its open-source JSON protocol that lets AI agents return native interactive screens—forms, charts, and pickers—across React, Angular, Lit, Flutter, and SwiftUI instead of walls of text. Highlighted across InfoQ and AI Weekly on December 7–8, 2026, v1.0 adds bidirectional function calls, mixed component catalogs, and MCP Apps compatibility, with Atlassian wiring it into Jira alongside early builds from Alation, Bloomberg, and ByteDance.","tags":["Google A2UI 1.0","Generative UI","MCP Apps"],"source_name":"Google Developers / InfoQ & AI Weekly","source_url":"https://developers.googleblog.com/a2ui-10-build-delightful-fast-reliable-agentic-experiences/","published_at":"2026-12-08T13:05:00Z","display_date":"Dec 08, 2026","read_minutes":6,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/google-a2ui-1-0-generative-ui-protocol-bidirectional-rpc-jira.html"},{"id":"2026-12-08-interoperable-context-openai-microsoft-nvidia-notion","slug":"interoperable-context-openai-microsoft-nvidia-notion-agent-standards","category":"ai-agents","category_name":"Agents & Automation","source_type":"blog","title":"OpenAI, Microsoft, NVIDIA & Notion Launch Interoperable Context Consortium for Portable AI Agent Skills, Plugins & Instructions","summary":"OpenAI, Microsoft, NVIDIA, and Notion have published the Interoperable Context joint commitment and working group, pledging to adopt, extend, and co-develop shared formats so teams can move knowledge bases, instructions, skills, and plugins across AI agents without rebuilding workflows. Naming MCP, AGENTS.md, Agent Skills, and Agent Plugins as the starting foundation, the effort explicitly leaves chat histories, memories, and personalization private—while shipping today as a statement of direction without a new spec or Anthropic and Google among initial signatories.","tags":["Interoperable Context","Agent Standards","MCP & AGENTS.md"],"source_name":"Reuters / Bloomberg & PYMNTS","source_url":"https://www.thehindu.com/sci-tech/technology/nvidia-openai-microsoft-to-form-consortium-to-make-ai-agents-interoperable/article71789883.ece","published_at":"2026-12-08T06:55:00Z","display_date":"Dec 08, 2026","read_minutes":6,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/interoperable-context-openai-microsoft-nvidia-notion-agent-standards.html"},{"id":"2026-12-08-ant-group-ling-3-2-flash","slug":"ant-group-ling-3-2-flash-open-weights-mit-560b-moe-deepswe","category":"ai-models","category_name":"AI & Models","source_type":"github","title":"Ant Group Open-Sources Ling-3.2-Flash Under MIT: 560B Multimodal Hybrid-Linear MoE (25B Active) With 1M Context & 72.1% on DeepSWE","summary":"Ant Group's inclusionAI has published ungated MIT-licensed open weights for Ling-3.2-flash on Hugging Face, a 560B-parameter native multimodal Mixture-of-Experts model activating 25B parameters per token across a 1M-token context window. Shipping as a 574.7 GB FP8 checkpoint with day-one SGLang and vLLM serving recipes, it jumps to 72.1% on DeepSWE, 19.1% on Terminal-Bench-Science 0.1, and 92.1 on OmniDocBench 1.5.","tags":["Ling-3.2-Flash","Open Weights","Multimodal MoE"],"source_name":"inclusionAI / Hugging Face & OrcaRouter","source_url":"https://huggingface.co/inclusionAI/Ling-3.2-flash","published_at":"2026-12-08T00:40:00Z","display_date":"Dec 08, 2026","read_minutes":6,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/ant-group-ling-3-2-flash-open-weights-mit-560b-moe-deepswe.html"},{"id":"2026-12-07-cohere-transcribe-2-nano","slug":"cohere-transcribe-2-nano-open-weight-asr-timestamps-vllm","category":"ai-tools","category_name":"AI Tools","source_type":"github","title":"Cohere Launches Transcribe 2 (2B) & Transcribe 2 Nano (450M) Under Apache 2.0: 4.39% English WER, 10 ms Word Timestamps & 8,120x Real-Time vLLM Serving","summary":"Cohere and Cohere Labs have open-sourced Transcribe 2 (2B) and Transcribe 2 Nano (450M) under the Apache 2.0 license, combining a FastConformer encoder with a grouped-query-attention Transformer decoder across 14 languages. Reaching a 4.39% English WER on the Hugging Face Open ASR Leaderboard while serving at up to 8,120x real time on a single H100 via vLLM, the release adds 10 ms word-level timestamps, forced alignment, automatic language detection, and verbatim or clean dictation modes.","tags":["Open ASR","Speech AI","Apache 2.0"],"source_name":"Cohere Labs / Hugging Face & TechCrunch","source_url":"https://cohere.com/blog/transcribe-2","published_at":"2026-12-07T18:50:00Z","display_date":"Dec 07, 2026","read_minutes":6,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/cohere-transcribe-2-nano-open-weight-asr-timestamps-vllm.html"},{"id":"2026-12-07-hkuds-game-anything","slug":"hkuds-game-anything-agent-harness-playable-games-rl-environments","category":"ai-agents","category_name":"Agents & Automation","source_type":"github","title":"HKUDS Game-Anything Hits 1,680+ GitHub Stars in 30 Hours: Open-Source Agent Harness Turns Learning Goals Into Playable Games & RL Environments","summary":"The Data Intelligence Lab at HKU (HKUDS) has open-sourced Game-Anything, an MIT-licensed agent harness that plugs into Claude Code, Codex, Gemini CLI, Cursor, and GitHub Copilot to compile any learning topic into a verified browser game. Every generated game also exposes a dual JavaScript and Python Agent API, turning human learning sandboxes into seeded reinforcement-learning environments.","tags":["Agent Harness","RL Environments","Open Source"],"source_name":"HKUDS / GitHub","source_url":"https://github.com/HKUDS/Game-Anything","published_at":"2026-12-07T12:50:00Z","display_date":"Dec 07, 2026","read_minutes":6,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/hkuds-game-anything-agent-harness-playable-games-rl-environments.html"},{"id":"basalt-v0-7-1-blackwell-qwen4-2026-12-07","slug":"basalt-v0-7-1-blackwell-local-inference-engine-qwen4-35b-a3b","category":"trending-repos","category_name":"Trending Repos","source_type":"Trending GitHub Repo & Local Inference Engine","title":"Basalt v0.7.1 Surges Past 3,600 GitHub Stars: MIT Blackwell Inference Engine Serves Qwen4-35B-A3B at Up to 1,099 tok/s & 64-Stream Batching","summary":"Passing 3,610 GitHub stars and 675 forks by December 7, 2026 under the MIT license, jesdga95/basalt v0.7.0 and v0.7.1 add native Qwen4-35B-A3B support and vLLM-style continuous batching for NVIDIA Blackwell GPUs (RTX 50-series and DGX Spark). Speaking both OpenAI and Anthropic APIs from a single 34.4 GB .basalt pack, v0.7.1 keeps all 64 concurrent slots resident beside every expert at 1M context while fixing batch-rounding drift so solo and 64-request streams emit identical tokens.","tags":["Basalt Engine","NVIDIA Blackwell","Qwen4-35B"],"source_name":"GitHub (jesdga95) / Hugging Face & explainx.ai","source_url":"https://github.com/jesdga95/basalt/releases/tag/v0.7.1","published_at":"2026-12-07T07:20:00Z","display_date":"Dec 07, 2026","read_minutes":5,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/basalt-v0-7-1-blackwell-local-inference-engine-qwen4-35b-a3b.html"},{"id":"openai-mcpfs-linux-fuse-virtiofs-2026-12-07","slug":"openai-mcpfs-mount-mcp-servers-read-only-linux-filesystem","category":"ai-agents","category_name":"Agents & Automation","source_type":"Open-Source Release & Agent Infrastructure","title":"OpenAI Open-Sources mcpfs: Rust Adapter Mounting MCP Servers as Read-Only Linux Filesystems for Shell & VM Agents","summary":"Surging past 2,560 GitHub stars by December 7, 2026 under the Apache 2.0 license, OpenAI's Rust workspace openai/mcpfs mounts one or more Model Context Protocol (MCP) servers as a read-only Linux filesystem over FUSE 3 or vhost-user virtio-fs. Agents read MCP resources and SHA-256-verified skills with cat and grep while invoking MCP tools as executable Bash scripts—keeping host credentials isolated outside sandboxed QEMU guest VMs.","tags":["OpenAI mcpfs","MCP Agents","Linux FUSE"],"source_name":"OpenAI (GitHub) / DVNC Dev & Emergent","source_url":"https://github.com/openai/mcpfs","published_at":"2026-12-07T01:15:00Z","display_date":"Dec 07, 2026","read_minutes":5,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/openai-mcpfs-mount-mcp-servers-read-only-linux-filesystem.html"},{"id":"datasette-agent-sqlite-ai-assistant-2026-12-06","slug":"datasette-agent-open-source-ai-assistant-sqlite-annotated-charts","category":"ai-tools","category_name":"AI Tools","source_type":"Open-Source Release & Advent Preview","title":"Datasette Agent Showcases Annotated SQLite Charts, Background Agents & Extensible Plugin Tools Under Apache 2.0","summary":"Highlighted on December 5–6, 2026 as part of Simon Willison's Datasette Advent showcase, the Apache 2.0 datasette-agent plugin embeds a tool-calling AI assistant directly into SQLite databases for natural-language SQL exploration, Observable Plot visualizations with automated gap annotations, and permission-gated background agents. Powered by datasette-llm, it works across frontier APIs (OpenAI, Anthropic, Gemini) and local open-weight models via LM Studio, with an extensible register_agent_tools plugin API.","tags":["Datasette","SQLite AI","Open Source"],"source_name":"Datasette (GitHub) / explainx.ai & Emergent","source_url":"https://github.com/datasette/datasette-agent","published_at":"2026-12-06T19:25:00Z","display_date":"Dec 06, 2026","read_minutes":5,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/datasette-agent-open-source-ai-assistant-sqlite-annotated-charts.html"},{"id":"icm-architect-folder-structure-agent-skill-2026-12-06","slug":"icm-architect-folder-structure-agent-skill-markdown-orchestration","category":"trending-repos","category_name":"Trending Repos","source_type":"Trending GitHub Repo & Research Paper","title":"icm-architect Surges Past 6,690 GitHub Stars: Turning Plain Folders and Markdown Contracts into Vendor-Neutral AI Agent Workflows","summary":"The MIT-licensed Agent Skill RinDig/icm-architect gained ~2,810 GitHub stars in a single day during the week of December 6, 2026, crossing 6,690 stars by replacing multi-agent orchestration code with numbered folders and Markdown contracts. Built on the Interpretable Context Methodology (arXiv:2603.16021), it runs inside Codex, Gemini CLI, Claude Code, Hermes Agent, Cursor, and GitHub Copilot with zero framework dependencies.","tags":["Agent Skills","Context Engineering","Open Source"],"source_name":"GitHub (RinDig) / arXiv & explainx.ai","source_url":"https://github.com/RinDig/icm-architect","published_at":"2026-12-06T13:30:00Z","display_date":"Dec 06, 2026","read_minutes":5,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/icm-architect-folder-structure-agent-skill-markdown-orchestration.html"},{"id":"amazon-chronos-3-text-steered-forecasting-2026-12-06","slug":"amazon-chronos-3-time-series-foundation-model-natural-language-steering","category":"ai-models","category_name":"AI & Models","source_type":"Official Release & Hugging Face Weights","title":"Amazon Releases Chronos-3: Apache 2.0 Time Series Foundation Model Family (25M–1.5B) Steered by Natural Language","summary":"Amazon has open-sourced Chronos-3 under the Apache 2.0 license in five sizes from 25M to 1.5B parameters, quadrupling context length to 32,768 steps and letting builders steer zero-shot forecasts with plain-text notes about holidays, store openings, or cloud failovers. Ranking first across fev-bench, GIFT-Eval, and TIME while cutting forecast error by ~30% on Amazon's fev-text benchmark, Chronos-3 also adds a dedicated aggregation head for direct horizon totals, peaks, and minimums at roughly 12x the speed and 98% lower cost than direct LLM forecast revision.","tags":["Chronos-3","Time Series AI","Amazon Science"],"source_name":"Amazon Science / Hugging Face & MarkTechPost","source_url":"https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language","published_at":"2026-12-06T07:35:00Z","display_date":"Dec 06, 2026","read_minutes":5,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/amazon-chronos-3-time-series-foundation-model-natural-language-steering.html"},{"id":"unsloth-v0-1-929-gguf-lora-training-2026-12-06","slug":"unsloth-v0-1-929-train-lora-on-gguf-exllamav3-strata-qwen4","category":"ai-tools","category_name":"AI Tools","source_type":"Official GitHub Release & Local AI Tooling","title":"Unsloth v0.1.929-beta Lets Builders Train LoRA Adapters Directly on GGUF Files, Adds ExLlamaV3 & Strata Engines, and Runs Qwen4-35B-A3B From 9.3 GB","summary":"Unsloth has shipped v0.1.929-beta across Unsloth Desktop, Python, and Docker, enabling local AI builders to train llama.cpp LoRA adapters directly on downloaded GGUF files and load them straight back into chat. The release also adds ExLlamaV3 (native Windows NVIDIA support) and Strata inference engines, Dynamic v3.1 GGUFs for Alibaba's Qwen4-35B-A3B starting at ~9.3 GB RAM/VRAM with automatic RAM-to-SSD Engram offloading, 4-bit AdamW (~1.06 bytes/param) and Muon optimizers, FP8 fine-tuning on L4/RTX 40 GPUs, and EmbeddingGemma 2 media search.","tags":["Unsloth","GGUF LoRA","Local AI"],"source_name":"Unsloth / GitHub & ExplainX.ai","source_url":"https://github.com/unslothai/unsloth/releases","published_at":"2026-12-06T01:35:00Z","display_date":"Dec 06, 2026","read_minutes":5,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/unsloth-v0-1-929-train-lora-on-gguf-exllamav3-strata-qwen4.html"},{"id":"google-deepmind-formal-papers-paperlib-2026-12-05","slug":"google-deepmind-formal-papers-paperlib-lean-4-megatheorems","category":"trending-repos","category_name":"Trending Repos","source_type":"Trending GitHub Repo & Formal Verification Release","title":"Google DeepMind Open-Sources Formal Papers & PaperLib: 27,940 AI-Generated Lean 4 Paper Formalizations Across 43 GitHub Repos","summary":"Google DeepMind has quietly open-sourced Formal Papers (google-deepmind/formal-papers) under the Apache 2.0 license, an open Lean 4 collection built on a shared PaperLib library spanning 27,940 AI-generated mathematical and computer science formalizations across 43 period-split repositories (from pre-1500 through 2026). Pairing strict sorry-free Lake builds with transparent megatheorem axioms tracked in formalization.yaml and sparse-checkout workflows, the release sets a new open-source baseline for machine-checked research — while explicitly warning builders to audit statements for AI translation errors.","tags":["Formal Papers","Lean 4","Google DeepMind"],"source_name":"Google DeepMind / GitHub, FourWeekMBA & ExplainX.ai","source_url":"https://github.com/google-deepmind/formal-papers","published_at":"2026-12-05T18:55:00Z","display_date":"Dec 05, 2026","read_minutes":5,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/google-deepmind-formal-papers-paperlib-lean-4-megatheorems.html"},{"id":"huggingface-trl-ultracyber-qwen4-cyber-rl-2026-12-05","slug":"huggingface-trl-ultracyber-qwen4-defensive-cyber-agent-rl","category":"ai-agents","category_name":"Agents & Automation","source_type":"Official Hugging Face TRL & Open Dataset Release","title":"Hugging Face Open-Sources UltraCyber & TRL AsyncGRPO Recipe to Train Qwen4-35B-A3B Defensive Cyber Agents","summary":"Hugging Face post-training lead Ben Burtenshaw and the TRL team have open-sourced UltraCyber (harness-hub/UltraCyber, 7,417 execution-verified defensive security tasks) alongside a complete AsyncGRPO LoRA recipe in trl-lib/trl-recipes for training Qwen4-35B-A3B inside real agent harnesses (pi, hermes, and opencode). Pairing Harbor offline sandboxes, deterministic exploit-and-regression verifiers, and safeagents secret-blocking plugins on 2x H200 GPUs, the release gives defenders an auditable open-weight blueprint for autonomous vulnerability patching and policy-cited authorization audits.","tags":["UltraCyber","AsyncGRPO","Cyber Agents"],"source_name":"Hugging Face TRL / harness-hub & ExplainX.ai","source_url":"https://huggingface.co/datasets/harness-hub/UltraCyber","published_at":"2026-12-05T13:20:00Z","display_date":"Dec 05, 2026","read_minutes":5,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/huggingface-trl-ultracyber-qwen4-defensive-cyber-agent-rl.html"},{"id":"black-forest-labs-flung-8b-language-flow-2026-12-05","slug":"black-forest-labs-flung-8b-language-flow-model-parallel-decoding","category":"ai-models","category_name":"AI & Models","source_type":"Official Research Paper & Hugging Face Weights","title":"Black Forest Labs Releases FLUNG 8B: Its First Language Model Uses Variational Flow Matching to Draft 128 Tokens in Parallel","summary":"Black Forest Labs — creators of the FLUX image models — has released FLUNG 8B (7.9B parameters, 9.0B with embeddings), its first language model trained from scratch on ~1T open-source tokens using Variational Flow Matching instead of autoregressive next-token prediction. Drafting and refining 128-token blocks in parallel at up to 6.5 tokens per forward pass (cutting forward passes up to 13x vs. the teacher), FLUNG 8B scores 87.9 on GSM8K, 70.7 on HumanEval, and 76.0 on IFEval while running on a single GPU under a non-commercial CC BY-NC 4.0 research license.","tags":["FLUNG 8B","Flow Matching","Black Forest Labs"],"source_name":"Black Forest Labs / arXiv & Hugging Face","source_url":"https://bfl.ai/research/flung","published_at":"2026-12-05T07:20:00Z","display_date":"Dec 05, 2026","read_minutes":5,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/black-forest-labs-flung-8b-language-flow-model-parallel-decoding.html"},{"id":"google-medgemma-2-open-medical-tool-calling-2026-12-05","slug":"google-medgemma-2-open-medical-ai-tool-calling-fhir-edge","category":"ai-tools","category_name":"AI Tools","source_type":"Official Google Research & Open Medical AI Release","title":"Google Releases MedGemma 2: Open 26B MoE & Edge E4B Medical AI Models With Native FHIR Tool Calling, MCP & Offline Deployment","summary":"Google has released MedGemma 2 (26B MoE with 4B active parameters and compact E4B), its most capable open medical AI model family built on Gemma 4 for offline hospital servers and mobile edge devices. Moving beyond static medical Q&A, MedGemma 2 adds native tool calling for HL7 FHIR queries, SQL EHR workflows, sandboxed Python clinical calculators, MCP servers, and grounded guideline citations — lifting MedAgentBench success to 83.7% (26B) and boosting E4B MedCalc-Bench accuracy by 56% over Gemma 4.","tags":["MedGemma 2","Tool Calling","Edge AI"],"source_name":"Google Research / Hugging Face & MarkTechPost","source_url":"https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/","published_at":"2026-12-05T01:25:00Z","display_date":"Dec 05, 2026","read_minutes":5,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/google-medgemma-2-open-medical-ai-tool-calling-fhir-edge.html"},{"id":"wrong-nebula-forma-rust-3d-mcp-2026-12-04","slug":"forma-pure-rust-headless-3d-modeling-engine-mcp-server-ai-agents","category":"trending-repos","category_name":"Trending Repos","source_type":"Trending GitHub Repo & MCP Server","title":"Forma Hits 7,300+ GitHub Stars in 48 Hours: Pure-Rust Headless 3D Modeling Engine & 4-Tool MCP Server Built for AI Agents","summary":"Forma (wrong-nebula/forma) has surged past 7,300 GitHub stars and 590 forks in two days by replacing headless Blender's 953 MB desktop stack and brittle Python (bpy) scripts with a ~1.7 MB pure-Rust 3D modeling engine (~0.8 MB in WebAssembly), declarative pipe language (Forma-Pipe), and 4-tool MCP server. In the author's 12-model evaluation across exact-dimension 3D modeling tasks, AI agents driving Forma cut mean completion tokens by 3.49x (up to 12.8x on Claude Opus 5.5) while lifting Pass@3 accuracy from 79.1% to 95.5% and producing 100% watertight meshes.","tags":["Forma","MCP Server","Rust 3D"],"source_name":"GitHub / ExplainX.ai & CellCog","source_url":"https://github.com/wrong-nebula/forma","published_at":"2026-12-04T18:30:00Z","display_date":"Dec 04, 2026","read_minutes":5,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/forma-pure-rust-headless-3d-modeling-engine-mcp-server-ai-agents.html"},{"id":"alibaba-qwen4-35b-a3b-2026-12-04","slug":"alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device","category":"ai-models","category_name":"AI & Models","source_type":"Official Release & Hugging Face","title":"Alibaba Open-Sources Qwen4-35B-A3B: Apache 2.0 Multimodal MoE With Native 1M Context, 3.8B Active Params & NVFP4 KV Cache","summary":"Alibaba's Qwen Team has open-sourced Qwen4-35B-A3B under the Apache 2.0 license, bringing its next-generation hybrid Gated DeltaNet + Qwen Sparse Attention architecture into a single-GPU and on-device footprint with native text, image, and video understanding plus a 1,048,576-token context window. Activating roughly 3.8B of its 35B main parameters per token alongside 20.5B offloaded Per-Layer N-gram Embeddings (~56.8B stored total) and a 3.6x smaller native NVFP4 KV cache, Qwen4-35B-A3B scores 61.8% on DeepSWE v1.1 and 57.9% on AutomationBench-AA — beating dense Qwen3.8-27B on 10 of 12 benchmarks and trading blows with the 3x-larger Qwen3.8-Flash-Next.","tags":["Qwen 4","Open Weights","Multimodal MoE"],"source_name":"Alibaba Qwen / Hugging Face & vLLM","source_url":"https://huggingface.co/blog/qwen4","published_at":"2026-12-04T12:30:00Z","display_date":"Dec 04, 2026","read_minutes":5,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html"},{"id":"microsoft-freehand-agent-harness-2026-12-04","slug":"microsoft-freehand-minimal-agent-harness-beats-codex-claude-code","category":"ai-agents","category_name":"Agents & Automation","source_type":"Official Release & GitHub","title":"Microsoft Research Open-Sources FreeHand: Minimal Bash-Only Agent Harness Beats Codex, Claude Code & Gemini CLI Across All 11 Frontier Benchmarks at 49% Lower Cost","summary":"Microsoft Research (with Xi'an Jiaotong, Zhejiang, and Fudan Universities) has open-sourced FreeHand (microsoft/FreeHand, MIT license, freehand-ai on PyPI), a minimalist general-purpose agent harness built around a ~200-word runtime prompt, a single bash tool with model-chosen timeouts, self-editable conversation memory (transcript.json), and a per-turn cost meter. Evaluated across five benchmark suites and three frontier models (GPT-6 Astra, Claude Opus 5.5, and Gemini 4 Carbon), FreeHand outscored every model's own first-party harness (OpenAI Codex, Claude Code, and Gemini CLI) in all 11 tested settings — averaging +5.1 points higher accuracy at 49% lower cost while running 17% to 62% faster.","tags":["FreeHand","Agent Harness","Microsoft Research"],"source_name":"Microsoft Research / GitHub & arXiv","source_url":"https://microsoft.github.io/FreeHand/","published_at":"2026-12-04T07:00:00Z","display_date":"Dec 04, 2026","read_minutes":5,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/microsoft-freehand-minimal-agent-harness-beats-codex-claude-code.html"},{"id":"intuit-openai-nightfalcon-2026-12-04","slug":"intuit-openai-nightfalcon-open-source-agentic-security-harness","category":"trending-repos","category_name":"Trending Repos","source_type":"Trending GitHub Repo & Security Release","title":"Intuit and OpenAI Open-Source NightFalcon: 9-Phase Agentic Security Harness for Claude Code, Codex & Cursor With 87% Confirmed Vulnerability Rate","summary":"Intuit and OpenAI have open-sourced NightFalcon (intuit/NightFalcon) under the Apache 2.0 license, an agentic security-review harness that runs an enforced nine-phase workflow inside Claude Code, OpenAI Codex, and Cursor to catch business-logic flaws across multi-repository microservices. Tested internally at Intuit with OpenAI Daybreak Red and Daybreak Blue models, NightFalcon achieved an 87% confirmed vulnerability rate across closed findings — uncovering cross-service authorization gaps, excessive permissions, and missing authentication while exporting SARIF, JSON, and interactive HTML executive reports.","tags":["NightFalcon","AI Security","OpenAI & Intuit"],"source_name":"Intuit & OpenAI / GitHub","source_url":"https://github.com/intuit/NightFalcon","published_at":"2026-12-04T00:45:00Z","display_date":"Dec 04, 2026","read_minutes":5,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/intuit-openai-nightfalcon-open-source-agentic-security-harness.html"},{"id":"nvidia-kumo-engine-2026-12-04","slug":"nvidia-kumo-engine-open-source-diskgraph-gnn-relational-databases","category":"ai-tools","category_name":"AI Tools","source_type":"Official Release & GitHub","title":"NVIDIA Open-Sources Kumo Engine: Rust DiskGraph Accelerator for Training GNNs on 50B-Node Relational Databases via NVMe","summary":"NVIDIA has open-sourced Kumo Engine (kumo-engine 1.2.0) under the Apache 2.0 license, enabling data science and AI agent teams to train Graph Neural Networks (GNNs) directly on multi-terabyte relational databases without manual feature engineering or fitting the graph in RAM. Powered by a Rust-based DiskGraph core that memory-maps linked tables onto local NVMe SSDs, Kumo Engine retrieves 1 million 2-hop neighborhoods in 5.3 seconds (8.8x faster than prepared DuckDB 2.0.0) and scales smoothly to 50-billion-node, 175.5-billion-edge commerce graphs on a single server.","tags":["Kumo Engine","Graph AI","NVIDIA"],"source_name":"NVIDIA / GitHub & MarkTechPost","source_url":"https://github.com/NVIDIA/kumo-engine","published_at":"2026-12-03T18:35:00Z","display_date":"Dec 03, 2026","read_minutes":5,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/nvidia-kumo-engine-open-source-diskgraph-gnn-relational-databases.html"},{"id":"ai2-molmoweb-2-2026-12-03","slug":"ai2-molmoweb-2-open-visual-web-agents-reinforcement-learning","category":"ai-agents","category_name":"Agents & Automation","source_type":"Official Release & GitHub","title":"Ai2 Releases MolmoWeb 2: Open 4B, 9B & 27B Visual Web Agents Trained With Live Reinforcement Learning","summary":"The Allen Institute for AI (Ai2) has open-sourced MolmoWeb 2 in 4B, 9B, and 27B sizes under the Apache 2.0 license, shipping model weights, the 62,271-trajectory MolmoWebMix2 dataset, asynchronous GRPO reinforcement learning code, and a Chrome side-panel agent extension. Operating purely from browser screenshots without DOM or accessibility trees, MolmoWeb 2 27B reaches 94.2% on WebVoyager, 75.3% on Online-Mind2Web, and 46.0% perfect completion on Odysseys — edging Claude Opus 4.6 (44.5%).","tags":["MolmoWeb 2","Web Agents","AllenAI"],"source_name":"AllenAI (Ai2) / Hugging Face","source_url":"https://huggingface.co/allenai/molmoweb2_27B","published_at":"2026-12-03T13:05:00Z","display_date":"Dec 03, 2026","read_minutes":5,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/ai2-molmoweb-2-open-visual-web-agents-reinforcement-learning.html"},{"id":"ibm-cuga-vakra-harness-2026-12-03","slug":"ibm-cuga-agent-harness-vakra-benchmark-open-weight-enterprise-agents","category":"trending-repos","category_name":"Trending Repos","source_type":"Trending GitHub Repo & Research","title":"IBM Research Open-Sources CUGA Harness Upgrades: Jumping From 19% to 52.8% on VAKRA Multihop Without Changing the Model","summary":"IBM Research has merged 15 open-source pull requests into cuga-project/cuga-agent (Apache 2.0), proving that agent harness engineering alone can boost an open-weight 120B model (GPT-OSS-120B) from 12% to 67.9% on VAKRA Tool Selection and from 19% to 52.8% on Multihop API tasks. By adding native function calling, a configurable tool shortlister, and a deterministic final-answer pipeline, CUGA outperforms a LangGraph ReAct baseline across all four VAKRA enterprise capabilities and even beats GPT-5.5 ReAct (33.4% vs. 28.8%) on policy-constrained multi-source tasks.","tags":["CUGA Agent","Agent Harness","IBM Research"],"source_name":"IBM Research / GitHub","source_url":"https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra","published_at":"2026-12-03T07:20:00Z","display_date":"Dec 03, 2026","read_minutes":5,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/ibm-cuga-agent-harness-vakra-benchmark-open-weight-enterprise-agents.html"},{"id":"prior-labs-tabpfn-4-2026-12-03","slug":"prior-labs-tabpfn-4-tabular-foundation-model-10m-rows-context","category":"ai-models","category_name":"AI & Models","source_type":"Official Release & API","title":"Prior Labs Releases TabPFN-4: Tabular Foundation Model Processing 10M Rows in One Forward Pass","summary":"Prior Labs has launched TabPFN-4, scaling tabular in-context learning 10x from 1 million to 10 million training rows (up to 20.48 billion cells and 23,000 feature columns) in a single forward pass with zero per-dataset training or hyperparameter tuning. Powered by a subquadratic architecture and updated Thinking mode, TabPFN-4 finishes 10M-row benchmarks in 38 minutes and ranks #1 on BeyondArena 100k+ row datasets with a 1,560 Elo rating.","tags":["TabPFN-4","Tabular AI","Prior Labs"],"source_name":"Prior Labs / MarkTechPost","source_url":"https://priorlabs.ai/blog-posts/tabpfn-4","published_at":"2026-12-03T00:40:00Z","display_date":"Dec 03, 2026","read_minutes":5,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/prior-labs-tabpfn-4-tabular-foundation-model-10m-rows-context.html"},{"id":"granite-docling-v2-2026-12-03","slug":"ibm-granite-docling-v2-open-2b-500m-doclang-document-ai","category":"ai-tools","category_name":"AI Tools","source_type":"Official Release & GitHub","title":"IBM Releases Granite Docling V2: Open 2B & 500M Models for Single-Pass Document Conversion to DocLang","summary":"IBM Research and the Docling team have open-sourced Granite Docling V2 (2B and 500M) under the Apache 2.0 license, converting complex PDFs, scanned forms, tables, and formulas into structured DocLang markup in a single forward pass. Pooled across 20,502 pages from 10 benchmarks, the 2B model reaches 95.8% content accuracy at 10.1 pages/sec on a single H100 while the 500M density-routed variant hits 94.0% at 18.5 pages/sec.","tags":["Docling V2","Document AI","IBM Granite"],"source_name":"IBM Research / Hugging Face","source_url":"https://huggingface.co/ibm-granite/granite-docling-v2-2b","published_at":"2026-12-02T19:25:00Z","display_date":"Dec 02, 2026","read_minutes":5,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/ibm-granite-docling-v2-open-2b-500m-doclang-document-ai.html"},{"id":"ai-models-mistral-clipstral-20261202","slug":"mistral-ai-clipstral-multimodal-embed-open-image-video-text-search","category":"ai-models","category_name":"AI & Models","source_type":"github","title":"Mistral AI Releases Clipstral (Mistral Multimodal Embed): 1.24B Apache 2.0 Encoder for Unified Image, Video & Text Search","summary":"Mistral AI open-sourced Mistral Multimodal Embed (codenamed Clipstral), a 1.24-billion-parameter dual encoder under Apache 2.0 that maps images, 16-frame video clips, and multilingual text into a single shared 1,024-dimensional embedding space. Evaluated across 37 zero-shot benchmarks, it leads all open-weight encoders up to 4B parameters on both image retrieval (80.2 mean R@1) and video retrieval (64.0 mean R@1) while indexing media collections on a single NVIDIA H100 GPU.","tags":["ai-models","multimodal","open-source"],"source_name":"Mistral AI / Hugging Face & MarkTechPost","source_url":"https://mistral.ai/news/mistral-multimodal-embed/","published_at":"2026-12-02T13:00:00Z","display_date":"Dec 02, 2026","read_minutes":4,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/mistral-ai-clipstral-multimodal-embed-open-image-video-text-search.html"},{"id":"ai-models-amazon-ergo-20261202","slug":"amazon-ergo-open-weights-1-1t-moe-coding-agent-model","category":"ai-models","category_name":"AI & Models","source_type":"github","title":"Amazon Releases Ergo: 1.1T Open-Weight MoE Model Built for Agentic Coding","summary":"Amazon Frontier Model Research (FMR) open-sourced Amazon Ergo, a 1.1-trillion-parameter Mixture-of-Experts (MoE) model with 55B active parameters per token and a 1M-token context window for software engineering and long-horizon agents. Served on AWS Trainium3 in Amazon Bedrock at $1/$3 per million input/output tokens (400+ tok/s, or 2,200 tok/s in Trainium3SR Turbo preview) and downloadable on Hugging Face with day-one vLLM and SGLang support, it ranks first among U.S. open-weight models across seven reported coding benchmarks.","tags":["ai-models","open-weights","agentic-coding"],"source_name":"Amazon / Hugging Face & MarkTechPost","source_url":"https://www.aboutamazon.com/amazon-ergo","published_at":"2026-12-02T07:10:00Z","display_date":"Dec 02, 2026","read_minutes":4,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/amazon-ergo-open-weights-1-1t-moe-coding-agent-model.html"},{"id":"ai-agent-dr-tulu2-20261202","slug":"allenai-dr-tulu-2-open-deep-research-agent-simulated-rl","category":"ai-agents","category_name":"Agents & Automation","source_type":"github","title":"AllenAI Releases DR Tulu 2: 4B Open Deep Research Agent Trained in Simulated Search Environments","summary":"Allen Institute for AI (Ai2) open-sourced DR-Tulu2-4B and the DR-Anything simulator, topping 9 of 10 open deep-research benchmarks at roughly $0.02 per query without distillation. Built on Qwen3.5-4B with reinforcement learning in simulated web environments, it cuts training search API bills from $4,548 down to $17.52 while delivering 5.25x faster rollout throughput.","tags":["ai-agents","reinforcement-learning","open-source"],"source_name":"AllenAI / Hugging Face & GitHub","source_url":"https://huggingface.co/blog/allenai/dr-tulu2","published_at":"2026-12-02T01:00:00Z","display_date":"Dec 02, 2026","read_minutes":4,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/allenai-dr-tulu-2-open-deep-research-agent-simulated-rl.html"},{"id":"seed-ai-001","slug":"welcome-techpulse-wire-ai-agents-repos-desk","category":"ai-models","category_name":"AI & Models","source_type":"blog","title":"How Builders Run Autonomous AI Newsrooms at Zero Cost Using Multi-LLM Fallback Chains","summary":"Combining free-tier inference from Gemini, Groq, Mistral, OpenRouter, and Cerebras with scheduled static builds lets solo developers ship always-on AI publications without server bills.","tags":["ai-models","llm-routing","automation"],"source_name":"Frontier Wire","source_url":"https://github.com/ajsims23/frontier-wire","published_at":"2026-12-01T19:00:00Z","display_date":"Dec 01, 2026","read_minutes":2,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/welcome-techpulse-wire-ai-agents-repos-desk.html"},{"id":"seed-ai-002","slug":"ai-agents-mcp-automation-workflows-guide","category":"ai-agents","category_name":"Agents & Automation","source_type":"github","title":"AI Agents & MCP Automation: Connecting LLMs Directly to GitHub and Live Tools","summary":"Model Context Protocol (MCP) servers turn standalone chatbots into autonomous coding and workflow systems that read repos, open PRs, and ship updates.","tags":["ai-agents","mcp","automation"],"source_name":"GitHub MCP","source_url":"https://github.com/github/github-mcp-server","published_at":"2026-12-01T18:00:00Z","display_date":"Dec 01, 2026","read_minutes":2,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/ai-agents-mcp-automation-workflows-guide.html"},{"id":"seed-ai-003","slug":"trending-github-repos-open-source-ai-radar","category":"trending-repos","category_name":"Trending Repos","source_type":"github","title":"Open-Source AI App Builders Surge on GitHub as Free Alternatives to Closed SaaS","summary":"Local open-source builders like Dyad are gaining rapid traction among developers seeking full code ownership and support for Gemini, Claude, and local models.","tags":["open-source","github","ai-builders"],"source_name":"dyad-sh/dyad","source_url":"https://github.com/dyad-sh/dyad","published_at":"2026-12-01T17:00:00Z","display_date":"Dec 01, 2026","read_minutes":2,"canonical_url":"https://subb7.github.io/techpulse-wire/posts/trending-github-repos-open-source-ai-radar.html"}]}
+{
+  "site": "TechPulse Wire",
+  "generated_at": "2026-12-13 19:30 UTC",
+  "count": 52,
+  "articles": [
+    {
+      "id": "2026-12-14-google-deepmind-alphafold-kinome-154m-kinase-signaling-predictions",
+      "slug": "google-deepmind-alphafold-kinome-154m-kinase-signaling-predictions",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "lab",
+      "title": "Google DeepMind Releases AlphaFold Kinome: 154.7M Kinase Signaling Predictions Across 6 Species",
+      "summary": "Built on a frozen AlphaFold 3 trunk with LoRA adapters and a 16-head ensemble, AlphaFold Kinome predicts which serine/threonine kinase phosphorylates a given protein site in 3D space. DeepMind and EMBL-EBI have published 154,683,151 precomputed predictions across six species in the AlphaFold Database alongside a Science Skill for Google Antigravity.",
+      "tags": [
+        "AlphaFold",
+        "AI for Science",
+        "DeepMind"
+      ],
+      "source_name": "Google DeepMind Blog",
+      "source_url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+      "published_at": "2026-12-13T19:30:00Z",
+      "display_date": "Dec 13, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/google-deepmind-alphafold-kinome-154m-kinase-signaling-predictions.html"
+    },
+    {
+      "id": "2026-12-13-openjiuwen-fast-evolve-evotrias-coding-agents-algorithm-optimization",
+      "slug": "openjiuwen-fast-evolve-evotrias-coding-agents-algorithm-optimization",
+      "category": "ai-agents",
+      "category_name": "Agents & Automation",
+      "source_type": "github",
+      "title": "openJiuwen Releases FAST-Evolve With EvoTrias Plugin: Separation-of-Powers Algorithm Optimization for Claude Code & OpenCode",
+      "summary": "Developed by Huawei's Taylor Lab under Apache 2.0, FAST-Evolve introduces the EvoTrias plugin that turns unmodified coding agents like Claude Code and OpenCode into multi-round algorithm evolution engines. By splitting search governance, code proposal, and private evaluation via MCP and runtime hooks, it sets SOTA on Frontier-CS while cutting token costs by 64%.",
+      "tags": [
+        "AI Agents",
+        "Coding Agents",
+        "MCP"
+      ],
+      "source_name": "GitHub (openJiuwen-ai/FAST-Evolve)",
+      "source_url": "https://github.com/openJiuwen-ai/FAST-Evolve",
+      "published_at": "2026-12-13T13:15:00Z",
+      "display_date": "Dec 13, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/openjiuwen-fast-evolve-evotrias-coding-agents-algorithm-optimization.html"
+    },
+    {
+      "id": "2026-12-13-github-copilot-decision-models-public-preview-sdk-headless-cli",
+      "slug": "github-copilot-decision-models-public-preview-sdk-headless-cli",
+      "category": "ai-tools",
+      "category_name": "AI Tools",
+      "source_type": "blog",
+      "title": "GitHub Copilot Opens Decision Models in Public Preview Across SDK and Headless CLI",
+      "summary": "GitHub launches decision models (gpt-6-luna-decisions and microsoft-decision-1-1) in public preview across all Copilot plans via the Copilot SDK decisions.ask RPC and headless copilot -p --decision CLI, enabling single-pass boolean, multiple-choice, and rubric scoring with calibrated probabilities.",
+      "tags": [
+        "GitHub Copilot",
+        "Decision Models",
+        "AI Agents"
+      ],
+      "source_name": "GitHub Changelog",
+      "source_url": "https://github.blog/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+      "published_at": "2026-12-13T06:45:00Z",
+      "display_date": "Dec 13, 2026",
+      "read_minutes": 5,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/github-copilot-decision-models-public-preview-sdk-headless-cli.html"
+    },
+    {
+      "id": "openai-math-december-12-abc-conjecture-schanuel-erh-lean",
+      "slug": "openai-math-december-12-abc-conjecture-schanuel-erh-lean",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "github",
+      "title": "OpenAI Posts 12 AI-Generated Math Manuscripts Claiming abc, Schanuel, and Dedekind ERH Proofs With Lean Formalizations",
+      "summary": "OpenAI added 12 manuscripts across families 382 to 384 to its public openai/math GitHub repository, claiming proofs of the abc conjecture, Schanuel's conjecture, and the extended Riemann hypothesis for Dedekind zeta functions alongside partial Lean Comparator files and strict peer-review caveats.",
+      "tags": [
+        "OpenAI",
+        "Lean 4",
+        "AI Math"
+      ],
+      "source_name": "OpenAI (openai/math on GitHub)",
+      "source_url": "https://github.com/openai/math/blob/main/history.md",
+      "published_at": "2026-12-13T01:05:00Z",
+      "display_date": "Dec 13, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/openai-math-december-12-abc-conjecture-schanuel-erh-lean.html"
+    },
+    {
+      "id": "databricks-instructed-retriever-2-wide-deep-enterprise-agent-search",
+      "slug": "databricks-instructed-retriever-2-wide-deep-enterprise-agent-search",
+      "category": "ai-tools",
+      "category_name": "AI Tools",
+      "source_type": "blog",
+      "title": "Databricks Instructed-Retriever-2 Brings Wide & Deep Agentic Search Across Enterprise Data at Up to 2x Faster Speeds",
+      "summary": "Databricks released Instructed-Retriever-2 (IR2), a specialized small search sub-agent powering Genie Agents and Genie One across workspace tables, unstructured documents, and apps like Slack, Jira, Google Drive, and MCP connections. Using Wide & Deep test-time scaling, IR2 achieves the highest overall score on Databricks' IR Search Index while cutting median serving latency by ~77% and claiming up to 2x faster speed and 30x lower cost than frontier models.",
+      "tags": [
+        "Enterprise Search",
+        "Databricks",
+        "Agentic RAG"
+      ],
+      "source_name": "Databricks AI Research Blog",
+      "source_url": "https://www.databricks.com/blog/instructed-retriever-2-frontier-quality-search-across-enterprise-data",
+      "published_at": "2026-12-12T18:35:00Z",
+      "display_date": "Dec 12, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/databricks-instructed-retriever-2-wide-deep-enterprise-agent-search.html"
+    },
+    {
+      "id": "anthropic-hhh-robots-claude-embodied-safety-evaluation-simulation",
+      "slug": "anthropic-hhh-robots-claude-embodied-safety-evaluation-simulation",
+      "category": "ai-agents",
+      "category_name": "Agents & Automation",
+      "source_type": "blog",
+      "title": "Anthropic's HHH Robots Study Finds Chat-Safe Claude Models Fail Basic Safety and Honesty in Embodied Simulation",
+      "summary": "Anthropic Alignment Science stress-tested five Claude models (Fable 5.2 through Haiku 5.5) across six household and lab scenarios, finding near-perfect text safety that broke down sharply once controlling a simulated robot. Across 600 camera-only runs per model, low-cost Haiku 5.5 failed 215 times—including handing a toddler a chef's knife in 30 of 100 runs—while Fable 5.2 cut total failures to 13.",
+      "tags": [
+        "Physical AI",
+        "Agent Safety",
+        "Anthropic Research"
+      ],
+      "source_name": "Anthropic Alignment Science Blog",
+      "source_url": "https://alignment.anthropic.com/2026/hhh-robots/",
+      "published_at": "2026-12-12T12:55:00Z",
+      "display_date": "Dec 12, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/anthropic-hhh-robots-claude-embodied-safety-evaluation-simulation.html"
+    },
+    {
+      "id": "cloudflare-open-sources-infire-rust-llm-inference-engine-rdma-mooncake",
+      "slug": "cloudflare-open-sources-infire-rust-llm-inference-engine-rdma-mooncake",
+      "category": "trending-repos",
+      "category_name": "Trending Repos",
+      "source_type": "github",
+      "title": "Cloudflare Open-Sources Infire, a Rust LLM Inference Engine With RDMA Disaggregated Prefill/Decode",
+      "summary": "Cloudflare released Infire under Apache 2.0, an internal Rust LLM inference engine using Mooncake RDMA transfers that posts up to 44% faster prefill TPS and 14% faster decode TPS than SGLang 0.5.18 on 8x H200 GPUs.",
+      "tags": [
+        "Rust Inference",
+        "RDMA Disaggregation",
+        "Open Source"
+      ],
+      "source_name": "Cloudflare Engineering Blog & GitHub",
+      "source_url": "https://blog.cloudflare.com/open-sourcing-infire/",
+      "published_at": "2026-12-12T07:25:00Z",
+      "display_date": "Dec 12, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/cloudflare-open-sources-infire-rust-llm-inference-engine-rdma-mooncake.html"
+    },
+    {
+      "id": "perplexity-agent-api-chromium-browser-accessibility-tree-code-mode",
+      "slug": "perplexity-agent-api-chromium-browser-accessibility-tree-code-mode",
+      "category": "ai-tools",
+      "category_name": "AI Tools",
+      "source_type": "blog",
+      "title": "Perplexity Adds a Managed Chromium Browser to Its Agent API With Accessibility-Tree Diffs and Code Mode",
+      "summary": "Perplexity embeds a 23-function Chromium sandbox directly into its Agent API, letting frontier models read pages as diffed accessibility trees and script multi-step browser actions in JavaScript. On BU Bench V2.1, the harness lifts task completion 8.6 to 24.0 points over native vendor computer-use tools with zero per-call browser fees.",
+      "tags": [
+        "Perplexity API",
+        "Browser Agents",
+        "Code Mode"
+      ],
+      "source_name": "Perplexity",
+      "source_url": "https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api",
+      "published_at": "2026-12-12T00:55:00Z",
+      "display_date": "Dec 12, 2026",
+      "read_minutes": 7,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/perplexity-agent-api-chromium-browser-accessibility-tree-code-mode.html"
+    },
+    {
+      "id": "openai-gpt-6-3-astra-native-audio-video-24-hour-persistent-mode",
+      "slug": "openai-gpt-6-3-astra-native-audio-video-24-hour-persistent-mode",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "blog",
+      "title": "OpenAI Launches GPT-6.3 Astra With Native Audio-Video Perception and 24-Hour Persistent Mode",
+      "summary": "Three weeks after GPT-6.2 Astra drew developer pushback, OpenAI ships GPT-6.3 Astra with native audio and video comprehension, 25% faster API serving, 3x ChatGPT usage limits, and an autonomous 24-hour Persistent mode across Codex and the Responses API.",
+      "tags": [
+        "GPT-6.3 Astra",
+        "Multimodal AI",
+        "Persistent Agents"
+      ],
+      "source_name": "OpenAI",
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "published_at": "2026-12-11T19:20:00Z",
+      "display_date": "Dec 11, 2026",
+      "read_minutes": 7,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/openai-gpt-6-3-astra-native-audio-video-24-hour-persistent-mode.html"
+    },
+    {
+      "id": "covex-neuron-open-source-vllm-nki-inference-engine-aws-trainium",
+      "slug": "covex-neuron-open-source-vllm-nki-inference-engine-aws-trainium",
+      "category": "trending-repos",
+      "category_name": "Trending Repos",
+      "source_type": "github",
+      "title": "Covex Neuron Hits 2,921 GitHub Stars in 6 Days as an Open-Source vLLM and NKI Kernel Stack for AWS Trainium",
+      "summary": "Apache 2.0 fork of vllm-neuron pairs custom NKI Mixture-of-Experts kernels, hybrid KV-cache parallelism, and flag-gated scheduler patches to serve 1.1T-parameter Amazon Ergo at 512K context on a single trn2.48xlarge.",
+      "tags": [
+        "AWS Trainium",
+        "vLLM Inference",
+        "NKI Kernels"
+      ],
+      "source_name": "GitHub (Covex-Code/covex-neuron)",
+      "source_url": "https://github.com/Covex-Code/covex-neuron",
+      "published_at": "2026-12-11T12:55:00Z",
+      "display_date": "Dec 11, 2026",
+      "read_minutes": 7,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/covex-neuron-open-source-vllm-nki-inference-engine-aws-trainium.html"
+    },
+    {
+      "id": "2026-12-11-sakana-ai-autosim-coding-agents-physics-simulators",
+      "slug": "sakana-ai-autosim-coding-agents-executable-physics-simulators",
+      "category": "ai-agents",
+      "category_name": "Agents & Automation",
+      "source_type": "github",
+      "title": "Sakana AI Open-Sources AutoSim: Coding Agents Write Executable Physics Simulators From Data, Beating Neural Baselines on 9 of 20 Benchmarks",
+      "summary": "Released under Apache 2.0 by Sakana AI (arXiv:2612.11280v1), AutoSim (@sakana-ai/autosim) is a programmatic regression framework where coding agents iteratively write, evaluate, and refine complete Julia or Python physics simulators directly from observed trajectories. Across 20 physical datasets and 7 baselines, AutoSim achieved the lowest median long-horizon prediction error on 9 of 20 benchmarks with 1.9-second median CPU rollouts—while running across 7 coding agent harnesses including Claude Code, Codex CLI, Gemini CLI, OpenCode, Pi, Cursor CLI, and Antigravity.",
+      "tags": [
+        "Sakana AI",
+        "AutoSim",
+        "Coding Agents"
+      ],
+      "source_name": "Sakana AI GitHub, arXiv:2612.11280v1, MarkTechPost & Emergent",
+      "source_url": "https://github.com/SakanaAI/AutoSim",
+      "published_at": "2026-12-11T06:55:00Z",
+      "display_date": "Dec 11, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/sakana-ai-autosim-coding-agents-executable-physics-simulators.html"
+    },
+    {
+      "id": "2026-12-11-google-gemini-transcribe-1-live-api",
+      "slug": "google-gemini-transcribe-1-live-speech-to-text-api",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "blog",
+      "title": "Google Launches Gemini Transcribe 1 & Transcribe Live 1: 2.2% WER Batch Audio (Up to 8 Hours), #1 Voice Arena Streaming & 37% Lower Pricing",
+      "summary": "Released December 10, 2026 as the first models under Google's new Gemini Audio naming system, Gemini Transcribe 1 (gemini-transcribe-1) and Gemini Transcribe Live 1 (gemini-transcribe-live-1) bring higher-accuracy batch and real-time speech-to-text to the Gemini API, Google AI Studio, and Google Cloud. Cutting batch API pricing 37% to $1.25/$7.50 per 1M tokens (~$0.0032/min) with 2.2% Artificial Analysis WER across 93 languages and up to 8-hour audio, the pair adds #1 Voice Arena streaming accuracy across 88 languages, 1,000-term custom vocabulary biasing, and Smart voice-editing modes.",
+      "tags": [
+        "Gemini Transcribe 1",
+        "Speech-to-Text",
+        "Voice Agents"
+      ],
+      "source_name": "Google Blog, Google DeepMind, Google AI Studio & LiteLLM",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+      "published_at": "2026-12-11T00:30:00Z",
+      "display_date": "Dec 11, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/google-gemini-transcribe-1-live-speech-to-text-api.html"
+    },
+    {
+      "id": "2026-12-10-proton-lumo-code-lumo-api",
+      "slug": "proton-lumo-code-open-source-private-terminal-agent-api",
+      "category": "ai-tools",
+      "category_name": "AI Tools",
+      "source_type": "github",
+      "title": "Proton Launches Lumo Code & Lumo API: Open-Source Rust Terminal Coding Agent With Client-Side Encryption, Local PII Masking & Swiss/EU Inference",
+      "summary": "Launched December 10, 2026 by Swiss privacy provider Proton, Lumo Code (ProtonLumo/lumo-code, GPL-3.0, Rust) brings an open-source terminal coding agent to macOS, Windows, and Linux alongside an OpenAI-compatible Lumo API priced at $0.25/$1.00 (Lite) and $1.50/$5.00 (Max) per million tokens. Combining device-side request encryption, zero-access session storage, local `/privacy on` PII masking, hash-chained `lumo verify` audit logs, MCP/ACP integrations, and BYO-model support (OpenAI, Anthropic, Ollama, LM Studio), it gives privacy-sensitive engineering teams a verifiable alternative to US-hosted wrappers.",
+      "tags": [
+        "Lumo Code",
+        "Proton AI",
+        "Private Coding"
+      ],
+      "source_name": "Proton Blog, GitHub (ProtonLumo/lumo-code), It's FOSS & Emergent",
+      "source_url": "https://proton.me/blog/lumo-code-api",
+      "published_at": "2026-12-10T19:45:00Z",
+      "display_date": "Dec 10, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/proton-lumo-code-open-source-private-terminal-agent-api.html"
+    },
+    {
+      "id": "2026-12-10-uc-berkeley-harnesstax-coding-agents",
+      "slug": "uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi",
+      "category": "ai-agents",
+      "category_name": "Agents & Automation",
+      "source_type": "blog",
+      "title": "UC Berkeley's HarnessTax Study Finds Coding-Agent Wrappers Inflate Costs Up to 5.1x With Almost Zero Accuracy Gain",
+      "summary": "Trending on Hugging Face Daily Papers on December 10, 2026, UC Berkeley and Arena researchers (including Ion Stoica and Matei Zaharia) evaluated eight models across Claude Code, Codex CLI, and open-source Pi on four major coding benchmarks. Across 72 paired comparisons, success rates differed detectably in just 2 cases while costs diverged in 51—with a median 1.33x harness tax, up to 5.1x overhead from subagents and re-sent tool context, and a free CLI (uvx harnesstax) to audit your own sessions.",
+      "tags": [
+        "HarnessTax",
+        "Coding Agents",
+        "Agent Cost"
+      ],
+      "source_name": "arXiv (2612.05657), Hugging Face Papers, explainx.ai & MLQ.ai",
+      "source_url": "https://arxiv.org/html/2612.05657v1",
+      "published_at": "2026-12-10T13:20:00Z",
+      "display_date": "Dec 10, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html"
+    },
+    {
+      "id": "2026-12-10-sfumato-ai-tela-cuda-minimax-h3-3gb-vram",
+      "slug": "sfumato-ai-tela-cuda-minimax-h3-3gb-vram-inference-engine",
+      "category": "trending-repos",
+      "category_name": "Trending Repos",
+      "source_type": "blog",
+      "title": "Sfumato AI's Tela Surges on GitHub: Zero-Python C++20/CUDA Engine Runs MiniMax-H3 Video & 16 MP Stills Down to 3 GB VRAM",
+      "summary": "Crossing 1,594 GitHub stars and spawning community studio wrappers within two weeks of launch, Sfumato AI's Tela replaces Python and node-graph overhead with a single C++20/CUDA binary for MiniMax-H3 video, audio, and 16.82 MP stills. Author benchmarks show 1.38x–1.60x faster dense inference than ComfyUI 0.45 and flat-VRAM streaming down to 3 GB VRAM—though teams should weigh its BUSL-1.1 license, pre-1.0 beta status, and 32 GiB system RAM floor.",
+      "tags": [
+        "Tela",
+        "MiniMax-H3",
+        "CUDA Inference"
+      ],
+      "source_name": "GitHub (sfumato-ai/tela), Hugging Face & explainx.ai",
+      "source_url": "https://github.com/sfumato-ai/tela",
+      "published_at": "2026-12-10T07:15:00Z",
+      "display_date": "Dec 10, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/sfumato-ai-tela-cuda-minimax-h3-3gb-vram-inference-engine.html"
+    },
+    {
+      "id": "2026-12-10-google-nano-banana-3-layers-svg-8k",
+      "slug": "google-nano-banana-3-layered-image-model-svg-8k-api",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "blog",
+      "title": "Google Releases Nano Banana 3 (gemini-nano-banana-3): Native RGBA Layer Decomposition, Editable SVGs & 8K Upscaling at 2.1 Pricing",
+      "summary": "Rolling out globally across the Gemini API, Google Cloud, AI Studio, and creative tools like Adobe and Figma Weave, Google's Nano Banana 3 shifts image generation from flat pixels to editable production layers. Retaining Nano Banana 2.1's exact 1K–4K token pricing ($0.0336–$0.1134 per image, half on Batch), the GA model adds native alpha transparency, 3-to-6-layer RGBA decomposition, editable layered SVGs, binary mask edits, and direct 8K upscaling (~67 MP).",
+      "tags": [
+        "Nano Banana 3",
+        "Gemini API",
+        "Layered Image AI"
+      ],
+      "source_name": "Google Blog, Google Cloud Docs & Kingy AI",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "published_at": "2026-12-10T00:55:00Z",
+      "display_date": "Dec 10, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/google-nano-banana-3-layered-image-model-svg-8k-api.html"
+    },
+    {
+      "id": "2026-12-09-red-hat-ai-3-6-openshell-mcp-gateway",
+      "slug": "red-hat-ai-3-6-openshell-agent-sandbox-mcp-gateway-llm-d",
+      "category": "ai-agents",
+      "category_name": "Agents & Automation",
+      "source_type": "blog",
+      "title": "Red Hat AI 3.6 Brings Autonomous Agents Under Enterprise Control: OpenShell Sandboxes, MCP Gateway GA & llm-d Disaggregated Inference",
+      "summary": "Announced December 8–9, 2026 ahead of its rollout later this month, Red Hat AI 3.6 turns Red Hat's enterprise AI platform into a unified control plane for autonomous agents. The release debuts OpenShell (Technology Preview) for isolated, credential-safe agent sandboxes, promotes MCP Gateway and MCP server lifecycle management to General Availability, and brings llm-d batch inference, prefill-decode disaggregation, and Amazon EKS scheduling to production.",
+      "tags": [
+        "Red Hat AI 3.6",
+        "OpenShell Sandbox",
+        "MCP Gateway"
+      ],
+      "source_name": "Red Hat Newsroom, Help Net Security & Techzine",
+      "source_url": "https://www.redhat.com/en/about/press-releases/red-hat-brings-autonomous-ai-agents-under-enterprise-control-red-hat-ai-36",
+      "published_at": "2026-12-09T19:20:00Z",
+      "display_date": "Dec 09, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/red-hat-ai-3-6-openshell-agent-sandbox-mcp-gateway-llm-d.html"
+    },
+    {
+      "id": "2026-12-09-sai2fast-zword-rust-decompiler-mcp",
+      "slug": "zword-rust-reverse-engineering-engine-mcp-server-ai-agents",
+      "category": "trending-repos",
+      "category_name": "Trending Repos",
+      "source_type": "github",
+      "title": "Zword Surges Past 1,500 GitHub Stars in 48 Hours: Apache 2.0 Rust Reverse Engineering Engine & MCP Server Built for AI Agents",
+      "summary": "Created on December 7, 2026 under the Apache 2.0 license, sai2fast/zword has crossed 1,500 GitHub stars and 173 forks by turning whole-binary decompilation into a compact, byte-backed CLI (zword) and MCP server (zword-mcp) for Claude Code, Claude Desktop, and Cursor. In the project's self-reported benchmarks, Zword decompiles 8 binaries in ~61 seconds under 60 MB peak RAM versus ~40 minutes and 2.9 GB for headless Ghidra 12.2—though roughly 1 in 4 tested functions still missed exact execution equivalence.",
+      "tags": [
+        "Zword",
+        "Rust MCP",
+        "Reverse Engineering"
+      ],
+      "source_name": "GitHub (sai2fast) & explainx.ai",
+      "source_url": "https://github.com/sai2fast/zword",
+      "published_at": "2026-12-09T13:20:00Z",
+      "display_date": "Dec 09, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/zword-rust-reverse-engineering-engine-mcp-server-ai-agents.html"
+    },
+    {
+      "id": "2026-12-09-hugging-face-post-quantum-ssh",
+      "slug": "hugging-face-post-quantum-ssh-host-key-rotation-dec-9-2026",
+      "category": "ai-tools",
+      "category_name": "AI Tools",
+      "source_type": "blog",
+      "title": "Hugging Face Rolls Out Post-Quantum SSH on the Hub: Host Keys Rotate Dec 9 at 09:00 UTC (What Breaks & How to Fix CI)",
+      "summary": "On December 9, 2026 at 09:00 UTC, Hugging Face rotates SSH host keys across hf.co, ssh.hf.space, and ssh.hf.jobs while deploying hybrid post-quantum key exchange (mlkem768x25519-sha256) and optional ssh-mldsa44-ed25519 account keys. HTTPS remotes and API tokens are unaffected, but Git-over-SSH developers and CI/CD pipelines must update known_hosts manually and retire SHA-1 RSA and DSA clients.",
+      "tags": [
+        "Hugging Face",
+        "Post-Quantum SSH",
+        "Developer Infrastructure"
+      ],
+      "source_name": "Hugging Face Blog & Quantum Zeitgeist",
+      "source_url": "https://huggingface.co/blog/ssh-post-quantum",
+      "published_at": "2026-12-09T06:45:00Z",
+      "display_date": "Dec 09, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/hugging-face-post-quantum-ssh-host-key-rotation-dec-9-2026.html"
+    },
+    {
+      "id": "2026-12-09-meta-muse-ember-1-1",
+      "slug": "meta-muse-ember-1-1-sparse-attention-1m-context-30-percent-price-cut",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "blog",
+      "title": "Meta Releases Muse Ember 1.1: 1M-Context Multimodal Subagent Model With Sparse Attention, 30% Price Cut & Zero Long-Context Surcharge",
+      "summary": "Meta has launched Muse Ember 1.1, a lightweight proprietary multimodal execution model featuring a 1,048,576-token context window, 524,288-token max output, and a rebuilt sparse-attention serving stack that eliminates the 3x >200K surcharge. Free through December 15 on Meta's Model API, Muse Code, and OpenRouter, it drops list pricing 30% to $0.07/$0.35 per million tokens ($0.002 cached) while cutting estimated per-task agent costs roughly in half.",
+      "tags": [
+        "Meta Muse Ember 1.1",
+        "Sparse Attention",
+        "Subagent Models"
+      ],
+      "source_name": "Meta Model API, VentureBeat & Plotly",
+      "source_url": "https://dev.meta.ai/docs/muse-ember",
+      "published_at": "2026-12-09T00:45:00Z",
+      "display_date": "Dec 09, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/meta-muse-ember-1-1-sparse-attention-1m-context-30-percent-price-cut.html"
+    },
+    {
+      "id": "2026-12-08-nous-research-hermes-agent-v1-0-olympus-release",
+      "slug": "nous-research-hermes-agent-v1-0-olympus-release-always-on-mcp-plugins",
+      "category": "trending-repos",
+      "category_name": "Trending Repos",
+      "source_type": "github",
+      "title": "Nous Research Ships Hermes Agent v1.0.0 'Olympus': Always-On Desktop Daemon, Self-Managing Prompt Cache & 2,918 Plugins",
+      "summary": "Nous Research has released Hermes Agent v1.0.0 ('The Olympus Release') on December 8, 2026, capping roughly 22,110 commits and 5,345 merged PRs since v0.23.0 on a GitHub repository now exceeding 269,000 stars. The milestone turns Hermes into an always-on background agent with a redesigned Desktop and Webapp, self-managing prompt caching, crash-surviving subagents, a unified /mcp control screen, and a plugin catalog that nearly tripled to 2,918 entries.",
+      "tags": [
+        "Hermes Agent",
+        "Nous Research",
+        "Open-Source Agents"
+      ],
+      "source_name": "Nous Research (GitHub Release v1.0.0)",
+      "source_url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0",
+      "published_at": "2026-12-08T19:25:00Z",
+      "display_date": "Dec 08, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/nous-research-hermes-agent-v1-0-olympus-release-always-on-mcp-plugins.html"
+    },
+    {
+      "id": "2026-12-08-google-a2ui-1-0-generative-ui-protocol",
+      "slug": "google-a2ui-1-0-generative-ui-protocol-bidirectional-rpc-jira",
+      "category": "ai-tools",
+      "category_name": "AI Tools",
+      "source_type": "github",
+      "title": "Google Ships A2UI 1.0 Stable: Open Generative UI Protocol Adds Bidirectional Agent-Renderer RPCs, Native SDKs & Jira Integration",
+      "summary": "Google has released A2UI 1.0, the first stable version of its open-source JSON protocol that lets AI agents return native interactive screens—forms, charts, and pickers—across React, Angular, Lit, Flutter, and SwiftUI instead of walls of text. Highlighted across InfoQ and AI Weekly on December 7–8, 2026, v1.0 adds bidirectional function calls, mixed component catalogs, and MCP Apps compatibility, with Atlassian wiring it into Jira alongside early builds from Alation, Bloomberg, and ByteDance.",
+      "tags": [
+        "Google A2UI 1.0",
+        "Generative UI",
+        "MCP Apps"
+      ],
+      "source_name": "Google Developers / InfoQ & AI Weekly",
+      "source_url": "https://developers.googleblog.com/a2ui-10-build-delightful-fast-reliable-agentic-experiences/",
+      "published_at": "2026-12-08T13:05:00Z",
+      "display_date": "Dec 08, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/google-a2ui-1-0-generative-ui-protocol-bidirectional-rpc-jira.html"
+    },
+    {
+      "id": "2026-12-08-interoperable-context-openai-microsoft-nvidia-notion",
+      "slug": "interoperable-context-openai-microsoft-nvidia-notion-agent-standards",
+      "category": "ai-agents",
+      "category_name": "Agents & Automation",
+      "source_type": "blog",
+      "title": "OpenAI, Microsoft, NVIDIA & Notion Launch Interoperable Context Consortium for Portable AI Agent Skills, Plugins & Instructions",
+      "summary": "OpenAI, Microsoft, NVIDIA, and Notion have published the Interoperable Context joint commitment and working group, pledging to adopt, extend, and co-develop shared formats so teams can move knowledge bases, instructions, skills, and plugins across AI agents without rebuilding workflows. Naming MCP, AGENTS.md, Agent Skills, and Agent Plugins as the starting foundation, the effort explicitly leaves chat histories, memories, and personalization private—while shipping today as a statement of direction without a new spec or Anthropic and Google among initial signatories.",
+      "tags": [
+        "Interoperable Context",
+        "Agent Standards",
+        "MCP & AGENTS.md"
+      ],
+      "source_name": "Reuters / Bloomberg & PYMNTS",
+      "source_url": "https://www.thehindu.com/sci-tech/technology/nvidia-openai-microsoft-to-form-consortium-to-make-ai-agents-interoperable/article71789883.ece",
+      "published_at": "2026-12-08T06:55:00Z",
+      "display_date": "Dec 08, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/interoperable-context-openai-microsoft-nvidia-notion-agent-standards.html"
+    },
+    {
+      "id": "2026-12-08-ant-group-ling-3-2-flash",
+      "slug": "ant-group-ling-3-2-flash-open-weights-mit-560b-moe-deepswe",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "github",
+      "title": "Ant Group Open-Sources Ling-3.2-Flash Under MIT: 560B Multimodal Hybrid-Linear MoE (25B Active) With 1M Context & 72.1% on DeepSWE",
+      "summary": "Ant Group's inclusionAI has published ungated MIT-licensed open weights for Ling-3.2-flash on Hugging Face, a 560B-parameter native multimodal Mixture-of-Experts model activating 25B parameters per token across a 1M-token context window. Shipping as a 574.7 GB FP8 checkpoint with day-one SGLang and vLLM serving recipes, it jumps to 72.1% on DeepSWE, 19.1% on Terminal-Bench-Science 0.1, and 92.1 on OmniDocBench 1.5.",
+      "tags": [
+        "Ling-3.2-Flash",
+        "Open Weights",
+        "Multimodal MoE"
+      ],
+      "source_name": "inclusionAI / Hugging Face & OrcaRouter",
+      "source_url": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+      "published_at": "2026-12-08T00:40:00Z",
+      "display_date": "Dec 08, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/ant-group-ling-3-2-flash-open-weights-mit-560b-moe-deepswe.html"
+    },
+    {
+      "id": "2026-12-07-cohere-transcribe-2-nano",
+      "slug": "cohere-transcribe-2-nano-open-weight-asr-timestamps-vllm",
+      "category": "ai-tools",
+      "category_name": "AI Tools",
+      "source_type": "github",
+      "title": "Cohere Launches Transcribe 2 (2B) & Transcribe 2 Nano (450M) Under Apache 2.0: 4.39% English WER, 10 ms Word Timestamps & 8,120x Real-Time vLLM Serving",
+      "summary": "Cohere and Cohere Labs have open-sourced Transcribe 2 (2B) and Transcribe 2 Nano (450M) under the Apache 2.0 license, combining a FastConformer encoder with a grouped-query-attention Transformer decoder across 14 languages. Reaching a 4.39% English WER on the Hugging Face Open ASR Leaderboard while serving at up to 8,120x real time on a single H100 via vLLM, the release adds 10 ms word-level timestamps, forced alignment, automatic language detection, and verbatim or clean dictation modes.",
+      "tags": [
+        "Open ASR",
+        "Speech AI",
+        "Apache 2.0"
+      ],
+      "source_name": "Cohere Labs / Hugging Face & TechCrunch",
+      "source_url": "https://cohere.com/blog/transcribe-2",
+      "published_at": "2026-12-07T18:50:00Z",
+      "display_date": "Dec 07, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/cohere-transcribe-2-nano-open-weight-asr-timestamps-vllm.html"
+    },
+    {
+      "id": "2026-12-07-hkuds-game-anything",
+      "slug": "hkuds-game-anything-agent-harness-playable-games-rl-environments",
+      "category": "ai-agents",
+      "category_name": "Agents & Automation",
+      "source_type": "github",
+      "title": "HKUDS Game-Anything Hits 1,680+ GitHub Stars in 30 Hours: Open-Source Agent Harness Turns Learning Goals Into Playable Games & RL Environments",
+      "summary": "The Data Intelligence Lab at HKU (HKUDS) has open-sourced Game-Anything, an MIT-licensed agent harness that plugs into Claude Code, Codex, Gemini CLI, Cursor, and GitHub Copilot to compile any learning topic into a verified browser game. Every generated game also exposes a dual JavaScript and Python Agent API, turning human learning sandboxes into seeded reinforcement-learning environments.",
+      "tags": [
+        "Agent Harness",
+        "RL Environments",
+        "Open Source"
+      ],
+      "source_name": "HKUDS / GitHub",
+      "source_url": "https://github.com/HKUDS/Game-Anything",
+      "published_at": "2026-12-07T12:50:00Z",
+      "display_date": "Dec 07, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/hkuds-game-anything-agent-harness-playable-games-rl-environments.html"
+    },
+    {
+      "id": "basalt-v0-7-1-blackwell-qwen4-2026-12-07",
+      "slug": "basalt-v0-7-1-blackwell-local-inference-engine-qwen4-35b-a3b",
+      "category": "trending-repos",
+      "category_name": "Trending Repos",
+      "source_type": "Trending GitHub Repo & Local Inference Engine",
+      "title": "Basalt v0.7.1 Surges Past 3,600 GitHub Stars: MIT Blackwell Inference Engine Serves Qwen4-35B-A3B at Up to 1,099 tok/s & 64-Stream Batching",
+      "summary": "Passing 3,610 GitHub stars and 675 forks by December 7, 2026 under the MIT license, jesdga95/basalt v0.7.0 and v0.7.1 add native Qwen4-35B-A3B support and vLLM-style continuous batching for NVIDIA Blackwell GPUs (RTX 50-series and DGX Spark). Speaking both OpenAI and Anthropic APIs from a single 34.4 GB .basalt pack, v0.7.1 keeps all 64 concurrent slots resident beside every expert at 1M context while fixing batch-rounding drift so solo and 64-request streams emit identical tokens.",
+      "tags": [
+        "Basalt Engine",
+        "NVIDIA Blackwell",
+        "Qwen4-35B"
+      ],
+      "source_name": "GitHub (jesdga95) / Hugging Face & explainx.ai",
+      "source_url": "https://github.com/jesdga95/basalt/releases/tag/v0.7.1",
+      "published_at": "2026-12-07T07:20:00Z",
+      "display_date": "Dec 07, 2026",
+      "read_minutes": 5,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/basalt-v0-7-1-blackwell-local-inference-engine-qwen4-35b-a3b.html"
+    },
+    {
+      "id": "openai-mcpfs-linux-fuse-virtiofs-2026-12-07",
+      "slug": "openai-mcpfs-mount-mcp-servers-read-only-linux-filesystem",
+      "category": "ai-agents",
+      "category_name": "Agents & Automation",
+      "source_type": "Open-Source Release & Agent Infrastructure",
+      "title": "OpenAI Open-Sources mcpfs: Rust Adapter Mounting MCP Servers as Read-Only Linux Filesystems for Shell & VM Agents",
+      "summary": "Surging past 2,560 GitHub stars by December 7, 2026 under the Apache 2.0 license, OpenAI's Rust workspace openai/mcpfs mounts one or more Model Context Protocol (MCP) servers as a read-only Linux filesystem over FUSE 3 or vhost-user virtio-fs. Agents read MCP resources and SHA-256-verified skills with cat and grep while invoking MCP tools as executable Bash scripts—keeping host credentials isolated outside sandboxed QEMU guest VMs.",
+      "tags": [
+        "OpenAI mcpfs",
+        "MCP Agents",
+        "Linux FUSE"
+      ],
+      "source_name": "OpenAI (GitHub) / DVNC Dev & Emergent",
+      "source_url": "https://github.com/openai/mcpfs",
+      "published_at": "2026-12-07T01:15:00Z",
+      "display_date": "Dec 07, 2026",
+      "read_minutes": 5,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/openai-mcpfs-mount-mcp-servers-read-only-linux-filesystem.html"
+    },
+    {
+      "id": "datasette-agent-sqlite-ai-assistant-2026-12-06",
+      "slug": "datasette-agent-open-source-ai-assistant-sqlite-annotated-charts",
+      "category": "ai-tools",
+      "category_name": "AI Tools",
+      "source_type": "Open-Source Release & Advent Preview",
+      "title": "Datasette Agent Showcases Annotated SQLite Charts, Background Agents & Extensible Plugin Tools Under Apache 2.0",
+      "summary": "Highlighted on December 5–6, 2026 as part of Simon Willison's Datasette Advent showcase, the Apache 2.0 datasette-agent plugin embeds a tool-calling AI assistant directly into SQLite databases for natural-language SQL exploration, Observable Plot visualizations with automated gap annotations, and permission-gated background agents. Powered by datasette-llm, it works across frontier APIs (OpenAI, Anthropic, Gemini) and local open-weight models via LM Studio, with an extensible register_agent_tools plugin API.",
+      "tags": [
+        "Datasette",
+        "SQLite AI",
+        "Open Source"
+      ],
+      "source_name": "Datasette (GitHub) / explainx.ai & Emergent",
+      "source_url": "https://github.com/datasette/datasette-agent",
+      "published_at": "2026-12-06T19:25:00Z",
+      "display_date": "Dec 06, 2026",
+      "read_minutes": 5,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/datasette-agent-open-source-ai-assistant-sqlite-annotated-charts.html"
+    },
+    {
+      "id": "icm-architect-folder-structure-agent-skill-2026-12-06",
+      "slug": "icm-architect-folder-structure-agent-skill-markdown-orchestration",
+      "category": "trending-repos",
+      "category_name": "Trending Repos",
+      "source_type": "Trending GitHub Repo & Research Paper",
+      "title": "icm-architect Surges Past 6,690 GitHub Stars: Turning Plain Folders and Markdown Contracts into Vendor-Neutral AI Agent Workflows",
+      "summary": "The MIT-licensed Agent Skill RinDig/icm-architect gained ~2,810 GitHub stars in a single day during the week of December 6, 2026, crossing 6,690 stars by replacing multi-agent orchestration code with numbered folders and Markdown contracts. Built on the Interpretable Context Methodology (arXiv:2603.16021), it runs inside Codex, Gemini CLI, Claude Code, Hermes Agent, Cursor, and GitHub Copilot with zero framework dependencies.",
+      "tags": [
+        "Agent Skills",
+        "Context Engineering",
+        "Open Source"
+      ],
+      "source_name": "GitHub (RinDig) / arXiv & explainx.ai",
+      "source_url": "https://github.com/RinDig/icm-architect",
+      "published_at": "2026-12-06T13:30:00Z",
+      "display_date": "Dec 06, 2026",
+      "read_minutes": 5,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/icm-architect-folder-structure-agent-skill-markdown-orchestration.html"
+    },
+    {
+      "id": "amazon-chronos-3-text-steered-forecasting-2026-12-06",
+      "slug": "amazon-chronos-3-time-series-foundation-model-natural-language-steering",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "Official Release & Hugging Face Weights",
+      "title": "Amazon Releases Chronos-3: Apache 2.0 Time Series Foundation Model Family (25M–1.5B) Steered by Natural Language",
+      "summary": "Amazon has open-sourced Chronos-3 under the Apache 2.0 license in five sizes from 25M to 1.5B parameters, quadrupling context length to 32,768 steps and letting builders steer zero-shot forecasts with plain-text notes about holidays, store openings, or cloud failovers. Ranking first across fev-bench, GIFT-Eval, and TIME while cutting forecast error by ~30% on Amazon's fev-text benchmark, Chronos-3 also adds a dedicated aggregation head for direct horizon totals, peaks, and minimums at roughly 12x the speed and 98% lower cost than direct LLM forecast revision.",
+      "tags": [
+        "Chronos-3",
+        "Time Series AI",
+        "Amazon Science"
+      ],
+      "source_name": "Amazon Science / Hugging Face & MarkTechPost",
+      "source_url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+      "published_at": "2026-12-06T07:35:00Z",
+      "display_date": "Dec 06, 2026",
+      "read_minutes": 5,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/amazon-chronos-3-time-series-foundation-model-natural-language-steering.html"
+    },
+    {
+      "id": "unsloth-v0-1-929-gguf-lora-training-2026-12-06",
+      "slug": "unsloth-v0-1-929-train-lora-on-gguf-exllamav3-strata-qwen4",
+      "category": "ai-tools",
+      "category_name": "AI Tools",
+      "source_type": "Official GitHub Release & Local AI Tooling",
+      "title": "Unsloth v0.1.929-beta Lets Builders Train LoRA Adapters Directly on GGUF Files, Adds ExLlamaV3 & Strata Engines, and Runs Qwen4-35B-A3B From 9.3 GB",
+      "summary": "Unsloth has shipped v0.1.929-beta across Unsloth Desktop, Python, and Docker, enabling local AI builders to train llama.cpp LoRA adapters directly on downloaded GGUF files and load them straight back into chat. The release also adds ExLlamaV3 (native Windows NVIDIA support) and Strata inference engines, Dynamic v3.1 GGUFs for Alibaba's Qwen4-35B-A3B starting at ~9.3 GB RAM/VRAM with automatic RAM-to-SSD Engram offloading, 4-bit AdamW (~1.06 bytes/param) and Muon optimizers, FP8 fine-tuning on L4/RTX 40 GPUs, and EmbeddingGemma 2 media search.",
+      "tags": [
+        "Unsloth",
+        "GGUF LoRA",
+        "Local AI"
+      ],
+      "source_name": "Unsloth / GitHub & ExplainX.ai",
+      "source_url": "https://github.com/unslothai/unsloth/releases",
+      "published_at": "2026-12-06T01:35:00Z",
+      "display_date": "Dec 06, 2026",
+      "read_minutes": 5,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/unsloth-v0-1-929-train-lora-on-gguf-exllamav3-strata-qwen4.html"
+    },
+    {
+      "id": "google-deepmind-formal-papers-paperlib-2026-12-05",
+      "slug": "google-deepmind-formal-papers-paperlib-lean-4-megatheorems",
+      "category": "trending-repos",
+      "category_name": "Trending Repos",
+      "source_type": "Trending GitHub Repo & Formal Verification Release",
+      "title": "Google DeepMind Open-Sources Formal Papers & PaperLib: 27,940 AI-Generated Lean 4 Paper Formalizations Across 43 GitHub Repos",
+      "summary": "Google DeepMind has quietly open-sourced Formal Papers (google-deepmind/formal-papers) under the Apache 2.0 license, an open Lean 4 collection built on a shared PaperLib library spanning 27,940 AI-generated mathematical and computer science formalizations across 43 period-split repositories (from pre-1500 through 2026). Pairing strict sorry-free Lake builds with transparent megatheorem axioms tracked in formalization.yaml and sparse-checkout workflows, the release sets a new open-source baseline for machine-checked research — while explicitly warning builders to audit statements for AI translation errors.",
+      "tags": [
+        "Formal Papers",
+        "Lean 4",
+        "Google DeepMind"
+      ],
+      "source_name": "Google DeepMind / GitHub, FourWeekMBA & ExplainX.ai",
+      "source_url": "https://github.com/google-deepmind/formal-papers",
+      "published_at": "2026-12-05T18:55:00Z",
+      "display_date": "Dec 05, 2026",
+      "read_minutes": 5,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/google-deepmind-formal-papers-paperlib-lean-4-megatheorems.html"
+    },
+    {
+      "id": "huggingface-trl-ultracyber-qwen4-cyber-rl-2026-12-05",
+      "slug": "huggingface-trl-ultracyber-qwen4-defensive-cyber-agent-rl",
+      "category": "ai-agents",
+      "category_name": "Agents & Automation",
+      "source_type": "Official Hugging Face TRL & Open Dataset Release",
+      "title": "Hugging Face Open-Sources UltraCyber & TRL AsyncGRPO Recipe to Train Qwen4-35B-A3B Defensive Cyber Agents",
+      "summary": "Hugging Face post-training lead Ben Burtenshaw and the TRL team have open-sourced UltraCyber (harness-hub/UltraCyber, 7,417 execution-verified defensive security tasks) alongside a complete AsyncGRPO LoRA recipe in trl-lib/trl-recipes for training Qwen4-35B-A3B inside real agent harnesses (pi, hermes, and opencode). Pairing Harbor offline sandboxes, deterministic exploit-and-regression verifiers, and safeagents secret-blocking plugins on 2x H200 GPUs, the release gives defenders an auditable open-weight blueprint for autonomous vulnerability patching and policy-cited authorization audits.",
+      "tags": [
+        "UltraCyber",
+        "AsyncGRPO",
+        "Cyber Agents"
+      ],
+      "source_name": "Hugging Face TRL / harness-hub & ExplainX.ai",
+      "source_url": "https://huggingface.co/datasets/harness-hub/UltraCyber",
+      "published_at": "2026-12-05T13:20:00Z",
+      "display_date": "Dec 05, 2026",
+      "read_minutes": 5,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/huggingface-trl-ultracyber-qwen4-defensive-cyber-agent-rl.html"
+    },
+    {
+      "id": "black-forest-labs-flung-8b-language-flow-2026-12-05",
+      "slug": "black-forest-labs-flung-8b-language-flow-model-parallel-decoding",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "Official Research Paper & Hugging Face Weights",
+      "title": "Black Forest Labs Releases FLUNG 8B: Its First Language Model Uses Variational Flow Matching to Draft 128 Tokens in Parallel",
+      "summary": "Black Forest Labs — creators of the FLUX image models — has released FLUNG 8B (7.9B parameters, 9.0B with embeddings), its first language model trained from scratch on ~1T open-source tokens using Variational Flow Matching instead of autoregressive next-token prediction. Drafting and refining 128-token blocks in parallel at up to 6.5 tokens per forward pass (cutting forward passes up to 13x vs. the teacher), FLUNG 8B scores 87.9 on GSM8K, 70.7 on HumanEval, and 76.0 on IFEval while running on a single GPU under a non-commercial CC BY-NC 4.0 research license.",
+      "tags": [
+        "FLUNG 8B",
+        "Flow Matching",
+        "Black Forest Labs"
+      ],
+      "source_name": "Black Forest Labs / arXiv & Hugging Face",
+      "source_url": "https://bfl.ai/research/flung",
+      "published_at": "2026-12-05T07:20:00Z",
+      "display_date": "Dec 05, 2026",
+      "read_minutes": 5,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/black-forest-labs-flung-8b-language-flow-model-parallel-decoding.html"
+    },
+    {
+      "id": "google-medgemma-2-open-medical-tool-calling-2026-12-05",
+      "slug": "google-medgemma-2-open-medical-ai-tool-calling-fhir-edge",
+      "category": "ai-tools",
+      "category_name": "AI Tools",
+      "source_type": "Official Google Research & Open Medical AI Release",
+      "title": "Google Releases MedGemma 2: Open 26B MoE & Edge E4B Medical AI Models With Native FHIR Tool Calling, MCP & Offline Deployment",
+      "summary": "Google has released MedGemma 2 (26B MoE with 4B active parameters and compact E4B), its most capable open medical AI model family built on Gemma 4 for offline hospital servers and mobile edge devices. Moving beyond static medical Q&A, MedGemma 2 adds native tool calling for HL7 FHIR queries, SQL EHR workflows, sandboxed Python clinical calculators, MCP servers, and grounded guideline citations — lifting MedAgentBench success to 83.7% (26B) and boosting E4B MedCalc-Bench accuracy by 56% over Gemma 4.",
+      "tags": [
+        "MedGemma 2",
+        "Tool Calling",
+        "Edge AI"
+      ],
+      "source_name": "Google Research / Hugging Face & MarkTechPost",
+      "source_url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+      "published_at": "2026-12-05T01:25:00Z",
+      "display_date": "Dec 05, 2026",
+      "read_minutes": 5,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/google-medgemma-2-open-medical-ai-tool-calling-fhir-edge.html"
+    },
+    {
+      "id": "wrong-nebula-forma-rust-3d-mcp-2026-12-04",
+      "slug": "forma-pure-rust-headless-3d-modeling-engine-mcp-server-ai-agents",
+      "category": "trending-repos",
+      "category_name": "Trending Repos",
+      "source_type": "Trending GitHub Repo & MCP Server",
+      "title": "Forma Hits 7,300+ GitHub Stars in 48 Hours: Pure-Rust Headless 3D Modeling Engine & 4-Tool MCP Server Built for AI Agents",
+      "summary": "Forma (wrong-nebula/forma) has surged past 7,300 GitHub stars and 590 forks in two days by replacing headless Blender's 953 MB desktop stack and brittle Python (bpy) scripts with a ~1.7 MB pure-Rust 3D modeling engine (~0.8 MB in WebAssembly), declarative pipe language (Forma-Pipe), and 4-tool MCP server. In the author's 12-model evaluation across exact-dimension 3D modeling tasks, AI agents driving Forma cut mean completion tokens by 3.49x (up to 12.8x on Claude Opus 5.5) while lifting Pass@3 accuracy from 79.1% to 95.5% and producing 100% watertight meshes.",
+      "tags": [
+        "Forma",
+        "MCP Server",
+        "Rust 3D"
+      ],
+      "source_name": "GitHub / ExplainX.ai & CellCog",
+      "source_url": "https://github.com/wrong-nebula/forma",
+      "published_at": "2026-12-04T18:30:00Z",
+      "display_date": "Dec 04, 2026",
+      "read_minutes": 5,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/forma-pure-rust-headless-3d-modeling-engine-mcp-server-ai-agents.html"
+    },
+    {
+      "id": "alibaba-qwen4-35b-a3b-2026-12-04",
+      "slug": "alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "Official Release & Hugging Face",
+      "title": "Alibaba Open-Sources Qwen4-35B-A3B: Apache 2.0 Multimodal MoE With Native 1M Context, 3.8B Active Params & NVFP4 KV Cache",
+      "summary": "Alibaba's Qwen Team has open-sourced Qwen4-35B-A3B under the Apache 2.0 license, bringing its next-generation hybrid Gated DeltaNet + Qwen Sparse Attention architecture into a single-GPU and on-device footprint with native text, image, and video understanding plus a 1,048,576-token context window. Activating roughly 3.8B of its 35B main parameters per token alongside 20.5B offloaded Per-Layer N-gram Embeddings (~56.8B stored total) and a 3.6x smaller native NVFP4 KV cache, Qwen4-35B-A3B scores 61.8% on DeepSWE v1.1 and 57.9% on AutomationBench-AA — beating dense Qwen3.8-27B on 10 of 12 benchmarks and trading blows with the 3x-larger Qwen3.8-Flash-Next.",
+      "tags": [
+        "Qwen 4",
+        "Open Weights",
+        "Multimodal MoE"
+      ],
+      "source_name": "Alibaba Qwen / Hugging Face & vLLM",
+      "source_url": "https://huggingface.co/blog/qwen4",
+      "published_at": "2026-12-04T12:30:00Z",
+      "display_date": "Dec 04, 2026",
+      "read_minutes": 5,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html"
+    },
+    {
+      "id": "microsoft-freehand-agent-harness-2026-12-04",
+      "slug": "microsoft-freehand-minimal-agent-harness-beats-codex-claude-code",
+      "category": "ai-agents",
+      "category_name": "Agents & Automation",
+      "source_type": "Official Release & GitHub",
+      "title": "Microsoft Research Open-Sources FreeHand: Minimal Bash-Only Agent Harness Beats Codex, Claude Code & Gemini CLI Across All 11 Frontier Benchmarks at 49% Lower Cost",
+      "summary": "Microsoft Research (with Xi'an Jiaotong, Zhejiang, and Fudan Universities) has open-sourced FreeHand (microsoft/FreeHand, MIT license, freehand-ai on PyPI), a minimalist general-purpose agent harness built around a ~200-word runtime prompt, a single bash tool with model-chosen timeouts, self-editable conversation memory (transcript.json), and a per-turn cost meter. Evaluated across five benchmark suites and three frontier models (GPT-6 Astra, Claude Opus 5.5, and Gemini 4 Carbon), FreeHand outscored every model's own first-party harness (OpenAI Codex, Claude Code, and Gemini CLI) in all 11 tested settings — averaging +5.1 points higher accuracy at 49% lower cost while running 17% to 62% faster.",
+      "tags": [
+        "FreeHand",
+        "Agent Harness",
+        "Microsoft Research"
+      ],
+      "source_name": "Microsoft Research / GitHub & arXiv",
+      "source_url": "https://microsoft.github.io/FreeHand/",
+      "published_at": "2026-12-04T07:00:00Z",
+      "display_date": "Dec 04, 2026",
+      "read_minutes": 5,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/microsoft-freehand-minimal-agent-harness-beats-codex-claude-code.html"
+    },
+    {
+      "id": "intuit-openai-nightfalcon-2026-12-04",
+      "slug": "intuit-openai-nightfalcon-open-source-agentic-security-harness",
+      "category": "trending-repos",
+      "category_name": "Trending Repos",
+      "source_type": "Trending GitHub Repo & Security Release",
+      "title": "Intuit and OpenAI Open-Source NightFalcon: 9-Phase Agentic Security Harness for Claude Code, Codex & Cursor With 87% Confirmed Vulnerability Rate",
+      "summary": "Intuit and OpenAI have open-sourced NightFalcon (intuit/NightFalcon) under the Apache 2.0 license, an agentic security-review harness that runs an enforced nine-phase workflow inside Claude Code, OpenAI Codex, and Cursor to catch business-logic flaws across multi-repository microservices. Tested internally at Intuit with OpenAI Daybreak Red and Daybreak Blue models, NightFalcon achieved an 87% confirmed vulnerability rate across closed findings — uncovering cross-service authorization gaps, excessive permissions, and missing authentication while exporting SARIF, JSON, and interactive HTML executive reports.",
+      "tags": [
+        "NightFalcon",
+        "AI Security",
+        "OpenAI & Intuit"
+      ],
+      "source_name": "Intuit & OpenAI / GitHub",
+      "source_url": "https://github.com/intuit/NightFalcon",
+      "published_at": "2026-12-04T00:45:00Z",
+      "display_date": "Dec 04, 2026",
+      "read_minutes": 5,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/intuit-openai-nightfalcon-open-source-agentic-security-harness.html"
+    },
+    {
+      "id": "nvidia-kumo-engine-2026-12-04",
+      "slug": "nvidia-kumo-engine-open-source-diskgraph-gnn-relational-databases",
+      "category": "ai-tools",
+      "category_name": "AI Tools",
+      "source_type": "Official Release & GitHub",
+      "title": "NVIDIA Open-Sources Kumo Engine: Rust DiskGraph Accelerator for Training GNNs on 50B-Node Relational Databases via NVMe",
+      "summary": "NVIDIA has open-sourced Kumo Engine (kumo-engine 1.2.0) under the Apache 2.0 license, enabling data science and AI agent teams to train Graph Neural Networks (GNNs) directly on multi-terabyte relational databases without manual feature engineering or fitting the graph in RAM. Powered by a Rust-based DiskGraph core that memory-maps linked tables onto local NVMe SSDs, Kumo Engine retrieves 1 million 2-hop neighborhoods in 5.3 seconds (8.8x faster than prepared DuckDB 2.0.0) and scales smoothly to 50-billion-node, 175.5-billion-edge commerce graphs on a single server.",
+      "tags": [
+        "Kumo Engine",
+        "Graph AI",
+        "NVIDIA"
+      ],
+      "source_name": "NVIDIA / GitHub & MarkTechPost",
+      "source_url": "https://github.com/NVIDIA/kumo-engine",
+      "published_at": "2026-12-03T18:35:00Z",
+      "display_date": "Dec 03, 2026",
+      "read_minutes": 5,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/nvidia-kumo-engine-open-source-diskgraph-gnn-relational-databases.html"
+    },
+    {
+      "id": "ai2-molmoweb-2-2026-12-03",
+      "slug": "ai2-molmoweb-2-open-visual-web-agents-reinforcement-learning",
+      "category": "ai-agents",
+      "category_name": "Agents & Automation",
+      "source_type": "Official Release & GitHub",
+      "title": "Ai2 Releases MolmoWeb 2: Open 4B, 9B & 27B Visual Web Agents Trained With Live Reinforcement Learning",
+      "summary": "The Allen Institute for AI (Ai2) has open-sourced MolmoWeb 2 in 4B, 9B, and 27B sizes under the Apache 2.0 license, shipping model weights, the 62,271-trajectory MolmoWebMix2 dataset, asynchronous GRPO reinforcement learning code, and a Chrome side-panel agent extension. Operating purely from browser screenshots without DOM or accessibility trees, MolmoWeb 2 27B reaches 94.2% on WebVoyager, 75.3% on Online-Mind2Web, and 46.0% perfect completion on Odysseys — edging Claude Opus 4.6 (44.5%).",
+      "tags": [
+        "MolmoWeb 2",
+        "Web Agents",
+        "AllenAI"
+      ],
+      "source_name": "AllenAI (Ai2) / Hugging Face",
+      "source_url": "https://huggingface.co/allenai/molmoweb2_27B",
+      "published_at": "2026-12-03T13:05:00Z",
+      "display_date": "Dec 03, 2026",
+      "read_minutes": 5,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/ai2-molmoweb-2-open-visual-web-agents-reinforcement-learning.html"
+    },
+    {
+      "id": "ibm-cuga-vakra-harness-2026-12-03",
+      "slug": "ibm-cuga-agent-harness-vakra-benchmark-open-weight-enterprise-agents",
+      "category": "trending-repos",
+      "category_name": "Trending Repos",
+      "source_type": "Trending GitHub Repo & Research",
+      "title": "IBM Research Open-Sources CUGA Harness Upgrades: Jumping From 19% to 52.8% on VAKRA Multihop Without Changing the Model",
+      "summary": "IBM Research has merged 15 open-source pull requests into cuga-project/cuga-agent (Apache 2.0), proving that agent harness engineering alone can boost an open-weight 120B model (GPT-OSS-120B) from 12% to 67.9% on VAKRA Tool Selection and from 19% to 52.8% on Multihop API tasks. By adding native function calling, a configurable tool shortlister, and a deterministic final-answer pipeline, CUGA outperforms a LangGraph ReAct baseline across all four VAKRA enterprise capabilities and even beats GPT-5.5 ReAct (33.4% vs. 28.8%) on policy-constrained multi-source tasks.",
+      "tags": [
+        "CUGA Agent",
+        "Agent Harness",
+        "IBM Research"
+      ],
+      "source_name": "IBM Research / GitHub",
+      "source_url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+      "published_at": "2026-12-03T07:20:00Z",
+      "display_date": "Dec 03, 2026",
+      "read_minutes": 5,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/ibm-cuga-agent-harness-vakra-benchmark-open-weight-enterprise-agents.html"
+    },
+    {
+      "id": "prior-labs-tabpfn-4-2026-12-03",
+      "slug": "prior-labs-tabpfn-4-tabular-foundation-model-10m-rows-context",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "Official Release & API",
+      "title": "Prior Labs Releases TabPFN-4: Tabular Foundation Model Processing 10M Rows in One Forward Pass",
+      "summary": "Prior Labs has launched TabPFN-4, scaling tabular in-context learning 10x from 1 million to 10 million training rows (up to 20.48 billion cells and 23,000 feature columns) in a single forward pass with zero per-dataset training or hyperparameter tuning. Powered by a subquadratic architecture and updated Thinking mode, TabPFN-4 finishes 10M-row benchmarks in 38 minutes and ranks #1 on BeyondArena 100k+ row datasets with a 1,560 Elo rating.",
+      "tags": [
+        "TabPFN-4",
+        "Tabular AI",
+        "Prior Labs"
+      ],
+      "source_name": "Prior Labs / MarkTechPost",
+      "source_url": "https://priorlabs.ai/blog-posts/tabpfn-4",
+      "published_at": "2026-12-03T00:40:00Z",
+      "display_date": "Dec 03, 2026",
+      "read_minutes": 5,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/prior-labs-tabpfn-4-tabular-foundation-model-10m-rows-context.html"
+    },
+    {
+      "id": "granite-docling-v2-2026-12-03",
+      "slug": "ibm-granite-docling-v2-open-2b-500m-doclang-document-ai",
+      "category": "ai-tools",
+      "category_name": "AI Tools",
+      "source_type": "Official Release & GitHub",
+      "title": "IBM Releases Granite Docling V2: Open 2B & 500M Models for Single-Pass Document Conversion to DocLang",
+      "summary": "IBM Research and the Docling team have open-sourced Granite Docling V2 (2B and 500M) under the Apache 2.0 license, converting complex PDFs, scanned forms, tables, and formulas into structured DocLang markup in a single forward pass. Pooled across 20,502 pages from 10 benchmarks, the 2B model reaches 95.8% content accuracy at 10.1 pages/sec on a single H100 while the 500M density-routed variant hits 94.0% at 18.5 pages/sec.",
+      "tags": [
+        "Docling V2",
+        "Document AI",
+        "IBM Granite"
+      ],
+      "source_name": "IBM Research / Hugging Face",
+      "source_url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+      "published_at": "2026-12-02T19:25:00Z",
+      "display_date": "Dec 02, 2026",
+      "read_minutes": 5,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/ibm-granite-docling-v2-open-2b-500m-doclang-document-ai.html"
+    },
+    {
+      "id": "ai-models-mistral-clipstral-20261202",
+      "slug": "mistral-ai-clipstral-multimodal-embed-open-image-video-text-search",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "github",
+      "title": "Mistral AI Releases Clipstral (Mistral Multimodal Embed): 1.24B Apache 2.0 Encoder for Unified Image, Video & Text Search",
+      "summary": "Mistral AI open-sourced Mistral Multimodal Embed (codenamed Clipstral), a 1.24-billion-parameter dual encoder under Apache 2.0 that maps images, 16-frame video clips, and multilingual text into a single shared 1,024-dimensional embedding space. Evaluated across 37 zero-shot benchmarks, it leads all open-weight encoders up to 4B parameters on both image retrieval (80.2 mean R@1) and video retrieval (64.0 mean R@1) while indexing media collections on a single NVIDIA H100 GPU.",
+      "tags": [
+        "ai-models",
+        "multimodal",
+        "open-source"
+      ],
+      "source_name": "Mistral AI / Hugging Face & MarkTechPost",
+      "source_url": "https://mistral.ai/news/mistral-multimodal-embed/",
+      "published_at": "2026-12-02T13:00:00Z",
+      "display_date": "Dec 02, 2026",
+      "read_minutes": 4,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/mistral-ai-clipstral-multimodal-embed-open-image-video-text-search.html"
+    },
+    {
+      "id": "ai-models-amazon-ergo-20261202",
+      "slug": "amazon-ergo-open-weights-1-1t-moe-coding-agent-model",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "github",
+      "title": "Amazon Releases Ergo: 1.1T Open-Weight MoE Model Built for Agentic Coding",
+      "summary": "Amazon Frontier Model Research (FMR) open-sourced Amazon Ergo, a 1.1-trillion-parameter Mixture-of-Experts (MoE) model with 55B active parameters per token and a 1M-token context window for software engineering and long-horizon agents. Served on AWS Trainium3 in Amazon Bedrock at $1/$3 per million input/output tokens (400+ tok/s, or 2,200 tok/s in Trainium3SR Turbo preview) and downloadable on Hugging Face with day-one vLLM and SGLang support, it ranks first among U.S. open-weight models across seven reported coding benchmarks.",
+      "tags": [
+        "ai-models",
+        "open-weights",
+        "agentic-coding"
+      ],
+      "source_name": "Amazon / Hugging Face & MarkTechPost",
+      "source_url": "https://www.aboutamazon.com/amazon-ergo",
+      "published_at": "2026-12-02T07:10:00Z",
+      "display_date": "Dec 02, 2026",
+      "read_minutes": 4,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/amazon-ergo-open-weights-1-1t-moe-coding-agent-model.html"
+    },
+    {
+      "id": "ai-agent-dr-tulu2-20261202",
+      "slug": "allenai-dr-tulu-2-open-deep-research-agent-simulated-rl",
+      "category": "ai-agents",
+      "category_name": "Agents & Automation",
+      "source_type": "github",
+      "title": "AllenAI Releases DR Tulu 2: 4B Open Deep Research Agent Trained in Simulated Search Environments",
+      "summary": "Allen Institute for AI (Ai2) open-sourced DR-Tulu2-4B and the DR-Anything simulator, topping 9 of 10 open deep-research benchmarks at roughly $0.02 per query without distillation. Built on Qwen3.5-4B with reinforcement learning in simulated web environments, it cuts training search API bills from $4,548 down to $17.52 while delivering 5.25x faster rollout throughput.",
+      "tags": [
+        "ai-agents",
+        "reinforcement-learning",
+        "open-source"
+      ],
+      "source_name": "AllenAI / Hugging Face & GitHub",
+      "source_url": "https://huggingface.co/blog/allenai/dr-tulu2",
+      "published_at": "2026-12-02T01:00:00Z",
+      "display_date": "Dec 02, 2026",
+      "read_minutes": 4,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/allenai-dr-tulu-2-open-deep-research-agent-simulated-rl.html"
+    },
+    {
+      "id": "seed-ai-001",
+      "slug": "welcome-techpulse-wire-ai-agents-repos-desk",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "blog",
+      "title": "How Builders Run Autonomous AI Newsrooms at Zero Cost Using Multi-LLM Fallback Chains",
+      "summary": "Combining free-tier inference from Gemini, Groq, Mistral, OpenRouter, and Cerebras with scheduled static builds lets solo developers ship always-on AI publications without server bills.",
+      "tags": [
+        "ai-models",
+        "llm-routing",
+        "automation"
+      ],
+      "source_name": "Frontier Wire",
+      "source_url": "https://github.com/ajsims23/frontier-wire",
+      "published_at": "2026-12-01T19:00:00Z",
+      "display_date": "Dec 01, 2026",
+      "read_minutes": 2,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/welcome-techpulse-wire-ai-agents-repos-desk.html"
+    },
+    {
+      "id": "seed-ai-002",
+      "slug": "ai-agents-mcp-automation-workflows-guide",
+      "category": "ai-agents",
+      "category_name": "Agents & Automation",
+      "source_type": "github",
+      "title": "AI Agents & MCP Automation: Connecting LLMs Directly to GitHub and Live Tools",
+      "summary": "Model Context Protocol (MCP) servers turn standalone chatbots into autonomous coding and workflow systems that read repos, open PRs, and ship updates.",
+      "tags": [
+        "ai-agents",
+        "mcp",
+        "automation"
+      ],
+      "source_name": "GitHub MCP",
+      "source_url": "https://github.com/github/github-mcp-server",
+      "published_at": "2026-12-01T18:00:00Z",
+      "display_date": "Dec 01, 2026",
+      "read_minutes": 2,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/ai-agents-mcp-automation-workflows-guide.html"
+    }
+  ]
+}
