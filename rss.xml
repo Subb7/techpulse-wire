@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Infisical Agent Vault Trends on GitHub: Network-Boundary Credential Proxy Keeps API Keys, MCP Tokens &amp; DB Passwords Out of AI Agents</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/infisical-agent-vault-credential-proxy-ai-agents-mcp-databases.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/infisical-agent-vault-credential-proxy-ai-agents-mcp-databases.html</guid>
+      <pubDate>2026-12-14T06:55:00Z</pubDate>
+      <description>Infisical is back on GitHub&#x27;s trending list with Agent Vault (in Preview), a network-boundary credential proxy and control plane that lets coding and autonomous agents reach HTTP APIs, remote MCP servers, PostgreSQL/MySQL databases, and SSH hosts without ever seeing raw secrets. Instead of injecting API keys into .env files or container environments, orchestrators issue time-bound session tokens while an isolated proxy attaches real credentials, enforces per-method and per-tool policies, and records encrypted session logs.</description>
+      <category>ai-agents</category>
+    </item>
+    <item>
       <title>Aleph Alpha Releases Bienenelfe-Mini: 11.9B Open-Weight MoE (0.65B Active) With Full Stage Checkpoints Under Apache 2.0</title>
       <link>https://subb7.github.io/techpulse-wire/posts/aleph-alpha-bienenelfe-mini-11-9b-moe-open-weights-apache-2.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/aleph-alpha-bienenelfe-mini-11-9b-moe-open-weights-apache-2.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-07T01:15:00Z</pubDate>
       <description>Surging past 2,560 GitHub stars by December 7, 2026 under the Apache 2.0 license, OpenAI&#x27;s Rust workspace openai/mcpfs mounts one or more Model Context Protocol (MCP) servers as a read-only Linux filesystem over FUSE 3 or vhost-user virtio-fs. Agents read MCP resources and SHA-256-verified skills with cat and grep while invoking MCP tools as executable Bash scripts—keeping host credentials isolated outside sandboxed QEMU guest VMs.</description>
       <category>ai-agents</category>
-    </item>
-    <item>
-      <title>Datasette Agent Showcases Annotated SQLite Charts, Background Agents &amp; Extensible Plugin Tools Under Apache 2.0</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/datasette-agent-open-source-ai-assistant-sqlite-annotated-charts.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/datasette-agent-open-source-ai-assistant-sqlite-annotated-charts.html</guid>
-      <pubDate>2026-12-06T19:25:00Z</pubDate>
-      <description>Highlighted on December 5–6, 2026 as part of Simon Willison&#x27;s Datasette Advent showcase, the Apache 2.0 datasette-agent plugin embeds a tool-calling AI assistant directly into SQLite databases for natural-language SQL exploration, Observable Plot visualizations with automated gap annotations, and permission-gated background agents. Powered by datasette-llm, it works across frontier APIs (OpenAI, Anthropic, Gemini) and local open-weight models via LM Studio, with an extensible register_agent_tools plugin API.</description>
-      <category>ai-tools</category>
     </item>
   </channel>
 </rss>
