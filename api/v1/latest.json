@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-14 01:03 UTC",
-  "count": 53,
+  "generated_at": "2026-12-14 06:57 UTC",
+  "count": 54,
   "articles": [
+    {
+      "id": "2026-12-14-infisical-agent-vault-credential-proxy-ai-agents-mcp-databases",
+      "slug": "infisical-agent-vault-credential-proxy-ai-agents-mcp-databases",
+      "category": "ai-agents",
+      "category_name": "Agents & Automation",
+      "source_type": "open-source",
+      "title": "Infisical Agent Vault Trends on GitHub: Network-Boundary Credential Proxy Keeps API Keys, MCP Tokens & DB Passwords Out of AI Agents",
+      "summary": "Infisical is back on GitHub's trending list with Agent Vault (in Preview), a network-boundary credential proxy and control plane that lets coding and autonomous agents reach HTTP APIs, remote MCP servers, PostgreSQL/MySQL databases, and SSH hosts without ever seeing raw secrets. Instead of injecting API keys into .env files or container environments, orchestrators issue time-bound session tokens while an isolated proxy attaches real credentials, enforces per-method and per-tool policies, and records encrypted session logs.",
+      "tags": [
+        "Infisical",
+        "Agent Security",
+        "MCP Proxy"
+      ],
+      "source_name": "Infisical Docs, GitHub & explainx.ai",
+      "source_url": "https://infisical.com/platform/agent-vault",
+      "published_at": "2026-12-14T06:55:00Z",
+      "display_date": "Dec 14, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/infisical-agent-vault-credential-proxy-ai-agents-mcp-databases.html"
+    },
     {
       "id": "2026-12-14-aleph-alpha-bienenelfe-mini-11-9b-moe-open-weights-apache-2",
       "slug": "aleph-alpha-bienenelfe-mini-11-9b-moe-open-weights-apache-2",
@@ -982,26 +1002,6 @@
       "display_date": "Dec 02, 2026",
       "read_minutes": 4,
       "canonical_url": "https://subb7.github.io/techpulse-wire/posts/allenai-dr-tulu-2-open-deep-research-agent-simulated-rl.html"
-    },
-    {
-      "id": "seed-ai-001",
-      "slug": "welcome-techpulse-wire-ai-agents-repos-desk",
-      "category": "ai-models",
-      "category_name": "AI & Models",
-      "source_type": "blog",
-      "title": "How Builders Run Autonomous AI Newsrooms at Zero Cost Using Multi-LLM Fallback Chains",
-      "summary": "Combining free-tier inference from Gemini, Groq, Mistral, OpenRouter, and Cerebras with scheduled static builds lets solo developers ship always-on AI publications without server bills.",
-      "tags": [
-        "ai-models",
-        "llm-routing",
-        "automation"
-      ],
-      "source_name": "Frontier Wire",
-      "source_url": "https://github.com/ajsims23/frontier-wire",
-      "published_at": "2026-12-01T19:00:00Z",
-      "display_date": "Dec 01, 2026",
-      "read_minutes": 2,
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/welcome-techpulse-wire-ai-agents-repos-desk.html"
     }
   ]
 }
