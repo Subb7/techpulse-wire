@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Aleph Alpha Releases Bienenelfe-Mini: 11.9B Open-Weight MoE (0.65B Active) With Full Stage Checkpoints Under Apache 2.0 — TechPulse Wire</title>
+  <meta name="description" content="German AI lab Aleph Alpha has open-sourced Bienenelfe-Mini under Apache 2.0, an English-German sparse Mixture-of-Experts model activating just 0.65B of its 11.9B parameters per token across a 262K native context window. Built as a single-GPU research proxy for the 78.1B Bienenelfe family, the release publishes open checkpoints at every training stage—from pre-training and SFT to RL with and without on-policy distillation." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/aleph-alpha-bienenelfe-mini-11-9b-moe-open-weights-apache-2.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Aleph Alpha Releases Bienenelfe-Mini: 11.9B Open-Weight MoE (0.65B Active) With Full Stage Checkpoints Under Apache 2.0" />
+  <meta property="og:description" content="German AI lab Aleph Alpha has open-sourced Bienenelfe-Mini under Apache 2.0, an English-German sparse Mixture-of-Experts model activating just 0.65B of its 11.9B parameters per token across a 262K native context window. Built as a single-GPU research proxy for the 78.1B Bienenelfe family, the release publishes open checkpoints at every training stage—from pre-training and SFT to RL with and without on-policy distillation." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/aleph-alpha-bienenelfe-mini-11-9b-moe-open-weights-apache-2.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Aleph Alpha Releases Bienenelfe-Mini: 11.9B Open-Weight MoE (0.65B Active) With Full Stage Checkpoints Under Apache 2.0",
+  "description": "German AI lab Aleph Alpha has open-sourced Bienenelfe-Mini under Apache 2.0, an English-German sparse Mixture-of-Experts model activating just 0.65B of its 11.9B parameters per token across a 262K native context window. Built as a single-GPU research proxy for the 78.1B Bienenelfe family, the release publishes open checkpoints at every training stage—from pre-training and SFT to RL with and without on-policy distillation.",
+  "datePublished": "2026-12-14T01:05:00Z",
+  "dateModified": "2026-12-14T01:05:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/aleph-alpha-bienenelfe-mini-11-9b-moe-open-weights-apache-2.html"
+  },
+  "articleSection": "AI & Models",
+  "keywords": "Aleph Alpha, Open Weights, Sparse MoE",
+  "citation": "https://aleph-alpha.com/en/blog/bienenelfe-mini/"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What hardware do I need to run or fine-tune Bienenelfe-Mini?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The default FP8 checkpoint requires ~12.2 GB of VRAM on an FP8-capable GPU such as an H100 or B200 (serving up to 40 concurrent 262K-token sequences on one H100). The BF16 revision (`rl-step2000-bf16`) needs ~23.8 GB on a single 40 GB or 80 GB A100, while the official `Q4_K_M` GGUF build runs in ~8 GB on laptops and CPUs. For reinforcement learning via `verl`, a single 8-GPU A100/H100 node is sufficient."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did Aleph Alpha release Base, SFT, RL, and +OPD checkpoints separately?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bienenelfe-Mini is designed as an open research workbench rather than a black-box chat model. Publishing branches from pre-training (10T), mid-training (12T), long-context extension (12.1T), SFT (268B), and every 500 RL steps—both with and without on-policy distillation (`+OPD`) from Bienenelfe 1.1—lets researchers start custom fine-tuning at any stage or directly measure how each training phase shifts reasoning, safety, and hallucination rates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I deploy Bienenelfe-Mini in a customer-facing production app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Although the weights carry a permissive Apache 2.0 license, Aleph Alpha explicitly states in both its blog post and Hugging Face model cards that Bienenelfe-Mini is not intended for production deployment or decision-support systems. Its 0.65B active parameter budget makes it great for research and prototyping, whereas Aleph Alpha recommends the full-scale Bienenelfe 1.1 for production workloads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much quality does GGUF quantization lose on Bienenelfe-Mini?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "According to Aleph Alpha's quantization benchmarks against the unquantized 65.5 overall score, `Q6_K` holds steady (+0.2 points), `Q4_K_M` drops 2.0 points, and `IQ4_XS` drops 2.7 points. Dropping down to `IQ3_XXS`, however, causes a sharp 13.4-point overall decline (including -20.1 on English math and -17.6 on code), so builders should stay at 4-bit (`Q4_K_M`) or higher."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-models">AI &amp; Models</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #3b82f6">AI &amp; Models</span>
+      
+      <span class="meta-dot">Dec 14, 2026 · 6 min read</span>
+    </div>
+
+    <h1>Aleph Alpha Releases Bienenelfe-Mini: 11.9B Open-Weight MoE (0.65B Active) With Full Stage Checkpoints Under Apache 2.0</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/aleph-alpha-bienenelfe-mini-11-9b-moe-open-weights-apache-2.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">German AI lab Aleph Alpha has open-sourced Bienenelfe-Mini under Apache 2.0, an English-German sparse Mixture-of-Experts model activating just 0.65B of its 11.9B parameters per token across a 262K native context window. Built as a single-GPU research proxy for the 78.1B Bienenelfe family, the release publishes open checkpoints at every training stage—from pre-training and SFT to RL with and without on-policy distillation.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>Ultra-Sparse 0.65B Active Footprint:</strong> Bienenelfe-Mini packs 11.9B total parameters across 50 all-MoE layers (384 routed experts, 6 active plus 1 shared per token) with 262,144-token native context (extrapolated to 1M), fitting in ~12.2 GB FP8 on one H100, ~23.8 GB BF16 on one A100, or ~8 GB as Q4_K_M GGUF on laptops.</li>
+        
+        <li><strong>Full Lifecycle Open Checkpoints:</strong> Unlike typical weight drops, Aleph Alpha published four Apache 2.0 Hugging Face repositories covering Base (including 10T pre-training and 12T mid-training branches), SFT (268B tokens), RL (every 500 steps), an on-policy distilled (+OPD) variant, and official GGUF builds.</li>
+        
+        <li><strong>Pareto-Frontier Small-Model Scores:</strong> On Aleph Alpha&#39;s self-reported evaluation suite, Bienenelfe-Mini posts a 65.5 post-trained Overall score (71.0 Base), outscoring Qwen3.5 4B (59.4, 4.66B active) and MiniCPM5 2B (57.7, 2.52B active), with 86.9 on AIME 2026 (EN), 76.5 on LiveCodeBench v6, and 57.8 on SWE-bench Verified.</li>
+        
+        <li><strong>Single-Node RL Research Proxy:</strong> Trained with Muon and AdamW and supporting four reasoning efforts (none, low, medium, high) plus tool calling, RL training with verl fits on a single 8-GPU A100 or H100 node—letting academic labs replicate post-training experiments cheaply.</li>
+        
+        <li><strong>Watch Out For:</strong> Aleph Alpha explicitly warns Bienenelfe-Mini is a research model not intended for production deployment; it is text-only and English/German-focused, scores just 5.4 on Humanity&#39;s Last Exam Diamond (EN), trails Qwen3.5 4B on long-context reasoning (44.3 vs. 67.0 on AA-LCR), and loses 13.4 overall points under aggressive IQ3_XXS quantization.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Heidelberg-based AI lab Aleph Alpha has released Bienenelfe-Mini under the Apache 2.0 license, making the smallest member of its bilingual English-German Bienenelfe family openly available to researchers and local AI builders. Originally engineered as an internal proxy model for Aleph Alpha&#39;s model factory—allowing the team to test pre-training data mixes, supervised fine-tuning (SFT) recipes, and reinforcement learning (RL) penalties before scaling up to the 78.1B-parameter Bienenelfe 1.0 and 1.1—Bienenelfe-Mini uses the exact same 50-layer all-MoE structure at 2.5x narrower width (model dimension 1,024 vs. 2,560). Every layer houses 384 routed experts (activating 6 per token) plus 1 shared expert, resulting in 11.9B total parameters (11,924,513,024) and only 0.65B active parameters per token (645,767,424). Attention alternates in a 4:1 ratio between 512-token sliding-window layers and full attention every fifth layer, using 20 query heads and 2 KV heads with a 128,000-token bilingual vocabulary. The model was pre-trained from scratch on 10T tokens (with Muon for 2D backbone weights and AdamW elsewhere), followed by 2T mid-training tokens and 100B long-context extension tokens up to 262,144 tokens native (1,048,576 extrapolated), then post-trained via 8,000 steps of SFT (~268B tokens) and 2,000 steps of RL with an added abstention reward for closed-book QA. Crucially, Aleph Alpha released four Hugging Face repositories (`Bienenelfe-Mini`, `Bienenelfe-Mini-Base`, `Bienenelfe-Mini-SFT`, and `Bienenelfe-Mini-GGUF`) containing intermediate pre-training, mid-training, and 500-step RL checkpoints alongside an on-policy distillation (`+OPD`) run from Bienenelfe 1.1.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Academic labs and independent researchers rarely get access to a high-performing sparse MoE model that actually fits on modest hardware—let alone one with every intermediate training checkpoint exposed. By activating only 0.65B parameters per token while retaining a median of 83% of Bienenelfe 1.1&#39;s post-trained benchmark scores (and 89% of Bienenelfe 1.0&#39;s), Bienenelfe-Mini demonstrates how far fine-grained expert routing (384 experts) and over-training (10T pre-training tokens, roughly 3x the tokens-per-parameter ratio of Bienenelfe 1.0) can push small-compute reasoning. Just as valuable are Aleph Alpha&#39;s candid proxy-scaling findings: across 18 SFT data recipes, Bienenelfe-Mini predicted full-scale rankings with ~90% agreement on knowledge, math, and code when recipes differed by at least 10 points, but dropped to chance level on agentic benchmarks—showing builders exactly where small proxy experiments transfer and where full-scale validation remains unavoidable. Similarly, publishing both standard RL (`65.5` overall) and on-policy distilled `+OPD` (`65.3` overall) trajectories gives researchers a controlled testbed to study why distillation accelerates early RL convergence (71.7 vs. 54.4 on LiveCodeBench v6 at step 100) before plateauing near pure RL by step 2,000.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Bienenelfe-Mini vs. Open Small MoE &amp; Dense Models (Aleph Alpha Self-Reported Post-Trained Suite) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Model</th><th>Total / Active Params</th><th>Native Context &amp; Modality</th><th>Overall (EN / DE)</th><th>AIME 2026 (EN) / LiveCodeBench v6 / SWE-bench</th><th>GPQA Diamond (EN) / AA-Omniscience Index</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Bienenelfe-Mini (Apache 2.0)</td><td>11.9B / 0.65B (384-expert MoE)</td><td>262K (1M ext.) · Text (EN/DE)</td><td>65.5 (63.0 / 68.0)</td><td>86.9 / 76.5 / 57.8</td><td>73.9 / -18.0</td></tr>
+            
+            <tr><td>Bienenelfe-Mini (+OPD)</td><td>11.9B / 0.65B (MoE + RL Distillation)</td><td>262K (1M ext.) · Text (EN/DE)</td><td>65.3 (63.7 / 66.9)</td><td>87.9 / 79.9 / 57.2</td><td>78.0 / -26.7</td></tr>
+            
+            <tr><td>Qwen3.5 4B (Apache 2.0)</td><td>4B LM / 4.66B active (Dense Hybrid)</td><td>262K (1M YaRN) · Text, Image, Video</td><td>59.4 (60.1 / 58.7)</td><td>83.5 / 41.6 / 56.8</td><td>78.0 / -62.0</td></tr>
+            
+            <tr><td>MiniCPM5 2B</td><td>Dense / 2.52B active</td><td>Dense · Multimodal</td><td>57.7 (58.5 / 56.9)</td><td>88.5 / 72.7 / 52.6</td><td>67.1 / -12.2</td></tr>
+            
+            <tr><td>Gemma 4 E2B (Apache 2.0)</td><td>5.1B / 2.3B effective</td><td>128K · Text, Image, Audio</td><td>39.8 (37.7 / 41.9)</td><td>40.2 / 48.8 / 9.4</td><td>39.6 / -23.8</td></tr>
+            
+            <tr><td>Granite 4.0-H-Tiny (Apache 2.0)</td><td>7B / ~1B active (MoE + Mamba2)</td><td>128K · Text</td><td>27.8 (25.5 / 30.1)</td><td>2.9 / 21.1 / 1.2</td><td>33.3 / -73.0</td></tr>
+            
+            <tr><td>Bienenelfe 1.1 (Reference)</td><td>~78B / 3.44B active (MoE)</td><td>262K (1M ext.) · Text (EN/DE)</td><td>75.6 (73.6 / 77.6)</td><td>95.8 / 93.0 / 70.4</td><td>88.1 / -14.8</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>For ML researchers and post-training engineers, Bienenelfe-Mini is an ideal sandbox for studying MoE routing, SFT data ablation, RL reward shaping, and abstention without burning multi-node clusters—a single 8x A100 80GB or H100 node handles 64K-token `verl` RL rollouts, and a single H100 serves up to 40 concurrent 262K-token sequences in FP8. For local experimentation on consumer laptops or Apple Silicon, stick to `Q6_K` (+0.2 overall delta) or `Q4_K_M` (~8 GB, -2.0 delta) GGUF builds via `llama.cpp`, Ollama, or LM Studio, and avoid `IQ3_XXS` where math and coding scores collapse sharply (-13.4 overall). Keep Aleph Alpha&#39;s boundary clear: treat Bienenelfe-Mini strictly as a research, evaluation, and prototyping vehicle, and graduate to Bienenelfe 1.1 or a dedicated production model before shipping customer-facing systems.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Serve Bienenelfe-Mini via vLLM (FP8 / BF16) or Run Locally With llama.cpp &amp; Ollama</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Serve on a single FP8 GPU (H100/B200, ~12.2 GB VRAM) with reasoning &amp; tool-calling parsers
+pip install &#34;aleph-alpha-inference&gt;=3&#34;
+vllm serve Aleph-Alpha/Bienenelfe-Mini \
+  --kv-cache-dtype fp8 \
+  --reasoning-parser bienenelfe1 \
+  --tool-call-parser bienenelfe1 \
+  --enable-auto-tool-choice
+
+# (On A100 or non-FP8 GPUs, append: --revision rl-step2000-bf16)
+
+# 2. Run locally on CPU / Apple Metal / consumer GPU (~8 GB) via llama.cpp or Ollama
+llama-server --temp 1.0 --top-p 0.99 --top-k 128 \
+  -hf Aleph-Alpha/Bienenelfe-Mini-GGUF:Q4_K_M
+
+# Or with Ollama:
+ollama run hf.co/Aleph-Alpha/Bienenelfe-Mini-GGUF:Q4_K_M</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>What hardware do I need to run or fine-tune Bienenelfe-Mini?</h3>
+          <p>The default FP8 checkpoint requires ~12.2 GB of VRAM on an FP8-capable GPU such as an H100 or B200 (serving up to 40 concurrent 262K-token sequences on one H100). The BF16 revision (`rl-step2000-bf16`) needs ~23.8 GB on a single 40 GB or 80 GB A100, while the official `Q4_K_M` GGUF build runs in ~8 GB on laptops and CPUs. For reinforcement learning via `verl`, a single 8-GPU A100/H100 node is sufficient.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Why did Aleph Alpha release Base, SFT, RL, and +OPD checkpoints separately?</h3>
+          <p>Bienenelfe-Mini is designed as an open research workbench rather than a black-box chat model. Publishing branches from pre-training (10T), mid-training (12T), long-context extension (12.1T), SFT (268B), and every 500 RL steps—both with and without on-policy distillation (`+OPD`) from Bienenelfe 1.1—lets researchers start custom fine-tuning at any stage or directly measure how each training phase shifts reasoning, safety, and hallucination rates.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Can I deploy Bienenelfe-Mini in a customer-facing production app?</h3>
+          <p>Although the weights carry a permissive Apache 2.0 license, Aleph Alpha explicitly states in both its blog post and Hugging Face model cards that Bienenelfe-Mini is not intended for production deployment or decision-support systems. Its 0.65B active parameter budget makes it great for research and prototyping, whereas Aleph Alpha recommends the full-scale Bienenelfe 1.1 for production workloads.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How much quality does GGUF quantization lose on Bienenelfe-Mini?</h3>
+          <p>According to Aleph Alpha&#39;s quantization benchmarks against the unquantized 65.5 overall score, `Q6_K` holds steady (+0.2 points), `Q4_K_M` drops 2.0 points, and `IQ4_XS` drops 2.7 points. Dropping down to `IQ3_XXS`, however, causes a sharp 13.4-point overall decline (including -20.1 on English math and -17.6 on code), so builders should stay at 4-bit (`Q4_K_M`) or higher.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Aleph Alpha</span><span class="tag">#Open Weights</span><span class="tag">#Sparse MoE</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://aleph-alpha.com/en/blog/bienenelfe-mini/" target="_blank" rel="noopener">Aleph Alpha Research Blog</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="google-deepmind-alphafold-kinome-154m-kinase-signaling-predictions.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Google DeepMind Releases AlphaFold Kinome: 154.7M Kinase Signaling Predictions Across 6 Species</span>
+          <span class="related-meta">Dec 13, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="openjiuwen-fast-evolve-evotrias-coding-agents-algorithm-optimization.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">openJiuwen Releases FAST-Evolve With EvoTrias Plugin: Separation-of-Powers Algorithm Optimization for Claude Code &amp; OpenCode</span>
+          <span class="related-meta">Dec 13, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="github-copilot-decision-models-public-preview-sdk-headless-cli.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">GitHub Copilot Opens Decision Models in Public Preview Across SDK and Headless CLI</span>
+          <span class="related-meta">Dec 13, 2026 · 5 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://aleph-alpha.com/en/blog/bienenelfe-mini/" target="_blank" rel="noopener">Aleph Alpha Research Blog — Bienenelfe-Mini: A Capable MoE for Research ↗</a></li>
+          
+          <li><a href="https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini" target="_blank" rel="noopener">Hugging Face — Aleph-Alpha/Bienenelfe-Mini (Final RL FP8 &amp; Intermediate Branches) ↗</a></li>
+          
+          <li><a href="https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini-Base" target="_blank" rel="noopener">Hugging Face — Aleph-Alpha/Bienenelfe-Mini-Base (Pre-Training &amp; Mid-Training Checkpoints) ↗</a></li>
+          
+          <li><a href="https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini-SFT" target="_blank" rel="noopener">Hugging Face — Aleph-Alpha/Bienenelfe-Mini-SFT (268B-Token SFT Checkpoint) ↗</a></li>
+          
+          <li><a href="https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini-GGUF" target="_blank" rel="noopener">Hugging Face — Aleph-Alpha/Bienenelfe-Mini-GGUF (Official Quantized Builds) ↗</a></li>
+          
+          <li><a href="https://www.marktechpost.com/2026/12/13/aleph-alpha-bienenelfe-mini-moe-model/" target="_blank" rel="noopener">MarkTechPost — Aleph Alpha Releases Bienenelfe-Mini: 11.9B MoE, 0.65B Active Params ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html" target="_blank" rel="noopener">TechPulse Wire — Alibaba Open-Sources Qwen4-35B-A3B Multimodal MoE With Native 1M Context ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/ant-group-ling-3-2-flash-open-weights-mit-560b-moe-deepswe.html" target="_blank" rel="noopener">TechPulse Wire — Ant Group Open-Sources Ling-3.2-Flash (560B MIT Multimodal MoE) ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/unsloth-v0-1-929-train-lora-on-gguf-exllamav3-strata-qwen4.html" target="_blank" rel="noopener">TechPulse Wire — Unsloth v0.1.929-beta Adds Direct GGUF LoRA Training &amp; ExLlamaV3 ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
