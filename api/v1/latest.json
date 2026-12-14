@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-14 06:57 UTC",
-  "count": 54,
+  "generated_at": "2026-12-14 13:16 UTC",
+  "count": 55,
   "articles": [
+    {
+      "id": "2026-12-14-ace-music-v1-flash-looped-2b-local-song-generation-mlx-vllm",
+      "slug": "ace-music-v1-flash-looped-2b-local-song-generation-mlx-vllm",
+      "category": "trending-repos",
+      "category_name": "Trending Repos",
+      "source_type": "open-source",
+      "title": "ACE Music V1 Flash Trends on GitHub: Looped 2B Transformer Streams 10-Minute 48 kHz Songs Locally on 8 GB GPUs",
+      "summary": "ACE-Music/ACE-Music-V1-Flash has crossed 2,260 GitHub stars by bringing full-song generation—up to 10 minutes of 48 kHz stereo audio across 30 languages—onto local laptops and 8 GB GPUs faster than real time. Built around a Qwen3.5-2B looped transformer paired with a DSpark draft model, a 2B DiT, and a streaming convolutional decoder, the release ships native installers, MLX/vLLM/C++ backends, an HTTP API, ComfyUI nodes, and an installable agent skill.",
+      "tags": [
+        "ACE Music",
+        "Looped Transformer",
+        "Local Audio AI"
+      ],
+      "source_name": "ACE-Music GitHub, Hugging Face & ComfyUI Wiki",
+      "source_url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+      "published_at": "2026-12-14T13:20:00Z",
+      "display_date": "Dec 14, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/ace-music-v1-flash-looped-2b-local-song-generation-mlx-vllm.html"
+    },
     {
       "id": "2026-12-14-infisical-agent-vault-credential-proxy-ai-agents-mcp-databases",
       "slug": "infisical-agent-vault-credential-proxy-ai-agents-mcp-databases",
@@ -982,26 +1002,6 @@
       "display_date": "Dec 02, 2026",
       "read_minutes": 4,
       "canonical_url": "https://subb7.github.io/techpulse-wire/posts/amazon-ergo-open-weights-1-1t-moe-coding-agent-model.html"
-    },
-    {
-      "id": "ai-agent-dr-tulu2-20261202",
-      "slug": "allenai-dr-tulu-2-open-deep-research-agent-simulated-rl",
-      "category": "ai-agents",
-      "category_name": "Agents & Automation",
-      "source_type": "github",
-      "title": "AllenAI Releases DR Tulu 2: 4B Open Deep Research Agent Trained in Simulated Search Environments",
-      "summary": "Allen Institute for AI (Ai2) open-sourced DR-Tulu2-4B and the DR-Anything simulator, topping 9 of 10 open deep-research benchmarks at roughly $0.02 per query without distillation. Built on Qwen3.5-4B with reinforcement learning in simulated web environments, it cuts training search API bills from $4,548 down to $17.52 while delivering 5.25x faster rollout throughput.",
-      "tags": [
-        "ai-agents",
-        "reinforcement-learning",
-        "open-source"
-      ],
-      "source_name": "AllenAI / Hugging Face & GitHub",
-      "source_url": "https://huggingface.co/blog/allenai/dr-tulu2",
-      "published_at": "2026-12-02T01:00:00Z",
-      "display_date": "Dec 02, 2026",
-      "read_minutes": 4,
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/allenai-dr-tulu-2-open-deep-research-agent-simulated-rl.html"
     }
   ]
 }
