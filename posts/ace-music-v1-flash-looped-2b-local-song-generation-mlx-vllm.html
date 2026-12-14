@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>ACE Music V1 Flash Trends on GitHub: Looped 2B Transformer Streams 10-Minute 48 kHz Songs Locally on 8 GB GPUs — TechPulse Wire</title>
+  <meta name="description" content="ACE-Music/ACE-Music-V1-Flash has crossed 2,260 GitHub stars by bringing full-song generation—up to 10 minutes of 48 kHz stereo audio across 30 languages—onto local laptops and 8 GB GPUs faster than real time. Built around a Qwen3.5-2B looped transformer paired with a DSpark draft model, a 2B DiT, and a streaming convolutional decoder, the release ships native installers, MLX/vLLM/C++ backends, an HTTP API, ComfyUI nodes, and an installable agent skill." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/ace-music-v1-flash-looped-2b-local-song-generation-mlx-vllm.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="ACE Music V1 Flash Trends on GitHub: Looped 2B Transformer Streams 10-Minute 48 kHz Songs Locally on 8 GB GPUs" />
+  <meta property="og:description" content="ACE-Music/ACE-Music-V1-Flash has crossed 2,260 GitHub stars by bringing full-song generation—up to 10 minutes of 48 kHz stereo audio across 30 languages—onto local laptops and 8 GB GPUs faster than real time. Built around a Qwen3.5-2B looped transformer paired with a DSpark draft model, a 2B DiT, and a streaming convolutional decoder, the release ships native installers, MLX/vLLM/C++ backends, an HTTP API, ComfyUI nodes, and an installable agent skill." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/ace-music-v1-flash-looped-2b-local-song-generation-mlx-vllm.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "ACE Music V1 Flash Trends on GitHub: Looped 2B Transformer Streams 10-Minute 48 kHz Songs Locally on 8 GB GPUs",
+  "description": "ACE-Music/ACE-Music-V1-Flash has crossed 2,260 GitHub stars by bringing full-song generation—up to 10 minutes of 48 kHz stereo audio across 30 languages—onto local laptops and 8 GB GPUs faster than real time. Built around a Qwen3.5-2B looped transformer paired with a DSpark draft model, a 2B DiT, and a streaming convolutional decoder, the release ships native installers, MLX/vLLM/C++ backends, an HTTP API, ComfyUI nodes, and an installable agent skill.",
+  "datePublished": "2026-12-14T13:20:00Z",
+  "dateModified": "2026-12-14T13:20:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/ace-music-v1-flash-looped-2b-local-song-generation-mlx-vllm.html"
+  },
+  "articleSection": "Trending Repos",
+  "keywords": "ACE Music, Looped Transformer, Local Audio AI",
+  "citation": "https://github.com/ACE-Music/ACE-Music-V1-Flash"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What hardware do I need to run ACE Music V1 Flash locally?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ACE Music V1 Flash requires about 13 GB of disk space and runs down to an 8 GB GPU using quantized language model weights (`lm-int4` at 1.9 GB, or `lm-fp8`/`lm-mxfp8` at 2.6 GB on RTX 40/50 series) alongside the shared 5.9 GB DiT and 0.8 GB audio decoder. It supports Apple Silicon (MLX 4-bit/8-bit), NVIDIA CUDA (vLLM), AMD ROCm, Vulkan, and CPU."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the looped transformer architecture work in ACE Music V1 Flash?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The language model is based on `Qwen/Qwen3.5-2B-Base` with its 24 layers arranged in a prelude–recurrent block–coda layout: each token passes through 8 prelude layers, loops through the middle 8 recurrent layers twice by default (yielding 32 effective layers without adding parameters), and finishes through 8 coda layers. The same weights support 1, 2, or 3 recurrent passes to trade speed for higher quality."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use ACE Music V1 Flash commercially?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Be careful to check both licenses: the source code in the GitHub repository is licensed under Apache-2.0 (and the base LM derives from Apache-2.0 Qwen3.5-2B-Base), but the published model weights are released under the separate **ACE Music v1 Flash Community License Agreement**. Review that agreement's exact commercial and redistribution terms before using generated audio or weights in commercial products."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between the standalone acemusic app and the ComfyUI workflow?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The standalone `acemusic` desktop app, CLI, and local HTTP service (`127.0.0.1:23765`) support real-time audio streaming, editable ABC scores, prefix retakes (`acemusic retake --at`), reference timbre covers, and the bundled agent skill. The ComfyUI template (merged in PR 18379 using the 6.92 GB INT8 repack) supports prompt/lyrics generation and optional ABC scoring, but omits streaming, retakes, timbre covers, transcripts, stems, and voice cloning."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#trending-repos">Trending Repos</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #ef4444">Trending Repos</span>
+      
+      <span class="meta-dot">Dec 14, 2026 · 6 min read</span>
+    </div>
+
+    <h1>ACE Music V1 Flash Trends on GitHub: Looped 2B Transformer Streams 10-Minute 48 kHz Songs Locally on 8 GB GPUs</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/ace-music-v1-flash-looped-2b-local-song-generation-mlx-vllm.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">ACE-Music/ACE-Music-V1-Flash has crossed 2,260 GitHub stars by bringing full-song generation—up to 10 minutes of 48 kHz stereo audio across 30 languages—onto local laptops and 8 GB GPUs faster than real time. Built around a Qwen3.5-2B looped transformer paired with a DSpark draft model, a 2B DiT, and a streaming convolutional decoder, the release ships native installers, MLX/vLLM/C++ backends, an HTTP API, ComfyUI nodes, and an installable agent skill.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>Faster-Than-Real-Time Local Song Streaming:</strong> Generates up to 10 minutes (600 seconds) of 48 kHz stereo vocal or instrumental music in 30 languages, delivering first audio in 4.4 s on an RTX 5090 and 10.7 s on an M5 Max—finishing a 3 min 40 s song in 55 seconds.</li>
+        
+        <li><strong>Looped Qwen3.5-2B + DSpark + 2B DiT Pipeline:</strong> Modifies Qwen3.5-2B so its 24 layers run as 32 (running the middle 8 recurrent layers twice per token by default, with 1–3 pass support), accelerated by a 5-layer DSpark speculative drafter and streamed in 30.72 s windows through a 2B DiT and convolutional audio decoder.</li>
+        
+        <li><strong>Top Open-Weight Scores on WildSongBench:</strong> Posts an 83.28 overall index on WildSongBench (192 Chinese and English prompts), 6.582 SongBench mean (ahead of YuE2&#39;s 6.494), and 4.791 on Q3O prompt adherence—trailing only hosted Mureka 9 (83.94, 16 s first audio) overall.</li>
+        
+        <li><strong>Desktop App, CLI, HTTP API, ComfyUI &amp; Agent Skill:</strong> Runs across Apple Silicon (MLX 4-bit/8-bit), NVIDIA (BF16/INT8/INT4/FP8/MXFP8 via vLLM), AMD ROCm, Vulkan, and CPU down to 8 GB VRAM, with day-one ComfyUI support (PR 18379) and an agent skill for Claude Code and Gemini CLI.</li>
+        
+        <li><strong>Watch Out For:</strong> The code repository is Apache-2.0, but the model weights use the separate ACE Music v1 Flash Community License Agreement—review those terms before commercial deployment. Expect ~13 GB of disk space, an unsigned macOS desktop app requiring `xattr -cr`, and narrower features in the ComfyUI template (no streaming, prefix retake, reference timbre cover, or stems inside the ComfyUI nodes).</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Released on December 11 and rapidly climbing past 2,260 GitHub stars (with active commits through December 14, 2026), **ACE Music V1 Flash** (`ACE-Music/ACE-Music-V1-Flash`) is the local-inference edition of ACE Music v1—the hosted vocal music model that ranked first on Artificial Analysis&#39;s vocal leaderboard on December 3, 2026 (Elo 1158). Rather than shipping a single monolithic audio transformer that requires datacenter GPUs, the ACE Music team combined three staged models that stream audio while the track is still being composed. First, a **looped 2B language model** derived from `Qwen/Qwen3.5-2B-Base` expands 24 physical layers into 32 effective layers using a prelude–recurrent block–coda layout: the middle 8 layers execute twice per token by default (with the same weights supporting 1, 2, or 3 passes, scoring 6.463, 6.484, and 6.509 SongBench mean respectively). It writes a song plan, an optional editable musical score in **ABC notation**, and 25 music tokens per second, accelerated by a 5-layer **DSpark** speculative draft model (3.1 GB). Next, a **2B Diffusion Transformer (DiT, 5.9 GB)** and a **convolutional audio decoder (0.8 GB)** render 48 kHz stereo audio one 30.72-second window at a time, allowing playback to start in 4.4 seconds on an RTX 5090 or 10.7 seconds on an M5 Max. On Hugging Face (`ACE-Music/ACE-Music-V1-Flash`), the team published precision-matched LM builds ranging from `lm-mlx-4bit` (1.1 GB for Apple Silicon) and `lm-int4` (1.9 GB for 8 GB GPUs) up to `lm-fp8` / `lm-mxfp8` (2.6 GB for RTX 40/50 series) and `lm/` BF16 (3.9 GB), while ComfyUI merged native node support the same evening (PR 18379) alongside a 6.92 GB `ace_music_v1_flash_int8_convrot.safetensors` repack from Comfy-Org.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Full-length AI song generation has mostly remained locked behind hosted subscriptions with per-track credits, opaque queue latencies, and cloud-only privacy constraints. Earlier open-weight models either stopped at short clips, took minutes before producing audible output, or required high-VRAM server cards that priced out indie game studios, podcast producers, and local-first creative apps. ACE Music V1 Flash shows that **looped transformer depth reuse** plus **speculative token drafting** can deliver frontier-tier musical coherence and prompt adherence inside a laptop memory envelope: every machine benchmarked by the authors generates audio faster than real time, from 8x real-time on an RTX 5090 down to 1.2x on a 16 GB Radeon. Equally notable for builders is the shift from opaque prompt-to-WAV black boxes to **inspectable, steerable workflows**—Flash can emit BPM, key, meter, melody, and chords as editable ABC notation before synthesis, supports `acemusic retake SONG --at 30` to keep the first 30 seconds and rewrite the rest, exposes a local HTTP API on `127.0.0.1:23765`, and ships a ready-made `skills/acemusic` agent skill so coding agents can generate and iterate on audio assets directly.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>ACE Music V1 Flash Benchmarks &amp; Quantization Profiles (WildSongBench, 192 Prompts) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Model / Configuration</th><th>SongBench Mean</th><th>SongEval Mean</th><th>Q3O Prompt Adherence</th><th>Phoneme Error Rate (PER ↓)</th><th>Deployment &amp; Hardware Notes</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>ACE Music V1 Flash (Default)</td><td>6.582</td><td>4.291</td><td>4.791</td><td>0.0949</td><td>83.28 WSB overall index; 4.4 s first audio (RTX 5090), 10.7 s (M5 Max); local 8 GB+ VRAM</td></tr>
+            
+            <tr><td>ACE Music V1 Flash (With ABC Score)</td><td>6.517</td><td>4.273</td><td>4.729</td><td>0.0812</td><td>Adds editable ABC notation score &amp; plan (BPM, key, meter); lowers vocal PER to 0.0812</td></tr>
+            
+            <tr><td>YuE2 (With Score)</td><td>6.494</td><td>4.235</td><td>4.682</td><td>0.0830</td><td>Open-weight baseline from YuE2 paper; slightly higher PQ (8.285 vs 8.205) and MuLan (0.496 vs 0.449)</td></tr>
+            
+            <tr><td>Mureka 9 (Hosted Reference)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Hosted closed service; 83.94 WSB overall index with 16 s time to first audio</td></tr>
+            
+            <tr><td>ACE Music V1 Flash (ComfyUI Repack)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>6.92 GB INT8 checkpoint (`Comfy-Org/ACE-Music-V1-Flash`); no streaming, retake, or stems in graph</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>If you are building local audio pipelines, indie game prototyping tools, or agent-driven media workflows, start with the standalone `acemusic` CLI and background HTTP service rather than the ComfyUI node graph—the standalone service unlocks streaming playback, ABC score editing, `--cover`, and `acemusic retake --at` partial regenerations that the ComfyUI template currently omits. Match your Hugging Face download flags to your GPU (`lm-mlx-4bit` + `drafter` on Apple Silicon, `lm-int4` or `lm-fp8`/`lm-mxfp8` on 8 GB NVIDIA GPUs, or full `lm/` BF16 on 24 GB+ cards) to avoid downloading unnecessary multi-gigabyte weight variants. Before shipping Flash inside a commercial SaaS or studio pipeline, have legal review the **ACE Music v1 Flash Community License Agreement** governing the weights (distinct from the Apache-2.0 source code), and run `acemusic profile` on your target machine to verify real-time factor headroom.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Install ACE Music V1 Flash Locally, Stream a Song, Retake From 30s &amp; Add the Agent Skill</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. One-line install on macOS (Apple Silicon) or Linux (x86-64)
+curl -fsSL https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.sh | sh
+
+# 2. Generate a song from a built-in example or your own prompt + lyrics (opens UI at http://127.0.0.1:23765)
+acemusic run --example 009 -o duet.flac
+acemusic run &#34;upbeat synth-pop chorus with crisp drums&#34; --lyrics-file lyrics.txt --abc -o song.flac
+
+# 3. Keep the first 30 seconds of a generated song and rewrite the rest
+acemusic retake &lt;SONG_ID&gt; --at 30
+
+# 4. Or download only Apple Silicon 4-bit weights via Hugging Face CLI
+hf download ACE-Music/ACE-Music-V1-Flash --local-dir models \
+  --include config.json &#34;lm-mlx-4bit/*&#34; &#34;drafter/*&#34; &#34;dit/*&#34; &#34;decoder/*&#34;
+acemusic service start --models ./models
+
+# 5. Install the bundled agent skill for coding agents
+npx skills add ACE-Music/ACE-Music-V1-Flash</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>What hardware do I need to run ACE Music V1 Flash locally?</h3>
+          <p>ACE Music V1 Flash requires about 13 GB of disk space and runs down to an 8 GB GPU using quantized language model weights (`lm-int4` at 1.9 GB, or `lm-fp8`/`lm-mxfp8` at 2.6 GB on RTX 40/50 series) alongside the shared 5.9 GB DiT and 0.8 GB audio decoder. It supports Apple Silicon (MLX 4-bit/8-bit), NVIDIA CUDA (vLLM), AMD ROCm, Vulkan, and CPU.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How does the looped transformer architecture work in ACE Music V1 Flash?</h3>
+          <p>The language model is based on `Qwen/Qwen3.5-2B-Base` with its 24 layers arranged in a prelude–recurrent block–coda layout: each token passes through 8 prelude layers, loops through the middle 8 recurrent layers twice by default (yielding 32 effective layers without adding parameters), and finishes through 8 coda layers. The same weights support 1, 2, or 3 recurrent passes to trade speed for higher quality.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Can I use ACE Music V1 Flash commercially?</h3>
+          <p>Be careful to check both licenses: the source code in the GitHub repository is licensed under Apache-2.0 (and the base LM derives from Apache-2.0 Qwen3.5-2B-Base), but the published model weights are released under the separate **ACE Music v1 Flash Community License Agreement**. Review that agreement&#39;s exact commercial and redistribution terms before using generated audio or weights in commercial products.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What is the difference between the standalone acemusic app and the ComfyUI workflow?</h3>
+          <p>The standalone `acemusic` desktop app, CLI, and local HTTP service (`127.0.0.1:23765`) support real-time audio streaming, editable ABC scores, prefix retakes (`acemusic retake --at`), reference timbre covers, and the bundled agent skill. The ComfyUI template (merged in PR 18379 using the 6.92 GB INT8 repack) supports prompt/lyrics generation and optional ABC scoring, but omits streaming, retakes, timbre covers, transcripts, stems, and voice cloning.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#ACE Music</span><span class="tag">#Looped Transformer</span><span class="tag">#Local Audio AI</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://github.com/ACE-Music/ACE-Music-V1-Flash" target="_blank" rel="noopener">ACE-Music GitHub, Hugging Face &amp; ComfyUI Wiki</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="infisical-agent-vault-credential-proxy-ai-agents-mcp-databases.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">Infisical Agent Vault Trends on GitHub: Network-Boundary Credential Proxy Keeps API Keys, MCP Tokens &amp; DB Passwords Out of AI Agents</span>
+          <span class="related-meta">Dec 14, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="aleph-alpha-bienenelfe-mini-11-9b-moe-open-weights-apache-2.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Aleph Alpha Releases Bienenelfe-Mini: 11.9B Open-Weight MoE (0.65B Active) With Full Stage Checkpoints Under Apache 2.0</span>
+          <span class="related-meta">Dec 14, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="google-deepmind-alphafold-kinome-154m-kinase-signaling-predictions.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Google DeepMind Releases AlphaFold Kinome: 154.7M Kinase Signaling Predictions Across 6 Species</span>
+          <span class="related-meta">Dec 13, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://github.com/ACE-Music/ACE-Music-V1-Flash" target="_blank" rel="noopener">GitHub — ACE-Music/ACE-Music-V1-Flash (Source Code, CLI, Desktop App &amp; Docs) ↗</a></li>
+          
+          <li><a href="https://huggingface.co/ACE-Music/ACE-Music-V1-Flash" target="_blank" rel="noopener">Hugging Face — ACE-Music/ACE-Music-V1-Flash (Model Weights, Quantizations &amp; WildSongBench Table) ↗</a></li>
+          
+          <li><a href="https://acemusic.ai" target="_blank" rel="noopener">ACE Music — Official Hosted Web Demo (acemusic.ai) ↗</a></li>
+          
+          <li><a href="https://comfyui-wiki.com/en/news/2026-12-11-ace-music-v1-flash" target="_blank" rel="noopener">ComfyUI Wiki — ACE Music v1 Flash: Open Source Songs in ComfyUI (PR 18379) ↗</a></li>
+          
+          <li><a href="https://www.remio.ai/post/ace-music-v1-flash-release-targets-local-gpus" target="_blank" rel="noopener">remio AI — ACE Music v1 Flash Release Targets Local GPUs ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/cohere-transcribe-2-nano-open-weight-asr-timestamps-vllm.html" target="_blank" rel="noopener">TechPulse Wire — Cohere Transcribe 2 Nano Brings Open-Weight Speech-to-Text With Timestamps to vLLM ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/cloudflare-open-sources-infire-rust-llm-inference-engine-rdma-mooncake.html" target="_blank" rel="noopener">TechPulse Wire — Cloudflare Open-Sources Infire: Rust LLM Inference Engine With RDMA &amp; Mooncake ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/sfumato-ai-tela-cuda-minimax-h3-3gb-vram-inference-engine.html" target="_blank" rel="noopener">TechPulse Wire — Sfumato AI&#39;s Tela Runs MiniMax-H3 Locally in 3 GB VRAM With Custom CUDA Kernels ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>

@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>ACE Music V1 Flash Trends on GitHub: Looped 2B Transformer Streams 10-Minute 48 kHz Songs Locally on 8 GB GPUs</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/ace-music-v1-flash-looped-2b-local-song-generation-mlx-vllm.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/ace-music-v1-flash-looped-2b-local-song-generation-mlx-vllm.html</guid>
+      <pubDate>2026-12-14T13:20:00Z</pubDate>
+      <description>ACE-Music/ACE-Music-V1-Flash has crossed 2,260 GitHub stars by bringing full-song generation—up to 10 minutes of 48 kHz stereo audio across 30 languages—onto local laptops and 8 GB GPUs faster than real time. Built around a Qwen3.5-2B looped transformer paired with a DSpark draft model, a 2B DiT, and a streaming convolutional decoder, the release ships native installers, MLX/vLLM/C++ backends, an HTTP API, ComfyUI nodes, and an installable agent skill.</description>
+      <category>trending-repos</category>
+    </item>
+    <item>
       <title>Infisical Agent Vault Trends on GitHub: Network-Boundary Credential Proxy Keeps API Keys, MCP Tokens &amp; DB Passwords Out of AI Agents</title>
       <link>https://subb7.github.io/techpulse-wire/posts/infisical-agent-vault-credential-proxy-ai-agents-mcp-databases.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/infisical-agent-vault-credential-proxy-ai-agents-mcp-databases.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-07T07:20:00Z</pubDate>
       <description>Passing 3,610 GitHub stars and 675 forks by December 7, 2026 under the MIT license, jesdga95/basalt v0.7.0 and v0.7.1 add native Qwen4-35B-A3B support and vLLM-style continuous batching for NVIDIA Blackwell GPUs (RTX 50-series and DGX Spark). Speaking both OpenAI and Anthropic APIs from a single 34.4 GB .basalt pack, v0.7.1 keeps all 64 concurrent slots resident beside every expert at 1M context while fixing batch-rounding drift so solo and 64-request streams emit identical tokens.</description>
       <category>trending-repos</category>
-    </item>
-    <item>
-      <title>OpenAI Open-Sources mcpfs: Rust Adapter Mounting MCP Servers as Read-Only Linux Filesystems for Shell &amp; VM Agents</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/openai-mcpfs-mount-mcp-servers-read-only-linux-filesystem.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/openai-mcpfs-mount-mcp-servers-read-only-linux-filesystem.html</guid>
-      <pubDate>2026-12-07T01:15:00Z</pubDate>
-      <description>Surging past 2,560 GitHub stars by December 7, 2026 under the Apache 2.0 license, OpenAI&#x27;s Rust workspace openai/mcpfs mounts one or more Model Context Protocol (MCP) servers as a read-only Linux filesystem over FUSE 3 or vhost-user virtio-fs. Agents read MCP resources and SHA-256-verified skills with cat and grep while invoking MCP tools as executable Bash scripts—keeping host credentials isolated outside sandboxed QEMU guest VMs.</description>
-      <category>ai-agents</category>
     </item>
   </channel>
 </rss>
