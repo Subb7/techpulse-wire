@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-13 19:30 UTC",
-  "count": 52,
+  "generated_at": "2026-12-14 01:03 UTC",
+  "count": 53,
   "articles": [
+    {
+      "id": "2026-12-14-aleph-alpha-bienenelfe-mini-11-9b-moe-open-weights-apache-2",
+      "slug": "aleph-alpha-bienenelfe-mini-11-9b-moe-open-weights-apache-2",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "open-source",
+      "title": "Aleph Alpha Releases Bienenelfe-Mini: 11.9B Open-Weight MoE (0.65B Active) With Full Stage Checkpoints Under Apache 2.0",
+      "summary": "German AI lab Aleph Alpha has open-sourced Bienenelfe-Mini under Apache 2.0, an English-German sparse Mixture-of-Experts model activating just 0.65B of its 11.9B parameters per token across a 262K native context window. Built as a single-GPU research proxy for the 78.1B Bienenelfe family, the release publishes open checkpoints at every training stage—from pre-training and SFT to RL with and without on-policy distillation.",
+      "tags": [
+        "Aleph Alpha",
+        "Open Weights",
+        "Sparse MoE"
+      ],
+      "source_name": "Aleph Alpha Research Blog",
+      "source_url": "https://aleph-alpha.com/en/blog/bienenelfe-mini/",
+      "published_at": "2026-12-14T01:05:00Z",
+      "display_date": "Dec 14, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/aleph-alpha-bienenelfe-mini-11-9b-moe-open-weights-apache-2.html"
+    },
     {
       "id": "2026-12-14-google-deepmind-alphafold-kinome-154m-kinase-signaling-predictions",
       "slug": "google-deepmind-alphafold-kinome-154m-kinase-signaling-predictions",
@@ -982,26 +1002,6 @@
       "display_date": "Dec 01, 2026",
       "read_minutes": 2,
       "canonical_url": "https://subb7.github.io/techpulse-wire/posts/welcome-techpulse-wire-ai-agents-repos-desk.html"
-    },
-    {
-      "id": "seed-ai-002",
-      "slug": "ai-agents-mcp-automation-workflows-guide",
-      "category": "ai-agents",
-      "category_name": "Agents & Automation",
-      "source_type": "github",
-      "title": "AI Agents & MCP Automation: Connecting LLMs Directly to GitHub and Live Tools",
-      "summary": "Model Context Protocol (MCP) servers turn standalone chatbots into autonomous coding and workflow systems that read repos, open PRs, and ship updates.",
-      "tags": [
-        "ai-agents",
-        "mcp",
-        "automation"
-      ],
-      "source_name": "GitHub MCP",
-      "source_url": "https://github.com/github/github-mcp-server",
-      "published_at": "2026-12-01T18:00:00Z",
-      "display_date": "Dec 01, 2026",
-      "read_minutes": 2,
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/ai-agents-mcp-automation-workflows-guide.html"
     }
   ]
 }
