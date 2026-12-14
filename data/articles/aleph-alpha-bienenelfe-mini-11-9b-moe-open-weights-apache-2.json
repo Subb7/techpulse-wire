@@ -1,0 +1,172 @@
+{
+  "id": "2026-12-14-aleph-alpha-bienenelfe-mini-11-9b-moe-open-weights-apache-2",
+  "slug": "aleph-alpha-bienenelfe-mini-11-9b-moe-open-weights-apache-2",
+  "category": "ai-models",
+  "source_type": "open-source",
+  "title": "Aleph Alpha Releases Bienenelfe-Mini: 11.9B Open-Weight MoE (0.65B Active) With Full Stage Checkpoints Under Apache 2.0",
+  "summary": "German AI lab Aleph Alpha has open-sourced Bienenelfe-Mini under Apache 2.0, an English-German sparse Mixture-of-Experts model activating just 0.65B of its 11.9B parameters per token across a 262K native context window. Built as a single-GPU research proxy for the 78.1B Bienenelfe family, the release publishes open checkpoints at every training stage—from pre-training and SFT to RL with and without on-policy distillation.",
+  "tags": [
+    "Aleph Alpha",
+    "Open Weights",
+    "Sparse MoE"
+  ],
+  "source_name": "Aleph Alpha Research Blog",
+  "source_url": "https://aleph-alpha.com/en/blog/bienenelfe-mini/",
+  "published_at": "2026-12-14T01:05:00Z",
+  "display_date": "Dec 14, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "Ultra-Sparse 0.65B Active Footprint",
+      "text": "Bienenelfe-Mini packs 11.9B total parameters across 50 all-MoE layers (384 routed experts, 6 active plus 1 shared per token) with 262,144-token native context (extrapolated to 1M), fitting in ~12.2 GB FP8 on one H100, ~23.8 GB BF16 on one A100, or ~8 GB as Q4_K_M GGUF on laptops."
+    },
+    {
+      "label": "Full Lifecycle Open Checkpoints",
+      "text": "Unlike typical weight drops, Aleph Alpha published four Apache 2.0 Hugging Face repositories covering Base (including 10T pre-training and 12T mid-training branches), SFT (268B tokens), RL (every 500 steps), an on-policy distilled (+OPD) variant, and official GGUF builds."
+    },
+    {
+      "label": "Pareto-Frontier Small-Model Scores",
+      "text": "On Aleph Alpha's self-reported evaluation suite, Bienenelfe-Mini posts a 65.5 post-trained Overall score (71.0 Base), outscoring Qwen3.5 4B (59.4, 4.66B active) and MiniCPM5 2B (57.7, 2.52B active), with 86.9 on AIME 2026 (EN), 76.5 on LiveCodeBench v6, and 57.8 on SWE-bench Verified."
+    },
+    {
+      "label": "Single-Node RL Research Proxy",
+      "text": "Trained with Muon and AdamW and supporting four reasoning efforts (none, low, medium, high) plus tool calling, RL training with verl fits on a single 8-GPU A100 or H100 node—letting academic labs replicate post-training experiments cheaply."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "Aleph Alpha explicitly warns Bienenelfe-Mini is a research model not intended for production deployment; it is text-only and English/German-focused, scores just 5.4 on Humanity's Last Exam Diamond (EN), trails Qwen3.5 4B on long-context reasoning (44.3 vs. 67.0 on AA-LCR), and loses 13.4 overall points under aggressive IQ3_XXS quantization."
+    }
+  ],
+  "what_happened": "Heidelberg-based AI lab Aleph Alpha has released Bienenelfe-Mini under the Apache 2.0 license, making the smallest member of its bilingual English-German Bienenelfe family openly available to researchers and local AI builders. Originally engineered as an internal proxy model for Aleph Alpha's model factory—allowing the team to test pre-training data mixes, supervised fine-tuning (SFT) recipes, and reinforcement learning (RL) penalties before scaling up to the 78.1B-parameter Bienenelfe 1.0 and 1.1—Bienenelfe-Mini uses the exact same 50-layer all-MoE structure at 2.5x narrower width (model dimension 1,024 vs. 2,560). Every layer houses 384 routed experts (activating 6 per token) plus 1 shared expert, resulting in 11.9B total parameters (11,924,513,024) and only 0.65B active parameters per token (645,767,424). Attention alternates in a 4:1 ratio between 512-token sliding-window layers and full attention every fifth layer, using 20 query heads and 2 KV heads with a 128,000-token bilingual vocabulary. The model was pre-trained from scratch on 10T tokens (with Muon for 2D backbone weights and AdamW elsewhere), followed by 2T mid-training tokens and 100B long-context extension tokens up to 262,144 tokens native (1,048,576 extrapolated), then post-trained via 8,000 steps of SFT (~268B tokens) and 2,000 steps of RL with an added abstention reward for closed-book QA. Crucially, Aleph Alpha released four Hugging Face repositories (`Bienenelfe-Mini`, `Bienenelfe-Mini-Base`, `Bienenelfe-Mini-SFT`, and `Bienenelfe-Mini-GGUF`) containing intermediate pre-training, mid-training, and 500-step RL checkpoints alongside an on-policy distillation (`+OPD`) run from Bienenelfe 1.1.",
+  "why_it_matters": "Academic labs and independent researchers rarely get access to a high-performing sparse MoE model that actually fits on modest hardware—let alone one with every intermediate training checkpoint exposed. By activating only 0.65B parameters per token while retaining a median of 83% of Bienenelfe 1.1's post-trained benchmark scores (and 89% of Bienenelfe 1.0's), Bienenelfe-Mini demonstrates how far fine-grained expert routing (384 experts) and over-training (10T pre-training tokens, roughly 3x the tokens-per-parameter ratio of Bienenelfe 1.0) can push small-compute reasoning. Just as valuable are Aleph Alpha's candid proxy-scaling findings: across 18 SFT data recipes, Bienenelfe-Mini predicted full-scale rankings with ~90% agreement on knowledge, math, and code when recipes differed by at least 10 points, but dropped to chance level on agentic benchmarks—showing builders exactly where small proxy experiments transfer and where full-scale validation remains unavoidable. Similarly, publishing both standard RL (`65.5` overall) and on-policy distilled `+OPD` (`65.3` overall) trajectories gives researchers a controlled testbed to study why distillation accelerates early RL convergence (71.7 vs. 54.4 on LiveCodeBench v6 at step 100) before plateauing near pure RL by step 2,000.",
+  "comparison": {
+    "title": "Bienenelfe-Mini vs. Open Small MoE & Dense Models (Aleph Alpha Self-Reported Post-Trained Suite)",
+    "headers": [
+      "Model",
+      "Total / Active Params",
+      "Native Context & Modality",
+      "Overall (EN / DE)",
+      "AIME 2026 (EN) / LiveCodeBench v6 / SWE-bench",
+      "GPQA Diamond (EN) / AA-Omniscience Index"
+    ],
+    "rows": [
+      [
+        "Bienenelfe-Mini (Apache 2.0)",
+        "11.9B / 0.65B (384-expert MoE)",
+        "262K (1M ext.) · Text (EN/DE)",
+        "65.5 (63.0 / 68.0)",
+        "86.9 / 76.5 / 57.8",
+        "73.9 / -18.0"
+      ],
+      [
+        "Bienenelfe-Mini (+OPD)",
+        "11.9B / 0.65B (MoE + RL Distillation)",
+        "262K (1M ext.) · Text (EN/DE)",
+        "65.3 (63.7 / 66.9)",
+        "87.9 / 79.9 / 57.2",
+        "78.0 / -26.7"
+      ],
+      [
+        "Qwen3.5 4B (Apache 2.0)",
+        "4B LM / 4.66B active (Dense Hybrid)",
+        "262K (1M YaRN) · Text, Image, Video",
+        "59.4 (60.1 / 58.7)",
+        "83.5 / 41.6 / 56.8",
+        "78.0 / -62.0"
+      ],
+      [
+        "MiniCPM5 2B",
+        "Dense / 2.52B active",
+        "Dense · Multimodal",
+        "57.7 (58.5 / 56.9)",
+        "88.5 / 72.7 / 52.6",
+        "67.1 / -12.2"
+      ],
+      [
+        "Gemma 4 E2B (Apache 2.0)",
+        "5.1B / 2.3B effective",
+        "128K · Text, Image, Audio",
+        "39.8 (37.7 / 41.9)",
+        "40.2 / 48.8 / 9.4",
+        "39.6 / -23.8"
+      ],
+      [
+        "Granite 4.0-H-Tiny (Apache 2.0)",
+        "7B / ~1B active (MoE + Mamba2)",
+        "128K · Text",
+        "27.8 (25.5 / 30.1)",
+        "2.9 / 21.1 / 1.2",
+        "33.3 / -73.0"
+      ],
+      [
+        "Bienenelfe 1.1 (Reference)",
+        "~78B / 3.44B active (MoE)",
+        "262K (1M ext.) · Text (EN/DE)",
+        "75.6 (73.6 / 77.6)",
+        "95.8 / 93.0 / 70.4",
+        "88.1 / -14.8"
+      ]
+    ]
+  },
+  "builder_takeaway": "For ML researchers and post-training engineers, Bienenelfe-Mini is an ideal sandbox for studying MoE routing, SFT data ablation, RL reward shaping, and abstention without burning multi-node clusters—a single 8x A100 80GB or H100 node handles 64K-token `verl` RL rollouts, and a single H100 serves up to 40 concurrent 262K-token sequences in FP8. For local experimentation on consumer laptops or Apple Silicon, stick to `Q6_K` (+0.2 overall delta) or `Q4_K_M` (~8 GB, -2.0 delta) GGUF builds via `llama.cpp`, Ollama, or LM Studio, and avoid `IQ3_XXS` where math and coding scores collapse sharply (-13.4 overall). Keep Aleph Alpha's boundary clear: treat Bienenelfe-Mini strictly as a research, evaluation, and prototyping vehicle, and graduate to Bienenelfe 1.1 or a dedicated production model before shipping customer-facing systems.",
+  "quick_start": {
+    "label": "Serve Bienenelfe-Mini via vLLM (FP8 / BF16) or Run Locally With llama.cpp & Ollama",
+    "code": "# 1. Serve on a single FP8 GPU (H100/B200, ~12.2 GB VRAM) with reasoning & tool-calling parsers\npip install \"aleph-alpha-inference>=3\"\nvllm serve Aleph-Alpha/Bienenelfe-Mini \\\n  --kv-cache-dtype fp8 \\\n  --reasoning-parser bienenelfe1 \\\n  --tool-call-parser bienenelfe1 \\\n  --enable-auto-tool-choice\n\n# (On A100 or non-FP8 GPUs, append: --revision rl-step2000-bf16)\n\n# 2. Run locally on CPU / Apple Metal / consumer GPU (~8 GB) via llama.cpp or Ollama\nllama-server --temp 1.0 --top-p 0.99 --top-k 128 \\\n  -hf Aleph-Alpha/Bienenelfe-Mini-GGUF:Q4_K_M\n\n# Or with Ollama:\nollama run hf.co/Aleph-Alpha/Bienenelfe-Mini-GGUF:Q4_K_M"
+  },
+  "resources": [
+    {
+      "label": "Aleph Alpha Research Blog — Bienenelfe-Mini: A Capable MoE for Research",
+      "url": "https://aleph-alpha.com/en/blog/bienenelfe-mini/"
+    },
+    {
+      "label": "Hugging Face — Aleph-Alpha/Bienenelfe-Mini (Final RL FP8 & Intermediate Branches)",
+      "url": "https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini"
+    },
+    {
+      "label": "Hugging Face — Aleph-Alpha/Bienenelfe-Mini-Base (Pre-Training & Mid-Training Checkpoints)",
+      "url": "https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini-Base"
+    },
+    {
+      "label": "Hugging Face — Aleph-Alpha/Bienenelfe-Mini-SFT (268B-Token SFT Checkpoint)",
+      "url": "https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini-SFT"
+    },
+    {
+      "label": "Hugging Face — Aleph-Alpha/Bienenelfe-Mini-GGUF (Official Quantized Builds)",
+      "url": "https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini-GGUF"
+    },
+    {
+      "label": "MarkTechPost — Aleph Alpha Releases Bienenelfe-Mini: 11.9B MoE, 0.65B Active Params",
+      "url": "https://www.marktechpost.com/2026/12/13/aleph-alpha-bienenelfe-mini-moe-model/"
+    },
+    {
+      "label": "TechPulse Wire — Alibaba Open-Sources Qwen4-35B-A3B Multimodal MoE With Native 1M Context",
+      "url": "https://subb7.github.io/techpulse-wire/posts/alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html"
+    },
+    {
+      "label": "TechPulse Wire — Ant Group Open-Sources Ling-3.2-Flash (560B MIT Multimodal MoE)",
+      "url": "https://subb7.github.io/techpulse-wire/posts/ant-group-ling-3-2-flash-open-weights-mit-560b-moe-deepswe.html"
+    },
+    {
+      "label": "TechPulse Wire — Unsloth v0.1.929-beta Adds Direct GGUF LoRA Training & ExLlamaV3",
+      "url": "https://subb7.github.io/techpulse-wire/posts/unsloth-v0-1-929-train-lora-on-gguf-exllamav3-strata-qwen4.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What hardware do I need to run or fine-tune Bienenelfe-Mini?",
+      "a": "The default FP8 checkpoint requires ~12.2 GB of VRAM on an FP8-capable GPU such as an H100 or B200 (serving up to 40 concurrent 262K-token sequences on one H100). The BF16 revision (`rl-step2000-bf16`) needs ~23.8 GB on a single 40 GB or 80 GB A100, while the official `Q4_K_M` GGUF build runs in ~8 GB on laptops and CPUs. For reinforcement learning via `verl`, a single 8-GPU A100/H100 node is sufficient."
+    },
+    {
+      "q": "Why did Aleph Alpha release Base, SFT, RL, and +OPD checkpoints separately?",
+      "a": "Bienenelfe-Mini is designed as an open research workbench rather than a black-box chat model. Publishing branches from pre-training (10T), mid-training (12T), long-context extension (12.1T), SFT (268B), and every 500 RL steps—both with and without on-policy distillation (`+OPD`) from Bienenelfe 1.1—lets researchers start custom fine-tuning at any stage or directly measure how each training phase shifts reasoning, safety, and hallucination rates."
+    },
+    {
+      "q": "Can I deploy Bienenelfe-Mini in a customer-facing production app?",
+      "a": "Although the weights carry a permissive Apache 2.0 license, Aleph Alpha explicitly states in both its blog post and Hugging Face model cards that Bienenelfe-Mini is not intended for production deployment or decision-support systems. Its 0.65B active parameter budget makes it great for research and prototyping, whereas Aleph Alpha recommends the full-scale Bienenelfe 1.1 for production workloads."
+    },
+    {
+      "q": "How much quality does GGUF quantization lose on Bienenelfe-Mini?",
+      "a": "According to Aleph Alpha's quantization benchmarks against the unquantized 65.5 overall score, `Q6_K` holds steady (+0.2 points), `Q4_K_M` drops 2.0 points, and `IQ4_XS` drops 2.7 points. Dropping down to `IQ3_XXS`, however, causes a sharp 13.4-point overall decline (including -20.1 on English math and -17.6 on code), so builders should stay at 4-bit (`Q4_K_M`) or higher."
+    }
+  ]
+}
