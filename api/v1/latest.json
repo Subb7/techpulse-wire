@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-14 13:16 UTC",
-  "count": 55,
+  "generated_at": "2026-12-14 19:25 UTC",
+  "count": 56,
   "articles": [
+    {
+      "id": "2026-12-14-deepseek-v4-1-flash-1214-mit-open-weights-parallel-tools-computer-use",
+      "slug": "deepseek-v4-1-flash-1214-mit-open-weights-parallel-tools-computer-use",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "open-source",
+      "title": "DeepSeek Releases DeepSeek-V4.1-Flash-1214 Under MIT: Parallel Tool Calling, 83.3% OSWorld Computer Use & Day-Zero Workers AI",
+      "summary": "DeepSeek has released DeepSeek-V4.1-Flash-1214 across its web app, API, Hugging Face, and ModelScope under the MIT License, pairing a 552B multimodal MoE backbone (8B active prefill / 16B active decode) with a 1M-token context window and parallel tool calling. The upgrade jumps from 39.2 to 61.1 on Terminal-Bench 4.1, hits 13.1 on SWE-sweep ahead of GPT 6.2 Sol and Claude Opus 5.5, and launches day-zero on Cloudflare Workers AI at $0.30 per million input tokens.",
+      "tags": [
+        "DeepSeek V4.1",
+        "Open Weights",
+        "Computer Use"
+      ],
+      "source_name": "DeepSeek API Docs, Hugging Face & Cloudflare Workers AI",
+      "source_url": "https://api-docs.deepseek.com/news/news261214/",
+      "published_at": "2026-12-14T19:25:00Z",
+      "display_date": "Dec 14, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/deepseek-v4-1-flash-1214-mit-open-weights-parallel-tools-computer-use.html"
+    },
     {
       "id": "2026-12-14-ace-music-v1-flash-looped-2b-local-song-generation-mlx-vllm",
       "slug": "ace-music-v1-flash-looped-2b-local-song-generation-mlx-vllm",
@@ -982,26 +1002,6 @@
       "display_date": "Dec 02, 2026",
       "read_minutes": 4,
       "canonical_url": "https://subb7.github.io/techpulse-wire/posts/mistral-ai-clipstral-multimodal-embed-open-image-video-text-search.html"
-    },
-    {
-      "id": "ai-models-amazon-ergo-20261202",
-      "slug": "amazon-ergo-open-weights-1-1t-moe-coding-agent-model",
-      "category": "ai-models",
-      "category_name": "AI & Models",
-      "source_type": "github",
-      "title": "Amazon Releases Ergo: 1.1T Open-Weight MoE Model Built for Agentic Coding",
-      "summary": "Amazon Frontier Model Research (FMR) open-sourced Amazon Ergo, a 1.1-trillion-parameter Mixture-of-Experts (MoE) model with 55B active parameters per token and a 1M-token context window for software engineering and long-horizon agents. Served on AWS Trainium3 in Amazon Bedrock at $1/$3 per million input/output tokens (400+ tok/s, or 2,200 tok/s in Trainium3SR Turbo preview) and downloadable on Hugging Face with day-one vLLM and SGLang support, it ranks first among U.S. open-weight models across seven reported coding benchmarks.",
-      "tags": [
-        "ai-models",
-        "open-weights",
-        "agentic-coding"
-      ],
-      "source_name": "Amazon / Hugging Face & MarkTechPost",
-      "source_url": "https://www.aboutamazon.com/amazon-ergo",
-      "published_at": "2026-12-02T07:10:00Z",
-      "display_date": "Dec 02, 2026",
-      "read_minutes": 4,
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/amazon-ergo-open-weights-1-1t-moe-coding-agent-model.html"
     }
   ]
 }
