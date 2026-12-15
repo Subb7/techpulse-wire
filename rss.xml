@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>OpenAI Launches Skydive for macOS: Real-Time Voice &amp; Live-Video Computer Use Runs 10x Faster on GPT-6.1 Terra</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/openai-skydive-real-time-voice-computer-use-macos-gpt-6-1-terra.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/openai-skydive-real-time-voice-computer-use-macos-gpt-6-1-terra.html</guid>
+      <pubDate>2026-12-15T07:05:00Z</pubDate>
+      <description>OpenAI has launched Skydive inside the ChatGPT desktop app for macOS, replacing slow screenshot-and-wait computer use with a rebuilt live video and audio streaming interface powered by GPT-6.1 Terra. Operating over 10x faster than ChatGPT&#x27;s previous computer use—cutting benchmark task times from 11 minutes to roughly 2 minutes—Skydive lets Pro and Business Premium users control desktop apps by voice or text, interrupt mid-task, and receive live on-screen annotations.</description>
+      <category>ai-tools</category>
+    </item>
+    <item>
       <title>Cloudflare Rebuilds security-audit-skill Around a Scripted Unit-Review Harness: 87.7k GitHub Stars, ~90% Run Consistency &amp; Incremental CI Diff Audits</title>
       <link>https://subb7.github.io/techpulse-wire/posts/cloudflare-security-audit-skill-v2-scripted-unit-review-harness-mit.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/cloudflare-security-audit-skill-v2-scripted-unit-review-harness-mit.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-08T00:40:00Z</pubDate>
       <description>Ant Group&#x27;s inclusionAI has published ungated MIT-licensed open weights for Ling-3.2-flash on Hugging Face, a 560B-parameter native multimodal Mixture-of-Experts model activating 25B parameters per token across a 1M-token context window. Shipping as a 574.7 GB FP8 checkpoint with day-one SGLang and vLLM serving recipes, it jumps to 72.1% on DeepSWE, 19.1% on Terminal-Bench-Science 0.1, and 92.1 on OmniDocBench 1.5.</description>
       <category>ai-models</category>
-    </item>
-    <item>
-      <title>Cohere Launches Transcribe 2 (2B) &amp; Transcribe 2 Nano (450M) Under Apache 2.0: 4.39% English WER, 10 ms Word Timestamps &amp; 8,120x Real-Time vLLM Serving</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/cohere-transcribe-2-nano-open-weight-asr-timestamps-vllm.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/cohere-transcribe-2-nano-open-weight-asr-timestamps-vllm.html</guid>
-      <pubDate>2026-12-07T18:50:00Z</pubDate>
-      <description>Cohere and Cohere Labs have open-sourced Transcribe 2 (2B) and Transcribe 2 Nano (450M) under the Apache 2.0 license, combining a FastConformer encoder with a grouped-query-attention Transformer decoder across 14 languages. Reaching a 4.39% English WER on the Hugging Face Open ASR Leaderboard while serving at up to 8,120x real time on a single H100 via vLLM, the release adds 10 ms word-level timestamps, forced alignment, automatic language detection, and verbatim or clean dictation modes.</description>
-      <category>ai-tools</category>
     </item>
   </channel>
 </rss>

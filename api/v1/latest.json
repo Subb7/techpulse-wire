@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-15 01:31 UTC",
-  "count": 57,
+  "generated_at": "2026-12-15 07:05 UTC",
+  "count": 58,
   "articles": [
+    {
+      "id": "2026-12-15-openai-skydive-real-time-voice-computer-use-macos-gpt-6-1-terra",
+      "slug": "openai-skydive-real-time-voice-computer-use-macos-gpt-6-1-terra",
+      "category": "ai-tools",
+      "category_name": "AI Tools",
+      "source_type": "official-release",
+      "title": "OpenAI Launches Skydive for macOS: Real-Time Voice & Live-Video Computer Use Runs 10x Faster on GPT-6.1 Terra",
+      "summary": "OpenAI has launched Skydive inside the ChatGPT desktop app for macOS, replacing slow screenshot-and-wait computer use with a rebuilt live video and audio streaming interface powered by GPT-6.1 Terra. Operating over 10x faster than ChatGPT's previous computer use—cutting benchmark task times from 11 minutes to roughly 2 minutes—Skydive lets Pro and Business Premium users control desktop apps by voice or text, interrupt mid-task, and receive live on-screen annotations.",
+      "tags": [
+        "OpenAI Skydive",
+        "Computer Use",
+        "Voice Agents"
+      ],
+      "source_name": "OpenAI Blog, Help Center & TechCrunch",
+      "source_url": "https://openai.com/index/meet-skydive/",
+      "published_at": "2026-12-15T07:05:00Z",
+      "display_date": "Dec 15, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/openai-skydive-real-time-voice-computer-use-macos-gpt-6-1-terra.html"
+    },
     {
       "id": "2026-12-15-cloudflare-security-audit-skill-v2-scripted-unit-review-harness-mit",
       "slug": "cloudflare-security-audit-skill-v2-scripted-unit-review-harness-mit",
@@ -982,26 +1002,6 @@
       "display_date": "Dec 03, 2026",
       "read_minutes": 5,
       "canonical_url": "https://subb7.github.io/techpulse-wire/posts/prior-labs-tabpfn-4-tabular-foundation-model-10m-rows-context.html"
-    },
-    {
-      "id": "granite-docling-v2-2026-12-03",
-      "slug": "ibm-granite-docling-v2-open-2b-500m-doclang-document-ai",
-      "category": "ai-tools",
-      "category_name": "AI Tools",
-      "source_type": "Official Release & GitHub",
-      "title": "IBM Releases Granite Docling V2: Open 2B & 500M Models for Single-Pass Document Conversion to DocLang",
-      "summary": "IBM Research and the Docling team have open-sourced Granite Docling V2 (2B and 500M) under the Apache 2.0 license, converting complex PDFs, scanned forms, tables, and formulas into structured DocLang markup in a single forward pass. Pooled across 20,502 pages from 10 benchmarks, the 2B model reaches 95.8% content accuracy at 10.1 pages/sec on a single H100 while the 500M density-routed variant hits 94.0% at 18.5 pages/sec.",
-      "tags": [
-        "Docling V2",
-        "Document AI",
-        "IBM Granite"
-      ],
-      "source_name": "IBM Research / Hugging Face",
-      "source_url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
-      "published_at": "2026-12-02T19:25:00Z",
-      "display_date": "Dec 02, 2026",
-      "read_minutes": 5,
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/ibm-granite-docling-v2-open-2b-500m-doclang-document-ai.html"
     }
   ]
 }
