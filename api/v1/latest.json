@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-14 19:25 UTC",
-  "count": 56,
+  "generated_at": "2026-12-15 01:31 UTC",
+  "count": 57,
   "articles": [
+    {
+      "id": "2026-12-15-cloudflare-security-audit-skill-v2-scripted-unit-review-harness-mit",
+      "slug": "cloudflare-security-audit-skill-v2-scripted-unit-review-harness-mit",
+      "category": "trending-repos",
+      "category_name": "Trending Repos",
+      "source_type": "open-source",
+      "title": "Cloudflare Rebuilds security-audit-skill Around a Scripted Unit-Review Harness: 87.7k GitHub Stars, ~90% Run Consistency & Incremental CI Diff Audits",
+      "summary": "Cloudflare has rebuilt its MIT-licensed security-audit-skill repository (now surpassing 87,600 GitHub stars and 6,200 forks, with fresh updates continuing on December 14–15, 2026) from a prompt-driven agent skill into a scripted, multi-pass vulnerability audit harness for OpenCode, Claude Code, Codex, and Pi / oh-my-pi. Using zero-dependency Node.js orchestration scripts, isolated read-only unit reviewers, independent adversarial checkers, and baseline-aware CI diff reviews, the new version caught 7 of 10 real historical bugs (plus the critical part of an eighth) blind at an average cost of $19 per repository while reaching nearly 90% run-to-run consistency.",
+      "tags": [
+        "Cloudflare",
+        "Agent Security",
+        "Open Source"
+      ],
+      "source_name": "Cloudflare Blog & GitHub",
+      "source_url": "https://github.com/cloudflare/security-audit-skill",
+      "published_at": "2026-12-15T01:30:00Z",
+      "display_date": "Dec 15, 2026",
+      "read_minutes": 7,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/cloudflare-security-audit-skill-v2-scripted-unit-review-harness-mit.html"
+    },
     {
       "id": "2026-12-14-deepseek-v4-1-flash-1214-mit-open-weights-parallel-tools-computer-use",
       "slug": "deepseek-v4-1-flash-1214-mit-open-weights-parallel-tools-computer-use",
@@ -982,26 +1002,6 @@
       "display_date": "Dec 02, 2026",
       "read_minutes": 5,
       "canonical_url": "https://subb7.github.io/techpulse-wire/posts/ibm-granite-docling-v2-open-2b-500m-doclang-document-ai.html"
-    },
-    {
-      "id": "ai-models-mistral-clipstral-20261202",
-      "slug": "mistral-ai-clipstral-multimodal-embed-open-image-video-text-search",
-      "category": "ai-models",
-      "category_name": "AI & Models",
-      "source_type": "github",
-      "title": "Mistral AI Releases Clipstral (Mistral Multimodal Embed): 1.24B Apache 2.0 Encoder for Unified Image, Video & Text Search",
-      "summary": "Mistral AI open-sourced Mistral Multimodal Embed (codenamed Clipstral), a 1.24-billion-parameter dual encoder under Apache 2.0 that maps images, 16-frame video clips, and multilingual text into a single shared 1,024-dimensional embedding space. Evaluated across 37 zero-shot benchmarks, it leads all open-weight encoders up to 4B parameters on both image retrieval (80.2 mean R@1) and video retrieval (64.0 mean R@1) while indexing media collections on a single NVIDIA H100 GPU.",
-      "tags": [
-        "ai-models",
-        "multimodal",
-        "open-source"
-      ],
-      "source_name": "Mistral AI / Hugging Face & MarkTechPost",
-      "source_url": "https://mistral.ai/news/mistral-multimodal-embed/",
-      "published_at": "2026-12-02T13:00:00Z",
-      "display_date": "Dec 02, 2026",
-      "read_minutes": 4,
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/mistral-ai-clipstral-multimodal-embed-open-image-video-text-search.html"
     }
   ]
 }
