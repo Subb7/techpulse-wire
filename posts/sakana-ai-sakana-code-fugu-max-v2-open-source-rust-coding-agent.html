@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Sakana AI Open-Sources Sakana Code in Rust Under Apache 2.0 &amp; Launches Fugu Max v2 Orchestration Model ($1/$4.50) — TechPulse Wire</title>
+  <meta name="description" content="Sakana AI has open-sourced Sakana Code (SakanaAI/SakanaCode) under the Apache 2.0 license, shipping a Rust-based core library, zero-telemetry CLI for macOS and Linux, macOS desktop app, and WebAssembly middleware support. Paired with its newly launched Fugu Max v2 orchestration model ($1.00 input / $4.50 output per 1M tokens), the co-designed stack hits 75.4% across 1,120 coding-agent tasks at $0.57 per task—edging Pi and Codex while cutting per-task costs sharply against frontier models." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/sakana-ai-sakana-code-fugu-max-v2-open-source-rust-coding-agent.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Sakana AI Open-Sources Sakana Code in Rust Under Apache 2.0 &amp; Launches Fugu Max v2 Orchestration Model ($1/$4.50)" />
+  <meta property="og:description" content="Sakana AI has open-sourced Sakana Code (SakanaAI/SakanaCode) under the Apache 2.0 license, shipping a Rust-based core library, zero-telemetry CLI for macOS and Linux, macOS desktop app, and WebAssembly middleware support. Paired with its newly launched Fugu Max v2 orchestration model ($1.00 input / $4.50 output per 1M tokens), the co-designed stack hits 75.4% across 1,120 coding-agent tasks at $0.57 per task—edging Pi and Codex while cutting per-task costs sharply against frontier models." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/sakana-ai-sakana-code-fugu-max-v2-open-source-rust-coding-agent.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Sakana AI Open-Sources Sakana Code in Rust Under Apache 2.0 & Launches Fugu Max v2 Orchestration Model ($1/$4.50)",
+  "description": "Sakana AI has open-sourced Sakana Code (SakanaAI/SakanaCode) under the Apache 2.0 license, shipping a Rust-based core library, zero-telemetry CLI for macOS and Linux, macOS desktop app, and WebAssembly middleware support. Paired with its newly launched Fugu Max v2 orchestration model ($1.00 input / $4.50 output per 1M tokens), the co-designed stack hits 75.4% across 1,120 coding-agent tasks at $0.57 per task—edging Pi and Codex while cutting per-task costs sharply against frontier models.",
+  "datePublished": "2026-12-15T13:35:00Z",
+  "dateModified": "2026-12-15T13:35:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/sakana-ai-sakana-code-fugu-max-v2-open-source-rust-coding-agent.html"
+  },
+  "articleSection": "Agents & Automation",
+  "keywords": "Sakana Code, Fugu Max v2, Coding Agents",
+  "citation": "https://sakana.ai/sakana-code-release/"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Sakana Code completely open-source, and what about Fugu Max v2?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sakana Code's Rust core library (sakanacode-core), CLI (sakanacode), and plugin SDK (sakanacode-sdk) are open-sourced on GitHub under the Apache 2.0 license, and the CLI can be configured with your own model provider. Fugu Max v2, however, is a proprietary pay-as-you-go API model hosted on the Sakana API Platform at $1.00 per 1M input tokens ($0.10 cached) and $4.50 per 1M output tokens."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which operating systems does Sakana Code support right now?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At launch, Sakana Code offers a free desktop app for macOS and an open-source CLI for both macOS and Linux (with Landlock and bubblewrap sandbox verification via sakana doctor). Windows is not yet supported, though Sakana AI says Windows support is in progress."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Fugu Max v2 achieve lower per-task costs than single frontier models?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fugu Max v2 is trained end-to-end across multiple stages to orchestrate a pool of open, closed, and customized models—routing easier steps to cheaper models and reserving heavyweight reasoning for harder subtasks. It also supports adaptive mid-response re-routing so if one upstream provider suffers an outage or terminal failure, generation continues seamlessly on another model."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Sakana Code collect telemetry or send my entire Google Drive to the cloud?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "According to Sakana Code's Privacy Policy, the CLI sends zero usage telemetry, and usage data sharing in the macOS desktop app is off by default (though clicking thumbs-up or thumbs-down sends rating metadata without conversation contents or file names). Opening a project does not automatically send files to a model, and Google Drive integration lets you select individual files rather than granting access to your whole drive."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-agents">Agents &amp; Automation</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #14b8a6">Agents &amp; Automation</span>
+      
+      <span class="meta-dot">Dec 15, 2026 · 6 min read</span>
+    </div>
+
+    <h1>Sakana AI Open-Sources Sakana Code in Rust Under Apache 2.0 &amp; Launches Fugu Max v2 Orchestration Model ($1/$4.50)</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/sakana-ai-sakana-code-fugu-max-v2-open-source-rust-coding-agent.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Sakana AI has open-sourced Sakana Code (SakanaAI/SakanaCode) under the Apache 2.0 license, shipping a Rust-based core library, zero-telemetry CLI for macOS and Linux, macOS desktop app, and WebAssembly middleware support. Paired with its newly launched Fugu Max v2 orchestration model ($1.00 input / $4.50 output per 1M tokens), the co-designed stack hits 75.4% across 1,120 coding-agent tasks at $0.57 per task—edging Pi and Codex while cutting per-task costs sharply against frontier models.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>Apache 2.0 Rust Core, CLI &amp; Wasm Middleware:</strong> Sakana Code open-sources its frontend-agnostic Rust core (sakanacode-core), terminal CLI (sakanacode on crates.io), plugin SDK (sakanacode-sdk), and TypeScript bindings under Apache 2.0—allowing teams to swap control loops, toolsets, prompts, and WebAssembly middleware without maintaining a permanent fork.</li>
+        
+        <li><strong>Fugu Max v2 Multi-Model Orchestration at $1.00 / $4.50:</strong> Trained end-to-end across a pool of open, closed, and customized models, Fugu Max v2 routes each subtask to the most cost-effective specialist at $1.00 per 1M input tokens ($0.10 cached) and $4.50 per 1M output tokens, adding adaptive mid-response re-routing if an upstream provider fails.</li>
+        
+        <li><strong>Cost-Performance Frontier on Coding &amp; Multimodal Benchmarks:</strong> In Sakana AI&#39;s 3-run evaluations, Fugu Max v2 leads on Terminal-Bench 4.0 (72.2% at $1.53/task vs. Kimi K3.1 Pro&#39;s 68.8% at $3.90), DeepSWE (85.0% at $0.56 vs. Gemini 4 Carbon&#39;s 79.6% at $6.15), SWE-Atlas-QnA (76.9% at $0.89), and MMMU-Pro Vision (89.0% at $0.03), while Sakana Code + Fugu Max v2 reaches 75.4% at $0.57/task across 1,120 harness tasks.</li>
+        
+        <li><strong>Local Sandboxing &amp; Non-Code Workflows:</strong> The CLI sends zero usage telemetry, checks Linux Landlock (kernel 6.2+) and bubblewrap sandboxing via sakana doctor, supports BYO model providers, and handles documents, spreadsheets, and single-file Google Drive imports to generate cited reports and charts.</li>
+        
+        <li><strong>Watch Out For:</strong> Sakana AI labels Sakana Code experimental software with no SLA, and Windows is not yet supported (macOS desktop + macOS/Linux CLI only). Model-level benchmark tables mix Sakana&#39;s own 3-run scores with third-party leaderboard figures rather than a single controlled head-to-head, harness gains over Pi (+2.0 pts) and Codex (+2.9 pts) are modest and need independent replication, and while the CLI is Apache 2.0, Fugu Max v2 is a closed API whose fixed model pool routes code across third-party providers—requiring compliance review before using it on sensitive repositories.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>On December 15, 2026, Tokyo-based Sakana AI launched two tightly paired developer releases: Sakana Code, an extensible open-source coding and general-work agent, and Fugu Max v2 (fugu-max-v2.0), the next generation of its end-to-end trained multi-model orchestration model. Sakana Code&#39;s core engine (sakanacode-core), terminal interface (sakanacode), and plugin SDK (sakanacode-sdk) are written in Rust and published on GitHub (SakanaAI/SakanaCode) and crates.io under the Apache 2.0 license, alongside a free macOS desktop application. Unlike monolithic agent wrappers, Sakana Code exposes readable system prompts, swappable control loops, TypeScript bindings, and WebAssembly middleware powered by Wasmtime WIT, while enforcing local sandboxing on Linux via Landlock (kernel 6.2+) and bubblewrap. Beyond writing and diff-reviewing source code, Sakana Code can ingest spreadsheets, datasets, and individual Google Drive files (without demanding whole-drive access) to output cited reports and charts into a local folder. Under the hood, Fugu Max v2 serves as Sakana Code&#39;s default model through the pay-as-you-go Sakana API Platform at $1.00 per million input tokens ($0.10 cached) and $4.50 per million output tokens, with $10 in promotional credits offered to the first 5,000 accounts through January 31, 2027. Compared to v1, Fugu Max v2 introduces multi-stage training that first maximizes accuracy before rewarding cheaper orchestration paths, a rebuilt lower-precision training pipeline at larger scale, expanded real-world agent scaffold data, and adaptive mid-response re-routing that switches providers mid-stream if an upstream model suffers an outage or terminal error.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Sakana AI&#39;s launch directly tests one of the sharpest debates in late-2026 agent engineering: how much performance comes from the model versus the harness—and whether co-evolving both beats generic wrappers. Just days after UC Berkeley&#39;s HarnessTax study showed popular coding-agent wrappers inflating token bills up to 5.1x with minimal accuracy gains, Sakana AI is making the case for tight model-harness co-design. Across 1,120 tasks (3,112 trials) spanning Terminal-Bench 4.0, DeepSWE, Terminal-Bench 2.1, SWE-Bench Pro, and SWE-Atlas-QnA, holding Fugu Max v2 fixed at xhigh effort put Sakana Code at a 75.4% resolve rate ($0.57/task), ahead of Pi (73.4%) and Codex (72.5%)—and dropping to high effort cut cost to $0.33/task within 0.1 points of the top score. Even when holding the model fixed at GPT-6.2 Sol, Sakana Code edged Codex, suggesting its Rust harness adds measurable value on its own. Equally important is Fugu Max v2&#39;s economic signal: rather than competing purely by training a larger single monolithic model, an end-to-end trained orchestrator that dispatches subtasks across open, closed, and custom models can match or beat single frontier models on coding benchmarks like DeepSWE (85.0% at $0.56/task vs. Gemini 4 Carbon&#39;s 79.6% at $6.15/task) at roughly one-tenth the cost while insulating teams from single-provider API outages.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Fugu Max v2 &amp; Sakana Code Reported Benchmarks vs. Leading Models and Harnesses <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Benchmark / Setup</th><th>Fugu Max v2 / Sakana Code</th><th>Closest or Top Rival Reported</th><th>Per-Task Cost Comparison</th><th>Important Context</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Terminal-Bench 4.0 (mini-swe-agent)</td><td>72.2% (xhigh) / 67.7% (high)</td><td>Kimi K3.1 Pro: 68.8% (max)</td><td>$1.53 (xhigh) / $0.82 (high) vs. $3.90</td><td>Fugu Max v2 leads score at ~2.5x–4.7x lower cost</td></tr>
+            
+            <tr><td>DeepSWE (mini-swe-agent)</td><td>85.0%</td><td>Gemini 4 Carbon: 79.6%</td><td>$0.56 vs. $6.15</td><td>Over 10x lower computed cost per task</td></tr>
+            
+            <tr><td>SWE-Atlas-QnA (mini-swe-agent)</td><td>76.9%</td><td>Gemini 4 Neon: 71.8%</td><td>$0.89 vs. $1.57</td><td>Beats GPT-6.2 Astra, Gemini 4 Neon &amp; Claude Fable 5.2</td></tr>
+            
+            <tr><td>MMMU-Pro (Vision)</td><td>89.0%</td><td>Claude Opus 5.5: 81.8%</td><td>$0.03 vs. $0.026</td><td>Highest reported vision score at comparable pennies/task</td></tr>
+            
+            <tr><td>Terminal-Bench-Science 0.1</td><td>69.0% (high)</td><td>GPT-6.2 Astra: 78.6% (xhigh)</td><td>$1.48 vs. $6.27</td><td>Trails GPT-6.2 Astra by 9.6 pts; ~10x–30x cheaper than Neon/Fable</td></tr>
+            
+            <tr><td>In-Harness Coding Avg (1,120 tasks, Fugu xhigh)</td><td>Sakana Code: 75.4%</td><td>Pi: 73.4% / Codex: 72.5%</td><td>$0.57/task ($0.33/task at high)</td><td>Modest +2.0 to +2.9 pt edge; Sakana Code also beats Codex on GPT-6.2 Sol</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>For developers on macOS or Linux, Sakana Code is easy to evaluate without locking into a closed ecosystem: install the Rust CLI via the official shell script or crates.io, run sakana doctor to verify Landlock/bubblewrap sandbox support on Linux, and test it either with Sakana&#39;s $10 promotional Fugu Max v2 credit or your own BYO model provider. Because the CLI emits zero telemetry and exposes both a Rust core and WebAssembly plugin middleware, engineering teams can inject custom policy checks, repo tools, or output formatters without forking the agent. Before routing proprietary enterprise codebases through Fugu Max v2, however, review your data-governance requirements carefully: unlike the base Fugu endpoint (which lets you opt specific agents out of the pool), Fugu Max v2 uses a fixed multi-provider pool unless you negotiate a custom enterprise configuration, so teams with strict vendor allow-lists should either run Sakana Code against an approved BYO provider or benchmark Fugu Max v2 on public and non-sensitive repositories first.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Install Sakana Code CLI (macOS / Linux) &amp; Verify Local Sandbox</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Install the official prebuilt binary (places &#39;sakana&#39; in ~/.local/bin)
+curl -fsSL https://dl.code.sakana.ai/cli/install.sh | sh
+
+# Alternative: install directly from crates.io (Rust toolchain required)
+cargo install sakanacode
+
+# 2. Verify local OS sandbox enforcement (Linux Landlock kernel 6.2+ / bubblewrap)
+sakana doctor
+
+# 3. Authenticate with Sakana API Platform (defaults to fugu-max-v2.0)
+sakana login
+# On headless / SSH servers, paste an API key or set SAKANA_API_KEY:
+# sakana login --manual
+
+# 4. Launch an interactive session in your repository
+sakana</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>Is Sakana Code completely open-source, and what about Fugu Max v2?</h3>
+          <p>Sakana Code&#39;s Rust core library (sakanacode-core), CLI (sakanacode), and plugin SDK (sakanacode-sdk) are open-sourced on GitHub under the Apache 2.0 license, and the CLI can be configured with your own model provider. Fugu Max v2, however, is a proprietary pay-as-you-go API model hosted on the Sakana API Platform at $1.00 per 1M input tokens ($0.10 cached) and $4.50 per 1M output tokens.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Which operating systems does Sakana Code support right now?</h3>
+          <p>At launch, Sakana Code offers a free desktop app for macOS and an open-source CLI for both macOS and Linux (with Landlock and bubblewrap sandbox verification via sakana doctor). Windows is not yet supported, though Sakana AI says Windows support is in progress.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How does Fugu Max v2 achieve lower per-task costs than single frontier models?</h3>
+          <p>Fugu Max v2 is trained end-to-end across multiple stages to orchestrate a pool of open, closed, and customized models—routing easier steps to cheaper models and reserving heavyweight reasoning for harder subtasks. It also supports adaptive mid-response re-routing so if one upstream provider suffers an outage or terminal failure, generation continues seamlessly on another model.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Does Sakana Code collect telemetry or send my entire Google Drive to the cloud?</h3>
+          <p>According to Sakana Code&#39;s Privacy Policy, the CLI sends zero usage telemetry, and usage data sharing in the macOS desktop app is off by default (though clicking thumbs-up or thumbs-down sends rating metadata without conversation contents or file names). Opening a project does not automatically send files to a model, and Google Drive integration lets you select individual files rather than granting access to your whole drive.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Sakana Code</span><span class="tag">#Fugu Max v2</span><span class="tag">#Coding Agents</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://sakana.ai/sakana-code-release/" target="_blank" rel="noopener">Sakana AI Blog, GitHub &amp; AlphaSignal</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="openai-skydive-real-time-voice-computer-use-macos-gpt-6-1-terra.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">OpenAI Launches Skydive for macOS: Real-Time Voice &amp; Live-Video Computer Use Runs 10x Faster on GPT-6.1 Terra</span>
+          <span class="related-meta">Dec 15, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="cloudflare-security-audit-skill-v2-scripted-unit-review-harness-mit.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Cloudflare Rebuilds security-audit-skill Around a Scripted Unit-Review Harness: 87.7k GitHub Stars, ~90% Run Consistency &amp; Incremental CI Diff Audits</span>
+          <span class="related-meta">Dec 15, 2026 · 7 min read</span>
+        </a>
+        
+        <a class="related-card" href="deepseek-v4-1-flash-1214-mit-open-weights-parallel-tools-computer-use.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">DeepSeek Releases DeepSeek-V4.1-Flash-1214 Under MIT: Parallel Tool Calling, 83.3% OSWorld Computer Use &amp; Day-Zero Workers AI</span>
+          <span class="related-meta">Dec 14, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://sakana.ai/sakana-code-release/" target="_blank" rel="noopener">Sakana AI — Sakana Code &amp; Fugu Max v2 Official Release Blog ↗</a></li>
+          
+          <li><a href="https://github.com/SakanaAI/SakanaCode" target="_blank" rel="noopener">GitHub — SakanaAI/SakanaCode (Apache 2.0 Rust Core, CLI &amp; SDK) ↗</a></li>
+          
+          <li><a href="https://console.sakana.ai/models" target="_blank" rel="noopener">Sakana AI Console — Fugu Model Family Specs &amp; API Reference ↗</a></li>
+          
+          <li><a href="https://alphasignal.ai/news/sakana-ai-opens-its-coding-agent-and-ships-fugu-max-v2" target="_blank" rel="noopener">AlphaSignal — Sakana AI Opens Its Coding Agent and Ships Fugu Max v2 ↗</a></li>
+          
+          <li><a href="https://explainx.ai/blog/sakana-code-fugu-max-v2-open-source-coding-agent-december-2026" target="_blank" rel="noopener">explainx.ai — Sakana Code &amp; Fugu Max v2 Benchmark and Caveat Analysis ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html" target="_blank" rel="noopener">TechPulse Wire — UC Berkeley HarnessTax Study: Coding-Agent Wrappers Inflate Costs Up to 5.1x ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/microsoft-freehand-minimal-agent-harness-beats-codex-claude-code.html" target="_blank" rel="noopener">TechPulse Wire — Microsoft Research Open-Sources FreeHand: Minimal Bash-Only Agent Harness ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/sakana-ai-autosim-coding-agents-executable-physics-simulators.html" target="_blank" rel="noopener">TechPulse Wire — Sakana AI Open-Sources AutoSim: Coding Agents Write Executable Physics Simulators ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
