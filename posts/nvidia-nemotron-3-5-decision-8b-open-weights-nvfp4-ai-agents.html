@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>NVIDIA Releases Nemotron 3.5 Decision 8B: Open-Weight Bidirectional Decision Model Hits 18ms Latency &amp; 128K Context — TechPulse Wire</title>
+  <meta name="description" content="NVIDIA has released Nemotron 3.5 Decision 8B, its first open-weight decision model, shipping in both BF16 and Blackwell-optimized NVFP4 checkpoints under the commercial-friendly OpenMDW 1.1 license. Built on an 8.49B-parameter Ministral 3 dense Transformer with bidirectional attention and a 128K token input window, it returns structured option probabilities in a single forward pass—reaching ~18ms median latency per decision on an RTX PRO 6000 and cutting agent security checks from 14.2 seconds down to 0.48 seconds in Thoughtworks&#39; benchmark." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/nvidia-nemotron-3-5-decision-8b-open-weights-nvfp4-ai-agents.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="NVIDIA Releases Nemotron 3.5 Decision 8B: Open-Weight Bidirectional Decision Model Hits 18ms Latency &amp; 128K Context" />
+  <meta property="og:description" content="NVIDIA has released Nemotron 3.5 Decision 8B, its first open-weight decision model, shipping in both BF16 and Blackwell-optimized NVFP4 checkpoints under the commercial-friendly OpenMDW 1.1 license. Built on an 8.49B-parameter Ministral 3 dense Transformer with bidirectional attention and a 128K token input window, it returns structured option probabilities in a single forward pass—reaching ~18ms median latency per decision on an RTX PRO 6000 and cutting agent security checks from 14.2 seconds down to 0.48 seconds in Thoughtworks&#39; benchmark." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/nvidia-nemotron-3-5-decision-8b-open-weights-nvfp4-ai-agents.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "NVIDIA Releases Nemotron 3.5 Decision 8B: Open-Weight Bidirectional Decision Model Hits 18ms Latency & 128K Context",
+  "description": "NVIDIA has released Nemotron 3.5 Decision 8B, its first open-weight decision model, shipping in both BF16 and Blackwell-optimized NVFP4 checkpoints under the commercial-friendly OpenMDW 1.1 license. Built on an 8.49B-parameter Ministral 3 dense Transformer with bidirectional attention and a 128K token input window, it returns structured option probabilities in a single forward pass—reaching ~18ms median latency per decision on an RTX PRO 6000 and cutting agent security checks from 14.2 seconds down to 0.48 seconds in Thoughtworks' benchmark.",
+  "datePublished": "2026-12-15T19:15:00Z",
+  "dateModified": "2026-12-15T19:15:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/nvidia-nemotron-3-5-decision-8b-open-weights-nvfp4-ai-agents.html"
+  },
+  "articleSection": "AI & Models",
+  "keywords": "Nemotron 3.5, Decision Models, Open Weights",
+  "citation": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is NVIDIA Nemotron 3.5 Decision 8B different from a normal chat LLM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Instead of autoregressively generating text that your app has to parse, Nemotron 3.5 Decision 8B uses a bidirectional dense Transformer to read a text or JSON state, your question, and candidate options all at once, returning structured JSON probabilities for choice, boolean (noul), or ordered-score questions in a single forward pass with zero completion tokens."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I deploy the NVFP4 or BF16 checkpoint of Nemotron 3.5 Decision 8B?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use NVIDIA-Nemotron-3.5-Decision-8B-NVFP4 (~7.09 GB weights) on NVIDIA Blackwell GPUs for native FP4 execution and higher prefill throughput (up to 142,497 input tokens/s/GPU at 4K input on Lambda's benchmark). Use NVIDIA-Nemotron-3.5-Decision-8B-BF16 on NVIDIA Hopper GPUs, for Hugging Face Transformers inference, or as the starting point for LoRA/NeMo AutoModel fine-tuning."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Accuracy mode and Throughput mode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Accuracy mode (state_sees_own_question, the default) pairs the state individually with each question so the state attends to the specific question—ideal for long documents where relevance changes by question. Throughput mode (state_sees_no_questions) encodes the shared state once across multiple questions for faster batch evaluation, though predictions can shift and accuracy may dip depending on the task."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use Nemotron 3.5 Decision 8B commercially, and can it replace safety guardrails?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, both checkpoints are released under the OpenMDW License Agreement v1.1, which permits commercial and non-commercial use when retaining copyright and origin notices. However, NVIDIA explicitly notes that while its probability outputs can feed into security checks and escalation policies, it does not replace dedicated safety or guardrail models and its confidence scores are not calibrated probabilities of correctness."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-models">AI &amp; Models</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #3b82f6">AI &amp; Models</span>
+      
+      <span class="meta-dot">Dec 15, 2026 · 6 min read</span>
+    </div>
+
+    <h1>NVIDIA Releases Nemotron 3.5 Decision 8B: Open-Weight Bidirectional Decision Model Hits 18ms Latency &amp; 128K Context</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/nvidia-nemotron-3-5-decision-8b-open-weights-nvfp4-ai-agents.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">NVIDIA has released Nemotron 3.5 Decision 8B, its first open-weight decision model, shipping in both BF16 and Blackwell-optimized NVFP4 checkpoints under the commercial-friendly OpenMDW 1.1 license. Built on an 8.49B-parameter Ministral 3 dense Transformer with bidirectional attention and a 128K token input window, it returns structured option probabilities in a single forward pass—reaching ~18ms median latency per decision on an RTX PRO 6000 and cutting agent security checks from 14.2 seconds down to 0.48 seconds in Thoughtworks&#39; benchmark.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>Zero-Text Single-Pass Decision Architecture:</strong> Unlike chat LLMs that generate paragraphs to answer routing or policy questions, Nemotron 3.5 Decision 8B (8.49B parameters, Ministral 3 dense Transformer with bidirectional attention, derived from Nemotron-Labs-Diffusion-8B) reads a text or JSON state plus named questions and candidate options up to 131,072 tokens and outputs structured JSON probabilities in one forward pass.</li>
+        
+        <li><strong>Dual Attention Modes for Accuracy vs. Throughput:</strong> Developers can switch per server or per request between Accuracy mode (state_sees_own_question, default, pairing state individually with each question for long-context precision) and Throughput mode (state_sees_no_questions, encoding the shared state once across multiple questions for maximum speed).</li>
+        
+        <li><strong>18ms Median Latency &amp; Independent Benchmark Frontier:</strong> On the Hugging Face Decision Index 0.4.1, the NVFP4 checkpoint posts a 56.53 Full score (70.61 Public index) at ~18ms median latency per decision on a single NVIDIA RTX PRO 6000—the fastest model in the 5B–10B class—while scoring 66 on the Artificial Analysis Decision Index v2.1 (95% on When2Call) and hitting 142,497 input tokens/s/GPU (34.79 decisions/s at 4K input, C8) on Lambda&#39;s Blackwell vLLM benchmark.</li>
+        
+        <li><strong>Enterprise Validation &amp; Open Post-Training:</strong> Early partners demonstrated steep real-world gains: Thoughtworks ran banking-assistant prompt-injection and sensitive-data checks in 0.48s vs. 14.2s for Nemotron 3.5 Lightning (catching 59/66 injections and 72/72 sensitive-data leaks), SAP hit 98.7% accuracy across 4,062 invoice-to-pay decisions, and Docusign raised document-classification F1 from ~66% to 82% via a short LoRA run using NVIDIA NeMo AutoModel.</li>
+        
+        <li><strong>Watch Out For:</strong> Native NVFP4 execution (~7.09 GB weights) requires NVIDIA Blackwell GPUs, while Hopper setups and fine-tuning workflows must use the BF16 checkpoint. NVIDIA explicitly cautions that output confidence is not a calibrated probability of correctness, the model does not replace dedicated safety/guardrail models, and oversized inputs beyond the active context limit are rejected rather than truncated. Both public leaderboard runs used throughput mode (which can lower long-context accuracy vs. default accuracy mode), exact accuracy remains low on hard open-knowledge abstention suites (11% on AA-Omniscience-Decision v1.1 and 0% on HLE-MultiChoice v1.1), and Hugging Face maintainers excluded one private new-domain test from Decision Index 0.4.1 due to training-data overlap.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>On December 15, 2026, NVIDIA launched NVIDIA Nemotron 3.5 Decision 8B, its first dedicated open-weight decision model designed specifically to handle bounded judgment calls inside production AI agent loops. Released under the OpenMDW License Agreement v1.1 (which permits commercial and non-commercial deployment while retaining attribution notices), the model ships in two checkpoints on Hugging Face and the NVIDIA API Catalog (build.nvidia.com): a full BFloat16 checkpoint (NVIDIA-Nemotron-3.5-Decision-8B-BF16) for fine-tuning, Hopper GPUs, and Transformers inference, and a Blackwell-targeted mixed-precision export (NVIDIA-Nemotron-3.5-Decision-8B-NVFP4) created via 250 steps of NVIDIA ModelOpt quantization-aware distillation—combining NVFP4 weights and activations across 139 decoder projections, FP8 across 99 projections, and BF16 for embeddings, output head, and normalization weights in roughly 7.09 GB (6.60 GiB) of weights. Architecturally, the 8.49B-parameter model adapts the Ministral 3 dense Transformer (starting from Nemotron-Labs-Diffusion-8B) with bidirectional attention and was post-trained on more than 19 million decision-training rows spanning NVIDIA datasets, public corpora, and synthetic examples, decontaminated via exact and 13-gram matching against Decision Index v0.3, JevBench, and the Artificial Analysis Decision Index. Rather than streaming autoregressive tokens, Nemotron 3.5 Decision accepts a plain-text or JSON state alongside up to 512 named questions (choice, boolean noul, or ordered score rubrics with up to 256 candidate options per question) within a 131,072-token maximum read length and returns structured JSON probabilities in a single forward pass. Day-one serving is live across SGLang (/v1/systemone and /v1/decisions), vLLM (vllm/vllm-openai:nemotron-3.5-decision-8b), NVIDIA NIM, llama.cpp, OpenRouter, DeepInfra, Lambda, Baseten, Crusoe, Amazon SageMaker JumpStart, Google Cloud, and Microsoft Foundry.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Dedicated decision models have quietly become the fastest-growing workload in agentic infrastructure: according to OpenRouter traffic cited by NVIDIA, decision models emerged in mid-September 2026 and surged past 20% of all OpenRouter requests by late October—second only to general text models. Every multi-step agent executes dozens of micro-judgments per task: selecting a tool or skill, verifying whether an incoming message hides a prompt injection, judging retrieved RAG chunks, or deciding whether to escalate to a frontier model or a human reviewer. Running a reasoning LLM for each check creates severe latency and token overhead. Nemotron 3.5 Decision 8B directly addresses that bottleneck with open, self-hostable weights that sit on the speed-accuracy frontier on both the Hugging Face Decision Index (18ms median latency per decision on one RTX PRO 6000) and EXO Labs&#39; local.ai benchmark on NVIDIA DGX Spark. Early enterprise trials underline the operational payoff: in Thoughtworks&#39; banking-assistant evaluation, Nemotron 3.5 Decision completed all security checks in 0.48 seconds per message versus 14.2 seconds for Nemotron 3.5 Lightning—nearly 30x faster—while catching more prompt injections (59 of 66) and sensitive-data disclosures (72 of 72). CrowdStrike achieved a 15% relative accuracy gain on cybersecurity detection triage at roughly one-fifth the compute after fine-tuning, ServiceNow paired the model with NVIDIA NeMo Switchyard inside its enterprise Arc agent to route tasks to local models on RTX Spark, and WRITER post-trained it to create Palmyra Signal with a 17-point marketing-intent accuracy jump. Together with GitHub Copilot&#39;s recent Decision Models preview, NVIDIA&#39;s open-weight release signals that agent stacks are splitting into two specialized tiers: ultra-fast bidirectional classifiers handling control flow, and heavyweight generative models reserved strictly for synthesis and complex reasoning.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>NVIDIA Nemotron 3.5 Decision 8B Verified Benchmarks, Throughput &amp; Partner Results <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Benchmark / Workload</th><th>Evaluated Setup</th><th>Verified Result</th><th>Latency / Throughput</th><th>Key Context &amp; Caveats</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Hugging Face Decision Index 0.4.1</td><td>NVFP4, throughput mode, 1x RTX PRO 6000</td><td>56.53 Full / 70.61 Public (62.11 private same-skills, 48.15 private new-domains)</td><td>~18ms median latency per decision</td><td>Fastest 5B–10B model on board; 1 private new-domain test excluded for training overlap</td></tr>
+            
+            <tr><td>Artificial Analysis Decision Index v2.1</td><td>NVFP4, throughput mode, DeepInfra endpoint</td><td>66 overall (When2Call 95%, EvalSafe 83 / 76% acc, AA-Symmetry 75, AA-Paperclip 58)</td><td>Hosted single-pass non-streaming JSON</td><td>High non-hallucination (95% Omniscience, 90% HLE) but low exact acc (11% / 0%)</td></tr>
+            
+            <tr><td>Lambda Blackwell vLLM InferenceX Sweep</td><td>NVFP4 vs. BF16, 1x Blackwell GPU, vLLM TP1, 4K input</td><td>0 request errors across 72 sweep runs (4K–32K tokens, C1–C256)</td><td>NVFP4: 142,497 tok/s &amp; 34.79 dec/s (C8) vs. BF16: 78,013 tok/s &amp; 19.05 dec/s (C32)</td><td>Prefill-bound throughput; NVFP4 delivers ~1.83x higher input throughput on Blackwell</td></tr>
+            
+            <tr><td>Thoughtworks Banking Assistant Security</td><td>Prompt injection &amp; sensitive-data gating</td><td>59/66 hidden prompt injections &amp; 72/72 sensitive-data leaks caught</td><td>0.48s/message vs. 14.2s for Nemotron 3.5 Lightning</td><td>Nearly 30x faster than reasoning checks; still complements rather than replaces guardrails</td></tr>
+            
+            <tr><td>SAP Invoice-to-Pay Workflow</td><td>Zero-shot business rule in prompt (4,062 held-out decisions)</td><td>98.7% correct decisions; ~100% duplicate invoice detection</td><td>Single forward pass per decision</td><td>Enterprise structured triage without fine-tuning</td></tr>
+            
+            <tr><td>Partner Post-Training (Docusign, Plurai, WRITER)</td><td>LoRA / NeMo AutoModel domain fine-tuning</td><td>Docusign: ~66% to 82% F1; Plurai: 37.6% to 52.3%; WRITER: +17 pts intent accuracy</td><td>~3 hours on 1 GPU (Docusign legal benchmark: ~93% to 94%)</td><td>Fine-tune starting from BF16 checkpoint, then quantize to NVFP4 if deploying on Blackwell</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>If your agent stack currently spends hundreds of milliseconds and thousands of reasoning tokens on routing, tool selection, RAG passage filtering, or pre-execution safety gating, Nemotron 3.5 Decision 8B is immediately worth benchmarking in a side-by-side shadow deployment. Start with the BF16 checkpoint if you run NVIDIA Hopper GPUs or plan to run LoRA fine-tuning with NVIDIA NeMo AutoModel, and deploy the NVFP4 checkpoint (~7.09 GB weights) on Blackwell GPUs via SGLang or vLLM for maximum prefill throughput. In production, test both attention layouts on your real prompt lengths: keep Accuracy mode (state_sees_own_question) as the default for long documents where relevance shifts per question, and switch to Throughput mode (state_sees_no_questions) when scoring many independent rubric checks over the same short context. Finally, pass VLLM_BATCH_INVARIANT=1 if your pipeline requires deterministic scoring across dynamic batch sizes, enforce input-length checks upstream since oversized requests are rejected rather than truncated, and calibrate your own escalation thresholds on held-out domain data rather than treating raw confidence scores as calibrated probabilities.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Serve NVIDIA Nemotron 3.5 Decision 8B (NVFP4) with vLLM &amp; Query /v1/systemone</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Launch vLLM on an NVIDIA Blackwell GPU (32K context example; raise up to 131073 for 128K)
+docker run --rm --gpus all --shm-size=1g -p 127.0.0.1:8000:8000 \
+  -e VLLM_BATCH_INVARIANT=1 \
+  vllm/vllm-openai:nemotron-3.5-decision-8b \
+  nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4 \
+  --host 0.0.0.0 --port 8000 \
+  --max-model-len 32768 --max-num-batched-tokens 32768
+
+# 2. Send a structured choice decision request (default Accuracy mode: state_sees_own_question)
+curl --fail-with-body http://127.0.0.1:8000/v1/systemone \
+  -H &#39;Content-Type: application/json&#39; \
+  -d &#39;{
+    &#34;model&#34;: &#34;nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4&#34;,
+    &#34;state&#34;: {&#34;ticket&#34;: &#34;A customer requests a copy of their invoice.&#34;},
+    &#34;questions&#34;: {
+      &#34;team&#34;: {
+        &#34;type&#34;: &#34;choice&#34;,
+        &#34;instructions&#34;: &#34;Which team should handle this request?&#34;,
+        &#34;criteria&#34;: {
+          &#34;billing&#34;: &#34;Invoice and payment requests&#34;,
+          &#34;operations&#34;: &#34;Service availability issues&#34;
+        }
+      }
+    }
+  }&#39;
+
+# Tip: Override per request to Throughput mode by adding:
+# &#34;read_kwargs&#34;: {&#34;decision_attention_layout&#34;: &#34;state_sees_no_questions&#34;}</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>How is NVIDIA Nemotron 3.5 Decision 8B different from a normal chat LLM?</h3>
+          <p>Instead of autoregressively generating text that your app has to parse, Nemotron 3.5 Decision 8B uses a bidirectional dense Transformer to read a text or JSON state, your question, and candidate options all at once, returning structured JSON probabilities for choice, boolean (noul), or ordered-score questions in a single forward pass with zero completion tokens.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Should I deploy the NVFP4 or BF16 checkpoint of Nemotron 3.5 Decision 8B?</h3>
+          <p>Use NVIDIA-Nemotron-3.5-Decision-8B-NVFP4 (~7.09 GB weights) on NVIDIA Blackwell GPUs for native FP4 execution and higher prefill throughput (up to 142,497 input tokens/s/GPU at 4K input on Lambda&#39;s benchmark). Use NVIDIA-Nemotron-3.5-Decision-8B-BF16 on NVIDIA Hopper GPUs, for Hugging Face Transformers inference, or as the starting point for LoRA/NeMo AutoModel fine-tuning.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What is the difference between Accuracy mode and Throughput mode?</h3>
+          <p>Accuracy mode (state_sees_own_question, the default) pairs the state individually with each question so the state attends to the specific question—ideal for long documents where relevance changes by question. Throughput mode (state_sees_no_questions) encodes the shared state once across multiple questions for faster batch evaluation, though predictions can shift and accuracy may dip depending on the task.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Can I use Nemotron 3.5 Decision 8B commercially, and can it replace safety guardrails?</h3>
+          <p>Yes, both checkpoints are released under the OpenMDW License Agreement v1.1, which permits commercial and non-commercial use when retaining copyright and origin notices. However, NVIDIA explicitly notes that while its probability outputs can feed into security checks and escalation policies, it does not replace dedicated safety or guardrail models and its confidence scores are not calibrated probabilities of correctness.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Nemotron 3.5</span><span class="tag">#Decision Models</span><span class="tag">#Open Weights</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/" target="_blank" rel="noopener">NVIDIA Technical Blog, Hugging Face &amp; AI News</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="sakana-ai-sakana-code-fugu-max-v2-open-source-rust-coding-agent.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">Sakana AI Open-Sources Sakana Code in Rust Under Apache 2.0 &amp; Launches Fugu Max v2 Orchestration Model ($1/$4.50)</span>
+          <span class="related-meta">Dec 15, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="openai-skydive-real-time-voice-computer-use-macos-gpt-6-1-terra.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">OpenAI Launches Skydive for macOS: Real-Time Voice &amp; Live-Video Computer Use Runs 10x Faster on GPT-6.1 Terra</span>
+          <span class="related-meta">Dec 15, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="cloudflare-security-audit-skill-v2-scripted-unit-review-harness-mit.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Cloudflare Rebuilds security-audit-skill Around a Scripted Unit-Review Harness: 87.7k GitHub Stars, ~90% Run Consistency &amp; Incremental CI Diff Audits</span>
+          <span class="related-meta">Dec 15, 2026 · 7 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/" target="_blank" rel="noopener">NVIDIA Technical Blog — Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents ↗</a></li>
+          
+          <li><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4" target="_blank" rel="noopener">Hugging Face — nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4 Model Card &amp; Benchmarks ↗</a></li>
+          
+          <li><a href="https://www.artificialintelligence-news.com/news/nvidia-launches-nemotron-3-5-decision-model-for-agents/" target="_blank" rel="noopener">AI News — NVIDIA Launches Nemotron 3.5 Decision Model for Agents ↗</a></li>
+          
+          <li><a href="https://lambda.com/inference-models/nvidia/nemotron-3.5-decision-8b" target="_blank" rel="noopener">Lambda — NVIDIA Nemotron 3.5 Decision 8B Blackwell vLLM Throughput Benchmarks ↗</a></li>
+          
+          <li><a href="https://lmsysorg.mintlify.app/docs/supported-models/decision_models" target="_blank" rel="noopener">SGLang Documentation — Decision Models (/v1/systemone &amp; /v1/decisions) ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/github-copilot-decision-models-public-preview-sdk-headless-cli.html" target="_blank" rel="noopener">TechPulse Wire — GitHub Copilot Decision Models Enter Public Preview Across SDK &amp; Headless CLI ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/nvidia-kumo-engine-open-source-diskgraph-gnn-relational-databases.html" target="_blank" rel="noopener">TechPulse Wire — NVIDIA Open-Sources Kumo Engine: DiskGraph GNNs for Relational Databases ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/sakana-ai-sakana-code-fugu-max-v2-open-source-rust-coding-agent.html" target="_blank" rel="noopener">TechPulse Wire — Sakana AI Open-Sources Sakana Code in Rust &amp; Launches Fugu Max v2 ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
