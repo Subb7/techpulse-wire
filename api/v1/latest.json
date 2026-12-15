@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-15 13:31 UTC",
-  "count": 59,
+  "generated_at": "2026-12-15 19:10 UTC",
+  "count": 60,
   "articles": [
+    {
+      "id": "2026-12-15-nvidia-nemotron-3-5-decision-8b-open-weights-nvfp4-ai-agents",
+      "slug": "nvidia-nemotron-3-5-decision-8b-open-weights-nvfp4-ai-agents",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "official",
+      "title": "NVIDIA Releases Nemotron 3.5 Decision 8B: Open-Weight Bidirectional Decision Model Hits 18ms Latency & 128K Context",
+      "summary": "NVIDIA has released Nemotron 3.5 Decision 8B, its first open-weight decision model, shipping in both BF16 and Blackwell-optimized NVFP4 checkpoints under the commercial-friendly OpenMDW 1.1 license. Built on an 8.49B-parameter Ministral 3 dense Transformer with bidirectional attention and a 128K token input window, it returns structured option probabilities in a single forward pass—reaching ~18ms median latency per decision on an RTX PRO 6000 and cutting agent security checks from 14.2 seconds down to 0.48 seconds in Thoughtworks' benchmark.",
+      "tags": [
+        "Nemotron 3.5",
+        "Decision Models",
+        "Open Weights"
+      ],
+      "source_name": "NVIDIA Technical Blog, Hugging Face & AI News",
+      "source_url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+      "published_at": "2026-12-15T19:15:00Z",
+      "display_date": "Dec 15, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/nvidia-nemotron-3-5-decision-8b-open-weights-nvfp4-ai-agents.html"
+    },
     {
       "id": "2026-12-15-sakana-ai-sakana-code-fugu-max-v2-open-source-rust-coding-agent",
       "slug": "sakana-ai-sakana-code-fugu-max-v2-open-source-rust-coding-agent",
@@ -982,26 +1002,6 @@
       "display_date": "Dec 03, 2026",
       "read_minutes": 5,
       "canonical_url": "https://subb7.github.io/techpulse-wire/posts/ai2-molmoweb-2-open-visual-web-agents-reinforcement-learning.html"
-    },
-    {
-      "id": "ibm-cuga-vakra-harness-2026-12-03",
-      "slug": "ibm-cuga-agent-harness-vakra-benchmark-open-weight-enterprise-agents",
-      "category": "trending-repos",
-      "category_name": "Trending Repos",
-      "source_type": "Trending GitHub Repo & Research",
-      "title": "IBM Research Open-Sources CUGA Harness Upgrades: Jumping From 19% to 52.8% on VAKRA Multihop Without Changing the Model",
-      "summary": "IBM Research has merged 15 open-source pull requests into cuga-project/cuga-agent (Apache 2.0), proving that agent harness engineering alone can boost an open-weight 120B model (GPT-OSS-120B) from 12% to 67.9% on VAKRA Tool Selection and from 19% to 52.8% on Multihop API tasks. By adding native function calling, a configurable tool shortlister, and a deterministic final-answer pipeline, CUGA outperforms a LangGraph ReAct baseline across all four VAKRA enterprise capabilities and even beats GPT-5.5 ReAct (33.4% vs. 28.8%) on policy-constrained multi-source tasks.",
-      "tags": [
-        "CUGA Agent",
-        "Agent Harness",
-        "IBM Research"
-      ],
-      "source_name": "IBM Research / GitHub",
-      "source_url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
-      "published_at": "2026-12-03T07:20:00Z",
-      "display_date": "Dec 03, 2026",
-      "read_minutes": 5,
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/ibm-cuga-agent-harness-vakra-benchmark-open-weight-enterprise-agents.html"
     }
   ]
 }
