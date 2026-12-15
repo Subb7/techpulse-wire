@@ -1,0 +1,153 @@
+{
+  "id": "2026-12-15-sakana-ai-sakana-code-fugu-max-v2-open-source-rust-coding-agent",
+  "slug": "sakana-ai-sakana-code-fugu-max-v2-open-source-rust-coding-agent",
+  "category": "ai-agents",
+  "source_type": "open-source",
+  "title": "Sakana AI Open-Sources Sakana Code in Rust Under Apache 2.0 & Launches Fugu Max v2 Orchestration Model ($1/$4.50)",
+  "summary": "Sakana AI has open-sourced Sakana Code (SakanaAI/SakanaCode) under the Apache 2.0 license, shipping a Rust-based core library, zero-telemetry CLI for macOS and Linux, macOS desktop app, and WebAssembly middleware support. Paired with its newly launched Fugu Max v2 orchestration model ($1.00 input / $4.50 output per 1M tokens), the co-designed stack hits 75.4% across 1,120 coding-agent tasks at $0.57 per task—edging Pi and Codex while cutting per-task costs sharply against frontier models.",
+  "tags": [
+    "Sakana Code",
+    "Fugu Max v2",
+    "Coding Agents"
+  ],
+  "source_name": "Sakana AI Blog, GitHub & AlphaSignal",
+  "source_url": "https://sakana.ai/sakana-code-release/",
+  "published_at": "2026-12-15T13:35:00Z",
+  "display_date": "Dec 15, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "Apache 2.0 Rust Core, CLI & Wasm Middleware",
+      "text": "Sakana Code open-sources its frontend-agnostic Rust core (sakanacode-core), terminal CLI (sakanacode on crates.io), plugin SDK (sakanacode-sdk), and TypeScript bindings under Apache 2.0—allowing teams to swap control loops, toolsets, prompts, and WebAssembly middleware without maintaining a permanent fork."
+    },
+    {
+      "label": "Fugu Max v2 Multi-Model Orchestration at $1.00 / $4.50",
+      "text": "Trained end-to-end across a pool of open, closed, and customized models, Fugu Max v2 routes each subtask to the most cost-effective specialist at $1.00 per 1M input tokens ($0.10 cached) and $4.50 per 1M output tokens, adding adaptive mid-response re-routing if an upstream provider fails."
+    },
+    {
+      "label": "Cost-Performance Frontier on Coding & Multimodal Benchmarks",
+      "text": "In Sakana AI's 3-run evaluations, Fugu Max v2 leads on Terminal-Bench 4.0 (72.2% at $1.53/task vs. Kimi K3.1 Pro's 68.8% at $3.90), DeepSWE (85.0% at $0.56 vs. Gemini 4 Carbon's 79.6% at $6.15), SWE-Atlas-QnA (76.9% at $0.89), and MMMU-Pro Vision (89.0% at $0.03), while Sakana Code + Fugu Max v2 reaches 75.4% at $0.57/task across 1,120 harness tasks."
+    },
+    {
+      "label": "Local Sandboxing & Non-Code Workflows",
+      "text": "The CLI sends zero usage telemetry, checks Linux Landlock (kernel 6.2+) and bubblewrap sandboxing via sakana doctor, supports BYO model providers, and handles documents, spreadsheets, and single-file Google Drive imports to generate cited reports and charts."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "Sakana AI labels Sakana Code experimental software with no SLA, and Windows is not yet supported (macOS desktop + macOS/Linux CLI only). Model-level benchmark tables mix Sakana's own 3-run scores with third-party leaderboard figures rather than a single controlled head-to-head, harness gains over Pi (+2.0 pts) and Codex (+2.9 pts) are modest and need independent replication, and while the CLI is Apache 2.0, Fugu Max v2 is a closed API whose fixed model pool routes code across third-party providers—requiring compliance review before using it on sensitive repositories."
+    }
+  ],
+  "what_happened": "On December 15, 2026, Tokyo-based Sakana AI launched two tightly paired developer releases: Sakana Code, an extensible open-source coding and general-work agent, and Fugu Max v2 (fugu-max-v2.0), the next generation of its end-to-end trained multi-model orchestration model. Sakana Code's core engine (sakanacode-core), terminal interface (sakanacode), and plugin SDK (sakanacode-sdk) are written in Rust and published on GitHub (SakanaAI/SakanaCode) and crates.io under the Apache 2.0 license, alongside a free macOS desktop application. Unlike monolithic agent wrappers, Sakana Code exposes readable system prompts, swappable control loops, TypeScript bindings, and WebAssembly middleware powered by Wasmtime WIT, while enforcing local sandboxing on Linux via Landlock (kernel 6.2+) and bubblewrap. Beyond writing and diff-reviewing source code, Sakana Code can ingest spreadsheets, datasets, and individual Google Drive files (without demanding whole-drive access) to output cited reports and charts into a local folder. Under the hood, Fugu Max v2 serves as Sakana Code's default model through the pay-as-you-go Sakana API Platform at $1.00 per million input tokens ($0.10 cached) and $4.50 per million output tokens, with $10 in promotional credits offered to the first 5,000 accounts through January 31, 2027. Compared to v1, Fugu Max v2 introduces multi-stage training that first maximizes accuracy before rewarding cheaper orchestration paths, a rebuilt lower-precision training pipeline at larger scale, expanded real-world agent scaffold data, and adaptive mid-response re-routing that switches providers mid-stream if an upstream model suffers an outage or terminal error.",
+  "why_it_matters": "Sakana AI's launch directly tests one of the sharpest debates in late-2026 agent engineering: how much performance comes from the model versus the harness—and whether co-evolving both beats generic wrappers. Just days after UC Berkeley's HarnessTax study showed popular coding-agent wrappers inflating token bills up to 5.1x with minimal accuracy gains, Sakana AI is making the case for tight model-harness co-design. Across 1,120 tasks (3,112 trials) spanning Terminal-Bench 4.0, DeepSWE, Terminal-Bench 2.1, SWE-Bench Pro, and SWE-Atlas-QnA, holding Fugu Max v2 fixed at xhigh effort put Sakana Code at a 75.4% resolve rate ($0.57/task), ahead of Pi (73.4%) and Codex (72.5%)—and dropping to high effort cut cost to $0.33/task within 0.1 points of the top score. Even when holding the model fixed at GPT-6.2 Sol, Sakana Code edged Codex, suggesting its Rust harness adds measurable value on its own. Equally important is Fugu Max v2's economic signal: rather than competing purely by training a larger single monolithic model, an end-to-end trained orchestrator that dispatches subtasks across open, closed, and custom models can match or beat single frontier models on coding benchmarks like DeepSWE (85.0% at $0.56/task vs. Gemini 4 Carbon's 79.6% at $6.15/task) at roughly one-tenth the cost while insulating teams from single-provider API outages.",
+  "comparison": {
+    "title": "Fugu Max v2 & Sakana Code Reported Benchmarks vs. Leading Models and Harnesses",
+    "headers": [
+      "Benchmark / Setup",
+      "Fugu Max v2 / Sakana Code",
+      "Closest or Top Rival Reported",
+      "Per-Task Cost Comparison",
+      "Important Context"
+    ],
+    "rows": [
+      [
+        "Terminal-Bench 4.0 (mini-swe-agent)",
+        "72.2% (xhigh) / 67.7% (high)",
+        "Kimi K3.1 Pro: 68.8% (max)",
+        "$1.53 (xhigh) / $0.82 (high) vs. $3.90",
+        "Fugu Max v2 leads score at ~2.5x–4.7x lower cost"
+      ],
+      [
+        "DeepSWE (mini-swe-agent)",
+        "85.0%",
+        "Gemini 4 Carbon: 79.6%",
+        "$0.56 vs. $6.15",
+        "Over 10x lower computed cost per task"
+      ],
+      [
+        "SWE-Atlas-QnA (mini-swe-agent)",
+        "76.9%",
+        "Gemini 4 Neon: 71.8%",
+        "$0.89 vs. $1.57",
+        "Beats GPT-6.2 Astra, Gemini 4 Neon & Claude Fable 5.2"
+      ],
+      [
+        "MMMU-Pro (Vision)",
+        "89.0%",
+        "Claude Opus 5.5: 81.8%",
+        "$0.03 vs. $0.026",
+        "Highest reported vision score at comparable pennies/task"
+      ],
+      [
+        "Terminal-Bench-Science 0.1",
+        "69.0% (high)",
+        "GPT-6.2 Astra: 78.6% (xhigh)",
+        "$1.48 vs. $6.27",
+        "Trails GPT-6.2 Astra by 9.6 pts; ~10x–30x cheaper than Neon/Fable"
+      ],
+      [
+        "In-Harness Coding Avg (1,120 tasks, Fugu xhigh)",
+        "Sakana Code: 75.4%",
+        "Pi: 73.4% / Codex: 72.5%",
+        "$0.57/task ($0.33/task at high)",
+        "Modest +2.0 to +2.9 pt edge; Sakana Code also beats Codex on GPT-6.2 Sol"
+      ]
+    ]
+  },
+  "builder_takeaway": "For developers on macOS or Linux, Sakana Code is easy to evaluate without locking into a closed ecosystem: install the Rust CLI via the official shell script or crates.io, run sakana doctor to verify Landlock/bubblewrap sandbox support on Linux, and test it either with Sakana's $10 promotional Fugu Max v2 credit or your own BYO model provider. Because the CLI emits zero telemetry and exposes both a Rust core and WebAssembly plugin middleware, engineering teams can inject custom policy checks, repo tools, or output formatters without forking the agent. Before routing proprietary enterprise codebases through Fugu Max v2, however, review your data-governance requirements carefully: unlike the base Fugu endpoint (which lets you opt specific agents out of the pool), Fugu Max v2 uses a fixed multi-provider pool unless you negotiate a custom enterprise configuration, so teams with strict vendor allow-lists should either run Sakana Code against an approved BYO provider or benchmark Fugu Max v2 on public and non-sensitive repositories first.",
+  "quick_start": {
+    "label": "Install Sakana Code CLI (macOS / Linux) & Verify Local Sandbox",
+    "code": "# 1. Install the official prebuilt binary (places 'sakana' in ~/.local/bin)\ncurl -fsSL https://dl.code.sakana.ai/cli/install.sh | sh\n\n# Alternative: install directly from crates.io (Rust toolchain required)\ncargo install sakanacode\n\n# 2. Verify local OS sandbox enforcement (Linux Landlock kernel 6.2+ / bubblewrap)\nsakana doctor\n\n# 3. Authenticate with Sakana API Platform (defaults to fugu-max-v2.0)\nsakana login\n# On headless / SSH servers, paste an API key or set SAKANA_API_KEY:\n# sakana login --manual\n\n# 4. Launch an interactive session in your repository\nsakana"
+  },
+  "resources": [
+    {
+      "label": "Sakana AI — Sakana Code & Fugu Max v2 Official Release Blog",
+      "url": "https://sakana.ai/sakana-code-release/"
+    },
+    {
+      "label": "GitHub — SakanaAI/SakanaCode (Apache 2.0 Rust Core, CLI & SDK)",
+      "url": "https://github.com/SakanaAI/SakanaCode"
+    },
+    {
+      "label": "Sakana AI Console — Fugu Model Family Specs & API Reference",
+      "url": "https://console.sakana.ai/models"
+    },
+    {
+      "label": "AlphaSignal — Sakana AI Opens Its Coding Agent and Ships Fugu Max v2",
+      "url": "https://alphasignal.ai/news/sakana-ai-opens-its-coding-agent-and-ships-fugu-max-v2"
+    },
+    {
+      "label": "explainx.ai — Sakana Code & Fugu Max v2 Benchmark and Caveat Analysis",
+      "url": "https://explainx.ai/blog/sakana-code-fugu-max-v2-open-source-coding-agent-december-2026"
+    },
+    {
+      "label": "TechPulse Wire — UC Berkeley HarnessTax Study: Coding-Agent Wrappers Inflate Costs Up to 5.1x",
+      "url": "https://subb7.github.io/techpulse-wire/posts/uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html"
+    },
+    {
+      "label": "TechPulse Wire — Microsoft Research Open-Sources FreeHand: Minimal Bash-Only Agent Harness",
+      "url": "https://subb7.github.io/techpulse-wire/posts/microsoft-freehand-minimal-agent-harness-beats-codex-claude-code.html"
+    },
+    {
+      "label": "TechPulse Wire — Sakana AI Open-Sources AutoSim: Coding Agents Write Executable Physics Simulators",
+      "url": "https://subb7.github.io/techpulse-wire/posts/sakana-ai-autosim-coding-agents-executable-physics-simulators.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is Sakana Code completely open-source, and what about Fugu Max v2?",
+      "a": "Sakana Code's Rust core library (sakanacode-core), CLI (sakanacode), and plugin SDK (sakanacode-sdk) are open-sourced on GitHub under the Apache 2.0 license, and the CLI can be configured with your own model provider. Fugu Max v2, however, is a proprietary pay-as-you-go API model hosted on the Sakana API Platform at $1.00 per 1M input tokens ($0.10 cached) and $4.50 per 1M output tokens."
+    },
+    {
+      "q": "Which operating systems does Sakana Code support right now?",
+      "a": "At launch, Sakana Code offers a free desktop app for macOS and an open-source CLI for both macOS and Linux (with Landlock and bubblewrap sandbox verification via sakana doctor). Windows is not yet supported, though Sakana AI says Windows support is in progress."
+    },
+    {
+      "q": "How does Fugu Max v2 achieve lower per-task costs than single frontier models?",
+      "a": "Fugu Max v2 is trained end-to-end across multiple stages to orchestrate a pool of open, closed, and customized models—routing easier steps to cheaper models and reserving heavyweight reasoning for harder subtasks. It also supports adaptive mid-response re-routing so if one upstream provider suffers an outage or terminal failure, generation continues seamlessly on another model."
+    },
+    {
+      "q": "Does Sakana Code collect telemetry or send my entire Google Drive to the cloud?",
+      "a": "According to Sakana Code's Privacy Policy, the CLI sends zero usage telemetry, and usage data sharing in the macOS desktop app is off by default (though clicking thumbs-up or thumbs-down sends rating metadata without conversation contents or file names). Opening a project does not automatically send files to a model, and Google Drive integration lets you select individual files rather than granting access to your whole drive."
+    }
+  ]
+}
