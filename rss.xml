@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Cloudflare Rebuilds security-audit-skill Around a Scripted Unit-Review Harness: 87.7k GitHub Stars, ~90% Run Consistency &amp; Incremental CI Diff Audits</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/cloudflare-security-audit-skill-v2-scripted-unit-review-harness-mit.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/cloudflare-security-audit-skill-v2-scripted-unit-review-harness-mit.html</guid>
+      <pubDate>2026-12-15T01:30:00Z</pubDate>
+      <description>Cloudflare has rebuilt its MIT-licensed security-audit-skill repository (now surpassing 87,600 GitHub stars and 6,200 forks, with fresh updates continuing on December 14–15, 2026) from a prompt-driven agent skill into a scripted, multi-pass vulnerability audit harness for OpenCode, Claude Code, Codex, and Pi / oh-my-pi. Using zero-dependency Node.js orchestration scripts, isolated read-only unit reviewers, independent adversarial checkers, and baseline-aware CI diff reviews, the new version caught 7 of 10 real historical bugs (plus the critical part of an eighth) blind at an average cost of $19 per repository while reaching nearly 90% run-to-run consistency.</description>
+      <category>trending-repos</category>
+    </item>
+    <item>
       <title>DeepSeek Releases DeepSeek-V4.1-Flash-1214 Under MIT: Parallel Tool Calling, 83.3% OSWorld Computer Use &amp; Day-Zero Workers AI</title>
       <link>https://subb7.github.io/techpulse-wire/posts/deepseek-v4-1-flash-1214-mit-open-weights-parallel-tools-computer-use.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/deepseek-v4-1-flash-1214-mit-open-weights-parallel-tools-computer-use.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-07T18:50:00Z</pubDate>
       <description>Cohere and Cohere Labs have open-sourced Transcribe 2 (2B) and Transcribe 2 Nano (450M) under the Apache 2.0 license, combining a FastConformer encoder with a grouped-query-attention Transformer decoder across 14 languages. Reaching a 4.39% English WER on the Hugging Face Open ASR Leaderboard while serving at up to 8,120x real time on a single H100 via vLLM, the release adds 10 ms word-level timestamps, forced alignment, automatic language detection, and verbatim or clean dictation modes.</description>
       <category>ai-tools</category>
-    </item>
-    <item>
-      <title>HKUDS Game-Anything Hits 1,680+ GitHub Stars in 30 Hours: Open-Source Agent Harness Turns Learning Goals Into Playable Games &amp; RL Environments</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/hkuds-game-anything-agent-harness-playable-games-rl-environments.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/hkuds-game-anything-agent-harness-playable-games-rl-environments.html</guid>
-      <pubDate>2026-12-07T12:50:00Z</pubDate>
-      <description>The Data Intelligence Lab at HKU (HKUDS) has open-sourced Game-Anything, an MIT-licensed agent harness that plugs into Claude Code, Codex, Gemini CLI, Cursor, and GitHub Copilot to compile any learning topic into a verified browser game. Every generated game also exposes a dual JavaScript and Python Agent API, turning human learning sandboxes into seeded reinforcement-learning environments.</description>
-      <category>ai-agents</category>
     </item>
   </channel>
 </rss>

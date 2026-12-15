@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Cloudflare Rebuilds security-audit-skill Around a Scripted Unit-Review Harness: 87.7k GitHub Stars, ~90% Run Consistency &amp; Incremental CI Diff Audits — TechPulse Wire</title>
+  <meta name="description" content="Cloudflare has rebuilt its MIT-licensed security-audit-skill repository (now surpassing 87,600 GitHub stars and 6,200 forks, with fresh updates continuing on December 14–15, 2026) from a prompt-driven agent skill into a scripted, multi-pass vulnerability audit harness for OpenCode, Claude Code, Codex, and Pi / oh-my-pi. Using zero-dependency Node.js orchestration scripts, isolated read-only unit reviewers, independent adversarial checkers, and baseline-aware CI diff reviews, the new version caught 7 of 10 real historical bugs (plus the critical part of an eighth) blind at an average cost of $19 per repository while reaching nearly 90% run-to-run consistency." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/cloudflare-security-audit-skill-v2-scripted-unit-review-harness-mit.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Cloudflare Rebuilds security-audit-skill Around a Scripted Unit-Review Harness: 87.7k GitHub Stars, ~90% Run Consistency &amp; Incremental CI Diff Audits" />
+  <meta property="og:description" content="Cloudflare has rebuilt its MIT-licensed security-audit-skill repository (now surpassing 87,600 GitHub stars and 6,200 forks, with fresh updates continuing on December 14–15, 2026) from a prompt-driven agent skill into a scripted, multi-pass vulnerability audit harness for OpenCode, Claude Code, Codex, and Pi / oh-my-pi. Using zero-dependency Node.js orchestration scripts, isolated read-only unit reviewers, independent adversarial checkers, and baseline-aware CI diff reviews, the new version caught 7 of 10 real historical bugs (plus the critical part of an eighth) blind at an average cost of $19 per repository while reaching nearly 90% run-to-run consistency." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/cloudflare-security-audit-skill-v2-scripted-unit-review-harness-mit.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Cloudflare Rebuilds security-audit-skill Around a Scripted Unit-Review Harness: 87.7k GitHub Stars, ~90% Run Consistency & Incremental CI Diff Audits",
+  "description": "Cloudflare has rebuilt its MIT-licensed security-audit-skill repository (now surpassing 87,600 GitHub stars and 6,200 forks, with fresh updates continuing on December 14–15, 2026) from a prompt-driven agent skill into a scripted, multi-pass vulnerability audit harness for OpenCode, Claude Code, Codex, and Pi / oh-my-pi. Using zero-dependency Node.js orchestration scripts, isolated read-only unit reviewers, independent adversarial checkers, and baseline-aware CI diff reviews, the new version caught 7 of 10 real historical bugs (plus the critical part of an eighth) blind at an average cost of $19 per repository while reaching nearly 90% run-to-run consistency.",
+  "datePublished": "2026-12-15T01:30:00Z",
+  "dateModified": "2026-12-15T01:30:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/cloudflare-security-audit-skill-v2-scripted-unit-review-harness-mit.html"
+  },
+  "articleSection": "Trending Repos",
+  "keywords": "Cloudflare, Agent Security, Open Source",
+  "citation": "https://github.com/cloudflare/security-audit-skill"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Cloudflare's security-audit-skill require a specialized cybersecurity LLM or Cloudflare account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The skill is MIT-licensed, requires only Node.js 18+, git, and a coding agent that supports sub-agents (OpenCode, Claude Code, Codex, or Pi / oh-my-pi), and runs on standard frontier models you already use. Your source code is sent only to your harness's configured model provider, and the skill asks before querying the public OSV advisory database with package names."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the new unit-review harness differ from the original six-phase security-audit skill?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The original June 2026 skill ran the entire audit inside a single agent session relying on prompts to track coverage and verify findings. The rebuilt version uses deterministic Node.js scripts to split the repo into roughly 12-file units, launch parallel read-only reviewers, run independent adversarial checkers and cross-unit/chain passes, and maintain a baseline.json for fast CI diff reviews. The older six-phase workflow is still included when you explicitly ask for it or need sandboxed exploit reproduction."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does a full security audit cost and how accurate are the findings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cloudflare measured full audits at medium reasoning effort at roughly $17–$51 and 1–2.5 hours for medium-sized repositories (47 to 183 units), and $190 across 10 internal pre-fix repos (~$19/repo) where one blind run caught 7 of 10 real bugs plus the critical part of an 8th. However, default unit reviews do not execute code: Cloudflare reports that most high-severity findings were real, while roughly half of medium and low findings were noise or overstated, so human verification remains essential."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Cloudflare recommend running the audit twice on high-stakes repositories?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because LLM code reviewers remain stochastic across runs, Cloudflare's internal tests showed that a single audit pass uncovers roughly half of the vulnerabilities that repeated runs find in total. For critical codebases, you can request a ranked second unit pass inside one audit or run two full audits and merge them with final-report.cjs --also to deduplicate findings and see which defects appeared across both runs."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#trending-repos">Trending Repos</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #ef4444">Trending Repos</span>
+      
+      <span class="meta-dot">Dec 15, 2026 · 7 min read</span>
+    </div>
+
+    <h1>Cloudflare Rebuilds security-audit-skill Around a Scripted Unit-Review Harness: 87.7k GitHub Stars, ~90% Run Consistency &amp; Incremental CI Diff Audits</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/cloudflare-security-audit-skill-v2-scripted-unit-review-harness-mit.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Cloudflare has rebuilt its MIT-licensed security-audit-skill repository (now surpassing 87,600 GitHub stars and 6,200 forks, with fresh updates continuing on December 14–15, 2026) from a prompt-driven agent skill into a scripted, multi-pass vulnerability audit harness for OpenCode, Claude Code, Codex, and Pi / oh-my-pi. Using zero-dependency Node.js orchestration scripts, isolated read-only unit reviewers, independent adversarial checkers, and baseline-aware CI diff reviews, the new version caught 7 of 10 real historical bugs (plus the critical part of an eighth) blind at an average cost of $19 per repository while reaching nearly 90% run-to-run consistency.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>A Scripted Harness Inside a Coding-Agent Skill:</strong> Rather than asking one LLM session to track coverage and self-verify claims, zero-dependency Node.js scripts (advise.cjs, plan-units.cjs, merge-units.cjs, and cross-unit.cjs) split repositories into roughly 12-file units, dispatch parallel read-only reviewers, and enforce structured JSON, SARIF, and baseline outputs.</li>
+        
+        <li><strong>Blind Real-World Benchmark at $19 per Repo:</strong> Tested blind on 10 pre-fix Cloudflare repositories with real bugs originally found by bug bounty hunters, pen testers, and internal security teams, one run found 7 full bugs plus the critical part of an 8th (missing 2 inside unread third-party libraries) for $190 total (~$19/repo), achieving nearly 90% run-to-run agreement versus ~50% for the next-most consistent open-source tool.</li>
+        
+        <li><strong>Baseline-Aware CI Diff Reviews &amp; Incremental Audits:</strong> Full unit reviews write a baseline.json so pull-request diff reviews (1 agent per change) never re-report or block merges on pre-existing defects, while incremental audits (--baseline --stale-only) re-read only changed units—cutting work to roughly 13% of units and 16–20% of full-audit tokens.</li>
+        
+        <li><strong>451-Case Open Benchmark &amp; Multi-Harness Compatibility:</strong> Ships with an MIT-licensed benchmark of 451 cases from 90 public security advisories across 90 open-source projects, nearly 500 mapped attack classes, and verified runs across OpenCode, Claude Code, Codex, and Pi / oh-my-pi on standard frontier models such as gpt-6.1-sol and claude-opus-5-5.</li>
+        
+        <li><strong>Watch Out For:</strong> Default unit and diff audits never execute target code—every report item is a static lead from reading source that engineers must manually confirm, and Cloudflare&#39;s own measurements note that while most high-severity findings were real, roughly half of medium and low findings were noise or overstated. A single run still uncovers only about half of what repeated runs find together, full medium-repo audits run 1–2.5 hours ($17–$51 at medium effort), and the optional six-phase sandboxed reproduction mode requires an OS-enforced network-isolated sandbox (120–150 agents, 6–9 hours).</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Cloudflare has shipped a ground-up architectural rewrite of cloudflare/security-audit-skill—already the most-starred security skill on GitHub at over 87,600 stars and 6,200 forks, with active maintenance commits landing through December 14–15, 2026 (including JSONC comment-stripping fixes in scan-deps.cjs). Originally open-sourced in June 2026 as a prompt-based six-phase skill, the new release moves the orchestration harness directly inside the skill using zero-dependency Node.js 18+ scripts and git. As Cloudflare Red Team lead Dan Jones explained in the companion engineering post, pure prompt-driven audits suffered from inconsistent coverage and fabricated evidence—including cases where one model claimed to have executed an exploit that never ran and a second model agreed. In the rebuilt design, developers still trigger audits with plain-English prompts like &#39;security audit this codebase&#39;, but deterministic scripts take over: advise.cjs inspects the repo and prints an upfront agent count, duration, and cost estimate before asking permission; plan-units.cjs partitions the codebase into independent units of roughly 12 files each paired with matching attack-class guidance (up to 6 KB of companion rules per packet); parallel read-only reviewers make two passes per unit (tracing attacker inputs forward to sensitive operations, then checking backwards for missing controls); and independent adversarial checkers attempt to refute every candidate from source, marking uncertain items as unclear rather than guessing. Subsequent cross-unit, lifecycle, entry-point, OSV dependency-reachability, variant-search, and git-history passes link multi-file bugs and chain low-severity primitives into concrete attack paths. Cloudflare also bundled its internal evaluation suite in bench/: 451 cases drawn from 90 public security advisories across 90 open-source projects, alongside nearly 500 attack classes distilled from two years of CVEs, HackerOne reports, and Cloudflare&#39;s own incident history.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>As coding agents generate pull requests at machine speed, the informal assumptions that once kept &#39;low-severity&#39; bugs harmless—such as &#39;only trusted internal callers reach this endpoint&#39; or &#39;it sits behind auth&#39;—expire rapidly whenever an agent adds a new route or refactors a middleware check. At the same time, AI-assisted attackers excel at patiently chaining multiple minor weaknesses across separate files or services. Cloudflare&#39;s rewrite highlights a broader engineering shift in agentic security tooling: moving away from monolithic, prompt-only agent loops toward deterministic script-orchestrated pipelines where scripts own partitioning, schema validation, baseline diffing, and coverage accounting while frontier models focus strictly on focused code reading and adversarial verification. Practically, the baseline architecture solves the biggest adoption blocker for AI security scanners in CI/CD—alert fatigue. By storing file content IDs and known findings in baseline.json during a full audit, teams can run a single-agent diff review on every merge request that flags only newly introduced defects without blocking merges on legacy backlog items, and run nightly incremental audits that re-scan only modified units at roughly one-fifth the token cost.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Cloudflare security-audit-skill Workflows Compared by Scope, Agent Cost &amp; Cadence <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Workflow Mode</th><th>Recommended Cadence</th><th>Agent Count &amp; Measured Cost</th><th>Primary Output</th><th>Key Operational Trade-Off</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Diff Review (DIFF-REVIEW.md)</td><td>Every PR / merge request in CI</td><td>1 read-only agent per change</td><td>MR/PR comment, SARIF or Code Quality report, pipeline gate status</td><td>Fast and non-blocking on legacy issues when paired with baseline.json, but limited to changed code context</td></tr>
+            
+            <tr><td>Incremental Unit Audit (--baseline --stale-only)</td><td>Every push to default branch or nightly</td><td>~13% of units; ~16–20% of full-audit tokens</td><td>Updated FINAL-REPORT.md, findings.json, SARIF, refreshed baseline.json</td><td>Keeps baseline current at ~1/5 cost, but still requires an initial full audit first</td></tr>
+            
+            <tr><td>Full Unit Review (Default, UNIT-REVIEW.md)</td><td>Before releases, after major features, or weekly</td><td>1 agent per ~12-file unit + verification/cross-unit passes ($17–$51, 1–2.5 h medium repo; 20–40 min small repo)</td><td>FINAL-REPORT.md, final.json, findings.json, SARIF, baseline.json</td><td>Static source analysis only (no code execution); single run catches ~50% of multi-run total so high-stakes repos need 2 runs</td></tr>
+            
+            <tr><td>Six-Phase Audit (Legacy/Deep, SKILL.md)</td><td>High-stakes scopes needing sandboxed PoC reproduction</td><td>120–150 agents, 6–9 hours (several times full-audit cost)</td><td>REPORT.md, FINDINGS-DETAIL.md, NEEDS-VALIDATION.md, coverage-ledger.json</td><td>Requires an OS-enforced sandbox with disabled external networking; without execution, most leads remain needs_validation</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Install the skill by copying (not symlinking) skills/security-audit into your coding agent&#39;s skills directory—plan-units.cjs explicitly warns against symlinks so live repo updates never mix skill versions mid-audit. Start with one full unit review at medium reasoning effort (using the same model and effort for both driver and reviewers) to generate your initial baseline.json, and keep all output directories outside version control or in private CI artifacts because they list unpatched defects. Once your baseline exists, wire diff-review/examples/ into GitHub Actions or GitLab CI for every pull request and schedule incremental --baseline --stale-only runs on default-branch pushes. For critical auth, payment, or multi-tenant services, either enable the ranked second unit pass or run two full audits and merge them with final-report.cjs --also, then triage reachable high-severity chains and broken invariants first rather than chasing unverified medium/low checklist noise.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Install Cloudflare security-audit-skill &amp; Run Baseline + Incremental Audits</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Clone the MIT-licensed repository (requires Node.js 18+ and git)
+git clone https://github.com/cloudflare/security-audit-skill.git ~/src/security-audit-skill
+
+# 2. Copy (do not symlink) the skill into your coding agent&#39;s skills directory
+# OpenCode: ~/.config/opencode/skills | Claude Code: ~/.claude/skills
+# Codex: ~/.codex/skills | Pi (oh-my-pi): ~/.omp/agent/skills
+SKILLS=~/.claude/skills
+mkdir -p &#34;$SKILLS&#34;
+rm -rf &#34;${SKILLS:?}/security-audit&#34;
+cp -rL ~/src/security-audit-skill/skills/security-audit &#34;$SKILLS/security-audit&#34;
+ls &#34;$SKILLS/security-audit/SKILL.md&#34;
+
+# 3. Start a new session in your target repo and prompt your agent:
+# Full baseline audit (medium effort lowers cost &amp; runtime):
+#   &#34;security audit this codebase at medium effort&#34;
+#
+# Pull-request diff review against main:
+#   &#34;security review of this branch against main&#34;
+#
+# Incremental audit using your saved baseline:
+#   &#34;security audit of the changes since the last audit, baseline ~/audits/my-project/report/baseline.json&#34;</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>Does Cloudflare&#39;s security-audit-skill require a specialized cybersecurity LLM or Cloudflare account?</h3>
+          <p>No. The skill is MIT-licensed, requires only Node.js 18+, git, and a coding agent that supports sub-agents (OpenCode, Claude Code, Codex, or Pi / oh-my-pi), and runs on standard frontier models you already use. Your source code is sent only to your harness&#39;s configured model provider, and the skill asks before querying the public OSV advisory database with package names.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How does the new unit-review harness differ from the original six-phase security-audit skill?</h3>
+          <p>The original June 2026 skill ran the entire audit inside a single agent session relying on prompts to track coverage and verify findings. The rebuilt version uses deterministic Node.js scripts to split the repo into roughly 12-file units, launch parallel read-only reviewers, run independent adversarial checkers and cross-unit/chain passes, and maintain a baseline.json for fast CI diff reviews. The older six-phase workflow is still included when you explicitly ask for it or need sandboxed exploit reproduction.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How much does a full security audit cost and how accurate are the findings?</h3>
+          <p>Cloudflare measured full audits at medium reasoning effort at roughly $17–$51 and 1–2.5 hours for medium-sized repositories (47 to 183 units), and $190 across 10 internal pre-fix repos (~$19/repo) where one blind run caught 7 of 10 real bugs plus the critical part of an 8th. However, default unit reviews do not execute code: Cloudflare reports that most high-severity findings were real, while roughly half of medium and low findings were noise or overstated, so human verification remains essential.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Why does Cloudflare recommend running the audit twice on high-stakes repositories?</h3>
+          <p>Because LLM code reviewers remain stochastic across runs, Cloudflare&#39;s internal tests showed that a single audit pass uncovers roughly half of the vulnerabilities that repeated runs find in total. For critical codebases, you can request a ranked second unit pass inside one audit or run two full audits and merge them with final-report.cjs --also to deduplicate findings and see which defects appeared across both runs.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Cloudflare</span><span class="tag">#Agent Security</span><span class="tag">#Open Source</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noopener">Cloudflare Blog &amp; GitHub</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="deepseek-v4-1-flash-1214-mit-open-weights-parallel-tools-computer-use.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">DeepSeek Releases DeepSeek-V4.1-Flash-1214 Under MIT: Parallel Tool Calling, 83.3% OSWorld Computer Use &amp; Day-Zero Workers AI</span>
+          <span class="related-meta">Dec 14, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="ace-music-v1-flash-looped-2b-local-song-generation-mlx-vllm.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">ACE Music V1 Flash Trends on GitHub: Looped 2B Transformer Streams 10-Minute 48 kHz Songs Locally on 8 GB GPUs</span>
+          <span class="related-meta">Dec 14, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="infisical-agent-vault-credential-proxy-ai-agents-mcp-databases.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">Infisical Agent Vault Trends on GitHub: Network-Boundary Credential Proxy Keeps API Keys, MCP Tokens &amp; DB Passwords Out of AI Agents</span>
+          <span class="related-meta">Dec 14, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://blog.cloudflare.com/new-security-audit-skill/" target="_blank" rel="noopener">Cloudflare Blog — Open-sourcing the new security-audit skill (Dec 2026) ↗</a></li>
+          
+          <li><a href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noopener">GitHub — cloudflare/security-audit-skill (MIT License, 87.7k+ Stars) ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/intuit-openai-nightfalcon-open-source-agentic-security-harness.html" target="_blank" rel="noopener">TechPulse Wire — Intuit and OpenAI Open-Source NightFalcon: 9-Phase Agentic Security Harness ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/infisical-agent-vault-credential-proxy-ai-agents-mcp-databases.html" target="_blank" rel="noopener">TechPulse Wire — Infisical Agent Vault Trends on GitHub: Network-Boundary Credential Proxy ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/huggingface-trl-ultracyber-qwen4-defensive-cyber-agent-rl.html" target="_blank" rel="noopener">TechPulse Wire — Hugging Face Open-Sources UltraCyber &amp; TRL AsyncGRPO Defensive Cyber Recipe ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
