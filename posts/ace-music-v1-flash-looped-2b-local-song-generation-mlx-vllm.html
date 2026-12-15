@@ -76,7 +76,7 @@
       "name": "Can I use ACE Music V1 Flash commercially?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Be careful to check both licenses: the source code in the GitHub repository is licensed under Apache-2.0 (and the base LM derives from Apache-2.0 Qwen3.5-2B-Base), but the published model weights are released under the separate **ACE Music v1 Flash Community License Agreement**. Review that agreement's exact commercial and redistribution terms before using generated audio or weights in commercial products."
+        "text": "Be careful to check both licenses: the source code in the GitHub repository is licensed under Apache-2.0 (and the base LM derives from Apache-2.0 Qwen3.5-2B-Base), but the published model weights are released under the separate ACE Music v1 Flash Community License Agreement. Review that agreement's exact commercial and redistribution terms before using generated audio or weights in commercial products."
       }
     },
     {
@@ -169,12 +169,12 @@
 
     <section class="section-block" id="what-happened">
       <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
-      <p>Released on December 11 and rapidly climbing past 2,260 GitHub stars (with active commits through December 14, 2026), **ACE Music V1 Flash** (`ACE-Music/ACE-Music-V1-Flash`) is the local-inference edition of ACE Music v1—the hosted vocal music model that ranked first on Artificial Analysis&#39;s vocal leaderboard on December 3, 2026 (Elo 1158). Rather than shipping a single monolithic audio transformer that requires datacenter GPUs, the ACE Music team combined three staged models that stream audio while the track is still being composed. First, a **looped 2B language model** derived from `Qwen/Qwen3.5-2B-Base` expands 24 physical layers into 32 effective layers using a prelude–recurrent block–coda layout: the middle 8 layers execute twice per token by default (with the same weights supporting 1, 2, or 3 passes, scoring 6.463, 6.484, and 6.509 SongBench mean respectively). It writes a song plan, an optional editable musical score in **ABC notation**, and 25 music tokens per second, accelerated by a 5-layer **DSpark** speculative draft model (3.1 GB). Next, a **2B Diffusion Transformer (DiT, 5.9 GB)** and a **convolutional audio decoder (0.8 GB)** render 48 kHz stereo audio one 30.72-second window at a time, allowing playback to start in 4.4 seconds on an RTX 5090 or 10.7 seconds on an M5 Max. On Hugging Face (`ACE-Music/ACE-Music-V1-Flash`), the team published precision-matched LM builds ranging from `lm-mlx-4bit` (1.1 GB for Apple Silicon) and `lm-int4` (1.9 GB for 8 GB GPUs) up to `lm-fp8` / `lm-mxfp8` (2.6 GB for RTX 40/50 series) and `lm/` BF16 (3.9 GB), while ComfyUI merged native node support the same evening (PR 18379) alongside a 6.92 GB `ace_music_v1_flash_int8_convrot.safetensors` repack from Comfy-Org.</p>
+      <p>Released on December 11 and rapidly climbing past 2,260 GitHub stars (with active commits through December 14, 2026), ACE Music V1 Flash (`ACE-Music/ACE-Music-V1-Flash`) is the local-inference edition of ACE Music v1—the hosted vocal music model that ranked first on Artificial Analysis&#39;s vocal leaderboard on December 3, 2026 (Elo 1158). Rather than shipping a single monolithic audio transformer that requires datacenter GPUs, the ACE Music team combined three staged models that stream audio while the track is still being composed. First, a looped 2B language model derived from `Qwen/Qwen3.5-2B-Base` expands 24 physical layers into 32 effective layers using a prelude–recurrent block–coda layout: the middle 8 layers execute twice per token by default (with the same weights supporting 1, 2, or 3 passes, scoring 6.463, 6.484, and 6.509 SongBench mean respectively). It writes a song plan, an optional editable musical score in ABC notation, and 25 music tokens per second, accelerated by a 5-layer DSpark speculative draft model (3.1 GB). Next, a 2B Diffusion Transformer (DiT, 5.9 GB) and a convolutional audio decoder (0.8 GB) render 48 kHz stereo audio one 30.72-second window at a time, allowing playback to start in 4.4 seconds on an RTX 5090 or 10.7 seconds on an M5 Max. On Hugging Face (`ACE-Music/ACE-Music-V1-Flash`), the team published precision-matched LM builds ranging from `lm-mlx-4bit` (1.1 GB for Apple Silicon) and `lm-int4` (1.9 GB for 8 GB GPUs) up to `lm-fp8` / `lm-mxfp8` (2.6 GB for RTX 40/50 series) and `lm/` BF16 (3.9 GB), while ComfyUI merged native node support the same evening (PR 18379) alongside a 6.92 GB `ace_music_v1_flash_int8_convrot.safetensors` repack from Comfy-Org.</p>
     </section>
 
     <section class="section-block" id="why-it-matters">
       <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
-      <p>Full-length AI song generation has mostly remained locked behind hosted subscriptions with per-track credits, opaque queue latencies, and cloud-only privacy constraints. Earlier open-weight models either stopped at short clips, took minutes before producing audible output, or required high-VRAM server cards that priced out indie game studios, podcast producers, and local-first creative apps. ACE Music V1 Flash shows that **looped transformer depth reuse** plus **speculative token drafting** can deliver frontier-tier musical coherence and prompt adherence inside a laptop memory envelope: every machine benchmarked by the authors generates audio faster than real time, from 8x real-time on an RTX 5090 down to 1.2x on a 16 GB Radeon. Equally notable for builders is the shift from opaque prompt-to-WAV black boxes to **inspectable, steerable workflows**—Flash can emit BPM, key, meter, melody, and chords as editable ABC notation before synthesis, supports `acemusic retake SONG --at 30` to keep the first 30 seconds and rewrite the rest, exposes a local HTTP API on `127.0.0.1:23765`, and ships a ready-made `skills/acemusic` agent skill so coding agents can generate and iterate on audio assets directly.</p>
+      <p>Full-length AI song generation has mostly remained locked behind hosted subscriptions with per-track credits, opaque queue latencies, and cloud-only privacy constraints. Earlier open-weight models either stopped at short clips, took minutes before producing audible output, or required high-VRAM server cards that priced out indie game studios, podcast producers, and local-first creative apps. ACE Music V1 Flash shows that looped transformer depth reuse plus speculative token drafting can deliver frontier-tier musical coherence and prompt adherence inside a laptop memory envelope: every machine benchmarked by the authors generates audio faster than real time, from 8x real-time on an RTX 5090 down to 1.2x on a 16 GB Radeon. Equally notable for builders is the shift from opaque prompt-to-WAV black boxes to inspectable, steerable workflows—Flash can emit BPM, key, meter, melody, and chords as editable ABC notation before synthesis, supports `acemusic retake SONG --at 30` to keep the first 30 seconds and rewrite the rest, exposes a local HTTP API on `127.0.0.1:23765`, and ships a ready-made `skills/acemusic` agent skill so coding agents can generate and iterate on audio assets directly.</p>
     </section>
 
     
@@ -205,7 +205,7 @@
 
     <section class="section-block" id="how-to-use">
       <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
-      <p>If you are building local audio pipelines, indie game prototyping tools, or agent-driven media workflows, start with the standalone `acemusic` CLI and background HTTP service rather than the ComfyUI node graph—the standalone service unlocks streaming playback, ABC score editing, `--cover`, and `acemusic retake --at` partial regenerations that the ComfyUI template currently omits. Match your Hugging Face download flags to your GPU (`lm-mlx-4bit` + `drafter` on Apple Silicon, `lm-int4` or `lm-fp8`/`lm-mxfp8` on 8 GB NVIDIA GPUs, or full `lm/` BF16 on 24 GB+ cards) to avoid downloading unnecessary multi-gigabyte weight variants. Before shipping Flash inside a commercial SaaS or studio pipeline, have legal review the **ACE Music v1 Flash Community License Agreement** governing the weights (distinct from the Apache-2.0 source code), and run `acemusic profile` on your target machine to verify real-time factor headroom.</p>
+      <p>If you are building local audio pipelines, indie game prototyping tools, or agent-driven media workflows, start with the standalone `acemusic` CLI and background HTTP service rather than the ComfyUI node graph—the standalone service unlocks streaming playback, ABC score editing, `--cover`, and `acemusic retake --at` partial regenerations that the ComfyUI template currently omits. Match your Hugging Face download flags to your GPU (`lm-mlx-4bit` + `drafter` on Apple Silicon, `lm-int4` or `lm-fp8`/`lm-mxfp8` on 8 GB NVIDIA GPUs, or full `lm/` BF16 on 24 GB+ cards) to avoid downloading unnecessary multi-gigabyte weight variants. Before shipping Flash inside a commercial SaaS or studio pipeline, have legal review the ACE Music v1 Flash Community License Agreement governing the weights (distinct from the Apache-2.0 source code), and run `acemusic profile` on your target machine to verify real-time factor headroom.</p>
       
       <div class="code-box">
         <div class="code-header">
@@ -250,7 +250,7 @@ npx skills add ACE-Music/ACE-Music-V1-Flash</code></pre>
         
         <div class="faq-item">
           <h3>Can I use ACE Music V1 Flash commercially?</h3>
-          <p>Be careful to check both licenses: the source code in the GitHub repository is licensed under Apache-2.0 (and the base LM derives from Apache-2.0 Qwen3.5-2B-Base), but the published model weights are released under the separate **ACE Music v1 Flash Community License Agreement**. Review that agreement&#39;s exact commercial and redistribution terms before using generated audio or weights in commercial products.</p>
+          <p>Be careful to check both licenses: the source code in the GitHub repository is licensed under Apache-2.0 (and the base LM derives from Apache-2.0 Qwen3.5-2B-Base), but the published model weights are released under the separate ACE Music v1 Flash Community License Agreement. Review that agreement&#39;s exact commercial and redistribution terms before using generated audio or weights in commercial products.</p>
         </div>
         
         <div class="faq-item">
@@ -274,22 +274,22 @@ npx skills add ACE-Music/ACE-Music-V1-Flash</code></pre>
       <h2>Related Briefings</h2>
       <div class="related-grid">
         
+        <a class="related-card" href="cloudflare-security-audit-skill-v2-scripted-unit-review-harness-mit.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Cloudflare Rebuilds security-audit-skill Around a Scripted Unit-Review Harness: 87.7k GitHub Stars, ~90% Run Consistency &amp; Incremental CI Diff Audits</span>
+          <span class="related-meta">Dec 15, 2026 · 7 min read</span>
+        </a>
+        
+        <a class="related-card" href="deepseek-v4-1-flash-1214-mit-open-weights-parallel-tools-computer-use.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">DeepSeek Releases DeepSeek-V4.1-Flash-1214 Under MIT: Parallel Tool Calling, 83.3% OSWorld Computer Use &amp; Day-Zero Workers AI</span>
+          <span class="related-meta">Dec 14, 2026 · 6 min read</span>
+        </a>
+        
         <a class="related-card" href="infisical-agent-vault-credential-proxy-ai-agents-mcp-databases.html">
           <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
           <span class="related-title">Infisical Agent Vault Trends on GitHub: Network-Boundary Credential Proxy Keeps API Keys, MCP Tokens &amp; DB Passwords Out of AI Agents</span>
           <span class="related-meta">Dec 14, 2026 · 6 min read</span>
-        </a>
-        
-        <a class="related-card" href="aleph-alpha-bienenelfe-mini-11-9b-moe-open-weights-apache-2.html">
-          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
-          <span class="related-title">Aleph Alpha Releases Bienenelfe-Mini: 11.9B Open-Weight MoE (0.65B Active) With Full Stage Checkpoints Under Apache 2.0</span>
-          <span class="related-meta">Dec 14, 2026 · 6 min read</span>
-        </a>
-        
-        <a class="related-card" href="google-deepmind-alphafold-kinome-154m-kinase-signaling-predictions.html">
-          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
-          <span class="related-title">Google DeepMind Releases AlphaFold Kinome: 154.7M Kinase Signaling Predictions Across 6 Species</span>
-          <span class="related-meta">Dec 13, 2026 · 6 min read</span>
         </a>
         
       </div>
