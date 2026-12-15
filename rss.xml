@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>NVIDIA Releases Nemotron 3.5 Decision 8B: Open-Weight Bidirectional Decision Model Hits 18ms Latency &amp; 128K Context</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/nvidia-nemotron-3-5-decision-8b-open-weights-nvfp4-ai-agents.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/nvidia-nemotron-3-5-decision-8b-open-weights-nvfp4-ai-agents.html</guid>
+      <pubDate>2026-12-15T19:15:00Z</pubDate>
+      <description>NVIDIA has released Nemotron 3.5 Decision 8B, its first open-weight decision model, shipping in both BF16 and Blackwell-optimized NVFP4 checkpoints under the commercial-friendly OpenMDW 1.1 license. Built on an 8.49B-parameter Ministral 3 dense Transformer with bidirectional attention and a 128K token input window, it returns structured option probabilities in a single forward pass—reaching ~18ms median latency per decision on an RTX PRO 6000 and cutting agent security checks from 14.2 seconds down to 0.48 seconds in Thoughtworks&#x27; benchmark.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>Sakana AI Open-Sources Sakana Code in Rust Under Apache 2.0 &amp; Launches Fugu Max v2 Orchestration Model ($1/$4.50)</title>
       <link>https://subb7.github.io/techpulse-wire/posts/sakana-ai-sakana-code-fugu-max-v2-open-source-rust-coding-agent.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/sakana-ai-sakana-code-fugu-max-v2-open-source-rust-coding-agent.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-08T13:05:00Z</pubDate>
       <description>Google has released A2UI 1.0, the first stable version of its open-source JSON protocol that lets AI agents return native interactive screens—forms, charts, and pickers—across React, Angular, Lit, Flutter, and SwiftUI instead of walls of text. Highlighted across InfoQ and AI Weekly on December 7–8, 2026, v1.0 adds bidirectional function calls, mixed component catalogs, and MCP Apps compatibility, with Atlassian wiring it into Jira alongside early builds from Alation, Bloomberg, and ByteDance.</description>
       <category>ai-tools</category>
-    </item>
-    <item>
-      <title>OpenAI, Microsoft, NVIDIA &amp; Notion Launch Interoperable Context Consortium for Portable AI Agent Skills, Plugins &amp; Instructions</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/interoperable-context-openai-microsoft-nvidia-notion-agent-standards.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/interoperable-context-openai-microsoft-nvidia-notion-agent-standards.html</guid>
-      <pubDate>2026-12-08T06:55:00Z</pubDate>
-      <description>OpenAI, Microsoft, NVIDIA, and Notion have published the Interoperable Context joint commitment and working group, pledging to adopt, extend, and co-develop shared formats so teams can move knowledge bases, instructions, skills, and plugins across AI agents without rebuilding workflows. Naming MCP, AGENTS.md, Agent Skills, and Agent Plugins as the starting foundation, the effort explicitly leaves chat histories, memories, and personalization private—while shipping today as a statement of direction without a new spec or Anthropic and Google among initial signatories.</description>
-      <category>ai-agents</category>
     </item>
   </channel>
 </rss>
