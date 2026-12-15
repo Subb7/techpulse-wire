@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-15 07:05 UTC",
-  "count": 58,
+  "generated_at": "2026-12-15 13:31 UTC",
+  "count": 59,
   "articles": [
+    {
+      "id": "2026-12-15-sakana-ai-sakana-code-fugu-max-v2-open-source-rust-coding-agent",
+      "slug": "sakana-ai-sakana-code-fugu-max-v2-open-source-rust-coding-agent",
+      "category": "ai-agents",
+      "category_name": "Agents & Automation",
+      "source_type": "open-source",
+      "title": "Sakana AI Open-Sources Sakana Code in Rust Under Apache 2.0 & Launches Fugu Max v2 Orchestration Model ($1/$4.50)",
+      "summary": "Sakana AI has open-sourced Sakana Code (SakanaAI/SakanaCode) under the Apache 2.0 license, shipping a Rust-based core library, zero-telemetry CLI for macOS and Linux, macOS desktop app, and WebAssembly middleware support. Paired with its newly launched Fugu Max v2 orchestration model ($1.00 input / $4.50 output per 1M tokens), the co-designed stack hits 75.4% across 1,120 coding-agent tasks at $0.57 per task—edging Pi and Codex while cutting per-task costs sharply against frontier models.",
+      "tags": [
+        "Sakana Code",
+        "Fugu Max v2",
+        "Coding Agents"
+      ],
+      "source_name": "Sakana AI Blog, GitHub & AlphaSignal",
+      "source_url": "https://sakana.ai/sakana-code-release/",
+      "published_at": "2026-12-15T13:35:00Z",
+      "display_date": "Dec 15, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/sakana-ai-sakana-code-fugu-max-v2-open-source-rust-coding-agent.html"
+    },
     {
       "id": "2026-12-15-openai-skydive-real-time-voice-computer-use-macos-gpt-6-1-terra",
       "slug": "openai-skydive-real-time-voice-computer-use-macos-gpt-6-1-terra",
@@ -982,26 +1002,6 @@
       "display_date": "Dec 03, 2026",
       "read_minutes": 5,
       "canonical_url": "https://subb7.github.io/techpulse-wire/posts/ibm-cuga-agent-harness-vakra-benchmark-open-weight-enterprise-agents.html"
-    },
-    {
-      "id": "prior-labs-tabpfn-4-2026-12-03",
-      "slug": "prior-labs-tabpfn-4-tabular-foundation-model-10m-rows-context",
-      "category": "ai-models",
-      "category_name": "AI & Models",
-      "source_type": "Official Release & API",
-      "title": "Prior Labs Releases TabPFN-4: Tabular Foundation Model Processing 10M Rows in One Forward Pass",
-      "summary": "Prior Labs has launched TabPFN-4, scaling tabular in-context learning 10x from 1 million to 10 million training rows (up to 20.48 billion cells and 23,000 feature columns) in a single forward pass with zero per-dataset training or hyperparameter tuning. Powered by a subquadratic architecture and updated Thinking mode, TabPFN-4 finishes 10M-row benchmarks in 38 minutes and ranks #1 on BeyondArena 100k+ row datasets with a 1,560 Elo rating.",
-      "tags": [
-        "TabPFN-4",
-        "Tabular AI",
-        "Prior Labs"
-      ],
-      "source_name": "Prior Labs / MarkTechPost",
-      "source_url": "https://priorlabs.ai/blog-posts/tabpfn-4",
-      "published_at": "2026-12-03T00:40:00Z",
-      "display_date": "Dec 03, 2026",
-      "read_minutes": 5,
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/prior-labs-tabpfn-4-tabular-foundation-model-10m-rows-context.html"
     }
   ]
 }
