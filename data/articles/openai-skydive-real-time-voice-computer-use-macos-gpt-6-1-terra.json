@@ -1,0 +1,146 @@
+{
+  "id": "2026-12-15-openai-skydive-real-time-voice-computer-use-macos-gpt-6-1-terra",
+  "slug": "openai-skydive-real-time-voice-computer-use-macos-gpt-6-1-terra",
+  "category": "ai-tools",
+  "source_type": "official-release",
+  "title": "OpenAI Launches Skydive for macOS: Real-Time Voice & Live-Video Computer Use Runs 10x Faster on GPT-6.1 Terra",
+  "summary": "OpenAI has launched Skydive inside the ChatGPT desktop app for macOS, replacing slow screenshot-and-wait computer use with a rebuilt live video and audio streaming interface powered by GPT-6.1 Terra. Operating over 10x faster than ChatGPT's previous computer use—cutting benchmark task times from 11 minutes to roughly 2 minutes—Skydive lets Pro and Business Premium users control desktop apps by voice or text, interrupt mid-task, and receive live on-screen annotations.",
+  "tags": [
+    "OpenAI Skydive",
+    "Computer Use",
+    "Voice Agents"
+  ],
+  "source_name": "OpenAI Blog, Help Center & TechCrunch",
+  "source_url": "https://openai.com/index/meet-skydive/",
+  "published_at": "2026-12-15T07:05:00Z",
+  "display_date": "Dec 15, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "Live Video & Audio Streaming Replaces Screenshot Loops",
+      "text": "Instead of capturing static screenshots and waiting between turns, Skydive streams real-time desktop video and microphone audio directly to GPT-6.1 Terra, letting it start executing the first step of a task while you are still speaking."
+    },
+    {
+      "label": "Over 10x Faster Control & 2-Minute Benchmark Tasks",
+      "text": "OpenAI reports speeds over 10x faster than ChatGPT's prior computer use implementation; on OSWorld 2.1, Skydive matched GPT-6.1 Terra's prior accuracy while cutting per-task runtime from 11 minutes to about 2 minutes (over 5x faster end-to-end vs. a reported 1.6-hour human median)."
+    },
+    {
+      "label": "On-Screen Annotations & Seamless Voice/Text Switching",
+      "text": "Skydive can circle UI controls, draw guides, and display customizable text overlays directly on top of macOS apps, while letting you toggle between voice and typing mid-session (Command + D) and tune Action speed (Deliberate, Balanced, Fast) independently of Model speed."
+    },
+    {
+      "label": "macOS Rollout for Pro & Business Premium Plans",
+      "text": "Rolling out today in the ChatGPT desktop app for macOS to ChatGPT Pro 100/200/500 users outside the EEA, UK, and Switzerland (5, 10, and 25 hours/week on Default; 2.7 hours/week on Pro 500 Fastest) and Business Premium seats globally (5 hours/week)."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "Skydive is macOS-only at launch (excluded from Free, Go, Plus, and Business Standard seats, and unavailable to Pro users in the EEA, UK, and Switzerland for now). Usage drains your shared ChatGPT and Codex weekly pool both while acting and while actively listening, Pro 500 Fastest mode burns through a full weekly allowance in 2.7 hours, moving your mouse pauses but may not halt every in-flight action (use Stop or double-press Esc), and while OpenAI says it does not store screen video or audio, flagged safety events may retain transcripts, screen text summaries, and action logs."
+    }
+  ],
+  "what_happened": "OpenAI officially introduced Skydive on December 14–15, 2026, shipping a real-time desktop computer-use interface directly inside the ChatGPT desktop app for macOS. Powered by GPT-6.1 Terra and backed by a ground-up rebuild of OpenAI's inference streaming stack and desktop control client, Skydive abandons the turn-by-turn screenshot loop that made earlier computer-use agents sluggish. Instead, once granted macOS Screen Recording, Accessibility (or Device Control and Data Access), and optional Microphone permissions, Skydive streams live desktop video and voice directly to the model so it can see apps, click, type, navigate across windows, and often begin executing step one before you finish speaking. Beyond autonomous execution, Skydive adds a live visual overlay layer on top of your screen: it can circle buttons, sketch simple visuals, or display customizable text notes to walk you through unfamiliar software like photo editors or 3D modeling tools. Users launch it via the sidebar icon, Dock icon, or Control + Space, switch between voice and typing with Command + D, set persistent Custom Instructions (for example, preferring Apple Mail over Gmail), and independently adjust cursor Action speed (Deliberate, Balanced, or Fast) from Model speed (Default vs. Pro 500's exclusive Fastest tier). On OSWorld 2.1, OpenAI reports that Skydive achieved accuracy comparable to GPT-6.1 Terra in ChatGPT's earlier computer-use mode while dropping task time from 11 minutes to roughly 2 minutes—over 5x faster end-to-end and dramatically faster than the reported 1.6-hour median human completion time.",
+  "why_it_matters": "For the past year, desktop computer-use agents have suffered from a UX paradox: they were slow enough that watching them click through menus took longer than doing the work yourself, yet unreliable enough that you could not safely walk away. By shifting from discrete screenshot polling to continuous live video and audio streaming, Skydive crosses an important latency threshold—turning desktop automation from a batch background job into a live, interruptible co-pilot you can steer mid-flight by voice or text. The on-screen annotation overlay is an equally practical shift for software onboarding and everyday productivity, letting an AI point to the exact control instead of forcing you to translate text instructions back to a crowded toolbar. At the same time, Skydive sharpens two major industry battlegrounds. First, it puts direct pressure on OS vendors like Apple and Microsoft—and rival computer-use ecosystems from Anthropic, Google, and Perplexity—by turning the desktop itself into a model-driven voice interface. Second, it exposes the real economics and governance challenges of always-on screen agents: because live video/audio streaming pulls from shared ChatGPT and Codex weekly quotas even while listening, teams have to treat desktop agent minutes like metered compute, and enterprise security leads will scrutinize macOS Accessibility grants and safety-flag retention policies before greenlighting broad rollouts.",
+  "comparison": {
+    "title": "OpenAI Skydive Plans, Weekly Allowances & Speed Modes at Launch (macOS Only)",
+    "headers": [
+      "Eligible ChatGPT Plan",
+      "Launch Regions",
+      "Model Speed Mode",
+      "Max Weekly Skydive Time (100% of Pool)",
+      "Key Notes & Trade-Offs"
+    ],
+    "rows": [
+      [
+        "ChatGPT Pro 100 ($100/mo)",
+        "Outside EEA, UK & Switzerland",
+        "Default",
+        "5 hours/week",
+        "Shared with ChatGPT & Codex limits; counts both acting and listening time"
+      ],
+      [
+        "ChatGPT Pro 200 ($200/mo)",
+        "Outside EEA, UK & Switzerland",
+        "Default",
+        "10 hours/week",
+        "Double the weekly pool for heavier daily voice/desktop workflows"
+      ],
+      [
+        "ChatGPT Pro 500 ($500/mo)",
+        "Outside EEA, UK & Switzerland",
+        "Default",
+        "25 hours/week",
+        "Highest sustained weekly runtime; supports independent Deliberate/Balanced/Fast cursor speeds"
+      ],
+      [
+        "ChatGPT Pro 500 ($500/mo)",
+        "Outside EEA, UK & Switzerland",
+        "Fastest (Exclusive)",
+        "2.7 hours/week",
+        "Ultra-low-latency execution at significantly higher quota burn per minute"
+      ],
+      [
+        "Business Premium ($125/mo or $100/mo annual)",
+        "Global (includes EEA, UK & Switzerland)",
+        "Default",
+        "5 hours/week",
+        "Only launch tier available inside Europe and the UK; Business Standard is excluded"
+      ]
+    ]
+  },
+  "builder_takeaway": "If you already have a ChatGPT Pro (outside the EEA/UK/Switzerland) or Business Premium seat on macOS, treat Skydive as a high-speed human-in-the-loop accelerator rather than an unattended background bot. Update the ChatGPT desktop app for Mac, grant Screen Recording and Accessibility permissions, and start with Action speed set to Deliberate so you can visually verify clicks and form entries before cranking it up to Fast. Add Custom Instructions right away (such as your default email client, browser profile, or preferred apps) to prevent wasted clicks, and mute the microphone whenever you switch to typing so idle listening does not quietly burn through your shared ChatGPT and Codex weekly allowance. For engineering teams building custom computer-use agents, Skydive's biggest architectural lesson is clear: moving from request-response screenshot polling to persistent video/audio streaming plus a parallel low-latency safety monitor is what unlocks interactive desktop control—and any production deployment still needs explicit human confirmation gates before irreversible actions like sending messages, deleting files, or touching credentials.",
+  "quick_start": {
+    "label": "macOS Setup Checklist & Essential Skydive Keyboard Shortcuts",
+    "code": "# 1. Update ChatGPT desktop app for macOS (requires Pro 100/200/500 outside EEA/UK/CH or Business Premium globally)\n# Open ChatGPT -> click the Skydive icon in the bottom-left sidebar next to your profile\n\n# 2. Grant required macOS permissions in System Settings -> Privacy & Security\n#    - Screen Recording (required to see apps and UI controls)\n#    - Accessibility / Device Control and Data Access (required to click and type)\n#    - Microphone (optional; skip if you only want typed commands)\n\n# 3. Core runtime shortcuts\nControl + Space        # Open or minimize Skydive from any macOS app\nCommand + D            # Switch between Voice and Typing mid-session\nEsc, Esc (within 1s)   # Immediately stop an active task (use Stop button if cursor is in text field)\n\n# 4. Recommended first-run settings (ChatGPT -> Skydive Settings)\n#    - Action speed: Start on Deliberate (or Balanced), switch to Fast once comfortable\n#    - Custom instructions: Specify preferred apps (e.g., \"Use Apple Mail for email\")\n#    - Mute mic icon when idle so listening does not drain your shared weekly ChatGPT/Codex pool"
+  },
+  "resources": [
+    {
+      "label": "OpenAI — Meet Skydive (Official Launch Announcement & OSWorld 2.1 Benchmarks)",
+      "url": "https://openai.com/index/meet-skydive/"
+    },
+    {
+      "label": "OpenAI Help Center — Using Skydive on Your Mac (Permissions, Shortcuts & Safety Controls)",
+      "url": "https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac"
+    },
+    {
+      "label": "OpenAI Developer Community — Meet Skydive: Use Your Computer at the Speed of Thought",
+      "url": "https://community.openai.com/t/meet-skydive-use-your-computer-at-the-speed-of-thought/1431315"
+    },
+    {
+      "label": "TechCrunch — OpenAI's Skydive Offers High-Speed Voice-Controlled Computer Use",
+      "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/"
+    },
+    {
+      "label": "Al Jazeera — OpenAI Launches AI Tool Allowing Users to Control Their Computer by Voice",
+      "url": "https://www.aljazeera.com/economy/2026/12/15/openai-launches-ai-interface-for-controlling-computer-by-voice"
+    },
+    {
+      "label": "TechPulse Wire — OpenAI Releases GPT-6.3 Astra With Native Audio-Video & 24-Hour Persistent Mode",
+      "url": "https://subb7.github.io/techpulse-wire/posts/openai-gpt-6-3-astra-native-audio-video-24-hour-persistent-mode.html"
+    },
+    {
+      "label": "TechPulse Wire — DeepSeek Releases DeepSeek-V4.1-Flash-1214 Under MIT: Parallel Tool Calling & 83.3% OSWorld Computer Use",
+      "url": "https://subb7.github.io/techpulse-wire/posts/deepseek-v4-1-flash-1214-mit-open-weights-parallel-tools-computer-use.html"
+    },
+    {
+      "label": "TechPulse Wire — Infisical Agent Vault Trends on GitHub: Network-Boundary Credential Proxy for AI Agents",
+      "url": "https://subb7.github.io/techpulse-wire/posts/infisical-agent-vault-credential-proxy-ai-agents-mcp-databases.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which ChatGPT plans and operating systems support OpenAI Skydive right now?",
+      "a": "At launch, Skydive works exclusively in the ChatGPT desktop app for macOS. It is available to ChatGPT Pro 100, Pro 200, and Pro 500 subscribers outside the European Economic Area, United Kingdom, and Switzerland, and to ChatGPT Business Premium seats globally. Free, Go, Plus, and Business Standard plans are excluded, and OpenAI says Windows support and European Pro access are planned soon."
+    },
+    {
+      "q": "How much faster is Skydive than ChatGPT's earlier computer use?",
+      "a": "OpenAI says Skydive operates over 10x faster than ChatGPT's existing computer use capabilities by streaming live desktop video and microphone audio directly to GPT-6.1 Terra instead of using a slow screenshot loop. On OSWorld 2.1, Skydive matched the prior model's accuracy while cutting average task completion time from 11 minutes down to about 2 minutes (over 5x faster end-to-end, versus a reported 1.6-hour human median)."
+    },
+    {
+      "q": "Does OpenAI store my screen recordings or voice audio when I use Skydive?",
+      "a": "OpenAI states that Skydive does not store captured screen images, video streams, or microphone audio. However, if real-time safety checks flag a concern, OpenAI may retain a prompt or speech transcript, a text summary of what was on screen, and a log of actions taken; additionally, if Skydive opens a conversation inside ChatGPT or Codex, that chat follows your standard ChatGPT data and training settings."
+    },
+    {
+      "q": "How do I stop Skydive immediately if it clicks the wrong thing?",
+      "a": "Click the on-screen Stop button, press the Escape key twice within 1 second (note that if a blinking text cursor is inside Skydive's input box, use Stop instead so Escape does not just clear your draft), or press your launch shortcut (Control + Space by default). OpenAI also cautions that simply moving your mouse or typing can pause Skydive, but some queued actions may continue and Skydive may reclaim the pointer once you stop moving."
+    }
+  ]
+}
