@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-16 00:53 UTC",
-  "count": 61,
+  "generated_at": "2026-12-16 06:40 UTC",
+  "count": 62,
   "articles": [
+    {
+      "id": "2026-12-16-hugging-face-diffusers-js-webgpu-browser-image-video-music-generation",
+      "slug": "hugging-face-diffusers-js-webgpu-browser-image-video-music-generation",
+      "category": "ai-tools",
+      "category_name": "AI Tools",
+      "source_type": "official",
+      "title": "Hugging Face Launches Diffusers.js: Run FLUX.3 Klein, Qwen-Image 2.1, Wan 2.1 & ACE-Step 1.5 Locally in the Browser on WebGPU",
+      "summary": "Hugging Face has released the preview of Diffusers.js (@huggingface/diffusers@preview), a JavaScript library that runs eight curated image, video, upscaling, and music diffusion model families locally in the browser on WebGPU with no server or API key. Built on 257 custom WebGPU kernels from @huggingface/kernels, it loads unmodified safetensors, GGUF, MLX, and bitsandbytes NF4 checkpoints straight from the Hub—matching or slightly edging PyTorch 2.14 MPS on an Apple M4 Max per denoising step.",
+      "tags": [
+        "Diffusers.js",
+        "WebGPU AI",
+        "Hugging Face"
+      ],
+      "source_name": "Hugging Face Blog, GitHub & explainx.ai",
+      "source_url": "https://huggingface.co/blog/diffusersjs",
+      "published_at": "2026-12-16T06:40:00Z",
+      "display_date": "Dec 16, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/hugging-face-diffusers-js-webgpu-browser-image-video-music-generation.html"
+    },
     {
       "id": "2026-12-16-google-gemini-decision-2-multimodal-256k-decision-model-api",
       "slug": "google-gemini-decision-2-multimodal-256k-decision-model-api",
@@ -982,26 +1002,6 @@
       "display_date": "Dec 04, 2026",
       "read_minutes": 5,
       "canonical_url": "https://subb7.github.io/techpulse-wire/posts/intuit-openai-nightfalcon-open-source-agentic-security-harness.html"
-    },
-    {
-      "id": "nvidia-kumo-engine-2026-12-04",
-      "slug": "nvidia-kumo-engine-open-source-diskgraph-gnn-relational-databases",
-      "category": "ai-tools",
-      "category_name": "AI Tools",
-      "source_type": "Official Release & GitHub",
-      "title": "NVIDIA Open-Sources Kumo Engine: Rust DiskGraph Accelerator for Training GNNs on 50B-Node Relational Databases via NVMe",
-      "summary": "NVIDIA has open-sourced Kumo Engine (kumo-engine 1.2.0) under the Apache 2.0 license, enabling data science and AI agent teams to train Graph Neural Networks (GNNs) directly on multi-terabyte relational databases without manual feature engineering or fitting the graph in RAM. Powered by a Rust-based DiskGraph core that memory-maps linked tables onto local NVMe SSDs, Kumo Engine retrieves 1 million 2-hop neighborhoods in 5.3 seconds (8.8x faster than prepared DuckDB 2.0.0) and scales smoothly to 50-billion-node, 175.5-billion-edge commerce graphs on a single server.",
-      "tags": [
-        "Kumo Engine",
-        "Graph AI",
-        "NVIDIA"
-      ],
-      "source_name": "NVIDIA / GitHub & MarkTechPost",
-      "source_url": "https://github.com/NVIDIA/kumo-engine",
-      "published_at": "2026-12-03T18:35:00Z",
-      "display_date": "Dec 03, 2026",
-      "read_minutes": 5,
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/nvidia-kumo-engine-open-source-diskgraph-gnn-relational-databases.html"
     }
   ]
 }
