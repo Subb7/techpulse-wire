@@ -1,0 +1,153 @@
+{
+  "id": "2026-12-16-google-gemini-decision-2-multimodal-256k-decision-model-api",
+  "slug": "google-gemini-decision-2-multimodal-256k-decision-model-api",
+  "category": "ai-models",
+  "source_type": "official",
+  "title": "Google DeepMind Releases Gemini Decision 2: 79 Decision Index, 120–170ms Latency & Native 256K Multimodal Scoring",
+  "summary": "Google DeepMind has launched Gemini Decision 2 (gemini-decision-2) via the Gemini Decisions API in Google AI Studio and in public preview for Gemini for business on Google Cloud, tying for first on the Artificial Analysis Decision Index with a score of 79—up 13 points over Gemini Decision 1. Keeping pricing flat at $0.10 per 1M input tokens and $0 for output tokens, the single-pass model cuts end-to-end API latency to 120–170 ms while natively scoring text, images, audio, video, and PDFs up to 256K tokens.",
+  "tags": [
+    "Gemini Decision 2",
+    "Decision Models",
+    "Google DeepMind"
+  ],
+  "source_name": "Google Blog, MLQ.ai & CellCog",
+  "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+  "published_at": "2026-12-16T00:55:00Z",
+  "display_date": "Dec 16, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "Frontier Decision Index Jump (+13 Points)",
+      "text": "Gemini Decision 2 ties for first place on the Artificial Analysis Decision Index at 79 (up from Gemini Decision 1's 66), outscoring Liquid d1.3-ultra (76), Perplexity Decider v1.3 (70), TypeSafe Jev 1.14 (66), and same-day open-weight rival NVIDIA Nemotron 3.5 Decision 8B (66), while posting 64.0% on LongBench v2, 82.8% on MMLU-Pro, 89.4% on non-English Global-MMLU-Lite, 70.9% on MMMU-Pro, and 84.0% on subtitle-free Video-MME."
+    },
+    {
+      "label": "Faster 120–170ms Latency at Flat $0.10/M Input Pricing",
+      "text": "End-to-end API latency drops to 120–170 ms (down from 150–250 ms on Decision 1) with pricing unchanged at $0.10 per 1M input tokens, $0 output tokens, and a free prototyping tier in Google AI Studio. Shared inputs are billed once per request regardless of how many parallel yes/no (noul), multiple-choice (choice), or rubric (score) questions you evaluate."
+    },
+    {
+      "label": "Native 256K Multimodal Scoring Without Separate Pipelines",
+      "text": "Rather than chaining OCR, speech-to-text, and generative LLMs, Gemini Decision 2 scores raw text, PDFs, images, audio, and video up to 256K tokens in one forward pass—demonstrated scanning 100 PDF agreements in under 1 second to flag 3 unsigned contracts, routing customer-support audio directly without transcription, and executing 2,330 parallel video-frame checks in 9.7 seconds."
+    },
+    {
+      "label": "30 Billion Decisions Scored in Production",
+      "text": "In the month since the Gemini Decisions API debuted in November 2026, internal Google teams and external developers have scored over 30 billion decisions—including YouTube content-quality signals for recommendations, Google Shopping offer-quality filtering across 10+ buyer preferences, and Early Access teams triaging mixed PDFs, emails, and support calls."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "Gemini Decision 2 is a proprietary hosted API (currently on v1beta requiring google-genai SDK 3.2+), unlike NVIDIA's same-day open-weight Nemotron 3.5 Decision 8B that teams can self-host or LoRA fine-tune on local GPUs. Rivals still edge ahead on select specialized text suites—Liquid d1.3-ultra leads RewardBench 2 (85.5% vs. 84.0%) and When2Call (92.9% vs. 91.8%), while Perplexity Decider v1.3 tops Amazon ESCI (62.8%). Google's launch post also does not name the model it ties for first on the Decision Index, early benchmarks remain vendor-reported pending broader third-party runs, and PDFs count both rendered page images and extracted text toward the 262,144-token cap unless you tune resolution or content_layers."
+    }
+  ],
+  "what_happened": "On December 15, 2026, Google DeepMind Principal Scientist Felix Yu and Product Manager Sarah McCarthy announced Gemini Decision 2 (model code gemini-decision-2), the second generation of Google's dedicated non-generative decision model, arriving just five weeks after Gemini Decision 1 debuted alongside the Gemini Decisions API in November 2026. Available immediately in Google AI Studio and in public preview for Gemini for business on Google Cloud, Gemini Decision 2 replaces token-by-token text generation with single-pass probability scoring across three typed primitives: yes/no (noul, now returning full 0-to-1 probabilities), multiple-choice (choice with option criteria maps), and ordered rubrics (score with spread-aware scoring and confidence). Because the model emits zero completion tokens, developers pay only $0.10 per 1M input tokens and $0 for output tokens—with shared multimodal context billed once per request even when evaluating hundreds of parallel checks. Google reports end-to-end API latency has dropped to 120–170 ms (from 150–250 ms on Decision 1) while expanding practical reasoning accuracy across 256K-token inputs spanning text, PDFs, images, audio, and video. According to DeepMind's evaluation table corroborated by MLQ.ai, Gemini Decision 2 ties for first on the Artificial Analysis Decision Index at 79 (+13 points over Decision 1's 66), and posts strong gains on long-context and multimodal suites including LongBench v2 (64.0%), MMLU-Pro (82.8%), non-English Global-MMLU-Lite (89.4%), MMMU-Pro (70.9%), and subtitle-free Video-MME (84.0%). Day-one framework integrations span OpenRouter, LangChain, Vercel, LiteLLM, Pydantic AI, Pipecat, LiveKit, and OpenCode alongside the official google-genai Python, JavaScript, and REST SDKs.",
+  "why_it_matters": "Landing on the exact same afternoon as NVIDIA's open-weight Nemotron 3.5 Decision 8B, Gemini Decision 2 cements December 15, 2026 as the inflection point where decision models moved from experimental sidekicks to a primary pillar of production AI architecture. The operational scale Google disclosed—more than 30 billion decisions scored through the Gemini Decisions API in roughly one month—shows why teams are migrating routing, moderation, reranking, and policy checks off generative chat models. Traditional LLMs force engineering teams to pay for verbose output or thinking tokens, suffer unpredictable tail latency, and write brittle JSON parsers around text-expressed confidence scores. By scoring hundreds of atomic checks in parallel over one shared multimodal payload, Gemini Decision 2 collapses multi-stage pipelines into a single sub-200ms API call: YouTube uses calibrated probabilities for recommendation quality signals, Google Shopping distills more than 10 buyer-quality rules into a single offer-ranking check, and Early Access operations teams score raw support call audio for compliance and routing without paying for a separate speech-to-text stage. For builders, the same-day Google and NVIDIA launches now draw a clean architectural boundary: choose Gemini Decision 2 when you need native multimodal inputs (PDF layouts, video frames, raw audio), 256K long-context reasoning, and frontier 79-point Decision Index accuracy over a managed API; choose open-weight alternatives like Nemotron 3.5 Decision 8B when data residency, sub-20ms local GPU latency, or custom LoRA fine-tuning on text/JSON states takes priority.",
+  "comparison": {
+    "title": "Gemini Decision 2 vs. Competing Decision Models (Dec 2026 Verified Benchmarks)",
+    "headers": [
+      "Model",
+      "Artificial Analysis Decision Index",
+      "Modalities & Max Context",
+      "Deployment & Pricing",
+      "Verified Highlights & Trade-Offs"
+    ],
+    "rows": [
+      [
+        "Google Gemini Decision 2 (gemini-decision-2)",
+        "79 (tied #1, +13 vs. Decision 1)",
+        "Native text, image, audio, video, PDF; 256K tokens",
+        "Managed API (AI Studio & Google Cloud); $0.10/M input, $0 output (free tier)",
+        "120–170 ms latency; 84.0% Video-MME, 70.9% MMMU-Pro, 64.0% LongBench v2; proprietary API"
+      ],
+      [
+        "Google Gemini Decision 1 (gemini-decision-1)",
+        "66",
+        "Native text, image, audio, video, PDF; 262K tokens",
+        "Managed API; $0.10/M input, $0 output",
+        "150–250 ms latency; superseded by Decision 2 at the same price with +13 index points"
+      ],
+      [
+        "Liquid AI d1.3-ultra",
+        "76",
+        "Multimodal (per DeepMind comparison table)",
+        "Commercial API",
+        "Edges ahead of Decision 2 on RewardBench 2 (85.5% vs. 84.0%) and When2Call (92.9% vs. 91.8%)"
+      ],
+      [
+        "Perplexity Decider v1.3",
+        "70",
+        "Text / retrieval focus",
+        "Commercial API",
+        "Tops Amazon ESCI product-relevance suite at 62.8%; trails Decision 2 on overall index by 9 points"
+      ],
+      [
+        "TypeSafe Jev 1.14",
+        "66",
+        "Text / structured decisions",
+        "Commercial API",
+        "Matches Decision 1 overall (66); trails Decision 2 by 13 points on Artificial Analysis Decision Index"
+      ],
+      [
+        "NVIDIA Nemotron 3.5 Decision 8B (NVFP4)",
+        "66 (model card, DeepInfra endpoint)",
+        "Text & JSON state; 128K tokens",
+        "Open weights (OpenMDW 1.1); self-hosted vLLM/SGLang or API",
+        "~18ms median local latency on RTX PRO 6000 & LoRA fine-tunable; text/JSON only, Blackwell required for NVFP4"
+      ]
+    ]
+  },
+  "builder_takeaway": "Upgrade existing Gemini Decisions API calls by switching the model string to gemini-decision-2 (using google-genai SDK 3.2+ on api_version v1beta) and batch all independent policy, routing, and rubric checks into a single questions dictionary so your shared text, PDF, audio, or video payload is billed only once. For large multi-page PDFs or long videos, explicitly set resolution to \"low\" (or filter PDF content_layers to [\"page_text\"] when visual layout is unnecessary) to keep token counts well inside the 256K window and preserve 120–170 ms latency. Use the returned confidence value as an automated escalation gate—auto-executing high-confidence tool calls or routing rules while escalating borderline scores to a reasoning model or human reviewer—and benchmark Gemini Decision 2 directly against Liquid d1.3-ultra or self-hosted Nemotron 3.5 Decision 8B if your workload is heavily skewed toward pure text tool-calling (When2Call) or strict on-prem privacy.",
+  "quick_start": {
+    "label": "Score Multimodal Video with Parallel Yes/No, Choice & Rubric Checks (Python google-genai SDK)",
+    "code": "# 1. Install or upgrade the official Google GenAI SDK (v3.2+ required)\npip install -U google-genai\nexport GEMINI_API_KEY=\"your_ai_studio_api_key\"\n\n# 2. Run parallel noul, choice, and score decisions in one forward pass\npython3 - << 'EOF'\nfrom google import genai\n\nclient = genai.Client(http_options={\"api_version\": \"v1beta\"})\n\nresult = client.decisions.create(\n    model=\"gemini-decision-2\",\n    input=[\n        {\n            \"type\": \"video\",\n            \"uri\": \"https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4\",\n            \"mime_type\": \"video/mp4\",\n            \"resolution\": \"low\",\n        },\n    ],\n    questions={\n        \"has_fire\": {\n            \"type\": \"noul\",\n            \"instructions\": \"Does the video show fire or flames?\",\n        },\n        \"format\": {\n            \"type\": \"choice\",\n            \"instructions\": \"Classify the video format.\",\n            \"criteria\": {\n                \"advertisement\": \"Product ad or commercial.\",\n                \"tutorial\": \"How-to guide or walkthrough.\",\n                \"news\": \"News report or interview.\",\n            },\n        },\n        \"action_intensity\": {\n            \"type\": \"score\",\n            \"instructions\": \"Rate the visual action intensity of the clip.\",\n            \"criteria\": [\n                \"Calm scene with minimal motion.\",\n                \"Moderate movement or cuts.\",\n                \"Fast-paced action with dramatic effects.\",\n            ],\n        },\n    },\n)\n\nprint(\"has_fire:\", round(result.answers[\"has_fire\"].noul, 2))\nprint(\"format:\", result.answers[\"format\"].choice)\nintensity = result.answers[\"action_intensity\"]\nprint(f\"intensity={intensity.score:.2f} confidence={intensity.confidence:.2f}\")\nEOF"
+  },
+  "resources": [
+    {
+      "label": "Google Blog — Gemini Decision 2: A Frontier Decision Model (Official Launch Post)",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+    },
+    {
+      "label": "Google Cloud Documentation — Gemini Decision 2 on the Gemini Platform",
+      "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/decision"
+    },
+    {
+      "label": "Google AI Studio — Gemini Decisions API Developer Documentation",
+      "url": "https://ai.google.dev/gemini-api/docs/decisions-api"
+    },
+    {
+      "label": "MLQ.ai — Google DeepMind Releases Gemini Decision 2 at 120–170ms Latency, Scoring 79 on Artificial Analysis Index",
+      "url": "https://mlq.ai/news/google-deepmind-releases-gemini-decision-2-at-120-170ms-latency-scoring-79-on-artificial-analysis-index/"
+    },
+    {
+      "label": "CellCog — Gemini Decision 2: Score, Price and What Changed",
+      "url": "https://cellcog.ai/blog/gemini-decision-2/"
+    },
+    {
+      "label": "TechPulse Wire — NVIDIA Releases Nemotron 3.5 Decision 8B: Open-Weight Bidirectional Decision Model Hits 18ms Latency",
+      "url": "https://subb7.github.io/techpulse-wire/posts/nvidia-nemotron-3-5-decision-8b-open-weights-nvfp4-ai-agents.html"
+    },
+    {
+      "label": "TechPulse Wire — GitHub Copilot Decision Models Public Preview & Headless CLI",
+      "url": "https://subb7.github.io/techpulse-wire/posts/github-copilot-decision-models-public-preview-sdk-headless-cli.html"
+    },
+    {
+      "label": "TechPulse Wire — Google Gemini Transcribe 1 & Live Speech-to-Text API",
+      "url": "https://subb7.github.io/techpulse-wire/posts/google-gemini-transcribe-1-live-speech-to-text-api.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How much does Gemini Decision 2 cost and how is shared input billed?",
+      "a": "Gemini Decision 2 costs $0.10 per 1 million input tokens and $0 for output tokens, identical to Gemini Decision 1, with a no-cost prototyping tier in Google AI Studio. Because the model emits zero completion or thinking tokens, your shared document, audio, image, or video input is billed once per API request regardless of how many parallel questions you attach."
+    },
+    {
+      "q": "What improved from Gemini Decision 1 to Gemini Decision 2?",
+      "a": "Gemini Decision 2 jumps 13 points on the Artificial Analysis Decision Index (from 66 to 79, tying for first place), reduces end-to-end API latency from 150–250 ms down to 120–170 ms, and delivers major accuracy gains across 256K long-context evaluation (64.0% on LongBench v2), native multimodal scoring (84.0% subtitle-free Video-MME, 70.9% MMMU-Pro), full 0-to-1 noul probabilities, and spread-aware rubric scoring."
+    },
+    {
+      "q": "When should builders pick Gemini Decision 2 vs. NVIDIA Nemotron 3.5 Decision 8B?",
+      "a": "Choose Gemini Decision 2 when you want a managed API with native multimodal support (PDFs, images, audio, and video), a 256K context window, and frontier 79-point Decision Index accuracy without managing GPUs. Choose NVIDIA Nemotron 3.5 Decision 8B (66 on the Decision Index) when you need open weights under OpenMDW 1.1 for self-hosting, sub-20ms local GPU latency on Blackwell hardware, or domain-specific LoRA fine-tuning on text and JSON states."
+    },
+    {
+      "q": "Which frameworks and platforms support Gemini Decision 2 at launch?",
+      "a": "Gemini Decision 2 (model code gemini-decision-2) is live in Google AI Studio via the Gemini Decisions API (v1beta) and in public preview in Gemini for business on Google Cloud. Alongside the official google-genai Python, JavaScript, and REST SDKs, it integrates with OpenRouter, LangChain, Vercel, LiteLLM, Pydantic AI, Pipecat, LiveKit, and OpenCode."
+    }
+  ]
+}
