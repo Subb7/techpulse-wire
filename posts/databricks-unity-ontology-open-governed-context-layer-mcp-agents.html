@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Databricks Launches Unity Ontology: Open-Source Governed Context Layer With MCP Tools for Any AI Agent — TechPulse Wire</title>
+  <meta name="description" content="Databricks has evolved Genie Ontology into Unity Ontology, an open-source enterprise context layer built directly into Unity Catalog with Ontology Manager now Generally Available. Any MCP-compatible agent—including Claude, ChatGPT, Claude Code, and custom agents—can retrieve OntoRanked business definitions and submit draft updates back for human stewardship, though teams should note current caveats around external BI permissions and customer-managed keys." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/databricks-unity-ontology-open-governed-context-layer-mcp-agents.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Databricks Launches Unity Ontology: Open-Source Governed Context Layer With MCP Tools for Any AI Agent" />
+  <meta property="og:description" content="Databricks has evolved Genie Ontology into Unity Ontology, an open-source enterprise context layer built directly into Unity Catalog with Ontology Manager now Generally Available. Any MCP-compatible agent—including Claude, ChatGPT, Claude Code, and custom agents—can retrieve OntoRanked business definitions and submit draft updates back for human stewardship, though teams should note current caveats around external BI permissions and customer-managed keys." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/databricks-unity-ontology-open-governed-context-layer-mcp-agents.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Databricks Launches Unity Ontology: Open-Source Governed Context Layer With MCP Tools for Any AI Agent",
+  "description": "Databricks has evolved Genie Ontology into Unity Ontology, an open-source enterprise context layer built directly into Unity Catalog with Ontology Manager now Generally Available. Any MCP-compatible agent—including Claude, ChatGPT, Claude Code, and custom agents—can retrieve OntoRanked business definitions and submit draft updates back for human stewardship, though teams should note current caveats around external BI permissions and customer-managed keys.",
+  "datePublished": "2026-12-16T18:40:00Z",
+  "dateModified": "2026-12-16T18:40:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/databricks-unity-ontology-open-governed-context-layer-mcp-agents.html"
+  },
+  "articleSection": "Agents & Automation",
+  "keywords": "Unity Ontology, MCP, Databricks",
+  "citation": "https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between Genie Ontology and Databricks Unity Ontology?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Unity Ontology is the direct evolution of Genie Ontology. All existing Genie Ontology Snippets, Metric Views, Domains, and Pages carry over unchanged, but Unity Ontology expands beyond Genie to serve any MCP-compatible agent (such as Claude, ChatGPT, or custom agents), adds the Generally Available Ontology Manager control plane, introduces a REST API for context-as-code, and ships an initial open-source implementation in Unity Catalog OSS."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do external AI agents connect to Unity Ontology?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "External agents connect through the Genie One MCP server, which exposes five Unity Ontology MCP tools: ontology_search, ontology_get_asset_info, ontology_list_domains, ontology_create_page, and ontology_submit_feedback. Each call runs under the calling user or service principal so native Unity Catalog permissions are enforced automatically."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can AI agents overwrite governed business definitions automatically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. When an agent learns a new business rule or correction and calls ontology_create_page, it saves the entry strictly as a draft Page inside the target domain. A human page manager or domain steward must review, edit, and publish the draft in Ontology Manager before it becomes governed knowledge for other users, and read-only MCP policies can disable write and feedback tools entirely."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the current limitations of Databricks Unity Ontology?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "According to Databricks' official documentation, Ontology Snippets do not currently support customer-managed keys (CMK), and snippets ingested from external BI sources like Power BI are accessible to all users in the Databricks account regardless of their permissions in the source BI tool. Additionally, Apache Ossie export support is listed as coming soon, and while snippet curation is currently free, Databricks notes pricing may change in the future."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-agents">Agents &amp; Automation</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #14b8a6">Agents &amp; Automation</span>
+      
+      <span class="meta-dot">Dec 16, 2026 · 7 min read</span>
+    </div>
+
+    <h1>Databricks Launches Unity Ontology: Open-Source Governed Context Layer With MCP Tools for Any AI Agent</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/databricks-unity-ontology-open-governed-context-layer-mcp-agents.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Databricks has evolved Genie Ontology into Unity Ontology, an open-source enterprise context layer built directly into Unity Catalog with Ontology Manager now Generally Available. Any MCP-compatible agent—including Claude, ChatGPT, Claude Code, and custom agents—can retrieve OntoRanked business definitions and submit draft updates back for human stewardship, though teams should note current caveats around external BI permissions and customer-managed keys.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>Governed Context Inside Unity Catalog:</strong> Unity Ontology replaces Genie Ontology across all Databricks workspaces, unifying modeled knowledge (Domains, Pages, Metric Views, certified assets) and automatically learned Ontology Snippets under the same Unity Catalog permissions as underlying data.</li>
+        
+        <li><strong>Bi-Directional MCP Tools for Any Agent:</strong> Exposed via the Genie One MCP server, five tools—ontology_search, ontology_get_asset_info, ontology_list_domains, ontology_create_page, and ontology_submit_feedback—let external agents like Claude, ChatGPT, or custom agents read context and propose draft rules.</li>
+        
+        <li><strong>Ontology Manager GA &amp; Context as Code:</strong> Ontology Manager is now Generally Available as a central control plane with domain views, Genie Code draft authoring, review queues, and citation health metrics, alongside an Ontology Management REST API (/api/2.0/knowledge/pages) for Git-backed CI/CD.</li>
+        
+        <li><strong>Open Standards &amp; Unity Catalog OSS:</strong> Databricks released an initial open-source implementation on a branch of Unity Catalog OSS (core data model, CRUD and bulk ingestion APIs, Ontology MCP, lightweight UI) with import/export support for RDF, OWL, OKF, and upcoming Apache Ossie.</li>
+        
+        <li><strong>Watch Out For (External BI ACLs &amp; CMK):</strong> Official Databricks documentation notes two important current limits: Ontology Snippets do not support customer-managed keys (CMK), and snippets ingested from external BI sources like Power BI are visible to all users in the account regardless of source-tool permissions.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>On December 16, 2026, Databricks—in an engineering announcement authored by Matei Zaharia, Patrick Wendell, Raj Gossain, Richard Tomlinson, and Ken Wong—introduced Unity Ontology, evolving its earlier Genie Ontology into a horizontal, vendor-agnostic context layer built directly into Unity Catalog. Available immediately across all Databricks workspaces with existing Genie Ontology assets carrying over unchanged, the release also makes Ontology Manager Generally Available as the central stewardship console and debuts an initial open-source implementation on a branch of Unity Catalog OSS. Rather than forcing organizations to run a separate semantic server, Unity Ontology pairs modeled business knowledge (Domains, Pages, Metric Views, and certified or deprecated asset flags) with continuously learned Ontology Snippets extracted automatically from dashboards, SQL query history—including external dbt runs—and connected BI tools such as Power BI. When agents query the layer, an authority-based ranking engine called OntoRank resolves conflicts by prioritizing certified modeled definitions over learned snippets while preserving provenance back to each source asset.
+
+Crucially for multi-agent engineering teams, Unity Ontology opens its read-and-write loop to any Model Context Protocol (MCP) client—such as Claude, ChatGPT, Claude Code, or in-house agents—through five tools hosted on the Genie One MCP server: ontology_search, ontology_get_asset_info, ontology_list_domains, ontology_create_page, and ontology_submit_feedback. Every call executes under the calling user or service principal, so agents only receive native Unity Catalog snippets derived from tables, dashboards, and documents that the caller is authorized to access. When a user teaches an agent a new business rule—such as excluding a divested subsidiary from quarterly comparisons—the agent can invoke ontology_create_page to save a draft Page that lands in Ontology Manager&#39;s human review queue before becoming shared company knowledge. Paired with Unity Search (formerly Genie Search) for indexing Confluence, Jira, SharePoint, and Google Drive with source permissions, and Unity Gateway for centralized MCP access policies and spend controls, Databricks is positioning the catalog itself as the system of record for enterprise agent context.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>As multi-model agent stacks become the default, fragmented business context is rapidly turning into the next enterprise data silo. Databricks cites its AI Index finding that 75% of enterprises already run two or more AI models or agent harnesses, and 50% run three or more. When business definitions like &#39;active customer&#39; or &#39;EMEA net revenue retention&#39; live scattered across per-agent system prompts, local Markdown skills, memory stores, and point-to-point MCP servers, teams pay a double tax: agents produce contradictory answers across departments, and every new model migration requires rebuilding institutional context from scratch. In an enterprise benchmark built with Turing and cited in Databricks&#39; launch post, Genie backed by Genie Ontology answered 91% of business questions correctly compared to 45% and 58% for two unnamed frontier agents while consuming less than half the tokens—illustrating that grounded semantic context often moves the accuracy needle more than swapping base models.
+
+From a platform architecture standpoint, shipping Unity Ontology inside Unity Catalog OSS with RDF, OWL, OKF, and upcoming Apache Ossie import/export is a direct strategic move to counter proprietary, locked-in ontology layers and standalone semantic tools. Because governance drifts quickly when context lives outside the data catalog, binding Ontology Snippets to Unity Catalog&#39;s existing domains and access controls reduces the risk of agents leaking restricted financial or operational rules. At the same time, the release underscores that enterprise context governance is still maturing: teams connecting external BI semantic layers must carefully audit what gets ingested today because external-source snippets currently default to account-wide visibility rather than mirroring source-tool ACLs, and regulated workloads requiring customer-managed keys (CMK) will need to wait for CMK support on Ontology Snippets before moving sensitive derived definitions into production.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Enterprise Agent Context Approaches Compared <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Dimension</th><th>Databricks Unity Ontology</th><th>DIY MCP + Prompt / Skill Files</th><th>Standalone Semantic / Context Layer</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Governance &amp; Permissions</td><td>Native Unity Catalog permissions for Databricks assets; Unity Gateway controls agent/model access (caveat: external BI snippets are currently account-wide).</td><td>Manual and fragmented across repos, IDE configs, and individual MCP servers; high risk of stale or over-shared context.</td><td>Separate catalog and RBAC plane that must be synchronized manually with underlying data warehouse permissions.</td></tr>
+            
+            <tr><td>Agent Read &amp; Write Loop</td><td>Bi-directional via 5 MCP tools (ontology_search through ontology_create_page &amp; ontology_submit_feedback) with human draft-review queue.</td><td>Primarily read-only static instructions; corrections in one agent rarely propagate to other tools.</td><td>Typically read-only query APIs; rarely supports agent-submitted draft rules or conversation citation telemetry.</td></tr>
+            
+            <tr><td>Conflict Resolution</td><td>OntoRank weights certification, authority, freshness, and usage—ranking modeled knowledge above auto-learned snippets.</td><td>No automated ranking; relies on prompt ordering or ad-hoc vector similarity.</td><td>Relies strictly on manually authored semantic models; misses informal rules embedded in SQL queries and dashboards.</td></tr>
+            
+            <tr><td>Portability &amp; Openness</td><td>Initial open-source release in Unity Catalog OSS; import/export via RDF, OWL, OKF, and upcoming Apache Ossie; REST API for context-as-code.</td><td>Plain text/Markdown is portable, but lacks schema, provenance, or enterprise lineage.</td><td>Often proprietary graph schemas with high switching costs when changing vendors or agent frameworks.</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>If your team already runs Databricks and Unity Catalog, adopt a hybrid &#39;model the critical 20%, learn the rest&#39; strategy rather than trying to hand-author an entire company wiki up front. Start by defining non-negotiable financial and operational KPIs as Unity Catalog Metric Views and certified Pages—managed in Git and deployed as drafts through POST /api/2.0/knowledge/pages—so OntoRank automatically overrides ambiguous dashboard queries. Connect Claude Code, ChatGPT, or your custom agents to the Genie One MCP server, and keep write permissions scoped so agents can only submit draft Pages to specific domain review queues (or apply a read-only MCP policy for untrusted agents, which disables ontology_create_page and ontology_submit_feedback). Before wiring external BI tools like Power BI into Unity Ontology, audit those semantic models for sensitive business logic, since Databricks&#39; AWS documentation explicitly warns that external-source snippets are currently visible across the entire account. Finally, note that snippet curation incurs no extra charge today, though Databricks reserves the right to update pricing later.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Manage Unity Ontology as Code via the Official REST API (Python SDK) &amp; MCP Tools</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Publish a Git-tracked metric definition as a draft Page (Official Databricks SDK example)
+from databricks.sdk import WorkspaceClient
+from pathlib import Path
+import requests
+
+w = WorkspaceClient()
+requests.post(
+    f&#34;{w.config.host}/api/2.0/knowledge/pages&#34;,
+    headers=w.config.authenticate(),
+    json={
+        &#34;domain&#34;: &#34;domains/&lt;finance-domain-id&gt;&#34;,
+        &#34;display_name&#34;: &#34;Net Revenue Retention&#34;,
+        &#34;synonyms&#34;: [&#34;NRR&#34;],
+        &#34;body&#34;: Path(&#34;metrics/nrr.md&#34;).read_text(),
+        &#34;state&#34;: &#34;DRAFT&#34;
+    }
+).raise_for_status()
+
+# 2. Five MCP tools exposed on the Genie One MCP server for any MCP client:
+#    - ontology_search           (OntoRanked snippets + matching Page metadata)
+#    - ontology_get_asset_info   (full Page body, table details, or notebook content)
+#    - ontology_list_domains     (domains accessible to the calling user/service principal)
+#    - ontology_create_page      (save agent-learned rules as a human-reviewed draft Page)
+#    - ontology_submit_feedback  (report cited results to Ontology Manager health metrics)</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>What is the difference between Genie Ontology and Databricks Unity Ontology?</h3>
+          <p>Unity Ontology is the direct evolution of Genie Ontology. All existing Genie Ontology Snippets, Metric Views, Domains, and Pages carry over unchanged, but Unity Ontology expands beyond Genie to serve any MCP-compatible agent (such as Claude, ChatGPT, or custom agents), adds the Generally Available Ontology Manager control plane, introduces a REST API for context-as-code, and ships an initial open-source implementation in Unity Catalog OSS.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How do external AI agents connect to Unity Ontology?</h3>
+          <p>External agents connect through the Genie One MCP server, which exposes five Unity Ontology MCP tools: ontology_search, ontology_get_asset_info, ontology_list_domains, ontology_create_page, and ontology_submit_feedback. Each call runs under the calling user or service principal so native Unity Catalog permissions are enforced automatically.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Can AI agents overwrite governed business definitions automatically?</h3>
+          <p>No. When an agent learns a new business rule or correction and calls ontology_create_page, it saves the entry strictly as a draft Page inside the target domain. A human page manager or domain steward must review, edit, and publish the draft in Ontology Manager before it becomes governed knowledge for other users, and read-only MCP policies can disable write and feedback tools entirely.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What are the current limitations of Databricks Unity Ontology?</h3>
+          <p>According to Databricks&#39; official documentation, Ontology Snippets do not currently support customer-managed keys (CMK), and snippets ingested from external BI sources like Power BI are accessible to all users in the Databricks account regardless of their permissions in the source BI tool. Additionally, Apache Ossie export support is listed as coming soon, and while snippet curation is currently free, Databricks notes pricing may change in the future.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Unity Ontology</span><span class="tag">#MCP</span><span class="tag">#Databricks</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai" target="_blank" rel="noopener">Databricks Blog</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="freefall-open-source-openai-skydive-alternative-macos-mcp-agent.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Freefall Hits 13,700+ GitHub Stars in Under 48 Hours as Open-Source Alternative to OpenAI Skydive</span>
+          <span class="related-meta">Dec 16, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="hugging-face-diffusers-js-webgpu-browser-image-video-music-generation.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">Hugging Face Launches Diffusers.js: Run FLUX.3 Klein, Qwen-Image 2.1, Wan 2.1 &amp; ACE-Step 1.5 Locally in the Browser on WebGPU</span>
+          <span class="related-meta">Dec 16, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="google-gemini-decision-2-multimodal-256k-decision-model-api.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Google DeepMind Releases Gemini Decision 2: 79 Decision Index, 120–170ms Latency &amp; Native 256K Multimodal Scoring</span>
+          <span class="related-meta">Dec 16, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai" target="_blank" rel="noopener">Databricks Blog: Introducing Unity Ontology ↗</a></li>
+          
+          <li><a href="https://www.databricks.com/company/newsroom/press-releases/databricks-introduces-unity-ontology-open-governed-context-every" target="_blank" rel="noopener">Databricks Press Release: Unity Ontology Announcement ↗</a></li>
+          
+          <li><a href="https://docs.databricks.com/aws/en/unity-ontology" target="_blank" rel="noopener">Official Docs: Unity Ontology Architecture &amp; Limitations (AWS) ↗</a></li>
+          
+          <li><a href="https://docs.databricks.com/gcp/en/agents/mcp-tools/unity-ontology" target="_blank" rel="noopener">Official Docs: Unity Ontology MCP Tools Reference (GCP) ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/databricks-instructed-retriever-2-wide-deep-enterprise-agent-search.html" target="_blank" rel="noopener">Related on TechPulse Wire: Databricks Instructed-Retriever-2 for Enterprise Agent Search ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/interoperable-context-openai-microsoft-nvidia-notion-agent-standards.html" target="_blank" rel="noopener">Related on TechPulse Wire: Interoperable Context Consortium (OpenAI, Microsoft, NVIDIA, Notion) ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/infisical-agent-vault-credential-proxy-ai-agents-mcp-databases.html" target="_blank" rel="noopener">Related on TechPulse Wire: Infisical Agent Vault Credential Proxy for MCP &amp; Databases ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>

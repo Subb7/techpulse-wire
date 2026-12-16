@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Databricks Launches Unity Ontology: Open-Source Governed Context Layer With MCP Tools for Any AI Agent</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/databricks-unity-ontology-open-governed-context-layer-mcp-agents.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/databricks-unity-ontology-open-governed-context-layer-mcp-agents.html</guid>
+      <pubDate>2026-12-16T18:40:00Z</pubDate>
+      <description>Databricks has evolved Genie Ontology into Unity Ontology, an open-source enterprise context layer built directly into Unity Catalog with Ontology Manager now Generally Available. Any MCP-compatible agent—including Claude, ChatGPT, Claude Code, and custom agents—can retrieve OntoRanked business definitions and submit draft updates back for human stewardship, though teams should note current caveats around external BI permissions and customer-managed keys.</description>
+      <category>ai-agents</category>
+    </item>
+    <item>
       <title>Freefall Hits 13,700+ GitHub Stars in Under 48 Hours as Open-Source Alternative to OpenAI Skydive</title>
       <link>https://subb7.github.io/techpulse-wire/posts/freefall-open-source-openai-skydive-alternative-macos-mcp-agent.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/freefall-open-source-openai-skydive-alternative-macos-mcp-agent.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-09T13:20:00Z</pubDate>
       <description>Created on December 7, 2026 under the Apache 2.0 license, sai2fast/zword has crossed 1,500 GitHub stars and 173 forks by turning whole-binary decompilation into a compact, byte-backed CLI (zword) and MCP server (zword-mcp) for Claude Code, Claude Desktop, and Cursor. In the project&#x27;s self-reported benchmarks, Zword decompiles 8 binaries in ~61 seconds under 60 MB peak RAM versus ~40 minutes and 2.9 GB for headless Ghidra 12.2—though roughly 1 in 4 tested functions still missed exact execution equivalence.</description>
       <category>trending-repos</category>
-    </item>
-    <item>
-      <title>Hugging Face Rolls Out Post-Quantum SSH on the Hub: Host Keys Rotate Dec 9 at 09:00 UTC (What Breaks &amp; How to Fix CI)</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/hugging-face-post-quantum-ssh-host-key-rotation-dec-9-2026.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/hugging-face-post-quantum-ssh-host-key-rotation-dec-9-2026.html</guid>
-      <pubDate>2026-12-09T06:45:00Z</pubDate>
-      <description>On December 9, 2026 at 09:00 UTC, Hugging Face rotates SSH host keys across hf.co, ssh.hf.space, and ssh.hf.jobs while deploying hybrid post-quantum key exchange (mlkem768x25519-sha256) and optional ssh-mldsa44-ed25519 account keys. HTTPS remotes and API tokens are unaffected, but Git-over-SSH developers and CI/CD pipelines must update known_hosts manually and retire SHA-1 RSA and DSA clients.</description>
-      <category>ai-tools</category>
     </item>
   </channel>
 </rss>
