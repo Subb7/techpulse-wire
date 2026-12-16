@@ -1,0 +1,136 @@
+{
+  "id": "freefall-open-source-openai-skydive-alternative-macos-mcp-agent",
+  "slug": "freefall-open-source-openai-skydive-alternative-macos-mcp-agent",
+  "category": "trending-repos",
+  "source_type": "open-source",
+  "title": "Freefall Hits 13,700+ GitHub Stars in Under 48 Hours as Open-Source Alternative to OpenAI Skydive",
+  "summary": "MIT-licensed Freefall brings model-agnostic voice computer use, background app control, on-device speech-to-text, and a 9-tool MCP server to macOS without a $100/month ChatGPT Pro subscription.",
+  "tags": [
+    "Freefall",
+    "Computer Use",
+    "MCP"
+  ],
+  "source_name": "GitHub / walidboulanouar/freefall",
+  "source_url": "https://github.com/walidboulanouar/freefall",
+  "published_at": "2026-12-16T13:15:00Z",
+  "display_date": "Dec 16, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "Breakout Traction",
+      "text": "Created on Dec 15, 2026 by France-based engineer Walid Boulanouar, walidboulanouar/freefall crossed 13,746 GitHub stars and 2,436 forks in roughly 37 hours, with v0.2.0 surpassing 18,700 macOS DMG downloads."
+    },
+    {
+      "label": "Model-Agnostic Stack",
+      "text": "Pairs a Swift macOS 14+ menu-bar app with a Python 3.11+ local WebSocket brain server and zero vendor SDKs, letting builders swap planners across OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek, Ollama, LM Studio, and vLLM."
+    },
+    {
+      "label": "Four Control Modes",
+      "text": "Ships with Dry-run (CLI default), Background (acts via macOS Accessibility without moving your mouse), Drive (opt-in real cursor control), and Guide mode (v0.2.0 on-screen visual annotations with zero clicks)."
+    },
+    {
+      "label": "Built-In MCP Server",
+      "text": "Running freefall mcp exposes 9 desktop automation tools (including observe, run_task, act, decide, and point) over stdio or loopback-only HTTP so Claude Code, Codex, and Cursor can drive GUI apps directly."
+    },
+    {
+      "label": "Watch Out For (Unsigned Binaries & Prompt Injection)",
+      "text": "The v0.2.0 macOS DMG is not yet signed or notarized with an Apple Developer ID (Windows MSI and Linux AppImage are unsigned early previews), no cross-provider real-model latency benchmarks exist yet, and Cybernews security researcher Rasa Jurgutytė warns that approval gates do not eliminate post-approval prompt injection risks."
+    }
+  ],
+  "what_happened": "Within hours of OpenAI unveiling Skydive for macOS, France-based engineer Walid Boulanouar published Freefall (walidboulanouar/freefall) under the MIT license—building the initial working prototype in roughly 30 minutes on launch night using Skydive itself alongside GPT-6.3 Astra and Claude Fable 5.2. By Dec 16, 2026, the repository had surged to 13,746 stars, 2,436 forks, and more than 300 automated tests, while its v0.2.0 release logged 18,782 downloads of the 151 MB macOS DMG alongside early preview builds for Windows (11,512 downloads) and Linux (1,375 downloads).\n\nUnder the hood, Freefall separates a lightweight Swift menu-bar app (requiring only macOS 14+ Command Line Tools, no Xcode) from a local Python 3.11+ WebSocket server (ws://127.0.0.1:8765/v1/session) and a headless CLI. Rather than locking users into a single model or subscription, the architecture splits computer use into six swappable modules: any cloud or local planner (OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek, Ollama, LM Studio, vLLM, or a signed-in Codex CLI sandbox), a fast decision layer supporting OpenAI's Decisions API (gpt-6-luna) or self-hosted NVIDIA Nemotron 3.5 Decision 8B, on-device ONNX speech-to-text (Parakeet v3, Canary 180M Flash, Whisper Small/Turbo), an optional Dexter-1 0.8B pointer lane, preview Live voice mode, and a 9-tool MCP server.",
+  "why_it_matters": "OpenAI Skydive demonstrated how compelling real-time voice-driven computer use can feel, but it launched exclusively inside ChatGPT on GPT-6.1 Terra behind $100–$500/month Pro or $100–$125/month Business Premium tiers, with shared weekly usage caps and initial regional restrictions in the EEA, UK, and Switzerland. Freefall removes the subscription wall, regional gating, and single-vendor lock-in while adding two workflows Skydive does not offer: Background mode, which operates inside target apps via macOS Accessibility without hijacking your cursor, and native MCP integration so coding agents like Claude Code and Cursor can inspect and drive desktop apps.\n\nSecurity and maturity caveats remain front and center, however. Freefall enforces local-code confirmation gates (a 30-second countdown pill before send, delete, purchase, or credential actions), a hard double-Esc kill switch, Private mode app masking, macOS Keychain storage, and zero telemetry—yet independent security researcher Rasa Jurgutytė told Cybernews that screen-watching agents still risk exposing credentials or confidential corporate data and that approval modes do not eliminate prompt injection after permission is granted. Combined with unsigned v0.2.0 installers and the absence of verified cross-provider real-model latency benchmarks, Freefall is best treated today as an inspectable developer tool rather than an enterprise-ready desktop autopilot.",
+  "comparison": {
+    "title": "Freefall v0.2.0 vs. OpenAI Skydive vs. HeyClicky",
+    "headers": [
+      "Dimension",
+      "Freefall (v0.2.0)",
+      "OpenAI Skydive",
+      "HeyClicky"
+    ],
+    "rows": [
+      [
+        "License & Source",
+        "MIT open source (300+ tests, SBOM & SHA256SUMS)",
+        "Closed source",
+        "Closed source (older MIT snapshot)"
+      ],
+      [
+        "Model Support",
+        "Any provider (OpenAI, Anthropic, Gemini, DeepSeek, Ollama, vLLM, Nemotron 3.5 Decision 8B)",
+        "GPT-6.1 Terra only",
+        "Vendor-selected models"
+      ],
+      [
+        "Pricing & Regional Access",
+        "Free + own API keys or $0 local models; no regional gate",
+        "ChatGPT Pro ($100–$500/mo) or Business Premium ($100–$125/mo); EEA/UK/CH gated to Business at launch",
+        "Free tier + $20 / $100 monthly plans"
+      ],
+      [
+        "Control Modes & Developer Hooks",
+        "Dry-run, Background (no cursor hijack), Drive, Guide + 9-tool MCP server",
+        "Voice computer use inside ChatGPT macOS app",
+        "Voice desktop control on macOS and Windows"
+      ],
+      [
+        "Platform & Signing Status",
+        "macOS 14+ DMG (unsigned); Win MSI & Linux AppImage unsigned previews",
+        "Apple silicon macOS (signed ChatGPT app); Windows pending",
+        "macOS and Windows installers"
+      ]
+    ]
+  },
+  "builder_takeaway": "Use Freefall in Dry-run, Guide, or Background mode—never Drive mode on sensitive corporate sessions—and wire freefall mcp into Claude Code or Cursor to test local GUI automation with zero vendor lock-in. Pair a fast decision layer (such as OpenAI's Decisions API or self-hosted Nemotron 3.5 Decision 8B) with on-device Whisper/Parakeet speech-to-text, enable Private mode when working near credentials, and wait for Apple Developer ID notarization before rolling installers out to non-technical teammates.",
+  "quick_start": {
+    "label": "Install Freefall on macOS and wire its 9-tool MCP server into Claude Code",
+    "code": "# 1. Install the latest v0.2.0 macOS build (handles Gatekeeper quarantine cleanly)\ncurl -fsSL https://freefall.run/install.sh | sh\n\n# 2. Or run the local Python brain + headless CLI from source (Python 3.11+)\ngit clone https://github.com/walidboulanouar/freefall.git\ncd freefall && pip install -e .\n\n# 3. Expose Freefall's 9 desktop-control tools to Claude Code via stdio MCP\nclaude mcp add freefall -- freefall mcp\n\n# 4. Test safely in default Dry-run mode (plans steps without clicking)\nfreefall --planner ollama:qwen3-vl \"Open Safari and navigate to github.com\""
+  },
+  "resources": [
+    {
+      "label": "GitHub Repository: walidboulanouar/freefall (README & v0.2.0 Release)",
+      "url": "https://github.com/walidboulanouar/freefall"
+    },
+    {
+      "label": "Official Comparison: Freefall vs. OpenAI Skydive & HeyClicky",
+      "url": "https://walidboulanouar.github.io/freefall/freefall-vs-openai-skydive/"
+    },
+    {
+      "label": "Cybernews Security Analysis: Open-Source Skydive Alternative Freefall",
+      "url": "https://cybernews.com/ai-news/skydive-alternative-freefall/"
+    },
+    {
+      "label": "XiaoHu.AI Technical Deep-Dive on Freefall Architecture",
+      "url": "https://xiaohu.ai/en/article/freefall-open-source-skydive/"
+    },
+    {
+      "label": "Related on TechPulse Wire: OpenAI Launches Skydive for macOS on GPT-6.1 Terra",
+      "url": "https://subb7.github.io/techpulse-wire/posts/openai-skydive-real-time-voice-computer-use-macos-gpt-6-1-terra.html"
+    },
+    {
+      "label": "Related on TechPulse Wire: NVIDIA Nemotron 3.5 Decision 8B for Fast Agent Routing",
+      "url": "https://subb7.github.io/techpulse-wire/posts/nvidia-nemotron-3-5-decision-8b-open-weights-nvfp4-ai-agents.html"
+    },
+    {
+      "label": "Related on TechPulse Wire: OpenAI Open-Sources mcpfs for Read-Only MCP Inspection",
+      "url": "https://subb7.github.io/techpulse-wire/posts/openai-mcpfs-mount-mcp-servers-read-only-linux-filesystem.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can Freefall run completely offline without paying for cloud APIs?",
+      "a": "Yes. Freefall supports local vision-capable planners via Ollama, LM Studio, or vLLM, on-device ONNX speech-to-text models (Parakeet v3, Canary 180M Flash, Whisper Small/Turbo), a local heuristic decider (or self-hosted NVIDIA Nemotron 3.5 Decision 8B), and optional local Dexter-1 0.8B pointer grounding."
+    },
+    {
+      "q": "How does Freefall's Background mode differ from Drive mode?",
+      "a": "Background mode is the macOS app default and interacts inside the target window through macOS Accessibility APIs without moving your mouse pointer. Drive mode takes real mouse and keyboard control, requires an explicit opt-in toggle, and pauses immediately if you move the mouse or type."
+    },
+    {
+      "q": "How can developers connect Freefall to Claude Code, Codex, or Cursor?",
+      "a": "Running freefall mcp launches a built-in Model Context Protocol server exposing 9 tools—including freefall_observe, freefall_run_task, freefall_act, freefall_decide, freefall_point, and freefall_stop—over stdio or loopback-only HTTP (127.0.0.1 with a Bearer token)."
+    },
+    {
+      "q": "Is Freefall v0.2.0 safe to install on a work Mac right now?",
+      "a": "Exercise caution on corporate machines. While Freefall stores API keys in macOS Keychain, masks non-target apps in Private mode, never reads password fields, and enforces double-Esc stops plus 30-second confirmation gates, the v0.2.0 DMG is not yet Apple-notarized and security researchers warn that post-approval prompt injection remains an unsolved risk for screen-watching agents."
+    }
+  ]
+}
