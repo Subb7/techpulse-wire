@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Freefall Hits 13,700+ GitHub Stars in Under 48 Hours as Open-Source Alternative to OpenAI Skydive — TechPulse Wire</title>
+  <meta name="description" content="MIT-licensed Freefall brings model-agnostic voice computer use, background app control, on-device speech-to-text, and a 9-tool MCP server to macOS without a $100/month ChatGPT Pro subscription." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/freefall-open-source-openai-skydive-alternative-macos-mcp-agent.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Freefall Hits 13,700+ GitHub Stars in Under 48 Hours as Open-Source Alternative to OpenAI Skydive" />
+  <meta property="og:description" content="MIT-licensed Freefall brings model-agnostic voice computer use, background app control, on-device speech-to-text, and a 9-tool MCP server to macOS without a $100/month ChatGPT Pro subscription." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/freefall-open-source-openai-skydive-alternative-macos-mcp-agent.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Freefall Hits 13,700+ GitHub Stars in Under 48 Hours as Open-Source Alternative to OpenAI Skydive",
+  "description": "MIT-licensed Freefall brings model-agnostic voice computer use, background app control, on-device speech-to-text, and a 9-tool MCP server to macOS without a $100/month ChatGPT Pro subscription.",
+  "datePublished": "2026-12-16T13:15:00Z",
+  "dateModified": "2026-12-16T13:15:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/freefall-open-source-openai-skydive-alternative-macos-mcp-agent.html"
+  },
+  "articleSection": "Trending Repos",
+  "keywords": "Freefall, Computer Use, MCP",
+  "citation": "https://github.com/walidboulanouar/freefall"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can Freefall run completely offline without paying for cloud APIs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Freefall supports local vision-capable planners via Ollama, LM Studio, or vLLM, on-device ONNX speech-to-text models (Parakeet v3, Canary 180M Flash, Whisper Small/Turbo), a local heuristic decider (or self-hosted NVIDIA Nemotron 3.5 Decision 8B), and optional local Dexter-1 0.8B pointer grounding."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Freefall's Background mode differ from Drive mode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Background mode is the macOS app default and interacts inside the target window through macOS Accessibility APIs without moving your mouse pointer. Drive mode takes real mouse and keyboard control, requires an explicit opt-in toggle, and pauses immediately if you move the mouse or type."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can developers connect Freefall to Claude Code, Codex, or Cursor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Running freefall mcp launches a built-in Model Context Protocol server exposing 9 tools—including freefall_observe, freefall_run_task, freefall_act, freefall_decide, freefall_point, and freefall_stop—over stdio or loopback-only HTTP (127.0.0.1 with a Bearer token)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Freefall v0.2.0 safe to install on a work Mac right now?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Exercise caution on corporate machines. While Freefall stores API keys in macOS Keychain, masks non-target apps in Private mode, never reads password fields, and enforces double-Esc stops plus 30-second confirmation gates, the v0.2.0 DMG is not yet Apple-notarized and security researchers warn that post-approval prompt injection remains an unsolved risk for screen-watching agents."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#trending-repos">Trending Repos</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #ef4444">Trending Repos</span>
+      
+      <span class="meta-dot">Dec 16, 2026 · 6 min read</span>
+    </div>
+
+    <h1>Freefall Hits 13,700+ GitHub Stars in Under 48 Hours as Open-Source Alternative to OpenAI Skydive</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/freefall-open-source-openai-skydive-alternative-macos-mcp-agent.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">MIT-licensed Freefall brings model-agnostic voice computer use, background app control, on-device speech-to-text, and a 9-tool MCP server to macOS without a $100/month ChatGPT Pro subscription.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>Breakout Traction:</strong> Created on Dec 15, 2026 by France-based engineer Walid Boulanouar, walidboulanouar/freefall crossed 13,746 GitHub stars and 2,436 forks in roughly 37 hours, with v0.2.0 surpassing 18,700 macOS DMG downloads.</li>
+        
+        <li><strong>Model-Agnostic Stack:</strong> Pairs a Swift macOS 14+ menu-bar app with a Python 3.11+ local WebSocket brain server and zero vendor SDKs, letting builders swap planners across OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek, Ollama, LM Studio, and vLLM.</li>
+        
+        <li><strong>Four Control Modes:</strong> Ships with Dry-run (CLI default), Background (acts via macOS Accessibility without moving your mouse), Drive (opt-in real cursor control), and Guide mode (v0.2.0 on-screen visual annotations with zero clicks).</li>
+        
+        <li><strong>Built-In MCP Server:</strong> Running freefall mcp exposes 9 desktop automation tools (including observe, run_task, act, decide, and point) over stdio or loopback-only HTTP so Claude Code, Codex, and Cursor can drive GUI apps directly.</li>
+        
+        <li><strong>Watch Out For (Unsigned Binaries &amp; Prompt Injection):</strong> The v0.2.0 macOS DMG is not yet signed or notarized with an Apple Developer ID (Windows MSI and Linux AppImage are unsigned early previews), no cross-provider real-model latency benchmarks exist yet, and Cybernews security researcher Rasa Jurgutytė warns that approval gates do not eliminate post-approval prompt injection risks.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Within hours of OpenAI unveiling Skydive for macOS, France-based engineer Walid Boulanouar published Freefall (walidboulanouar/freefall) under the MIT license—building the initial working prototype in roughly 30 minutes on launch night using Skydive itself alongside GPT-6.3 Astra and Claude Fable 5.2. By Dec 16, 2026, the repository had surged to 13,746 stars, 2,436 forks, and more than 300 automated tests, while its v0.2.0 release logged 18,782 downloads of the 151 MB macOS DMG alongside early preview builds for Windows (11,512 downloads) and Linux (1,375 downloads).
+
+Under the hood, Freefall separates a lightweight Swift menu-bar app (requiring only macOS 14+ Command Line Tools, no Xcode) from a local Python 3.11+ WebSocket server (ws://127.0.0.1:8765/v1/session) and a headless CLI. Rather than locking users into a single model or subscription, the architecture splits computer use into six swappable modules: any cloud or local planner (OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek, Ollama, LM Studio, vLLM, or a signed-in Codex CLI sandbox), a fast decision layer supporting OpenAI&#39;s Decisions API (gpt-6-luna) or self-hosted NVIDIA Nemotron 3.5 Decision 8B, on-device ONNX speech-to-text (Parakeet v3, Canary 180M Flash, Whisper Small/Turbo), an optional Dexter-1 0.8B pointer lane, preview Live voice mode, and a 9-tool MCP server.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>OpenAI Skydive demonstrated how compelling real-time voice-driven computer use can feel, but it launched exclusively inside ChatGPT on GPT-6.1 Terra behind $100–$500/month Pro or $100–$125/month Business Premium tiers, with shared weekly usage caps and initial regional restrictions in the EEA, UK, and Switzerland. Freefall removes the subscription wall, regional gating, and single-vendor lock-in while adding two workflows Skydive does not offer: Background mode, which operates inside target apps via macOS Accessibility without hijacking your cursor, and native MCP integration so coding agents like Claude Code and Cursor can inspect and drive desktop apps.
+
+Security and maturity caveats remain front and center, however. Freefall enforces local-code confirmation gates (a 30-second countdown pill before send, delete, purchase, or credential actions), a hard double-Esc kill switch, Private mode app masking, macOS Keychain storage, and zero telemetry—yet independent security researcher Rasa Jurgutytė told Cybernews that screen-watching agents still risk exposing credentials or confidential corporate data and that approval modes do not eliminate prompt injection after permission is granted. Combined with unsigned v0.2.0 installers and the absence of verified cross-provider real-model latency benchmarks, Freefall is best treated today as an inspectable developer tool rather than an enterprise-ready desktop autopilot.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Freefall v0.2.0 vs. OpenAI Skydive vs. HeyClicky <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Dimension</th><th>Freefall (v0.2.0)</th><th>OpenAI Skydive</th><th>HeyClicky</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>License &amp; Source</td><td>MIT open source (300+ tests, SBOM &amp; SHA256SUMS)</td><td>Closed source</td><td>Closed source (older MIT snapshot)</td></tr>
+            
+            <tr><td>Model Support</td><td>Any provider (OpenAI, Anthropic, Gemini, DeepSeek, Ollama, vLLM, Nemotron 3.5 Decision 8B)</td><td>GPT-6.1 Terra only</td><td>Vendor-selected models</td></tr>
+            
+            <tr><td>Pricing &amp; Regional Access</td><td>Free + own API keys or $0 local models; no regional gate</td><td>ChatGPT Pro ($100–$500/mo) or Business Premium ($100–$125/mo); EEA/UK/CH gated to Business at launch</td><td>Free tier + $20 / $100 monthly plans</td></tr>
+            
+            <tr><td>Control Modes &amp; Developer Hooks</td><td>Dry-run, Background (no cursor hijack), Drive, Guide + 9-tool MCP server</td><td>Voice computer use inside ChatGPT macOS app</td><td>Voice desktop control on macOS and Windows</td></tr>
+            
+            <tr><td>Platform &amp; Signing Status</td><td>macOS 14+ DMG (unsigned); Win MSI &amp; Linux AppImage unsigned previews</td><td>Apple silicon macOS (signed ChatGPT app); Windows pending</td><td>macOS and Windows installers</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Use Freefall in Dry-run, Guide, or Background mode—never Drive mode on sensitive corporate sessions—and wire freefall mcp into Claude Code or Cursor to test local GUI automation with zero vendor lock-in. Pair a fast decision layer (such as OpenAI&#39;s Decisions API or self-hosted Nemotron 3.5 Decision 8B) with on-device Whisper/Parakeet speech-to-text, enable Private mode when working near credentials, and wait for Apple Developer ID notarization before rolling installers out to non-technical teammates.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Install Freefall on macOS and wire its 9-tool MCP server into Claude Code</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Install the latest v0.2.0 macOS build (handles Gatekeeper quarantine cleanly)
+curl -fsSL https://freefall.run/install.sh | sh
+
+# 2. Or run the local Python brain + headless CLI from source (Python 3.11+)
+git clone https://github.com/walidboulanouar/freefall.git
+cd freefall &amp;&amp; pip install -e .
+
+# 3. Expose Freefall&#39;s 9 desktop-control tools to Claude Code via stdio MCP
+claude mcp add freefall -- freefall mcp
+
+# 4. Test safely in default Dry-run mode (plans steps without clicking)
+freefall --planner ollama:qwen3-vl &#34;Open Safari and navigate to github.com&#34;</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>Can Freefall run completely offline without paying for cloud APIs?</h3>
+          <p>Yes. Freefall supports local vision-capable planners via Ollama, LM Studio, or vLLM, on-device ONNX speech-to-text models (Parakeet v3, Canary 180M Flash, Whisper Small/Turbo), a local heuristic decider (or self-hosted NVIDIA Nemotron 3.5 Decision 8B), and optional local Dexter-1 0.8B pointer grounding.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How does Freefall&#39;s Background mode differ from Drive mode?</h3>
+          <p>Background mode is the macOS app default and interacts inside the target window through macOS Accessibility APIs without moving your mouse pointer. Drive mode takes real mouse and keyboard control, requires an explicit opt-in toggle, and pauses immediately if you move the mouse or type.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How can developers connect Freefall to Claude Code, Codex, or Cursor?</h3>
+          <p>Running freefall mcp launches a built-in Model Context Protocol server exposing 9 tools—including freefall_observe, freefall_run_task, freefall_act, freefall_decide, freefall_point, and freefall_stop—over stdio or loopback-only HTTP (127.0.0.1 with a Bearer token).</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Is Freefall v0.2.0 safe to install on a work Mac right now?</h3>
+          <p>Exercise caution on corporate machines. While Freefall stores API keys in macOS Keychain, masks non-target apps in Private mode, never reads password fields, and enforces double-Esc stops plus 30-second confirmation gates, the v0.2.0 DMG is not yet Apple-notarized and security researchers warn that post-approval prompt injection remains an unsolved risk for screen-watching agents.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Freefall</span><span class="tag">#Computer Use</span><span class="tag">#MCP</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener">GitHub / walidboulanouar/freefall</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="hugging-face-diffusers-js-webgpu-browser-image-video-music-generation.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">Hugging Face Launches Diffusers.js: Run FLUX.3 Klein, Qwen-Image 2.1, Wan 2.1 &amp; ACE-Step 1.5 Locally in the Browser on WebGPU</span>
+          <span class="related-meta">Dec 16, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="google-gemini-decision-2-multimodal-256k-decision-model-api.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Google DeepMind Releases Gemini Decision 2: 79 Decision Index, 120–170ms Latency &amp; Native 256K Multimodal Scoring</span>
+          <span class="related-meta">Dec 16, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="nvidia-nemotron-3-5-decision-8b-open-weights-nvfp4-ai-agents.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">NVIDIA Releases Nemotron 3.5 Decision 8B: Open-Weight Bidirectional Decision Model Hits 18ms Latency &amp; 128K Context</span>
+          <span class="related-meta">Dec 15, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener">GitHub Repository: walidboulanouar/freefall (README &amp; v0.2.0 Release) ↗</a></li>
+          
+          <li><a href="https://walidboulanouar.github.io/freefall/freefall-vs-openai-skydive/" target="_blank" rel="noopener">Official Comparison: Freefall vs. OpenAI Skydive &amp; HeyClicky ↗</a></li>
+          
+          <li><a href="https://cybernews.com/ai-news/skydive-alternative-freefall/" target="_blank" rel="noopener">Cybernews Security Analysis: Open-Source Skydive Alternative Freefall ↗</a></li>
+          
+          <li><a href="https://xiaohu.ai/en/article/freefall-open-source-skydive/" target="_blank" rel="noopener">XiaoHu.AI Technical Deep-Dive on Freefall Architecture ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/openai-skydive-real-time-voice-computer-use-macos-gpt-6-1-terra.html" target="_blank" rel="noopener">Related on TechPulse Wire: OpenAI Launches Skydive for macOS on GPT-6.1 Terra ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/nvidia-nemotron-3-5-decision-8b-open-weights-nvfp4-ai-agents.html" target="_blank" rel="noopener">Related on TechPulse Wire: NVIDIA Nemotron 3.5 Decision 8B for Fast Agent Routing ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/openai-mcpfs-mount-mcp-servers-read-only-linux-filesystem.html" target="_blank" rel="noopener">Related on TechPulse Wire: OpenAI Open-Sources mcpfs for Read-Only MCP Inspection ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>

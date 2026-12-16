@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Freefall Hits 13,700+ GitHub Stars in Under 48 Hours as Open-Source Alternative to OpenAI Skydive</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/freefall-open-source-openai-skydive-alternative-macos-mcp-agent.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/freefall-open-source-openai-skydive-alternative-macos-mcp-agent.html</guid>
+      <pubDate>2026-12-16T13:15:00Z</pubDate>
+      <description>MIT-licensed Freefall brings model-agnostic voice computer use, background app control, on-device speech-to-text, and a 9-tool MCP server to macOS without a $100/month ChatGPT Pro subscription.</description>
+      <category>trending-repos</category>
+    </item>
+    <item>
       <title>Hugging Face Launches Diffusers.js: Run FLUX.3 Klein, Qwen-Image 2.1, Wan 2.1 &amp; ACE-Step 1.5 Locally in the Browser on WebGPU</title>
       <link>https://subb7.github.io/techpulse-wire/posts/hugging-face-diffusers-js-webgpu-browser-image-video-music-generation.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/hugging-face-diffusers-js-webgpu-browser-image-video-music-generation.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-09T06:45:00Z</pubDate>
       <description>On December 9, 2026 at 09:00 UTC, Hugging Face rotates SSH host keys across hf.co, ssh.hf.space, and ssh.hf.jobs while deploying hybrid post-quantum key exchange (mlkem768x25519-sha256) and optional ssh-mldsa44-ed25519 account keys. HTTPS remotes and API tokens are unaffected, but Git-over-SSH developers and CI/CD pipelines must update known_hosts manually and retire SHA-1 RSA and DSA clients.</description>
       <category>ai-tools</category>
-    </item>
-    <item>
-      <title>Meta Releases Muse Ember 1.1: 1M-Context Multimodal Subagent Model With Sparse Attention, 30% Price Cut &amp; Zero Long-Context Surcharge</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/meta-muse-ember-1-1-sparse-attention-1m-context-30-percent-price-cut.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/meta-muse-ember-1-1-sparse-attention-1m-context-30-percent-price-cut.html</guid>
-      <pubDate>2026-12-09T00:45:00Z</pubDate>
-      <description>Meta has launched Muse Ember 1.1, a lightweight proprietary multimodal execution model featuring a 1,048,576-token context window, 524,288-token max output, and a rebuilt sparse-attention serving stack that eliminates the 3x &gt;200K surcharge. Free through December 15 on Meta&#x27;s Model API, Muse Code, and OpenRouter, it drops list pricing 30% to $0.07/$0.35 per million tokens ($0.002 cached) while cutting estimated per-task agent costs roughly in half.</description>
-      <category>ai-models</category>
     </item>
   </channel>
 </rss>
