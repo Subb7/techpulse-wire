@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-16 13:09 UTC",
-  "count": 63,
+  "generated_at": "2026-12-16 18:32 UTC",
+  "count": 64,
   "articles": [
+    {
+      "id": "databricks-unity-ontology-open-governed-context-layer-mcp-agents",
+      "slug": "databricks-unity-ontology-open-governed-context-layer-mcp-agents",
+      "category": "ai-agents",
+      "category_name": "Agents & Automation",
+      "source_type": "Official Blog & Docs",
+      "title": "Databricks Launches Unity Ontology: Open-Source Governed Context Layer With MCP Tools for Any AI Agent",
+      "summary": "Databricks has evolved Genie Ontology into Unity Ontology, an open-source enterprise context layer built directly into Unity Catalog with Ontology Manager now Generally Available. Any MCP-compatible agent—including Claude, ChatGPT, Claude Code, and custom agents—can retrieve OntoRanked business definitions and submit draft updates back for human stewardship, though teams should note current caveats around external BI permissions and customer-managed keys.",
+      "tags": [
+        "Unity Ontology",
+        "MCP",
+        "Databricks"
+      ],
+      "source_name": "Databricks Blog",
+      "source_url": "https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai",
+      "published_at": "2026-12-16T18:40:00Z",
+      "display_date": "Dec 16, 2026",
+      "read_minutes": 7,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/databricks-unity-ontology-open-governed-context-layer-mcp-agents.html"
+    },
     {
       "id": "freefall-open-source-openai-skydive-alternative-macos-mcp-agent",
       "slug": "freefall-open-source-openai-skydive-alternative-macos-mcp-agent",
@@ -982,26 +1002,6 @@
       "display_date": "Dec 04, 2026",
       "read_minutes": 5,
       "canonical_url": "https://subb7.github.io/techpulse-wire/posts/alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html"
-    },
-    {
-      "id": "microsoft-freehand-agent-harness-2026-12-04",
-      "slug": "microsoft-freehand-minimal-agent-harness-beats-codex-claude-code",
-      "category": "ai-agents",
-      "category_name": "Agents & Automation",
-      "source_type": "Official Release & GitHub",
-      "title": "Microsoft Research Open-Sources FreeHand: Minimal Bash-Only Agent Harness Beats Codex, Claude Code & Gemini CLI Across All 11 Frontier Benchmarks at 49% Lower Cost",
-      "summary": "Microsoft Research (with Xi'an Jiaotong, Zhejiang, and Fudan Universities) has open-sourced FreeHand (microsoft/FreeHand, MIT license, freehand-ai on PyPI), a minimalist general-purpose agent harness built around a ~200-word runtime prompt, a single bash tool with model-chosen timeouts, self-editable conversation memory (transcript.json), and a per-turn cost meter. Evaluated across five benchmark suites and three frontier models (GPT-6 Astra, Claude Opus 5.5, and Gemini 4 Carbon), FreeHand outscored every model's own first-party harness (OpenAI Codex, Claude Code, and Gemini CLI) in all 11 tested settings — averaging +5.1 points higher accuracy at 49% lower cost while running 17% to 62% faster.",
-      "tags": [
-        "FreeHand",
-        "Agent Harness",
-        "Microsoft Research"
-      ],
-      "source_name": "Microsoft Research / GitHub & arXiv",
-      "source_url": "https://microsoft.github.io/FreeHand/",
-      "published_at": "2026-12-04T07:00:00Z",
-      "display_date": "Dec 04, 2026",
-      "read_minutes": 5,
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/microsoft-freehand-minimal-agent-harness-beats-codex-claude-code.html"
     }
   ]
 }
