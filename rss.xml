@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Hugging Face Launches Diffusers.js: Run FLUX.3 Klein, Qwen-Image 2.1, Wan 2.1 &amp; ACE-Step 1.5 Locally in the Browser on WebGPU</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/hugging-face-diffusers-js-webgpu-browser-image-video-music-generation.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/hugging-face-diffusers-js-webgpu-browser-image-video-music-generation.html</guid>
+      <pubDate>2026-12-16T06:40:00Z</pubDate>
+      <description>Hugging Face has released the preview of Diffusers.js (@huggingface/diffusers@preview), a JavaScript library that runs eight curated image, video, upscaling, and music diffusion model families locally in the browser on WebGPU with no server or API key. Built on 257 custom WebGPU kernels from @huggingface/kernels, it loads unmodified safetensors, GGUF, MLX, and bitsandbytes NF4 checkpoints straight from the Hub—matching or slightly edging PyTorch 2.14 MPS on an Apple M4 Max per denoising step.</description>
+      <category>ai-tools</category>
+    </item>
+    <item>
       <title>Google DeepMind Releases Gemini Decision 2: 79 Decision Index, 120–170ms Latency &amp; Native 256K Multimodal Scoring</title>
       <link>https://subb7.github.io/techpulse-wire/posts/google-gemini-decision-2-multimodal-256k-decision-model-api.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/google-gemini-decision-2-multimodal-256k-decision-model-api.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-09T00:45:00Z</pubDate>
       <description>Meta has launched Muse Ember 1.1, a lightweight proprietary multimodal execution model featuring a 1,048,576-token context window, 524,288-token max output, and a rebuilt sparse-attention serving stack that eliminates the 3x &gt;200K surcharge. Free through December 15 on Meta&#x27;s Model API, Muse Code, and OpenRouter, it drops list pricing 30% to $0.07/$0.35 per million tokens ($0.002 cached) while cutting estimated per-task agent costs roughly in half.</description>
       <category>ai-models</category>
-    </item>
-    <item>
-      <title>Nous Research Ships Hermes Agent v1.0.0 &#x27;Olympus&#x27;: Always-On Desktop Daemon, Self-Managing Prompt Cache &amp; 2,918 Plugins</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/nous-research-hermes-agent-v1-0-olympus-release-always-on-mcp-plugins.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/nous-research-hermes-agent-v1-0-olympus-release-always-on-mcp-plugins.html</guid>
-      <pubDate>2026-12-08T19:25:00Z</pubDate>
-      <description>Nous Research has released Hermes Agent v1.0.0 (&#x27;The Olympus Release&#x27;) on December 8, 2026, capping roughly 22,110 commits and 5,345 merged PRs since v0.23.0 on a GitHub repository now exceeding 269,000 stars. The milestone turns Hermes into an always-on background agent with a redesigned Desktop and Webapp, self-managing prompt caching, crash-surviving subagents, a unified /mcp control screen, and a plugin catalog that nearly tripled to 2,918 entries.</description>
-      <category>trending-repos</category>
     </item>
   </channel>
 </rss>
