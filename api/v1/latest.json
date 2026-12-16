@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-16 06:40 UTC",
-  "count": 62,
+  "generated_at": "2026-12-16 13:09 UTC",
+  "count": 63,
   "articles": [
+    {
+      "id": "freefall-open-source-openai-skydive-alternative-macos-mcp-agent",
+      "slug": "freefall-open-source-openai-skydive-alternative-macos-mcp-agent",
+      "category": "trending-repos",
+      "category_name": "Trending Repos",
+      "source_type": "open-source",
+      "title": "Freefall Hits 13,700+ GitHub Stars in Under 48 Hours as Open-Source Alternative to OpenAI Skydive",
+      "summary": "MIT-licensed Freefall brings model-agnostic voice computer use, background app control, on-device speech-to-text, and a 9-tool MCP server to macOS without a $100/month ChatGPT Pro subscription.",
+      "tags": [
+        "Freefall",
+        "Computer Use",
+        "MCP"
+      ],
+      "source_name": "GitHub / walidboulanouar/freefall",
+      "source_url": "https://github.com/walidboulanouar/freefall",
+      "published_at": "2026-12-16T13:15:00Z",
+      "display_date": "Dec 16, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/freefall-open-source-openai-skydive-alternative-macos-mcp-agent.html"
+    },
     {
       "id": "2026-12-16-hugging-face-diffusers-js-webgpu-browser-image-video-music-generation",
       "slug": "hugging-face-diffusers-js-webgpu-browser-image-video-music-generation",
@@ -982,26 +1002,6 @@
       "display_date": "Dec 04, 2026",
       "read_minutes": 5,
       "canonical_url": "https://subb7.github.io/techpulse-wire/posts/microsoft-freehand-minimal-agent-harness-beats-codex-claude-code.html"
-    },
-    {
-      "id": "intuit-openai-nightfalcon-2026-12-04",
-      "slug": "intuit-openai-nightfalcon-open-source-agentic-security-harness",
-      "category": "trending-repos",
-      "category_name": "Trending Repos",
-      "source_type": "Trending GitHub Repo & Security Release",
-      "title": "Intuit and OpenAI Open-Source NightFalcon: 9-Phase Agentic Security Harness for Claude Code, Codex & Cursor With 87% Confirmed Vulnerability Rate",
-      "summary": "Intuit and OpenAI have open-sourced NightFalcon (intuit/NightFalcon) under the Apache 2.0 license, an agentic security-review harness that runs an enforced nine-phase workflow inside Claude Code, OpenAI Codex, and Cursor to catch business-logic flaws across multi-repository microservices. Tested internally at Intuit with OpenAI Daybreak Red and Daybreak Blue models, NightFalcon achieved an 87% confirmed vulnerability rate across closed findings — uncovering cross-service authorization gaps, excessive permissions, and missing authentication while exporting SARIF, JSON, and interactive HTML executive reports.",
-      "tags": [
-        "NightFalcon",
-        "AI Security",
-        "OpenAI & Intuit"
-      ],
-      "source_name": "Intuit & OpenAI / GitHub",
-      "source_url": "https://github.com/intuit/NightFalcon",
-      "published_at": "2026-12-04T00:45:00Z",
-      "display_date": "Dec 04, 2026",
-      "read_minutes": 5,
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/intuit-openai-nightfalcon-open-source-agentic-security-harness.html"
     }
   ]
 }
