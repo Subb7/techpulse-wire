@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-15 19:10 UTC",
-  "count": 60,
+  "generated_at": "2026-12-16 00:53 UTC",
+  "count": 61,
   "articles": [
+    {
+      "id": "2026-12-16-google-gemini-decision-2-multimodal-256k-decision-model-api",
+      "slug": "google-gemini-decision-2-multimodal-256k-decision-model-api",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "official",
+      "title": "Google DeepMind Releases Gemini Decision 2: 79 Decision Index, 120–170ms Latency & Native 256K Multimodal Scoring",
+      "summary": "Google DeepMind has launched Gemini Decision 2 (gemini-decision-2) via the Gemini Decisions API in Google AI Studio and in public preview for Gemini for business on Google Cloud, tying for first on the Artificial Analysis Decision Index with a score of 79—up 13 points over Gemini Decision 1. Keeping pricing flat at $0.10 per 1M input tokens and $0 for output tokens, the single-pass model cuts end-to-end API latency to 120–170 ms while natively scoring text, images, audio, video, and PDFs up to 256K tokens.",
+      "tags": [
+        "Gemini Decision 2",
+        "Decision Models",
+        "Google DeepMind"
+      ],
+      "source_name": "Google Blog, MLQ.ai & CellCog",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "published_at": "2026-12-16T00:55:00Z",
+      "display_date": "Dec 16, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/google-gemini-decision-2-multimodal-256k-decision-model-api.html"
+    },
     {
       "id": "2026-12-15-nvidia-nemotron-3-5-decision-8b-open-weights-nvfp4-ai-agents",
       "slug": "nvidia-nemotron-3-5-decision-8b-open-weights-nvfp4-ai-agents",
@@ -982,26 +1002,6 @@
       "display_date": "Dec 03, 2026",
       "read_minutes": 5,
       "canonical_url": "https://subb7.github.io/techpulse-wire/posts/nvidia-kumo-engine-open-source-diskgraph-gnn-relational-databases.html"
-    },
-    {
-      "id": "ai2-molmoweb-2-2026-12-03",
-      "slug": "ai2-molmoweb-2-open-visual-web-agents-reinforcement-learning",
-      "category": "ai-agents",
-      "category_name": "Agents & Automation",
-      "source_type": "Official Release & GitHub",
-      "title": "Ai2 Releases MolmoWeb 2: Open 4B, 9B & 27B Visual Web Agents Trained With Live Reinforcement Learning",
-      "summary": "The Allen Institute for AI (Ai2) has open-sourced MolmoWeb 2 in 4B, 9B, and 27B sizes under the Apache 2.0 license, shipping model weights, the 62,271-trajectory MolmoWebMix2 dataset, asynchronous GRPO reinforcement learning code, and a Chrome side-panel agent extension. Operating purely from browser screenshots without DOM or accessibility trees, MolmoWeb 2 27B reaches 94.2% on WebVoyager, 75.3% on Online-Mind2Web, and 46.0% perfect completion on Odysseys — edging Claude Opus 4.6 (44.5%).",
-      "tags": [
-        "MolmoWeb 2",
-        "Web Agents",
-        "AllenAI"
-      ],
-      "source_name": "AllenAI (Ai2) / Hugging Face",
-      "source_url": "https://huggingface.co/allenai/molmoweb2_27B",
-      "published_at": "2026-12-03T13:05:00Z",
-      "display_date": "Dec 03, 2026",
-      "read_minutes": 5,
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/ai2-molmoweb-2-open-visual-web-agents-reinforcement-learning.html"
     }
   ]
 }
