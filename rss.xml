@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Google DeepMind Releases Gemini Decision 2: 79 Decision Index, 120–170ms Latency &amp; Native 256K Multimodal Scoring</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/google-gemini-decision-2-multimodal-256k-decision-model-api.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/google-gemini-decision-2-multimodal-256k-decision-model-api.html</guid>
+      <pubDate>2026-12-16T00:55:00Z</pubDate>
+      <description>Google DeepMind has launched Gemini Decision 2 (gemini-decision-2) via the Gemini Decisions API in Google AI Studio and in public preview for Gemini for business on Google Cloud, tying for first on the Artificial Analysis Decision Index with a score of 79—up 13 points over Gemini Decision 1. Keeping pricing flat at $0.10 per 1M input tokens and $0 for output tokens, the single-pass model cuts end-to-end API latency to 120–170 ms while natively scoring text, images, audio, video, and PDFs up to 256K tokens.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>NVIDIA Releases Nemotron 3.5 Decision 8B: Open-Weight Bidirectional Decision Model Hits 18ms Latency &amp; 128K Context</title>
       <link>https://subb7.github.io/techpulse-wire/posts/nvidia-nemotron-3-5-decision-8b-open-weights-nvfp4-ai-agents.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/nvidia-nemotron-3-5-decision-8b-open-weights-nvfp4-ai-agents.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-08T19:25:00Z</pubDate>
       <description>Nous Research has released Hermes Agent v1.0.0 (&#x27;The Olympus Release&#x27;) on December 8, 2026, capping roughly 22,110 commits and 5,345 merged PRs since v0.23.0 on a GitHub repository now exceeding 269,000 stars. The milestone turns Hermes into an always-on background agent with a redesigned Desktop and Webapp, self-managing prompt caching, crash-surviving subagents, a unified /mcp control screen, and a plugin catalog that nearly tripled to 2,918 entries.</description>
       <category>trending-repos</category>
-    </item>
-    <item>
-      <title>Google Ships A2UI 1.0 Stable: Open Generative UI Protocol Adds Bidirectional Agent-Renderer RPCs, Native SDKs &amp; Jira Integration</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/google-a2ui-1-0-generative-ui-protocol-bidirectional-rpc-jira.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/google-a2ui-1-0-generative-ui-protocol-bidirectional-rpc-jira.html</guid>
-      <pubDate>2026-12-08T13:05:00Z</pubDate>
-      <description>Google has released A2UI 1.0, the first stable version of its open-source JSON protocol that lets AI agents return native interactive screens—forms, charts, and pickers—across React, Angular, Lit, Flutter, and SwiftUI instead of walls of text. Highlighted across InfoQ and AI Weekly on December 7–8, 2026, v1.0 adds bidirectional function calls, mixed component catalogs, and MCP Apps compatibility, with Atlassian wiring it into Jira alongside early builds from Alation, Bloomberg, and ByteDance.</description>
-      <category>ai-tools</category>
     </item>
   </channel>
 </rss>
