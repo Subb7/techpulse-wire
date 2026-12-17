@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Google DeepMind Unveils Gemini Titanium: Specialized Cybersecurity AI Model Finds 100+ Zero-Days in 48 Hours on Fairwind Beacon</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/google-gemini-titanium-cybersecurity-ai-model-fairwind-beacon.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/google-gemini-titanium-cybersecurity-ai-model-fairwind-beacon.html</guid>
+      <pubDate>2026-12-17T19:30:00Z</pubDate>
+      <description>Google DeepMind has unveiled Gemini Titanium, a dedicated cybersecurity AI model that helped five external researchers uncover more than 100 previously unknown critical vulnerabilities across open-source software, Linux, web frameworks, and browsers in 48 hours. Scoring 92.2% first-attempt discovery on SEC-bench Pro, 76.9% patching on CWE-bench v2, and 99.2% on Vals Index SRE Bench while cutting tool calls 40% and tokens 16% versus Gemini 4 Neon, Titanium launches exclusively through Google&#x27;s restricted Fairwind Beacon tier and integrated security products like Wiz Red Agent and CodeMender.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>Anthropic and Arm Expand the Model Hardware Standard (MHS) to Robot Fleets, Edge Chips &amp; AWS Strands Agents</title>
       <link>https://subb7.github.io/techpulse-wire/posts/anthropic-arm-model-hardware-standard-mhs-physical-ai-agents-aws-strands.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/anthropic-arm-model-hardware-standard-mhs-physical-ai-agents-aws-strands.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-10T13:20:00Z</pubDate>
       <description>Trending on Hugging Face Daily Papers on December 10, 2026, UC Berkeley and Arena researchers (including Ion Stoica and Matei Zaharia) evaluated eight models across Claude Code, Codex CLI, and open-source Pi on four major coding benchmarks. Across 72 paired comparisons, success rates differed detectably in just 2 cases while costs diverged in 51—with a median 1.33x harness tax, up to 5.1x overhead from subagents and re-sent tool context, and a free CLI (uvx harnesstax) to audit your own sessions.</description>
       <category>ai-agents</category>
-    </item>
-    <item>
-      <title>Sfumato AI&#x27;s Tela Surges on GitHub: Zero-Python C++20/CUDA Engine Runs MiniMax-H3 Video &amp; 16 MP Stills Down to 3 GB VRAM</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/sfumato-ai-tela-cuda-minimax-h3-3gb-vram-inference-engine.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/sfumato-ai-tela-cuda-minimax-h3-3gb-vram-inference-engine.html</guid>
-      <pubDate>2026-12-10T07:15:00Z</pubDate>
-      <description>Crossing 1,594 GitHub stars and spawning community studio wrappers within two weeks of launch, Sfumato AI&#x27;s Tela replaces Python and node-graph overhead with a single C++20/CUDA binary for MiniMax-H3 video, audio, and 16.82 MP stills. Author benchmarks show 1.38x–1.60x faster dense inference than ComfyUI 0.45 and flat-VRAM streaming down to 3 GB VRAM—though teams should weigh its BUSL-1.1 license, pre-1.0 beta status, and 32 GiB system RAM floor.</description>
-      <category>trending-repos</category>
     </item>
   </channel>
 </rss>
