@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-17 07:32 UTC",
-  "count": 66,
+  "generated_at": "2026-12-17 12:52 UTC",
+  "count": 67,
   "articles": [
+    {
+      "id": "2026-12-17-anthropic-arm-model-hardware-standard-mhs-physical-ai-agents-aws-strands",
+      "slug": "anthropic-arm-model-hardware-standard-mhs-physical-ai-agents-aws-strands",
+      "category": "ai-agents",
+      "category_name": "Agents & Automation",
+      "source_type": "official",
+      "title": "Anthropic and Arm Expand the Model Hardware Standard (MHS) to Robot Fleets, Edge Chips & AWS Strands Agents",
+      "summary": "Anthropic, Arm, and HHMI Janelia Research Campus expanded the Model Hardware Standard (MHS) from single scientific lab instruments to networked fleets of industrial robots and low-power edge chips via Arm's Device Connect protocol. AWS, Oracle, Universal Robots, Infineon, and NXP Semiconductors are integrating or evaluating the model-agnostic specification ahead of an open-source release slated for more details in the first half of 2027.",
+      "tags": [
+        "Model Hardware Standard",
+        "Physical AI",
+        "AWS Strands"
+      ],
+      "source_name": "Anthropic, Arm Newsroom, AWS Strands Agents & The New Stack",
+      "source_url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+      "published_at": "2026-12-17T12:55:00Z",
+      "display_date": "Dec 17, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/anthropic-arm-model-hardware-standard-mhs-physical-ai-agents-aws-strands.html"
+    },
     {
       "id": "2026-12-17-meta-muse-video-2-and-muse-image-2-30-second-audio-video-api-coding-agents",
       "slug": "meta-muse-video-2-and-muse-image-2-30-second-audio-video-api-coding-agents",
@@ -982,26 +1002,6 @@
       "display_date": "Dec 05, 2026",
       "read_minutes": 5,
       "canonical_url": "https://subb7.github.io/techpulse-wire/posts/black-forest-labs-flung-8b-language-flow-model-parallel-decoding.html"
-    },
-    {
-      "id": "google-medgemma-2-open-medical-tool-calling-2026-12-05",
-      "slug": "google-medgemma-2-open-medical-ai-tool-calling-fhir-edge",
-      "category": "ai-tools",
-      "category_name": "AI Tools",
-      "source_type": "Official Google Research & Open Medical AI Release",
-      "title": "Google Releases MedGemma 2: Open 26B MoE & Edge E4B Medical AI Models With Native FHIR Tool Calling, MCP & Offline Deployment",
-      "summary": "Google has released MedGemma 2 (26B MoE with 4B active parameters and compact E4B), its most capable open medical AI model family built on Gemma 4 for offline hospital servers and mobile edge devices. Moving beyond static medical Q&A, MedGemma 2 adds native tool calling for HL7 FHIR queries, SQL EHR workflows, sandboxed Python clinical calculators, MCP servers, and grounded guideline citations — lifting MedAgentBench success to 83.7% (26B) and boosting E4B MedCalc-Bench accuracy by 56% over Gemma 4.",
-      "tags": [
-        "MedGemma 2",
-        "Tool Calling",
-        "Edge AI"
-      ],
-      "source_name": "Google Research / Hugging Face & MarkTechPost",
-      "source_url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
-      "published_at": "2026-12-05T01:25:00Z",
-      "display_date": "Dec 05, 2026",
-      "read_minutes": 5,
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/google-medgemma-2-open-medical-ai-tool-calling-fhir-edge.html"
     }
   ]
 }
