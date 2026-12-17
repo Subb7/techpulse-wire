@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-17 00:35 UTC",
-  "count": 65,
+  "generated_at": "2026-12-17 07:32 UTC",
+  "count": 66,
   "articles": [
+    {
+      "id": "2026-12-17-meta-muse-video-2-and-muse-image-2-30-second-audio-video-api-coding-agents",
+      "slug": "meta-muse-video-2-and-muse-image-2-30-second-audio-video-api-coding-agents",
+      "category": "ai-tools",
+      "category_name": "AI Tools",
+      "source_type": "official",
+      "title": "Meta Releases Muse Video 2 & Muse Image 2: #1 Arena Video Model, 30-Second Audio-Video Clips at $0.08/sec & Coding-Agent Skills",
+      "summary": "Meta launched Muse Video 2 (muse-video-2.0) and Muse Image 2 (muse-image-2.0) across the Meta Model API, Muse Code, fal, Higgsfield, and Runway, bringing 4-to-30-second 720p clips with synchronized dialogue and sound effects for $0.08 per second alongside $0.01 still images. Muse Video 2 debuts at #1 across three Arena video leaderboards—overtaking Google Gemini Omni 1.2 Flash by 56 points on text-to-video and 72 points on image-to-video—while shipping Markdown skill files that let coding agents orchestrate multi-shot storyboards and video edits directly from the terminal.",
+      "tags": [
+        "Muse Video 2",
+        "Muse Image 2",
+        "Meta Model API"
+      ],
+      "source_name": "Meta AI Research, Meta Developer Docs & VentureBeat",
+      "source_url": "https://research.meta.ai/blog/muse-video2-and-image2",
+      "published_at": "2026-12-17T07:35:00Z",
+      "display_date": "Dec 17, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/meta-muse-video-2-and-muse-image-2-30-second-audio-video-api-coding-agents.html"
+    },
     {
       "id": "2026-12-17-google-gemini-live-1-and-gemini-live-duplex-1-full-duplex-audio-video",
       "slug": "google-gemini-live-1-and-gemini-live-duplex-1-full-duplex-audio-video",
@@ -982,26 +1002,6 @@
       "display_date": "Dec 05, 2026",
       "read_minutes": 5,
       "canonical_url": "https://subb7.github.io/techpulse-wire/posts/google-medgemma-2-open-medical-ai-tool-calling-fhir-edge.html"
-    },
-    {
-      "id": "wrong-nebula-forma-rust-3d-mcp-2026-12-04",
-      "slug": "forma-pure-rust-headless-3d-modeling-engine-mcp-server-ai-agents",
-      "category": "trending-repos",
-      "category_name": "Trending Repos",
-      "source_type": "Trending GitHub Repo & MCP Server",
-      "title": "Forma Hits 7,300+ GitHub Stars in 48 Hours: Pure-Rust Headless 3D Modeling Engine & 4-Tool MCP Server Built for AI Agents",
-      "summary": "Forma (wrong-nebula/forma) has surged past 7,300 GitHub stars and 590 forks in two days by replacing headless Blender's 953 MB desktop stack and brittle Python (bpy) scripts with a ~1.7 MB pure-Rust 3D modeling engine (~0.8 MB in WebAssembly), declarative pipe language (Forma-Pipe), and 4-tool MCP server. In the author's 12-model evaluation across exact-dimension 3D modeling tasks, AI agents driving Forma cut mean completion tokens by 3.49x (up to 12.8x on Claude Opus 5.5) while lifting Pass@3 accuracy from 79.1% to 95.5% and producing 100% watertight meshes.",
-      "tags": [
-        "Forma",
-        "MCP Server",
-        "Rust 3D"
-      ],
-      "source_name": "GitHub / ExplainX.ai & CellCog",
-      "source_url": "https://github.com/wrong-nebula/forma",
-      "published_at": "2026-12-04T18:30:00Z",
-      "display_date": "Dec 04, 2026",
-      "read_minutes": 5,
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/forma-pure-rust-headless-3d-modeling-engine-mcp-server-ai-agents.html"
     }
   ]
 }
