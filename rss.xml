@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Anthropic and Arm Expand the Model Hardware Standard (MHS) to Robot Fleets, Edge Chips &amp; AWS Strands Agents</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/anthropic-arm-model-hardware-standard-mhs-physical-ai-agents-aws-strands.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/anthropic-arm-model-hardware-standard-mhs-physical-ai-agents-aws-strands.html</guid>
+      <pubDate>2026-12-17T12:55:00Z</pubDate>
+      <description>Anthropic, Arm, and HHMI Janelia Research Campus expanded the Model Hardware Standard (MHS) from single scientific lab instruments to networked fleets of industrial robots and low-power edge chips via Arm&#x27;s Device Connect protocol. AWS, Oracle, Universal Robots, Infineon, and NXP Semiconductors are integrating or evaluating the model-agnostic specification ahead of an open-source release slated for more details in the first half of 2027.</description>
+      <category>ai-agents</category>
+    </item>
+    <item>
       <title>Meta Releases Muse Video 2 &amp; Muse Image 2: #1 Arena Video Model, 30-Second Audio-Video Clips at $0.08/sec &amp; Coding-Agent Skills</title>
       <link>https://subb7.github.io/techpulse-wire/posts/meta-muse-video-2-and-muse-image-2-30-second-audio-video-api-coding-agents.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/meta-muse-video-2-and-muse-image-2-30-second-audio-video-api-coding-agents.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-10T07:15:00Z</pubDate>
       <description>Crossing 1,594 GitHub stars and spawning community studio wrappers within two weeks of launch, Sfumato AI&#x27;s Tela replaces Python and node-graph overhead with a single C++20/CUDA binary for MiniMax-H3 video, audio, and 16.82 MP stills. Author benchmarks show 1.38x–1.60x faster dense inference than ComfyUI 0.45 and flat-VRAM streaming down to 3 GB VRAM—though teams should weigh its BUSL-1.1 license, pre-1.0 beta status, and 32 GiB system RAM floor.</description>
       <category>trending-repos</category>
-    </item>
-    <item>
-      <title>Google Releases Nano Banana 3 (gemini-nano-banana-3): Native RGBA Layer Decomposition, Editable SVGs &amp; 8K Upscaling at 2.1 Pricing</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/google-nano-banana-3-layered-image-model-svg-8k-api.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/google-nano-banana-3-layered-image-model-svg-8k-api.html</guid>
-      <pubDate>2026-12-10T00:55:00Z</pubDate>
-      <description>Rolling out globally across the Gemini API, Google Cloud, AI Studio, and creative tools like Adobe and Figma Weave, Google&#x27;s Nano Banana 3 shifts image generation from flat pixels to editable production layers. Retaining Nano Banana 2.1&#x27;s exact 1K–4K token pricing ($0.0336–$0.1134 per image, half on Batch), the GA model adds native alpha transparency, 3-to-6-layer RGBA decomposition, editable layered SVGs, binary mask edits, and direct 8K upscaling (~67 MP).</description>
-      <category>ai-models</category>
     </item>
   </channel>
 </rss>
