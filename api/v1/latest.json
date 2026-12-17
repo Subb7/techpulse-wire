@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-16 18:32 UTC",
-  "count": 64,
+  "generated_at": "2026-12-17 00:35 UTC",
+  "count": 65,
   "articles": [
+    {
+      "id": "2026-12-17-google-gemini-live-1-and-gemini-live-duplex-1-full-duplex-audio-video",
+      "slug": "google-gemini-live-1-and-gemini-live-duplex-1-full-duplex-audio-video",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "official",
+      "title": "Google DeepMind Launches Gemini Live 1 & Gemini Live Duplex 1: Full-Duplex Audio-Video Streaming, #1 Speech-to-Speech Index & 95% Cache Discount",
+      "summary": "Google DeepMind released Gemini Live 1 (Stable/GA) for global production voice agents across 70+ languages and Gemini Live Duplex 1 (v1beta), its first full-duplex model that sees live 1 FPS video, listens, and talks simultaneously without rigid turn-taking. Both models add implicit context caching at a 95% input discount, debut at #1 and #3 on the Artificial Analysis Speech-to-Speech Index, and are live today in Google AI Studio and the Gemini Live Interactions API.",
+      "tags": [
+        "Gemini Live Duplex 1",
+        "Gemini Live 1",
+        "Full-Duplex Voice AI"
+      ],
+      "source_name": "Google Blog, Google DeepMind Model Card & Gemini API Docs",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "published_at": "2026-12-17T00:35:00Z",
+      "display_date": "Dec 17, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/google-gemini-live-1-and-gemini-live-duplex-1-full-duplex-audio-video.html"
+    },
     {
       "id": "databricks-unity-ontology-open-governed-context-layer-mcp-agents",
       "slug": "databricks-unity-ontology-open-governed-context-layer-mcp-agents",
@@ -982,26 +1002,6 @@
       "display_date": "Dec 04, 2026",
       "read_minutes": 5,
       "canonical_url": "https://subb7.github.io/techpulse-wire/posts/forma-pure-rust-headless-3d-modeling-engine-mcp-server-ai-agents.html"
-    },
-    {
-      "id": "alibaba-qwen4-35b-a3b-2026-12-04",
-      "slug": "alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device",
-      "category": "ai-models",
-      "category_name": "AI & Models",
-      "source_type": "Official Release & Hugging Face",
-      "title": "Alibaba Open-Sources Qwen4-35B-A3B: Apache 2.0 Multimodal MoE With Native 1M Context, 3.8B Active Params & NVFP4 KV Cache",
-      "summary": "Alibaba's Qwen Team has open-sourced Qwen4-35B-A3B under the Apache 2.0 license, bringing its next-generation hybrid Gated DeltaNet + Qwen Sparse Attention architecture into a single-GPU and on-device footprint with native text, image, and video understanding plus a 1,048,576-token context window. Activating roughly 3.8B of its 35B main parameters per token alongside 20.5B offloaded Per-Layer N-gram Embeddings (~56.8B stored total) and a 3.6x smaller native NVFP4 KV cache, Qwen4-35B-A3B scores 61.8% on DeepSWE v1.1 and 57.9% on AutomationBench-AA — beating dense Qwen3.8-27B on 10 of 12 benchmarks and trading blows with the 3x-larger Qwen3.8-Flash-Next.",
-      "tags": [
-        "Qwen 4",
-        "Open Weights",
-        "Multimodal MoE"
-      ],
-      "source_name": "Alibaba Qwen / Hugging Face & vLLM",
-      "source_url": "https://huggingface.co/blog/qwen4",
-      "published_at": "2026-12-04T12:30:00Z",
-      "display_date": "Dec 04, 2026",
-      "read_minutes": 5,
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html"
     }
   ]
 }
