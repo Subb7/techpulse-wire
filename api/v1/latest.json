@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-17 12:52 UTC",
-  "count": 67,
+  "generated_at": "2026-12-17 19:27 UTC",
+  "count": 68,
   "articles": [
+    {
+      "id": "2026-12-17-google-gemini-titanium-cybersecurity-ai-model-fairwind-beacon",
+      "slug": "google-gemini-titanium-cybersecurity-ai-model-fairwind-beacon",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "official",
+      "title": "Google DeepMind Unveils Gemini Titanium: Specialized Cybersecurity AI Model Finds 100+ Zero-Days in 48 Hours on Fairwind Beacon",
+      "summary": "Google DeepMind has unveiled Gemini Titanium, a dedicated cybersecurity AI model that helped five external researchers uncover more than 100 previously unknown critical vulnerabilities across open-source software, Linux, web frameworks, and browsers in 48 hours. Scoring 92.2% first-attempt discovery on SEC-bench Pro, 76.9% patching on CWE-bench v2, and 99.2% on Vals Index SRE Bench while cutting tool calls 40% and tokens 16% versus Gemini 4 Neon, Titanium launches exclusively through Google's restricted Fairwind Beacon tier and integrated security products like Wiz Red Agent and CodeMender.",
+      "tags": [
+        "Gemini Titanium",
+        "Cybersecurity AI",
+        "Fairwind Beacon"
+      ],
+      "source_name": "Google DeepMind, VentureBeat & Infosecurity Magazine",
+      "source_url": "https://venturebeat.com/security/google-unveils-gemini-titanium-a-cybersecurity-ai-model-that-found-more-than-100-critical-vulnerabilities-in-48-hours",
+      "published_at": "2026-12-17T19:30:00Z",
+      "display_date": "Dec 17, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/google-gemini-titanium-cybersecurity-ai-model-fairwind-beacon.html"
+    },
     {
       "id": "2026-12-17-anthropic-arm-model-hardware-standard-mhs-physical-ai-agents-aws-strands",
       "slug": "anthropic-arm-model-hardware-standard-mhs-physical-ai-agents-aws-strands",
@@ -982,26 +1002,6 @@
       "display_date": "Dec 05, 2026",
       "read_minutes": 5,
       "canonical_url": "https://subb7.github.io/techpulse-wire/posts/huggingface-trl-ultracyber-qwen4-defensive-cyber-agent-rl.html"
-    },
-    {
-      "id": "black-forest-labs-flung-8b-language-flow-2026-12-05",
-      "slug": "black-forest-labs-flung-8b-language-flow-model-parallel-decoding",
-      "category": "ai-models",
-      "category_name": "AI & Models",
-      "source_type": "Official Research Paper & Hugging Face Weights",
-      "title": "Black Forest Labs Releases FLUNG 8B: Its First Language Model Uses Variational Flow Matching to Draft 128 Tokens in Parallel",
-      "summary": "Black Forest Labs — creators of the FLUX image models — has released FLUNG 8B (7.9B parameters, 9.0B with embeddings), its first language model trained from scratch on ~1T open-source tokens using Variational Flow Matching instead of autoregressive next-token prediction. Drafting and refining 128-token blocks in parallel at up to 6.5 tokens per forward pass (cutting forward passes up to 13x vs. the teacher), FLUNG 8B scores 87.9 on GSM8K, 70.7 on HumanEval, and 76.0 on IFEval while running on a single GPU under a non-commercial CC BY-NC 4.0 research license.",
-      "tags": [
-        "FLUNG 8B",
-        "Flow Matching",
-        "Black Forest Labs"
-      ],
-      "source_name": "Black Forest Labs / arXiv & Hugging Face",
-      "source_url": "https://bfl.ai/research/flung",
-      "published_at": "2026-12-05T07:20:00Z",
-      "display_date": "Dec 05, 2026",
-      "read_minutes": 5,
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/black-forest-labs-flung-8b-language-flow-model-parallel-decoding.html"
     }
   ]
 }
