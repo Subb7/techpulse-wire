@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Meta Releases Muse Video 2 &amp; Muse Image 2: #1 Arena Video Model, 30-Second Audio-Video Clips at $0.08/sec &amp; Coding-Agent Skills</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/meta-muse-video-2-and-muse-image-2-30-second-audio-video-api-coding-agents.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/meta-muse-video-2-and-muse-image-2-30-second-audio-video-api-coding-agents.html</guid>
+      <pubDate>2026-12-17T07:35:00Z</pubDate>
+      <description>Meta launched Muse Video 2 (muse-video-2.0) and Muse Image 2 (muse-image-2.0) across the Meta Model API, Muse Code, fal, Higgsfield, and Runway, bringing 4-to-30-second 720p clips with synchronized dialogue and sound effects for $0.08 per second alongside $0.01 still images. Muse Video 2 debuts at #1 across three Arena video leaderboards—overtaking Google Gemini Omni 1.2 Flash by 56 points on text-to-video and 72 points on image-to-video—while shipping Markdown skill files that let coding agents orchestrate multi-shot storyboards and video edits directly from the terminal.</description>
+      <category>ai-tools</category>
+    </item>
+    <item>
       <title>Google DeepMind Launches Gemini Live 1 &amp; Gemini Live Duplex 1: Full-Duplex Audio-Video Streaming, #1 Speech-to-Speech Index &amp; 95% Cache Discount</title>
       <link>https://subb7.github.io/techpulse-wire/posts/google-gemini-live-1-and-gemini-live-duplex-1-full-duplex-audio-video.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/google-gemini-live-1-and-gemini-live-duplex-1-full-duplex-audio-video.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-10T00:55:00Z</pubDate>
       <description>Rolling out globally across the Gemini API, Google Cloud, AI Studio, and creative tools like Adobe and Figma Weave, Google&#x27;s Nano Banana 3 shifts image generation from flat pixels to editable production layers. Retaining Nano Banana 2.1&#x27;s exact 1K–4K token pricing ($0.0336–$0.1134 per image, half on Batch), the GA model adds native alpha transparency, 3-to-6-layer RGBA decomposition, editable layered SVGs, binary mask edits, and direct 8K upscaling (~67 MP).</description>
       <category>ai-models</category>
-    </item>
-    <item>
-      <title>Red Hat AI 3.6 Brings Autonomous Agents Under Enterprise Control: OpenShell Sandboxes, MCP Gateway GA &amp; llm-d Disaggregated Inference</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/red-hat-ai-3-6-openshell-agent-sandbox-mcp-gateway-llm-d.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/red-hat-ai-3-6-openshell-agent-sandbox-mcp-gateway-llm-d.html</guid>
-      <pubDate>2026-12-09T19:20:00Z</pubDate>
-      <description>Announced December 8–9, 2026 ahead of its rollout later this month, Red Hat AI 3.6 turns Red Hat&#x27;s enterprise AI platform into a unified control plane for autonomous agents. The release debuts OpenShell (Technology Preview) for isolated, credential-safe agent sandboxes, promotes MCP Gateway and MCP server lifecycle management to General Availability, and brings llm-d batch inference, prefill-decode disaggregation, and Amazon EKS scheduling to production.</description>
-      <category>ai-agents</category>
     </item>
   </channel>
 </rss>

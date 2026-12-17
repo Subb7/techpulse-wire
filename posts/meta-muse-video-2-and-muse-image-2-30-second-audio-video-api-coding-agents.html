@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Meta Releases Muse Video 2 &amp; Muse Image 2: #1 Arena Video Model, 30-Second Audio-Video Clips at $0.08/sec &amp; Coding-Agent Skills — TechPulse Wire</title>
+  <meta name="description" content="Meta launched Muse Video 2 (muse-video-2.0) and Muse Image 2 (muse-image-2.0) across the Meta Model API, Muse Code, fal, Higgsfield, and Runway, bringing 4-to-30-second 720p clips with synchronized dialogue and sound effects for $0.08 per second alongside $0.01 still images. Muse Video 2 debuts at #1 across three Arena video leaderboards—overtaking Google Gemini Omni 1.2 Flash by 56 points on text-to-video and 72 points on image-to-video—while shipping Markdown skill files that let coding agents orchestrate multi-shot storyboards and video edits directly from the terminal." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/meta-muse-video-2-and-muse-image-2-30-second-audio-video-api-coding-agents.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Meta Releases Muse Video 2 &amp; Muse Image 2: #1 Arena Video Model, 30-Second Audio-Video Clips at $0.08/sec &amp; Coding-Agent Skills" />
+  <meta property="og:description" content="Meta launched Muse Video 2 (muse-video-2.0) and Muse Image 2 (muse-image-2.0) across the Meta Model API, Muse Code, fal, Higgsfield, and Runway, bringing 4-to-30-second 720p clips with synchronized dialogue and sound effects for $0.08 per second alongside $0.01 still images. Muse Video 2 debuts at #1 across three Arena video leaderboards—overtaking Google Gemini Omni 1.2 Flash by 56 points on text-to-video and 72 points on image-to-video—while shipping Markdown skill files that let coding agents orchestrate multi-shot storyboards and video edits directly from the terminal." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/meta-muse-video-2-and-muse-image-2-30-second-audio-video-api-coding-agents.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Meta Releases Muse Video 2 & Muse Image 2: #1 Arena Video Model, 30-Second Audio-Video Clips at $0.08/sec & Coding-Agent Skills",
+  "description": "Meta launched Muse Video 2 (muse-video-2.0) and Muse Image 2 (muse-image-2.0) across the Meta Model API, Muse Code, fal, Higgsfield, and Runway, bringing 4-to-30-second 720p clips with synchronized dialogue and sound effects for $0.08 per second alongside $0.01 still images. Muse Video 2 debuts at #1 across three Arena video leaderboards—overtaking Google Gemini Omni 1.2 Flash by 56 points on text-to-video and 72 points on image-to-video—while shipping Markdown skill files that let coding agents orchestrate multi-shot storyboards and video edits directly from the terminal.",
+  "datePublished": "2026-12-17T07:35:00Z",
+  "dateModified": "2026-12-17T07:35:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/meta-muse-video-2-and-muse-image-2-30-second-audio-video-api-coding-agents.html"
+  },
+  "articleSection": "AI Tools",
+  "keywords": "Muse Video 2, Muse Image 2, Meta Model API",
+  "citation": "https://research.meta.ai/blog/muse-video2-and-image2"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does a 30-second Muse Video 2 clip actually cost on the Meta Model API?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Generating a brand-new 30-second clip from text, reference images, and reference audio costs $2.40 ($0.08 per second, with audio and reference images included). However, if you submit existing video footage via reference_videos or previous_video to edit or continue a shot, Meta also bills $0.08 per second for the input video—so editing a 10-second clip into a 10-second output costs $1.60 total."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I call Muse Video 2 using the OpenAI Python or Node SDK?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Meta's official documentation explicitly notes that the OpenAI SDK's videos.create helper sends a multipart form request, which POST /v1/videos rejects. Developers should call Muse Video 2 over raw HTTP JSON (for example, Python requests, Node fetch, or curl), whereas Muse Image 2 works with the OpenAI SDK pointed at Meta's base URL."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Muse Video 2 eligible for Zero Data Retention (ZDR) or self-hosting?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No on both counts. Neither Muse Video 2 nor Muse Image 2 ships with downloadable weights, and while qualifying API customers can use Muse Image 2 under Zero Data Retention, Meta's video documentation explicitly excludes Muse Video 2 from ZDR because inputs and finished MP4 files are retained for 30 days for download."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why might a Muse Video 2 API request fail with 400 or geographic errors?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The most common technical errors are input videos that violate Meta's strict specs (clips must be MP4/MOV, exactly one of the six 720p output sizes, exactly 24 fps, free of phone rotation metadata, at least 4 seconds each, and at most 30 seconds total per request) or mismatched @Image/@Video/@Audio prompt tags. Additionally, Meta blocks Muse Video 2 API access and end-user distribution in Illinois and Texas."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-tools">AI Tools</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #8b5cf6">AI Tools</span>
+      
+      <span class="meta-dot">Dec 17, 2026 · 6 min read</span>
+    </div>
+
+    <h1>Meta Releases Muse Video 2 &amp; Muse Image 2: #1 Arena Video Model, 30-Second Audio-Video Clips at $0.08/sec &amp; Coding-Agent Skills</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/meta-muse-video-2-and-muse-image-2-30-second-audio-video-api-coding-agents.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Meta launched Muse Video 2 (muse-video-2.0) and Muse Image 2 (muse-image-2.0) across the Meta Model API, Muse Code, fal, Higgsfield, and Runway, bringing 4-to-30-second 720p clips with synchronized dialogue and sound effects for $0.08 per second alongside $0.01 still images. Muse Video 2 debuts at #1 across three Arena video leaderboards—overtaking Google Gemini Omni 1.2 Flash by 56 points on text-to-video and 72 points on image-to-video—while shipping Markdown skill files that let coding agents orchestrate multi-shot storyboards and video edits directly from the terminal.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>#1 Across Three Arena Video Leaderboards:</strong> Muse Video 2 (muse-video-2.0) overtakes Google Gemini Omni 1.2 Flash on Arena text-to-video (1,595 vs. 1,539, +56 points) and image-to-video (1,580 vs. 1,508, +72 points), takes #1 in video editing (1,451, 27 points ahead of Alibaba Wan 3.0), and tops Intelligence.AI&#39;s Design Arena text-to-video ranking.</li>
+        
+        <li><strong>30-Second Synchronized Clips &amp; Multimodal References:</strong> A single API call generates 4 to 30 seconds of 720p H.264 24 fps MP4 video with AAC dialogue, music, and sound effects across six aspect ratios (21:9, 16:9, 4:3, 3:4, 1:1, 9:16), accepting up to 20 reference images, 5 reference videos, 5 audio clips (up to 128 MiB), and a previous_video handle for seamless shot continuations.</li>
+        
+        <li><strong>Aggressive $0.08/sec Video &amp; $0.01/Image API Pricing:</strong> Muse Video 2 bills $0.08 per second ($2.40 for a full 30-second commercial) with audio and reference images included, while Muse Image 2 (muse-image-2.0) holds a flat $0.01 per image rate—roughly a third of Google Nano Banana 3&#39;s $0.0336 standard 1K price—while ranking #7 on Arena text-to-image (1,368).</li>
+        
+        <li><strong>Built for Coding Agents &amp; Creative Tool Pipelines:</strong> Both models ship live on Meta Model API, Muse Code, fal, Higgsfield, and Runway (including Runway Dev API), with Adobe Firefly coming soon. Meta also published plain Markdown skill files (muse-video-2-guide.md and image-generation.md) so Muse Code or any external coding agent can plan storyboards, generate reference stills, render shots, and join clips via FFmpeg.</li>
+        
+        <li><strong>Watch Out For (Dual Billing, 720p Cap, No ZDR &amp; State Blocks):</strong> Muse Video 2 is capped at 720p, bills $0.08/sec on input video too (doubling the cost of editing or extending clips), is explicitly excluded from Zero Data Retention (clips are retained 30 days), blocks API access and end-user distribution in Illinois and Texas, rejects the OpenAI SDK&#39;s multipart videos.create helper, and ships with no downloadable open weights.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>On December 16, 2026, Meta released Muse Video 2 (muse-video-2.0) and Muse Image 2 (muse-image-2.0), a paired generative media suite designed to turn sketches, product photos, or rough 3D previs animations into finished multi-shot films. Both models are immediately available in Meta&#39;s consumer Muse apps (web, iOS, Android), the Meta Model API, Meta&#39;s terminal coding agent Muse Code, and launch partners fal, Higgsfield, and Runway (including the Runway Dev API), with Adobe Firefly integration planned next. Meta is also rolling capabilities into Advantage+ creative tools, Ads Creative Studio, Instagram, Edits, WhatsApp, and Messenger.
+
+Technically, Muse Video 2 is a major jump over Meta&#39;s July 2026 Muse Video 1 preview, which sat 12th on Arena&#39;s text-to-video leaderboard. According to December 16 Arena rankings reported by VentureBeat, Muse Video 2 jumped to #1 in text-to-video (1,595 vs. Google Gemini Omni 1.2 Flash at 1,539), #1 in image-to-video (1,580 vs. 1,508), and #1 in video editing (1,451, ahead of Alibaba Wan 3.0 by 27 points). Each asynchronous POST /v1/videos job renders a 4-to-30-second 720p clip at 24 fps with synchronized dialogue, sound effects, and music in one to four minutes. Prompts address multimodal inputs using case-sensitive @Image1, @Video1, and @Audio1 tags—supporting up to 20 reference images, 5 reference videos, 5 reference audio clips, and a previous_video reference that continues directly from the prior shot&#39;s final frame.
+
+Alongside video, Muse Image 2 (muse-image-2.0) upgrades photorealism, factual infographic accuracy, character consistency, and multi-reference generation at a flat $0.01 per image—outputting up to roughly 4.6 megapixels (for example, 2,848x1,600 widescreen) in WebP, PNG, or JPEG with up to 10 source images and 10 results per request. Early-access filmmakers including Henry Daubrez (The Keepers of Odds and Ends, 9:23) and Theoretically Media (Census, 6:17) demonstrated multi-minute short films combining Muse Image 2 character sheets with chained Muse Video 2 shots.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Meta is attacking two real production bottlenecks in AI video at once: shot length and directorial control. Most competing video APIs cap single generations at 5 to 15 seconds, forcing developers to stitch short fragments together and battle identity drift. Generating up to 30 seconds in a single pass—roughly the length of a standard TV or social commercial—while conditioning on up to 20 still references, rough 3D camera blocking, and 5 voice or music samples makes programmable ad creative and pre-visualization genuinely practical.
+
+Just as important is Meta&#39;s workflow strategy: pairing a $0.01 image model with a $0.08/sec video model inside coding-agent Markdown skills. Because 80 still variations in Muse Image 2 cost the same ($0.80) as a single 10-second video clip, teams can lock down cast faces, lighting, product angles, and opening/closing frames in stills first before spending video budget. By publishing official skill files (muse-video-2-guide.md and image-generation.md), Meta is treating video production like software engineering—letting coding agents write shot lists, call REST endpoints, poll async jobs, and stitch returned MP4 segments with FFmpeg.
+
+However, builders evaluating Muse Video 2 for enterprise or commercial SaaS apps need to account for four real constraints documented in Meta&#39;s API specs. First, input video sent via reference_videos or previous_video is billed at the same $0.08/sec rate as output video, meaning revising 500 ten-second clips adds $800 ($400 input + $400 output) rather than $400. Second, while qualifying customers can enable Zero Data Retention (ZDR) on Muse Image 2, Muse Video 2 is explicitly excluded from ZDR and retains inputs and finished MP4s for 30 days. Third, Meta&#39;s geographic rules block Muse Video 2 API access and end-user distribution in Illinois and Texas. Fourth, neither model is open-weight, and Muse Code subscription accounts default to Contributor mode (allowing training on submitted content) unless developers explicitly switch to Standard mode in settings.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Meta Muse Video 2 &amp; Muse Image 2 vs. Leading Frontier Video &amp; Image APIs (Verified Dec 16, 2026) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Model (Provider)</th><th>Arena Standing</th><th>Published API Pricing (USD)</th><th>Max Output &amp; Resolution</th><th>Key Workflow Strengths &amp; Constraints</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Muse Video 2 (Meta, muse-video-2.0)</td><td>#1 Text-to-Video (1,595), #1 Image-to-Video (1,580), #1 Video Edit (1,451)</td><td>$0.08/sec generated ($2.40 per 30s) + $0.08/sec input video; audio &amp; images included</td><td>4 to 30 sec single clip; 720p only (6 aspect ratios, 24 fps H.264 + AAC)</td><td>Up to 20 images, 5 videos, 5 audio refs; no ZDR (30-day retention); blocked in IL &amp; TX; raw HTTP JSON only</td></tr>
+            
+            <tr><td>Gemini Omni 1.2 Flash (Google)</td><td>#2 Text-to-Video (1,539), #2 Image-to-Video (1,508)</td><td>~$0.07/sec (720p), ~$0.104/sec (1080p), ~$0.209/sec (4K) output equiv.</td><td>Up to 15 sec per generation; 720p, upscaled 1080p &amp; 4K</td><td>Lower 720p output price and 1080p/4K upscaling, but half the single-clip length and no reference-audio input</td></tr>
+            
+            <tr><td>Muse Image 2 (Meta, muse-image-2.0)</td><td>#7 Text-to-Image (1,368); #5 Cinematic/Photoreal, #6 Text</td><td>Flat $0.01/image ($10 per 1,000); failed/filtered outputs not billed</td><td>Up to ~4.6 MP (e.g., 2,848x1,600); WebP, PNG, JPEG; up to 10 refs</td><td>OpenAI SDK compatible; ZDR for qualifying accounts; drops Muse Image 1&#39;s built-in web search &amp; Responses API edits</td></tr>
+            
+            <tr><td>GPT-Image-2.5 Sunburst (OpenAI)</td><td>#1 Text-to-Image (1,428)</td><td>~$0.04/image (Arena estimate; actual bill varies by tokens &amp; quality)</td><td>Multi-resolution commercial &amp; photorealistic outputs</td><td>Top Arena image quality benchmark, at roughly 4x Muse Image 2&#39;s flat per-image cost</td></tr>
+            
+            <tr><td>Nano Banana 3 (Google)</td><td>#8 Text-to-Image</td><td>$0.0336/image (standard 1K output)</td><td>Up to 8K resolution &amp; layered/SVG workflows</td><td>Higher resolution ceiling (up to 8K) and layered editing, at 3.36x Muse Image 2&#39;s per-image price</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Adopt the two-stage Muse workflow if you build ad-creative tools, e-commerce catalog pipelines, or agentic video editors: generate character sheets, product angles, and opening frames in Muse Image 2 ($0.01 each) first, then pass approved stills into Muse Video 2 ($0.08/sec) so you never burn video budget iterating on composition. Because the endpoint rejects the OpenAI SDK&#39;s multipart videos.create helper, call POST https://api.meta.ai/v1/videos with raw JSON, poll GET /v1/videos/{video_id} every 10 to 20 seconds by status (progress stays 0 until 100), and download the MP4 within 30 days.
+
+Before sending any reference_videos or previous_video clips, normalize them with FFmpeg to exact 720p output dimensions, 24 fps, and stripped rotation metadata—otherwise the API fails immediately—and pass a hashed safety_identifier whenever generating on behalf of end users. Finally, verify legal and compliance fit up front: Muse Video 2 cannot serve Illinois or Texas users, is excluded from Zero Data Retention, and requires switching Muse Code subscriptions out of default Contributor mode if your code or prompts cannot be used for training.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Install Muse Code &amp; Submit a Muse Video 2 Async Job over HTTP (curl + FFmpeg Prep)</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Optional: Install Meta&#39;s Muse Code terminal agent (loads Muse Image 2 &amp; Video 2 skills)
+curl -fsSL https://dev.meta.ai/install.sh | bash
+
+# 2. Export your Meta Model API key
+export MODEL_API_KEY=&#34;your_meta_model_api_key&#34;
+
+# 3. Prep any local input video to Meta&#39;s strict 720p / 24 fps / no-rotation-metadata spec
+ffmpeg -i raw_clip.mov -vf &#34;scale=1280:720,fps=24&#34; -metadata:s:v rotate=0 input_720p_24fps.mp4
+
+# 4. Create a Muse Video 2 job over raw HTTP JSON (OpenAI SDK multipart videos.create is rejected)
+curl -X POST &#34;https://api.meta.ai/v1/videos&#34; \
+  -H &#34;Authorization: Bearer $MODEL_API_KEY&#34; \
+  -H &#34;Content-Type: application/json&#34; \
+  -d &#39;{
+    &#34;model&#34;: &#34;muse-video-2.0&#34;,
+    &#34;prompt&#34;: &#34;Night, a roadside diner. A trucker slams his plate down: \&#34;I said no onions.\&#34;&#34;,
+    &#34;duration&#34;: 10,
+    &#34;ratio&#34;: &#34;16:9&#34;,
+    &#34;safety_identifier&#34;: &#34;user_hash_a1b2c3d4&#34;
+  }&#39;
+
+# 5. Poll every 10-20 seconds until status is &#34;completed&#34; (progress stays 0 until 100)
+curl &#34;https://api.meta.ai/v1/videos/video_abc123&#34; \
+  -H &#34;Authorization: Bearer $MODEL_API_KEY&#34;
+
+# 6. Download the H.264 24fps MP4 (retained for 30 days, then deleted)
+curl &#34;https://api.meta.ai/v1/videos/video_abc123/content&#34; \
+  -H &#34;Authorization: Bearer $MODEL_API_KEY&#34; \
+  -o shot1.mp4</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>How much does a 30-second Muse Video 2 clip actually cost on the Meta Model API?</h3>
+          <p>Generating a brand-new 30-second clip from text, reference images, and reference audio costs $2.40 ($0.08 per second, with audio and reference images included). However, if you submit existing video footage via reference_videos or previous_video to edit or continue a shot, Meta also bills $0.08 per second for the input video—so editing a 10-second clip into a 10-second output costs $1.60 total.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Can I call Muse Video 2 using the OpenAI Python or Node SDK?</h3>
+          <p>No. Meta&#39;s official documentation explicitly notes that the OpenAI SDK&#39;s videos.create helper sends a multipart form request, which POST /v1/videos rejects. Developers should call Muse Video 2 over raw HTTP JSON (for example, Python requests, Node fetch, or curl), whereas Muse Image 2 works with the OpenAI SDK pointed at Meta&#39;s base URL.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Is Muse Video 2 eligible for Zero Data Retention (ZDR) or self-hosting?</h3>
+          <p>No on both counts. Neither Muse Video 2 nor Muse Image 2 ships with downloadable weights, and while qualifying API customers can use Muse Image 2 under Zero Data Retention, Meta&#39;s video documentation explicitly excludes Muse Video 2 from ZDR because inputs and finished MP4 files are retained for 30 days for download.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Why might a Muse Video 2 API request fail with 400 or geographic errors?</h3>
+          <p>The most common technical errors are input videos that violate Meta&#39;s strict specs (clips must be MP4/MOV, exactly one of the six 720p output sizes, exactly 24 fps, free of phone rotation metadata, at least 4 seconds each, and at most 30 seconds total per request) or mismatched @Image/@Video/@Audio prompt tags. Additionally, Meta blocks Muse Video 2 API access and end-user distribution in Illinois and Texas.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Muse Video 2</span><span class="tag">#Muse Image 2</span><span class="tag">#Meta Model API</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://research.meta.ai/blog/muse-video2-and-image2" target="_blank" rel="noopener">Meta AI Research, Meta Developer Docs &amp; VentureBeat</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="google-gemini-live-1-and-gemini-live-duplex-1-full-duplex-audio-video.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Google DeepMind Launches Gemini Live 1 &amp; Gemini Live Duplex 1: Full-Duplex Audio-Video Streaming, #1 Speech-to-Speech Index &amp; 95% Cache Discount</span>
+          <span class="related-meta">Dec 17, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="databricks-unity-ontology-open-governed-context-layer-mcp-agents.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">Databricks Launches Unity Ontology: Open-Source Governed Context Layer With MCP Tools for Any AI Agent</span>
+          <span class="related-meta">Dec 16, 2026 · 7 min read</span>
+        </a>
+        
+        <a class="related-card" href="freefall-open-source-openai-skydive-alternative-macos-mcp-agent.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Freefall Hits 13,700+ GitHub Stars in Under 48 Hours as Open-Source Alternative to OpenAI Skydive</span>
+          <span class="related-meta">Dec 16, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://research.meta.ai/blog/muse-video2-and-image2" target="_blank" rel="noopener">Meta AI Research — Muse Video 2 &amp; Muse Image 2 Launch Blog ↗</a></li>
+          
+          <li><a href="https://dev.meta.ai/resources/blog/build-with-muse-image-2-and-muse-video-2" target="_blank" rel="noopener">Meta Developer Blog — Build with Muse Image 2 and Muse Video 2 ↗</a></li>
+          
+          <li><a href="https://dev.meta.ai/docs/muse-video" target="_blank" rel="noopener">Meta Model API Docs — Video Generation with Muse Video 2 ↗</a></li>
+          
+          <li><a href="https://dev.meta.ai/docs/pricing-rate-limits" target="_blank" rel="noopener">Meta Model API Docs — Pricing and Rate Limits ↗</a></li>
+          
+          <li><a href="https://dev.meta.ai/docs/skills/muse-video-2-guide.md" target="_blank" rel="noopener">Meta Agent Skill — Muse Video 2 Markdown Guide (muse-video-2-guide.md) ↗</a></li>
+          
+          <li><a href="https://venturebeat.com/technology/metas-muse-video-2-overtakes-google-as-the-highest-scoring-ai-video-model-globally-offering-30-second-clips-for-2-40" target="_blank" rel="noopener">VentureBeat — Meta&#39;s Muse Video 2 Overtakes Google on Arena Leaderboards ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
