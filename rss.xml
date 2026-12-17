@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Google DeepMind Launches Gemini Live 1 &amp; Gemini Live Duplex 1: Full-Duplex Audio-Video Streaming, #1 Speech-to-Speech Index &amp; 95% Cache Discount</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/google-gemini-live-1-and-gemini-live-duplex-1-full-duplex-audio-video.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/google-gemini-live-1-and-gemini-live-duplex-1-full-duplex-audio-video.html</guid>
+      <pubDate>2026-12-17T00:35:00Z</pubDate>
+      <description>Google DeepMind released Gemini Live 1 (Stable/GA) for global production voice agents across 70+ languages and Gemini Live Duplex 1 (v1beta), its first full-duplex model that sees live 1 FPS video, listens, and talks simultaneously without rigid turn-taking. Both models add implicit context caching at a 95% input discount, debut at #1 and #3 on the Artificial Analysis Speech-to-Speech Index, and are live today in Google AI Studio and the Gemini Live Interactions API.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>Databricks Launches Unity Ontology: Open-Source Governed Context Layer With MCP Tools for Any AI Agent</title>
       <link>https://subb7.github.io/techpulse-wire/posts/databricks-unity-ontology-open-governed-context-layer-mcp-agents.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/databricks-unity-ontology-open-governed-context-layer-mcp-agents.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-09T19:20:00Z</pubDate>
       <description>Announced December 8–9, 2026 ahead of its rollout later this month, Red Hat AI 3.6 turns Red Hat&#x27;s enterprise AI platform into a unified control plane for autonomous agents. The release debuts OpenShell (Technology Preview) for isolated, credential-safe agent sandboxes, promotes MCP Gateway and MCP server lifecycle management to General Availability, and brings llm-d batch inference, prefill-decode disaggregation, and Amazon EKS scheduling to production.</description>
       <category>ai-agents</category>
-    </item>
-    <item>
-      <title>Zword Surges Past 1,500 GitHub Stars in 48 Hours: Apache 2.0 Rust Reverse Engineering Engine &amp; MCP Server Built for AI Agents</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/zword-rust-reverse-engineering-engine-mcp-server-ai-agents.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/zword-rust-reverse-engineering-engine-mcp-server-ai-agents.html</guid>
-      <pubDate>2026-12-09T13:20:00Z</pubDate>
-      <description>Created on December 7, 2026 under the Apache 2.0 license, sai2fast/zword has crossed 1,500 GitHub stars and 173 forks by turning whole-binary decompilation into a compact, byte-backed CLI (zword) and MCP server (zword-mcp) for Claude Code, Claude Desktop, and Cursor. In the project&#x27;s self-reported benchmarks, Zword decompiles 8 binaries in ~61 seconds under 60 MB peak RAM versus ~40 minutes and 2.9 GB for headless Ghidra 12.2—though roughly 1 in 4 tested functions still missed exact execution equivalence.</description>
-      <category>trending-repos</category>
     </item>
   </channel>
 </rss>
