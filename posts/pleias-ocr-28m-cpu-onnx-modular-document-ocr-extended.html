@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Pleias Releases Pleias-OCR (28.3M) &amp; Extended (59.9M): Pure-CPU ONNX Modular OCR Beats 540M VLMs on olmOCR-bench — TechPulse Wire</title>
+  <meta name="description" content="Pleias has open-sourced Pleias-OCR (28.3M) and Pleias-OCR-Extended (59.9M) under the MIT license, delivering modular document parsing in pure FP32 ONNX Runtime with zero PyTorch dependency. The 28.3M core engine hits 74.2 on olmOCR-bench and scales past 50 pages per second on a single H100 while adding lazy-loaded handwriting, sheet music, and 22 historical script readers." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/pleias-ocr-28m-cpu-onnx-modular-document-ocr-extended.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Pleias Releases Pleias-OCR (28.3M) &amp; Extended (59.9M): Pure-CPU ONNX Modular OCR Beats 540M VLMs on olmOCR-bench" />
+  <meta property="og:description" content="Pleias has open-sourced Pleias-OCR (28.3M) and Pleias-OCR-Extended (59.9M) under the MIT license, delivering modular document parsing in pure FP32 ONNX Runtime with zero PyTorch dependency. The 28.3M core engine hits 74.2 on olmOCR-bench and scales past 50 pages per second on a single H100 while adding lazy-loaded handwriting, sheet music, and 22 historical script readers." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/pleias-ocr-28m-cpu-onnx-modular-document-ocr-extended.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Pleias Releases Pleias-OCR (28.3M) & Extended (59.9M): Pure-CPU ONNX Modular OCR Beats 540M VLMs on olmOCR-bench",
+  "description": "Pleias has open-sourced Pleias-OCR (28.3M) and Pleias-OCR-Extended (59.9M) under the MIT license, delivering modular document parsing in pure FP32 ONNX Runtime with zero PyTorch dependency. The 28.3M core engine hits 74.2 on olmOCR-bench and scales past 50 pages per second on a single H100 while adding lazy-loaded handwriting, sheet music, and 22 historical script readers.",
+  "datePublished": "2026-12-18T07:05:00Z",
+  "dateModified": "2026-12-18T07:05:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/pleias-ocr-28m-cpu-onnx-modular-document-ocr-extended.html"
+  },
+  "articleSection": "AI Tools",
+  "keywords": "Pleias-OCR, CPU OCR, ONNX Runtime",
+  "citation": "https://huggingface.co/PleIAs/Pleias-OCR"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Pleias-OCR require a GPU or PyTorch to run?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Pleias-OCR ships pure FP32 ONNX checkpoints that run directly on standard CPUs via onnxruntime with zero PyTorch dependency. If you do have an NVIDIA GPU, installing onnxruntime-gpu unlocks cross-page batched inference exceeding 50 pages per second on an H100, and 12 native PyTorch .safetensors checkpoints are also included for custom finetuning."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Pleias-OCR compare to IBM Granite-Docling V2 and PaddleOCR-VL 1.8?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At 28.3M total parameters, Pleias-OCR v2.0.0 scores 74.2 on olmOCR-bench and 73.5 on OmniParseBench, beating GPU-only 540M Granite-Docling V2 (72.0 and 63.3) on both metrics. However, larger GPU vision-language models retain a clear advantage on OmniDocBench v1.6, where Granite-Docling V2 scores 83.2 and 0.99B PaddleOCR-VL 1.8 scores 97.0 versus 70.9 for Pleias-OCR."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Pleias-OCR and Pleias-OCR-Extended?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pleias-OCR (28.34M) covers printed Latin, CJK, RTL, and World scripts, LaTeX math formulas, tables/layout structure, and lazy-loaded Latin handwriting. Pleias-OCR-Extended (59.94M) adds 31.6M parameters of on-demand specialist modules via manifest.json for CJK, Indic/World, and RTL handwriting, 6.12M sheet music optical music recognition, and 22 historical and ancient scripts, though Pleias notes specialist routing is still experimental."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Pleias-OCR be used commercially in SaaS products and mobile apps?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Both Pleias-OCR and Pleias-OCR-Extended are released under the permissive MIT license, allowing commercial deployment in cloud ingestion pipelines, on-premise enterprise tools, and ONNX-backed edge or mobile apps without royalties or revenue caps."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-tools">AI Tools</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #8b5cf6">AI Tools</span>
+      
+      <span class="meta-dot">Dec 18, 2026 · 6 min read</span>
+    </div>
+
+    <h1>Pleias Releases Pleias-OCR (28.3M) &amp; Extended (59.9M): Pure-CPU ONNX Modular OCR Beats 540M VLMs on olmOCR-bench</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/pleias-ocr-28m-cpu-onnx-modular-document-ocr-extended.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Pleias has open-sourced Pleias-OCR (28.3M) and Pleias-OCR-Extended (59.9M) under the MIT license, delivering modular document parsing in pure FP32 ONNX Runtime with zero PyTorch dependency. The 28.3M core engine hits 74.2 on olmOCR-bench and scales past 50 pages per second on a single H100 while adding lazy-loaded handwriting, sheet music, and 22 historical script readers.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>Zero-PyTorch CPU-First Architecture:</strong> Pleias-OCR packs six modular stages—orientation, slanted-quad detection, page routing, multi-script print recognition, LaTeX math, and table/layout structure—into 28.34M total parameters (8.3M active on plain Latin print, 19.5M on all print) running in pure FP32 ONNX Runtime.</li>
+        
+        <li><strong>Punches Above 540M–800M GPU VLMs:</strong> Evaluated without text-layer shortcuts, Pleias-OCR v2.0.0 scores 74.2 on olmOCR-bench, 70.9 on OmniDocBench v1.6, and 73.5 on OmniParseBench—outscoring GPU-only IBM Granite-Docling V2 (540M: 72.0 olmOCR, 63.3 OmniParseBench) and virtually matching LightOnOCR-3 0.8B (74.3 olmOCR).</li>
+        
+        <li><strong>50+ Pages/Sec on H100 &amp; Phone-Ready Edge Export:</strong> While engineered for lightweight CPU and mobile edge inference via ONNX, the same checkpoints scale to more than 50 pages per second on a standard NVIDIA H100 using cross-page batched ONNX + CUDA, with 12 native PyTorch safetensors checkpoints available for finetuning.</li>
+        
+        <li><strong>59.9M Extended Edition Adds Music &amp; 22 Ancient Scripts:</strong> Pleias-OCR-Extended adds 31.6M parameters of manifest-driven, lazy-loaded specialists: CJK, Indic/World, and RTL handwriting (20.4M), a 6.12M sheet-music OMR engine (59 ms per excerpt / 254 ms per full page on 4 CPU threads), and a 5.07M recognizer for 22 historical scripts including Hieroglyphs, Cuneiform, Brahmi, and Voynich.</li>
+        
+        <li><strong>Watch Out For:</strong> Larger GPU vision-language models still hold a clear lead on OmniDocBench v1.6 (83.2 for Granite-Docling V2, 88.4 for LightOnOCR-3 0.8B, and 97.0 for 0.99B PaddleOCR-VL 1.8 vs. 70.9 for Pleias-OCR), and Pleias flags the Extended specialist routing as still experimental.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Pleias has released two MIT-licensed modular document OCR systems on Hugging Face—Pleias-OCR (28.34M parameters) and Pleias-OCR-Extended (59.94M parameters)—designed to replace heavyweight GPU vision-language models in standard document ingestion pipelines. Rather than passing every page through a monolithic half-billion-parameter VLM, Pleias splits page parsing into six lightweight, task-specific modules trained from scratch on synthetic documents (partly released under the PleIAs/SYNTH-OCR dataset).
+
+A page moves sequentially through orientation classifiers (0.82M), a stride-2 slanted-quad detector covering 10 region classes (0.23M), a page-level Transformer router (0.46M), four printed-script CTC recognizers covering Latin, CJK, RTL, and World scripts (8.38M combined, anchored by a 2.79M Latin line recognizer), a dedicated 1D encoder-decoder formula reader that emits LaTeX with KV-caching (5.05M), and a reading-order and table-span decoder (3.99M). A 9.41M Latin handwriting specialist loads lazily only when the router detects handwritten lines, keeping active compute at 8.3M parameters on plain Latin print and 19.5M across all printed scripts.
+
+Alongside the core release, Pleias-OCR-Extended layers 31.6M parameters of strictly on-demand specialists configured via a declarative manifest.json file. These include dedicated handwriting readers for CJK (8.83M, 2.69% CASIA-HWDB2 CER), Indic and world scripts such as Devanagari, Bengali, Tamil, and Thai (5.97M), and RTL scripts including Arabic, Persian, Urdu, and Hebrew (5.61M), plus a 6.12M optical music recognition (OMR) reader and a 5.07M 3,960-symbol historical script model spanning Egyptian hieroglyphs, Cuneiform, Linear A and B, Syriac, Brahmi, Runic, IPA, and Voynich.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Document ingestion is one of the highest-volume hidden tax items in enterprise RAG and AI agent stacks. Over the past year, teams have increasingly defaulted to 500M–1B GPU vision-language models such as IBM Granite-Docling V2 (540M), LightOnOCR-3 (0.8B), or PaddleOCR-VL 1.8 (0.99B) to extract clean Markdown, HTML tables, and LaTeX math from PDFs. While accurate, those models force engineering teams to maintain dedicated GPU inference pools even for routine archival and office scans.
+
+Pleias-OCR demonstrates that modular synthetic-data pretraining can recover VLM-class parsing accuracy at roughly 1/20th to 1/35th the parameter footprint—and with zero PyTorch runtime overhead. On olmOCR-bench, the 28.3M CPU-capable model reaches 74.2, edging past 540M Granite-Docling V2 (72.0) and nearly matching 0.8B LightOnOCR-3 (74.3), while outscoring both on OmniParseBench (73.5 vs. 63.3 and 48.4). Even in niche domains, the 6.12M FP32 ONNX sheet-music module in Pleias-OCR-Extended beats 30.8M Copista-28M on four of five public OMR-NED benchmarks—including an 11.3 vs. 16.9 normalized edit distance on real IMSLP Lieder scans—while running in 254 ms per dense page on four CPU threads.
+
+For builders shipping local-first desktop tools, privacy-sensitive legal or healthcare ingestion workers, mobile edge apps, or high-throughput cloud crawlers, an MIT-licensed ONNX pipeline that runs cleanly on commodity CPUs and scales past 50 pages per second on an H100 shifts the unit economics of document AI dramatically.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Pleias-OCR v2.0.0 vs. Modular CPU OCR &amp; GPU Vision-Language Models (Pure Image, Official Scorers) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Model</th><th>Params &amp; Runtime</th><th>olmOCR-bench</th><th>OmniDocBench v1.6</th><th>OmniParseBench</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Pleias-OCR v2.0.0 (MIT)</td><td>28.3M (8.3M–19.5M active) | CPU ONNX / GPU</td><td>74.2</td><td>70.9</td><td>73.5</td></tr>
+            
+            <tr><td>Indra 1.2</td><td>17M | CPU</td><td>67.1</td><td>66.7</td><td>74.7</td></tr>
+            
+            <tr><td>OCRia-nano-1.5</td><td>32.0M | CPU</td><td>56.4</td><td>56.8</td><td>65.1</td></tr>
+            
+            <tr><td>Nemotron OCR v2</td><td>84M | GPU</td><td>29.2</td><td>29.8</td><td>24.0</td></tr>
+            
+            <tr><td>IBM Granite-Docling V2 (Ref VLM)</td><td>540M | GPU</td><td>72.0</td><td>83.2</td><td>63.3</td></tr>
+            
+            <tr><td>LightOnOCR-3 0.8B (Ref VLM)</td><td>0.8B | GPU</td><td>74.3</td><td>88.4</td><td>48.4</td></tr>
+            
+            <tr><td>PaddleOCR-VL 1.8 (Ref VLM)</td><td>0.99B | GPU</td><td>82.1</td><td>97.0</td><td>80.7</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Start by swapping Pleias-OCR into CPU-bound ingestion workers, serverless containers, or edge apps where installing PyTorch or provisioning GPUs is a bottleneck. Because the Python API returns both clean Markdown (with HTML tables, LaTeX equations, and running headers/footers stripped by default unless include_furniture=True is set) and a structured JSON tree with bounding boxes, semantic roles, and table cells, it plugs straight into chunkers and vector pipelines.
+
+Use a tiered routing strategy in production: send 85%–95% of standard PDFs, receipts, scientific papers, and multilingual scans through Pleias-OCR on CPU (or batched ONNX + CUDA on H100 at 50+ pages/sec), and escalate only the most complex dense-layout pages where OmniDocBench v1.6 accuracy matters most to a GPU VLM such as PaddleOCR-VL 1.8 or Granite-Docling V2. If you need Indic, CJK, or RTL handwriting, sheet music, or historical scripts, pull Pleias-OCR-Extended and prune unused specialists from manifest.json so memory stays flat.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Install &amp; Run Pleias-OCR in Pure CPU FP32 ONNX Runtime (Zero PyTorch)</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code>pip install onnxruntime numpy opencv-python-headless pillow huggingface-hub
+
+python3 - &lt;&lt; &#39;EOF&#39;
+import sys
+from huggingface_hub import snapshot_download
+
+model_dir = snapshot_download(
+    &#34;PleIAs/Pleias-OCR&#34;,
+    allow_patterns=[&#34;pleias_ocr/*&#34;, &#34;pleias_ocr/**/*&#34;, &#34;onnx/*&#34;]
+)
+sys.path.insert(0, model_dir)
+
+from pleias_ocr import PleiasOCR
+
+ocr = PleiasOCR(f&#34;{model_dir}/onnx&#34;, threads=4, device=&#34;cpu&#34;)
+res = ocr.predict_file(&#34;page.png&#34;)
+print(res[&#34;markdown&#34;])  # Clean Markdown with HTML tables and LaTeX formulas
+# Structured elements with bounding boxes &amp; roles live in res[&#34;json&#34;]
+EOF</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>Does Pleias-OCR require a GPU or PyTorch to run?</h3>
+          <p>No. Pleias-OCR ships pure FP32 ONNX checkpoints that run directly on standard CPUs via onnxruntime with zero PyTorch dependency. If you do have an NVIDIA GPU, installing onnxruntime-gpu unlocks cross-page batched inference exceeding 50 pages per second on an H100, and 12 native PyTorch .safetensors checkpoints are also included for custom finetuning.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How does Pleias-OCR compare to IBM Granite-Docling V2 and PaddleOCR-VL 1.8?</h3>
+          <p>At 28.3M total parameters, Pleias-OCR v2.0.0 scores 74.2 on olmOCR-bench and 73.5 on OmniParseBench, beating GPU-only 540M Granite-Docling V2 (72.0 and 63.3) on both metrics. However, larger GPU vision-language models retain a clear advantage on OmniDocBench v1.6, where Granite-Docling V2 scores 83.2 and 0.99B PaddleOCR-VL 1.8 scores 97.0 versus 70.9 for Pleias-OCR.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What is the difference between Pleias-OCR and Pleias-OCR-Extended?</h3>
+          <p>Pleias-OCR (28.34M) covers printed Latin, CJK, RTL, and World scripts, LaTeX math formulas, tables/layout structure, and lazy-loaded Latin handwriting. Pleias-OCR-Extended (59.94M) adds 31.6M parameters of on-demand specialist modules via manifest.json for CJK, Indic/World, and RTL handwriting, 6.12M sheet music optical music recognition, and 22 historical and ancient scripts, though Pleias notes specialist routing is still experimental.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Can Pleias-OCR be used commercially in SaaS products and mobile apps?</h3>
+          <p>Yes. Both Pleias-OCR and Pleias-OCR-Extended are released under the permissive MIT license, allowing commercial deployment in cloud ingestion pipelines, on-premise enterprise tools, and ONNX-backed edge or mobile apps without royalties or revenue caps.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Pleias-OCR</span><span class="tag">#CPU OCR</span><span class="tag">#ONNX Runtime</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://huggingface.co/PleIAs/Pleias-OCR" target="_blank" rel="noopener">PleIAs / Hugging Face</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="mistral-5-flash-and-nano-nemochonk-open-weight-models-nvidia.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Mistral AI and NVIDIA Release Mistral 5 Flash (422B) &amp; Nano (95B): 1M-Context Open-Weight Models Starting at $0.105/M &amp; 65.0 Cyber Index</span>
+          <span class="related-meta">Dec 18, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="google-gemini-titanium-cybersecurity-ai-model-fairwind-beacon.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Google DeepMind Unveils Gemini Titanium: Specialized Cybersecurity AI Model Finds 100+ Zero-Days in 48 Hours on Fairwind Beacon</span>
+          <span class="related-meta">Dec 17, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="anthropic-arm-model-hardware-standard-mhs-physical-ai-agents-aws-strands.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">Anthropic and Arm Expand the Model Hardware Standard (MHS) to Robot Fleets, Edge Chips &amp; AWS Strands Agents</span>
+          <span class="related-meta">Dec 17, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://huggingface.co/PleIAs/Pleias-OCR" target="_blank" rel="noopener">PleIAs/Pleias-OCR — Official Model Card, ONNX &amp; PyTorch Checkpoints (Hugging Face) ↗</a></li>
+          
+          <li><a href="https://huggingface.co/PleIAs/Pleias-OCR-Extended" target="_blank" rel="noopener">PleIAs/Pleias-OCR-Extended — 59.9M Handwriting, Sheet Music OMR &amp; 22 Ancient Scripts ↗</a></li>
+          
+          <li><a href="https://huggingface.co/datasets/PleIAs/SYNTH-OCR" target="_blank" rel="noopener">PleIAs/SYNTH-OCR — Synthetic Document Pretraining Dataset ↗</a></li>
+          
+          <li><a href="https://huggingface.co/spaces/hugging-apps/pleias-ocr" target="_blank" rel="noopener">Pleias-OCR Live Interactive Demo Space (Hugging Face) ↗</a></li>
+          
+          <li><a href="https://aiweekly.co/ai-news-today/edition/2026-12-17" target="_blank" rel="noopener">AI Weekly Coverage — Dec 17, 2026 Edition ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/ibm-granite-docling-v2-open-2b-500m-doclang-document-ai.html" target="_blank" rel="noopener">Related TechPulse Briefing: IBM Granite Docling V2 (2B &amp; 500M Document AI) ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/hugging-face-diffusers-js-webgpu-browser-image-video-music-generation.html" target="_blank" rel="noopener">Related TechPulse Briefing: Hugging Face Diffusers.js WebGPU Browser Inference ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>

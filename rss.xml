@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Pleias Releases Pleias-OCR (28.3M) &amp; Extended (59.9M): Pure-CPU ONNX Modular OCR Beats 540M VLMs on olmOCR-bench</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/pleias-ocr-28m-cpu-onnx-modular-document-ocr-extended.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/pleias-ocr-28m-cpu-onnx-modular-document-ocr-extended.html</guid>
+      <pubDate>2026-12-18T07:05:00Z</pubDate>
+      <description>Pleias has open-sourced Pleias-OCR (28.3M) and Pleias-OCR-Extended (59.9M) under the MIT license, delivering modular document parsing in pure FP32 ONNX Runtime with zero PyTorch dependency. The 28.3M core engine hits 74.2 on olmOCR-bench and scales past 50 pages per second on a single H100 while adding lazy-loaded handwriting, sheet music, and 22 historical script readers.</description>
+      <category>ai-tools</category>
+    </item>
+    <item>
       <title>Mistral AI and NVIDIA Release Mistral 5 Flash (422B) &amp; Nano (95B): 1M-Context Open-Weight Models Starting at $0.105/M &amp; 65.0 Cyber Index</title>
       <link>https://subb7.github.io/techpulse-wire/posts/mistral-5-flash-and-nano-nemochonk-open-weight-models-nvidia.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/mistral-5-flash-and-nano-nemochonk-open-weight-models-nvidia.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-11T00:30:00Z</pubDate>
       <description>Released December 10, 2026 as the first models under Google&#x27;s new Gemini Audio naming system, Gemini Transcribe 1 (gemini-transcribe-1) and Gemini Transcribe Live 1 (gemini-transcribe-live-1) bring higher-accuracy batch and real-time speech-to-text to the Gemini API, Google AI Studio, and Google Cloud. Cutting batch API pricing 37% to $1.25/$7.50 per 1M tokens (~$0.0032/min) with 2.2% Artificial Analysis WER across 93 languages and up to 8-hour audio, the pair adds #1 Voice Arena streaming accuracy across 88 languages, 1,000-term custom vocabulary biasing, and Smart voice-editing modes.</description>
       <category>ai-models</category>
-    </item>
-    <item>
-      <title>Proton Launches Lumo Code &amp; Lumo API: Open-Source Rust Terminal Coding Agent With Client-Side Encryption, Local PII Masking &amp; Swiss/EU Inference</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/proton-lumo-code-open-source-private-terminal-agent-api.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/proton-lumo-code-open-source-private-terminal-agent-api.html</guid>
-      <pubDate>2026-12-10T19:45:00Z</pubDate>
-      <description>Launched December 10, 2026 by Swiss privacy provider Proton, Lumo Code (ProtonLumo/lumo-code, GPL-3.0, Rust) brings an open-source terminal coding agent to macOS, Windows, and Linux alongside an OpenAI-compatible Lumo API priced at $0.25/$1.00 (Lite) and $1.50/$5.00 (Max) per million tokens. Combining device-side request encryption, zero-access session storage, local `/privacy on` PII masking, hash-chained `lumo verify` audit logs, MCP/ACP integrations, and BYO-model support (OpenAI, Anthropic, Ollama, LM Studio), it gives privacy-sensitive engineering teams a verifiable alternative to US-hosted wrappers.</description>
-      <category>ai-tools</category>
     </item>
   </channel>
 </rss>
