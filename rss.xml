@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Mistral AI and NVIDIA Release Mistral 5 Flash (422B) &amp; Nano (95B): 1M-Context Open-Weight Models Starting at $0.105/M &amp; 65.0 Cyber Index</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/mistral-5-flash-and-nano-nemochonk-open-weight-models-nvidia.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/mistral-5-flash-and-nano-nemochonk-open-weight-models-nvidia.html</guid>
+      <pubDate>2026-12-18T01:05:00Z</pubDate>
+      <description>Mistral AI and NVIDIA have released the open-weight previews of Mistral 5 Flash (422.1B total, 24.1B active) and Mistral 5 Nano (95.2B total, 6.7B active), the first multimodal 1M-context models jointly pretrained under the Nemotron Coalition. Scoring 40.4 and 35.7 on the Artificial Analysis Intelligence Index alongside 65.0 and 64.4 on the preliminary Cyber Index—with Nano running on a single H100 or H200 GPU and API pricing starting at $0.105/$0.30 per million tokens—both models ship under a modified MIT license that requires a separate agreement for hosted model services and companies above $1 billion in annual revenue.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>Google DeepMind Unveils Gemini Titanium: Specialized Cybersecurity AI Model Finds 100+ Zero-Days in 48 Hours on Fairwind Beacon</title>
       <link>https://subb7.github.io/techpulse-wire/posts/google-gemini-titanium-cybersecurity-ai-model-fairwind-beacon.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/google-gemini-titanium-cybersecurity-ai-model-fairwind-beacon.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-10T19:45:00Z</pubDate>
       <description>Launched December 10, 2026 by Swiss privacy provider Proton, Lumo Code (ProtonLumo/lumo-code, GPL-3.0, Rust) brings an open-source terminal coding agent to macOS, Windows, and Linux alongside an OpenAI-compatible Lumo API priced at $0.25/$1.00 (Lite) and $1.50/$5.00 (Max) per million tokens. Combining device-side request encryption, zero-access session storage, local `/privacy on` PII masking, hash-chained `lumo verify` audit logs, MCP/ACP integrations, and BYO-model support (OpenAI, Anthropic, Ollama, LM Studio), it gives privacy-sensitive engineering teams a verifiable alternative to US-hosted wrappers.</description>
       <category>ai-tools</category>
-    </item>
-    <item>
-      <title>UC Berkeley&#x27;s HarnessTax Study Finds Coding-Agent Wrappers Inflate Costs Up to 5.1x With Almost Zero Accuracy Gain</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html</guid>
-      <pubDate>2026-12-10T13:20:00Z</pubDate>
-      <description>Trending on Hugging Face Daily Papers on December 10, 2026, UC Berkeley and Arena researchers (including Ion Stoica and Matei Zaharia) evaluated eight models across Claude Code, Codex CLI, and open-source Pi on four major coding benchmarks. Across 72 paired comparisons, success rates differed detectably in just 2 cases while costs diverged in 51—with a median 1.33x harness tax, up to 5.1x overhead from subagents and re-sent tool context, and a free CLI (uvx harnesstax) to audit your own sessions.</description>
-      <category>ai-agents</category>
     </item>
   </channel>
 </rss>
