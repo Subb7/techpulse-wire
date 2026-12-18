@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-18 01:03 UTC",
-  "count": 69,
+  "generated_at": "2026-12-18 07:04 UTC",
+  "count": 70,
   "articles": [
+    {
+      "id": "2026-12-18-pleias-ocr-28m-cpu-onnx-modular-document-ocr-extended",
+      "slug": "pleias-ocr-28m-cpu-onnx-modular-document-ocr-extended",
+      "category": "ai-tools",
+      "category_name": "AI Tools",
+      "source_type": "open-source",
+      "title": "Pleias Releases Pleias-OCR (28.3M) & Extended (59.9M): Pure-CPU ONNX Modular OCR Beats 540M VLMs on olmOCR-bench",
+      "summary": "Pleias has open-sourced Pleias-OCR (28.3M) and Pleias-OCR-Extended (59.9M) under the MIT license, delivering modular document parsing in pure FP32 ONNX Runtime with zero PyTorch dependency. The 28.3M core engine hits 74.2 on olmOCR-bench and scales past 50 pages per second on a single H100 while adding lazy-loaded handwriting, sheet music, and 22 historical script readers.",
+      "tags": [
+        "Pleias-OCR",
+        "CPU OCR",
+        "ONNX Runtime"
+      ],
+      "source_name": "PleIAs / Hugging Face",
+      "source_url": "https://huggingface.co/PleIAs/Pleias-OCR",
+      "published_at": "2026-12-18T07:05:00Z",
+      "display_date": "Dec 18, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/pleias-ocr-28m-cpu-onnx-modular-document-ocr-extended.html"
+    },
     {
       "id": "2026-12-18-mistral-5-flash-and-nano-nemochonk-open-weight-models-nvidia",
       "slug": "mistral-5-flash-and-nano-nemochonk-open-weight-models-nvidia",
@@ -982,26 +1002,6 @@
       "display_date": "Dec 06, 2026",
       "read_minutes": 5,
       "canonical_url": "https://subb7.github.io/techpulse-wire/posts/unsloth-v0-1-929-train-lora-on-gguf-exllamav3-strata-qwen4.html"
-    },
-    {
-      "id": "google-deepmind-formal-papers-paperlib-2026-12-05",
-      "slug": "google-deepmind-formal-papers-paperlib-lean-4-megatheorems",
-      "category": "trending-repos",
-      "category_name": "Trending Repos",
-      "source_type": "Trending GitHub Repo & Formal Verification Release",
-      "title": "Google DeepMind Open-Sources Formal Papers & PaperLib: 27,940 AI-Generated Lean 4 Paper Formalizations Across 43 GitHub Repos",
-      "summary": "Google DeepMind has quietly open-sourced Formal Papers (google-deepmind/formal-papers) under the Apache 2.0 license, an open Lean 4 collection built on a shared PaperLib library spanning 27,940 AI-generated mathematical and computer science formalizations across 43 period-split repositories (from pre-1500 through 2026). Pairing strict sorry-free Lake builds with transparent megatheorem axioms tracked in formalization.yaml and sparse-checkout workflows, the release sets a new open-source baseline for machine-checked research — while explicitly warning builders to audit statements for AI translation errors.",
-      "tags": [
-        "Formal Papers",
-        "Lean 4",
-        "Google DeepMind"
-      ],
-      "source_name": "Google DeepMind / GitHub, FourWeekMBA & ExplainX.ai",
-      "source_url": "https://github.com/google-deepmind/formal-papers",
-      "published_at": "2026-12-05T18:55:00Z",
-      "display_date": "Dec 05, 2026",
-      "read_minutes": 5,
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/google-deepmind-formal-papers-paperlib-lean-4-megatheorems.html"
     }
   ]
 }
