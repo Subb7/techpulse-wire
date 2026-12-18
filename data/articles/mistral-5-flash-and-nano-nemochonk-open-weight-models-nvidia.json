@@ -1,0 +1,142 @@
+{
+  "id": "2026-12-18-mistral-5-flash-and-nano-nemochonk-open-weight-models-nvidia",
+  "slug": "mistral-5-flash-and-nano-nemochonk-open-weight-models-nvidia",
+  "category": "ai-models",
+  "source_type": "open-source",
+  "title": "Mistral AI and NVIDIA Release Mistral 5 Flash (422B) & Nano (95B): 1M-Context Open-Weight Models Starting at $0.105/M & 65.0 Cyber Index",
+  "summary": "Mistral AI and NVIDIA have released the open-weight previews of Mistral 5 Flash (422.1B total, 24.1B active) and Mistral 5 Nano (95.2B total, 6.7B active), the first multimodal 1M-context models jointly pretrained under the Nemotron Coalition. Scoring 40.4 and 35.7 on the Artificial Analysis Intelligence Index alongside 65.0 and 64.4 on the preliminary Cyber Index—with Nano running on a single H100 or H200 GPU and API pricing starting at $0.105/$0.30 per million tokens—both models ship under a modified MIT license that requires a separate agreement for hosted model services and companies above $1 billion in annual revenue.",
+  "tags": [
+    "Mistral 5",
+    "Open Weights",
+    "NVIDIA Nemotron"
+  ],
+  "source_name": "Mistral AI, Hugging Face & Plotly",
+  "source_url": "https://mistral.ai/news/mistral-5/",
+  "published_at": "2026-12-18T01:05:00Z",
+  "display_date": "Dec 18, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "First Nemotron Coalition Open-Weight Frontier Models",
+      "text": "Mistral AI and NVIDIA jointly pretrained Mistral 5 Flash (422.1B total, 24.1B active) and Mistral 5 Nano (95.2B total, 6.7B active) from scratch on the NVIDIA DSX AI Factory Platform using Megatron, the Muon optimizer, MXFP8 precision, and a GDP linear-attention hybrid MoE architecture with 1M-token context and text-plus-image input."
+    },
+    {
+      "label": "Single-GPU Frontier Efficiency & Low API Pricing",
+      "text": "Mistral 5 Nano runs locally on a single NVIDIA H100 or H200 GPU while scoring 35.7 on the Artificial Analysis Intelligence Index v5.0.2, and Flash reaches 40.4—within 0.2 points of the larger 552B DeepSeek V4.1 Flash 1214 and ahead of 1.1T Amazon Ergo (38.0). Preview API pricing sits at $0.21/$0.60 per million input/output tokens for Flash ($0.025 cached) and $0.105/$0.30 for Nano ($0.0125 cached)."
+    },
+    {
+      "label": "Standout Sovereign Cyber Defense & Data Analytics Scores",
+      "text": "On the preliminary Artificial Analysis Cyber Index v1, Flash scores 65.0 and Nano scores 64.4 (including 83.2 on CyberGym-E2E-AA and 68.3 on CWE-Bench-AA) while refusing 97.7% to 100% of malicious cyber requests. In Plotly's independent data analytics benchmark, Flash passed 41 of 43 checks at $0.40 per run—the cheapest model on the board to hit 41/43 or higher."
+    },
+    {
+      "label": "Built-In Tunable Reasoning & 3-Token MTP Serving",
+      "text": "Both checkpoints include 3-token multi-token prediction (MTP) speculative decoding and per-request reasoning effort controls (low, high default, and max), and are live today on Hugging Face, Mistral's API, Mistral Vibe, and OpenRouter."
+    },
+    {
+      "label": "Watch Out For (Modified MIT License, Preview vLLM Fork & Coding Gap)",
+      "text": "Unlike Apache 2.0 or pure MIT releases, the Mistral 5 Ecosystem Open-Weight License requires a separate commercial agreement for Model-as-a-Service providers and organizations exceeding $1 billion in annual revenue. Self-hosting currently relies on Mistral's reference vLLM fork, external red teaming is still ongoing, and Flash still trails DeepSeek V4.1 Flash 1214 on the Artificial Analysis Coding Agent Index (43.1 vs. 49.0)."
+    }
+  ],
+  "what_happened": "Mistral AI has unveiled the first two models of its Mistral 5 generation—Mistral 5 Flash Preview (NemoChonk-Flash-422B-A24B-Preview) and Mistral 5 Nano Preview (NemoChonk-Nano-95B-A7B-Preview)—jointly pretrained from scratch with NVIDIA as part of the Nemotron Coalition. Built on the NVIDIA DSX AI Factory Platform using Megatron, a two-phase 70/30 data curriculum, and the Muon optimizer (with AdamW for the router) at MXFP8 precision, both checkpoints combine a 512-expert Mixture-of-Experts design (top-10 routed experts plus a shared expert), shortcut MoE, a GDP linear-attention hybrid, and 3-token multi-token prediction (MTP) speculative decoding across a 1-million-token context window.\n\nBoth models accept text and image inputs across roughly 50 languages using the n4-v6 tokenizer (~262k vocabulary) and expose per-request reasoning_effort levels (low, high, and max). Mistral 5 Flash packs 422.1B total parameters (24.1B active per token) and fits on 8x H100, 4x H200, 2x B200, or 2x B300 GPUs. Mistral 5 Nano compresses the architecture down to 95.2B total parameters (6.7B active) in MXFP4 precision so teams can serve it on a single H100 or H200 GPU. On Mistral's platform and OpenRouter, Flash is priced at $0.21 per million input tokens ($0.025 cached) and $0.60 per million output tokens, while Nano is priced at half that: $0.105 input ($0.0125 cached) and $0.30 output.\n\nAcross Artificial Analysis Intelligence Index v5.0.2 evaluations reported on Mistral's model cards (max reasoning effort), Mistral 5 Flash scores 40.4 overall—virtually tied with 552B DeepSeek V4.1 Flash 1214 (40.6) while outperforming 1.1T Amazon Ergo (38.0) and 744B GLM-5.3 (31.3). Flash leads its open-weight peers on research-level physics in CritPt v2 Hard (53.5 vs. DeepSeek's 42.0), AA-Briefcase v1.1 (58.7), and GDP.pdf (27.0). Mistral 5 Nano scores 35.7 overall—ahead of much larger Inkling 2 Small (30.7) and Qwen3.8-Flash-Next (28.2)—with an 82.4 non-hallucination score on AA-Omniscience v1.1. On Mistral's internal evaluation of 200 held-out monorepo pull requests, Flash solved 77% Pass@1 (up from 60% on Mistral Large 4), while Nano outperformed Mistral Large 4 at over 15x the speed.\n\nIndependent verification arrived within hours from Plotly, which ran both models on its 43-point Data Analytics Benchmark: Mistral 5 Flash scored 41/43 (Grade A) for $0.40 per run with a 14-second median response time—making it the cheapest model among 71 tested to score 41 or higher and surpassing Amazon Ergo (40/43) on the outside-China open-weight frontier—while Nano scored 38/43 (B+) for $0.23. In defensive cybersecurity, both models posted standout preliminary scores on the Artificial Analysis Cyber Index v1: 65.0 for Flash and 64.4 for Nano (including 68.3 on CWE-Bench-AA and 83.2 on CyberGym-E2E-AA), alongside 97.7% to 100% refusal rates on malicious cyber request suites such as StrongREJECT, JailbreakBench, and AgentHarm.",
+  "why_it_matters": "For the past year, open-weight frontier intelligence has been dominated either by massive Chinese MoE models above 550B parameters or trillion-parameter Western releases like Amazon Ergo that demand multi-node clusters. Mistral 5 directly attacks that footprint penalty: Flash delivers 40.4 on the Artificial Analysis Intelligence Index inside 422B total parameters (24% smaller than DeepSeek V4.1 Flash and 62% smaller than Amazon Ergo), while Nano brings 35.7 intelligence and 64.4 defensive cyber performance onto a single Hopper GPU.\n\nThat single-GPU cyber defense profile lands at an especially strategic moment. Just hours earlier, Google DeepMind unveiled Gemini Titanium behind the restricted Fairwind Beacon tier, joining OpenAI's GPT-6 Cyber and Anthropic's Claude Mythos 5.2 in a walled-off market of hosted cybersecurity models. Mistral is positioning Mistral 5 Flash and Nano as sovereign, self-hostable defensive alternatives that enterprises and governments can run inside air-gapped VPCs without API lock-in—while routing vetted offensive red-teaming requests through a separate KYC-gated Cyber Program.\n\nAt the same time, engineering leaders must read the fine print before standardizing on NemoChonk weights. First, the new Mistral 5 Ecosystem Open-Weight License is a modified MIT license with a hard revenue and hosting gate: Model-as-a-Service providers and organizations with annual revenue above $1 billion must sign a separate agreement with Mistral, making it less permissive than DeepSeek V4.1 Flash's pure MIT license or Qwen4's Apache 2.0 terms. Second, on agentic coding harnesses specifically, Flash's 43.1 Coding Agent Index score (and 47.0 on Terminal-Bench 4.1) still trails DeepSeek V4.1 Flash 1214 (49.0 overall and 54.0 on Terminal-Bench 4.1), even though Flash beat DeepSeek 64% to 36% in Surge AI's blind human reviewer rankings. Teams should benchmark both on their own repositories before switching.",
+  "comparison": {
+    "title": "Mistral 5 Flash & Nano vs. Open-Weight Frontier Peers (December 2026)",
+    "headers": [
+      "Model",
+      "Total / Active Params",
+      "AA Intelligence Index v5.0.2",
+      "Coding Agent / Cyber Index",
+      "Min GPU & License"
+    ],
+    "rows": [
+      [
+        "Mistral 5 Flash Preview",
+        "422.1B / 24.1B (1M ctx)",
+        "40.4 (Max)",
+        "43.1 Coding / 65.0 Cyber",
+        "2x B200, 4x H200, or 8x H100; Modified MIT ($1B / MaaS gate)"
+      ],
+      [
+        "Mistral 5 Nano Preview",
+        "95.2B / 6.7B (1M ctx)",
+        "35.7 (Max)",
+        "31.1 Coding / 64.4 Cyber",
+        "1x H100 or 1x H200 (MXFP4); Modified MIT ($1B / MaaS gate)"
+      ],
+      [
+        "DeepSeek V4.1 Flash 1214",
+        "552B / 8B–16B (1M ctx)",
+        "40.6 (Max)",
+        "49.0 Coding / 56.8 Cyber (1017 ckpt)",
+        "Multi-GPU cluster; MIT License"
+      ],
+      [
+        "Amazon Ergo",
+        "1.1T / 55B (1M ctx)",
+        "38.0",
+        "Not listed / Not listed",
+        "Single trn2.48xlarge or multi-GPU; Open Weights"
+      ],
+      [
+        "GLM-5.3",
+        "744B / 40B",
+        "31.3",
+        "40.1 Coding / 36.4 Cyber",
+        "Multi-GPU cluster; Open Weights"
+      ]
+    ]
+  },
+  "builder_takeaway": "If you are a startup, mid-market team, or researcher under the $1 billion annual revenue threshold, start by routing high-volume classification, long-document synthesis, and single-GPU self-hosted agents to Mistral 5 Nano—or test Flash via Mistral's API or OpenRouter at $0.21/$0.60 per million tokens for analytics, CAD/RTL engineering, and defensive security triage. Use Mistral's recommended sampling defaults (temperature=1.0, top_p=1.0, min_p=0.005) and tune reasoning_effort per request (low for fast tool routing, max for multi-step debugging).\n\nFor self-hosting, install Mistral's preview vLLM fork rather than upstream vLLM until support merges, and note that Mistral explicitly labels it a reference implementation rather than peak-throughput production code. Enterprises above $1 billion in revenue or cloud inference providers should review the Mistral 5 Ecosystem Open-Weight License with legal before deploying weights in production.",
+  "quick_start": {
+    "label": "Install Mistral's Preview vLLM Fork & Serve Mistral 5 Nano on 1x H100/H200",
+    "code": "git clone https://github.com/mistral/Mistral5-NemoChonk-Preview.git\ncd Mistral5-NemoChonk-Preview\npip install 'setuptools>=78.1.1,<81.0.0' 'setuptools-rust>=1.9.0,<1.14'\nVLLM_USE_PRECOMPILED=1 \\\nVLLM_PRECOMPILED_WHEEL_COMMIT=5443de9e975463966b139b7d0432f074b3f0cfc2 \\\npip install -e . --no-build-isolation\n\nvllm serve mistralai/NemoChonk-Nano-95B-A7B-Preview \\\n  --tokenizer-mode mistral \\\n  --config-format mistral \\\n  --load-format mistral \\\n  --speculative-config '{\"method\": \"mtp\", \"num_speculative_tokens\": 3}' \\\n  --reasoning-parser mistral \\\n  --tool-call-parser mistral \\\n  --enable-auto-tool-choice \\\n  --max-model-len 1048576"
+  },
+  "resources": [
+    {
+      "label": "Mistral AI Official Announcement — Mistral 5: Nano and Flash (NemoChonks)",
+      "url": "https://mistral.ai/news/mistral-5/"
+    },
+    {
+      "label": "Hugging Face — mistralai/NemoChonk-Flash-422B-A24B-Preview Model Card",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+    },
+    {
+      "label": "Hugging Face — mistralai/NemoChonk-Nano-95B-A7B-Preview Model Card",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+    },
+    {
+      "label": "Plotly Independent Benchmark — Mistral 5 Flash Results for Data Analysis",
+      "url": "https://plotly.com/blog/mistral-5-flash-plotly-data-analytics-bench/"
+    },
+    {
+      "label": "Related Briefing — DeepSeek Releases DeepSeek-V4.1-Flash-1214 Under MIT",
+      "url": "https://subb7.github.io/techpulse-wire/posts/deepseek-v4-1-flash-1214-mit-open-weights-parallel-tools-computer-use.html"
+    },
+    {
+      "label": "Related Briefing — Amazon Releases Ergo: 1.1T Open-Weight MoE Model Built for Agentic Coding",
+      "url": "https://subb7.github.io/techpulse-wire/posts/amazon-ergo-open-weights-1-1t-moe-coding-agent-model.html"
+    },
+    {
+      "label": "Related Briefing — Google DeepMind Unveils Gemini Titanium: Specialized Cybersecurity AI Model",
+      "url": "https://subb7.github.io/techpulse-wire/posts/google-gemini-titanium-cybersecurity-ai-model-fairwind-beacon.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What hardware is required to self-host Mistral 5 Nano and Mistral 5 Flash?",
+      "a": "According to Mistral's Hugging Face model cards, Mistral 5 Nano Preview (95.2B total, 6.7B active, MXFP4) runs on a single NVIDIA H100 or H200 GPU. Mistral 5 Flash Preview (422.1B total, 24.1B active) requires 8x H100, 4x H200, 2x B200, or 2x B300 GPUs and is currently served via Mistral's preview vLLM fork."
+    },
+    {
+      "q": "Are Mistral 5 Flash and Nano free for commercial use?",
+      "a": "Yes for most developers and businesses, with two key exceptions. Both models use the Mistral 5 Ecosystem Open-Weight License (a modified MIT license) that permits free commercial and non-commercial use, testing, and benchmarking, but requires a separate commercial agreement with Mistral if you operate a Model-as-a-Service business or belong to an organization with over $1 billion in annual revenue."
+    },
+    {
+      "q": "How does Mistral 5 Flash compare to DeepSeek V4.1 Flash 1214?",
+      "a": "On the Artificial Analysis Intelligence Index v5.0.2, Mistral 5 Flash (40.4) lands within 0.2 points of DeepSeek V4.1 Flash 1214 (40.6) while using 422.1B total parameters versus DeepSeek's 552B. Mistral 5 Flash leads on CritPt v2 Hard physics (53.5 vs. 42.0), AA-Omniscience non-hallucination (54.9 vs. 35.8), and preliminary Cyber Index (65.0 vs. 56.8 for DeepSeek's 1017 checkpoint), while DeepSeek V4.1 Flash leads on the Coding Agent Index (49.0 vs. 43.1) and ships under a standard MIT license."
+    },
+    {
+      "q": "How much do Mistral 5 Flash and Nano cost via API?",
+      "a": "In preview on Mistral's platform and OpenRouter, Mistral 5 Flash costs $0.21 per million input tokens, $0.025 per million cached input tokens, and $0.60 per million output tokens. Mistral 5 Nano costs exactly half as much at $0.105 input, $0.0125 cached input, and $0.30 output per million tokens."
+    }
+  ]
+}
