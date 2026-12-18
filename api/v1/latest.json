@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-17 19:27 UTC",
-  "count": 68,
+  "generated_at": "2026-12-18 01:03 UTC",
+  "count": 69,
   "articles": [
+    {
+      "id": "2026-12-18-mistral-5-flash-and-nano-nemochonk-open-weight-models-nvidia",
+      "slug": "mistral-5-flash-and-nano-nemochonk-open-weight-models-nvidia",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "open-source",
+      "title": "Mistral AI and NVIDIA Release Mistral 5 Flash (422B) & Nano (95B): 1M-Context Open-Weight Models Starting at $0.105/M & 65.0 Cyber Index",
+      "summary": "Mistral AI and NVIDIA have released the open-weight previews of Mistral 5 Flash (422.1B total, 24.1B active) and Mistral 5 Nano (95.2B total, 6.7B active), the first multimodal 1M-context models jointly pretrained under the Nemotron Coalition. Scoring 40.4 and 35.7 on the Artificial Analysis Intelligence Index alongside 65.0 and 64.4 on the preliminary Cyber Index—with Nano running on a single H100 or H200 GPU and API pricing starting at $0.105/$0.30 per million tokens—both models ship under a modified MIT license that requires a separate agreement for hosted model services and companies above $1 billion in annual revenue.",
+      "tags": [
+        "Mistral 5",
+        "Open Weights",
+        "NVIDIA Nemotron"
+      ],
+      "source_name": "Mistral AI, Hugging Face & Plotly",
+      "source_url": "https://mistral.ai/news/mistral-5/",
+      "published_at": "2026-12-18T01:05:00Z",
+      "display_date": "Dec 18, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/mistral-5-flash-and-nano-nemochonk-open-weight-models-nvidia.html"
+    },
     {
       "id": "2026-12-17-google-gemini-titanium-cybersecurity-ai-model-fairwind-beacon",
       "slug": "google-gemini-titanium-cybersecurity-ai-model-fairwind-beacon",
@@ -982,26 +1002,6 @@
       "display_date": "Dec 05, 2026",
       "read_minutes": 5,
       "canonical_url": "https://subb7.github.io/techpulse-wire/posts/google-deepmind-formal-papers-paperlib-lean-4-megatheorems.html"
-    },
-    {
-      "id": "huggingface-trl-ultracyber-qwen4-cyber-rl-2026-12-05",
-      "slug": "huggingface-trl-ultracyber-qwen4-defensive-cyber-agent-rl",
-      "category": "ai-agents",
-      "category_name": "Agents & Automation",
-      "source_type": "Official Hugging Face TRL & Open Dataset Release",
-      "title": "Hugging Face Open-Sources UltraCyber & TRL AsyncGRPO Recipe to Train Qwen4-35B-A3B Defensive Cyber Agents",
-      "summary": "Hugging Face post-training lead Ben Burtenshaw and the TRL team have open-sourced UltraCyber (harness-hub/UltraCyber, 7,417 execution-verified defensive security tasks) alongside a complete AsyncGRPO LoRA recipe in trl-lib/trl-recipes for training Qwen4-35B-A3B inside real agent harnesses (pi, hermes, and opencode). Pairing Harbor offline sandboxes, deterministic exploit-and-regression verifiers, and safeagents secret-blocking plugins on 2x H200 GPUs, the release gives defenders an auditable open-weight blueprint for autonomous vulnerability patching and policy-cited authorization audits.",
-      "tags": [
-        "UltraCyber",
-        "AsyncGRPO",
-        "Cyber Agents"
-      ],
-      "source_name": "Hugging Face TRL / harness-hub & ExplainX.ai",
-      "source_url": "https://huggingface.co/datasets/harness-hub/UltraCyber",
-      "published_at": "2026-12-05T13:20:00Z",
-      "display_date": "Dec 05, 2026",
-      "read_minutes": 5,
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/huggingface-trl-ultracyber-qwen4-defensive-cyber-agent-rl.html"
     }
   ]
 }
