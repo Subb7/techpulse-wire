@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Meta Releases Muse Glimmer 1.5 (30B) &amp; muse-inference Under Apache 2.0: #1 Open Model Under 40B, 74.1 DeepSWE &amp; 1M Context in 32 GB RAM</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/meta-muse-glimmer-1-5-30b-open-weights-muse-inference-local-agents.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/meta-muse-glimmer-1-5-30b-open-weights-muse-inference-local-agents.html</guid>
+      <pubDate>2026-12-19T06:55:00Z</pubDate>
+      <description>Meta Superintelligence Labs has open-sourced Muse Glimmer 1.5, a 30B dense multimodal model under Apache 2.0, alongside muse-inference—a local HTTP server engine powered by PyTorch, ExecuTorch, and Helion. Debuting at #1 among open-weight models under 40B parameters on Artificial Analysis Intelligence Index v5.1 (31) and jumping from 4.4 to 74.1 on DeepSWE v1.1, it fits a 1M-token context window in 32 GB of RAM using 4-bit KV-cache quantization and DFlash-2 speculative decoding.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>Perplexity Launches Perplexity for Engineering: Multi-Model Coding Agent Tops Coding Agent Index at 60.2 &amp; Cuts Claude Code API Cost 28%</title>
       <link>https://subb7.github.io/techpulse-wire/posts/perplexity-for-engineering-multi-model-coding-agent-code-mode-cli.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/perplexity-for-engineering-multi-model-coding-agent-code-mode-cli.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-11T12:55:00Z</pubDate>
       <description>Apache 2.0 fork of vllm-neuron pairs custom NKI Mixture-of-Experts kernels, hybrid KV-cache parallelism, and flag-gated scheduler patches to serve 1.1T-parameter Amazon Ergo at 512K context on a single trn2.48xlarge.</description>
       <category>trending-repos</category>
-    </item>
-    <item>
-      <title>Sakana AI Open-Sources AutoSim: Coding Agents Write Executable Physics Simulators From Data, Beating Neural Baselines on 9 of 20 Benchmarks</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/sakana-ai-autosim-coding-agents-executable-physics-simulators.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/sakana-ai-autosim-coding-agents-executable-physics-simulators.html</guid>
-      <pubDate>2026-12-11T06:55:00Z</pubDate>
-      <description>Released under Apache 2.0 by Sakana AI (arXiv:2612.11280v1), AutoSim (@sakana-ai/autosim) is a programmatic regression framework where coding agents iteratively write, evaluate, and refine complete Julia or Python physics simulators directly from observed trajectories. Across 20 physical datasets and 7 baselines, AutoSim achieved the lowest median long-horizon prediction error on 9 of 20 benchmarks with 1.9-second median CPU rollouts—while running across 7 coding agent harnesses including Claude Code, Codex CLI, Gemini CLI, OpenCode, Pi, Cursor CLI, and Antigravity.</description>
-      <category>ai-agents</category>
     </item>
   </channel>
 </rss>

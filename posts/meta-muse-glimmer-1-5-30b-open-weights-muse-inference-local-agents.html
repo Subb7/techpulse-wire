@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Meta Releases Muse Glimmer 1.5 (30B) &amp; muse-inference Under Apache 2.0: #1 Open Model Under 40B, 74.1 DeepSWE &amp; 1M Context in 32 GB RAM — TechPulse Wire</title>
+  <meta name="description" content="Meta Superintelligence Labs has open-sourced Muse Glimmer 1.5, a 30B dense multimodal model under Apache 2.0, alongside muse-inference—a local HTTP server engine powered by PyTorch, ExecuTorch, and Helion. Debuting at #1 among open-weight models under 40B parameters on Artificial Analysis Intelligence Index v5.1 (31) and jumping from 4.4 to 74.1 on DeepSWE v1.1, it fits a 1M-token context window in 32 GB of RAM using 4-bit KV-cache quantization and DFlash-2 speculative decoding." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/meta-muse-glimmer-1-5-30b-open-weights-muse-inference-local-agents.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Meta Releases Muse Glimmer 1.5 (30B) &amp; muse-inference Under Apache 2.0: #1 Open Model Under 40B, 74.1 DeepSWE &amp; 1M Context in 32 GB RAM" />
+  <meta property="og:description" content="Meta Superintelligence Labs has open-sourced Muse Glimmer 1.5, a 30B dense multimodal model under Apache 2.0, alongside muse-inference—a local HTTP server engine powered by PyTorch, ExecuTorch, and Helion. Debuting at #1 among open-weight models under 40B parameters on Artificial Analysis Intelligence Index v5.1 (31) and jumping from 4.4 to 74.1 on DeepSWE v1.1, it fits a 1M-token context window in 32 GB of RAM using 4-bit KV-cache quantization and DFlash-2 speculative decoding." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/meta-muse-glimmer-1-5-30b-open-weights-muse-inference-local-agents.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Meta Releases Muse Glimmer 1.5 (30B) & muse-inference Under Apache 2.0: #1 Open Model Under 40B, 74.1 DeepSWE & 1M Context in 32 GB RAM",
+  "description": "Meta Superintelligence Labs has open-sourced Muse Glimmer 1.5, a 30B dense multimodal model under Apache 2.0, alongside muse-inference—a local HTTP server engine powered by PyTorch, ExecuTorch, and Helion. Debuting at #1 among open-weight models under 40B parameters on Artificial Analysis Intelligence Index v5.1 (31) and jumping from 4.4 to 74.1 on DeepSWE v1.1, it fits a 1M-token context window in 32 GB of RAM using 4-bit KV-cache quantization and DFlash-2 speculative decoding.",
+  "datePublished": "2026-12-19T06:55:00Z",
+  "dateModified": "2026-12-19T06:55:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/meta-muse-glimmer-1-5-30b-open-weights-muse-inference-local-agents.html"
+  },
+  "articleSection": "AI & Models",
+  "keywords": "Muse Glimmer 1.5, Local AI Agents, Apache 2.0",
+  "citation": "https://research.meta.ai/blog/muse-glimmer-1-5"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much RAM or VRAM do I need to run Meta Muse Glimmer 1.5 locally?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With Meta's 4-bit quantized checkpoints (INT4 at ~22.1 GiB or Blackwell NVFP4 at ~21.8 GiB) and 4-bit KV-cache quantization, a machine with 32 GB of unified RAM or VRAM (such as a Mac M4/M5 or RTX 5090) fits the full 1M-token context window alongside ~2.5–3.5 GiB of runtime buffers. Single 24 GB GPUs like the RTX 4090 or RX 7900 XTX support up to 512K context, or 1M context with the vision encoder offloaded to CPU."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Muse Glimmer 1.5 compare to Alibaba's Qwen4-35B-A3B?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In Artificial Analysis Intelligence Index v5.1 testing, Muse Glimmer 1.5 (30B dense, xhigh) leads Qwen4-35B-A3B (xhigh) by 7 points overall (31 vs. 24), outscoring it on Terminal-Bench 4.1 (34.8% vs. 21.2%), FrontierCode-AA 2.0 (26.2% vs. 16.1%), and DeepSWE v1.1 (74.1 vs. 63.0). However, Qwen4-35B-A3B activates only 3.8B parameters per token and scores higher on closed-book knowledge (AA-Omniscience v1.1: 2.0 vs. -5.9)."
+      }
+    },
+    {
+      "q": "What is muse-inference and is Muse Glimmer 1.5 commercially free to use?",
+      "@type": "Question",
+      "name": "What is muse-inference and is Muse Glimmer 1.5 commercially free to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both Muse Glimmer 1.5 and muse-inference are released under the permissive Apache 2.0 license for commercial and research use. muse-inference is Meta's open-source local inference engine built on PyTorch, ExecuTorch, and Helion that pulls the optimal platform export, enables DFlash-2 speculative decoding, and exposes an OpenAI-compatible HTTP server with tool calling and multi-session support."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the main limitations of Muse Glimmer 1.5?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Artificial Analysis found that factual knowledge recall is its primary weakness—AA-Omniscience accuracy dropped to 21% because it declines to answer 51% of questions (though that lowers hallucinations from 84% to 34%). It also accepts text, images, and video but does not process or generate audio, has no first-party hosted Meta API at launch, and achieves its headline scores at xhigh reasoning effort."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-models">AI &amp; Models</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #3b82f6">AI &amp; Models</span>
+      
+      <span class="meta-dot">Dec 19, 2026 · 6 min read</span>
+    </div>
+
+    <h1>Meta Releases Muse Glimmer 1.5 (30B) &amp; muse-inference Under Apache 2.0: #1 Open Model Under 40B, 74.1 DeepSWE &amp; 1M Context in 32 GB RAM</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/meta-muse-glimmer-1-5-30b-open-weights-muse-inference-local-agents.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Meta Superintelligence Labs has open-sourced Muse Glimmer 1.5, a 30B dense multimodal model under Apache 2.0, alongside muse-inference—a local HTTP server engine powered by PyTorch, ExecuTorch, and Helion. Debuting at #1 among open-weight models under 40B parameters on Artificial Analysis Intelligence Index v5.1 (31) and jumping from 4.4 to 74.1 on DeepSWE v1.1, it fits a 1M-token context window in 32 GB of RAM using 4-bit KV-cache quantization and DFlash-2 speculative decoding.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>#1 Open-Weight Model Under 40B Parameters:</strong> On the independent Artificial Analysis Intelligence Index v5.1, Muse Glimmer 1.5 (xhigh) scores 31—leading runner-up Qwen4-35B-A3B (24) by 7 points and edging 1T+ open models like MiMo-V2.6-Pro (27, 1.02T) and Mistral Large 4 (24, 1.05T).</li>
+        
+        <li><strong>Massive Post-Training Leap on Agentic Coding:</strong> Using the exact same 30B dense architecture as Glimmer 1.0, Meta&#39;s post-training upgrade lifts DeepSWE v1.1 from 4.4 to 74.1, Terminal-Bench 4.1 from 0.5% to 34.8%–34.9%, FrontierCode-AA 2.0 from 1.3% to 26.2%, and OSWorld v2.1 from 1.9 to 32.1.</li>
+        
+        <li><strong>1M Context in 32 GB RAM &amp; DFlash-2 Speed:</strong> Quantization-aware distilled INT4 (~22.1 GiB) and Blackwell NVFP4 (~21.8 GiB) checkpoints paired with 4-bit KV-cache quantization fit a 1,048,576-token context window in 32 GB RAM (512K on 24 GB GPUs), reaching up to 271.8 tok/s decode on RTX 5090 (INT4) and 55.6 tok/s on Apple M5 Max via bundled DFlash-2 drafters.</li>
+        
+        <li><strong>Turnkey Local Engine (muse-inference) Under Apache 2.0:</strong> Meta open-sourced muse-inference on GitHub—a three-command OpenAI-compatible local server with tool calling, multi-session support, and one-line coding-agent launchers—alongside llama.cpp, ExecuTorch, vLLM, SGLang, and TorchTitan compatibility.</li>
+        
+        <li><strong>Watch Out For:</strong> Factual recall is a clear weak spot: Artificial Analysis reports AA-Omniscience accuracy fell to 21% because the model abstains on 51% of questions (cutting hallucinations from 84% to 34%); Meta&#39;s headline table also compares 1.5 at xhigh effort against 1.0 at high, Meta does not host a first-party API at launch, and the model does not accept or generate audio.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Meta Superintelligence Labs has released Muse Glimmer 1.5, an Apache 2.0-licensed 30-billion-parameter dense multimodal language model engineered specifically for offline coding and multi-step local AI agents. Built on the exact same 30B dense causal Transformer and ~1.8B ViT-G/14 perception encoder architecture as Muse Glimmer 1.0, version 1.5 accepts text, images, and video across a 1,048,576-token context window while retaining controllable reasoning effort levels (low, medium, high, and xhigh) and existing Glimmer 1.0 agent harness compatibility.
+
+What changed is post-training—and the jump is dramatic. Across Meta&#39;s evaluation suite, Muse Glimmer 1.5 (xhigh) leaps from 4.4 to 74.1 on DeepSWE v1.1, from 0.5 to 34.9 on Terminal-Bench 4.1-AA, from 1.3 to 26.2 on FrontierCode-AA 2.0, from 6.8 to 65.0 on AutomationBench-AA, and from 1.9 to 32.1 on OSWorld v2.1. Independent testing by Artificial Analysis confirmed the breakout on December 18, 2026: Muse Glimmer 1.5 scored 31 on the Artificial Analysis Intelligence Index v5.1, taking #1 among all open-weight models under 40B parameters by 7 points over Alibaba&#39;s Qwen4-35B-A3B (24) while outscoring trillion-parameter open models including MiMo-V2.6-Pro (27, 1.02T) and Mistral Large 4 (24, 1.05T). On FrontierCode-AA 2.0 (26.2%), it runs roughly level with Kimi K3.1 Pro (25.5%, 2.8T) and Inkling 2 Small (25.4%, 594B).
+
+Alongside BF16 weights on Hugging Face, Meta shipped quantization-aware distilled INT4 (2.0% average degradation across 16 benchmarks) and NVIDIA Blackwell NVFP4 (1.3% average degradation) checkpoints, bundled DFlash-2 speculative-decoding drafters, and muse-inference—a brand-new Apache 2.0 local inference engine on GitHub built on PyTorch, ExecuTorch, and Helion. With 4-bit KV-cache quantization, weights plus a full 1M-token KV cache occupy ~21.8–22.1 GiB (excluding ~2.5–3.5 GiB of runtime compute buffers), allowing 32 GB machines like Mac M4/M5 laptops and RTX 5090 PCs to hold entire repositories and agent histories locally without internet access.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>For local-first developers and privacy-sensitive engineering teams, Muse Glimmer 1.5 reshapes the single-GPU open-weights tier. Until now, hitting 70%+ on DeepSWE or mid-30s on Terminal-Bench 4.1 meant either paying cloud API fees or provisioning multi-GPU 8×H200 clusters for 500B–1.1T MoE checkpoints like DeepSeek-V4.1-Flash or Amazon Ergo. Delivering a 7-point lead on Artificial Analysis v5.1 inside a permissive Apache 2.0 30B checkpoint—without the commercial restrictions of older Llama licenses—turns a 32 GB MacBook Pro or single RTX 5090 workstation into a genuinely capable offline coding and desktop-automation station.
+
+Just as notable is the systems engineering bundled around the weights. By training INT4 and NVFP4 quantizations via quantization-aware distillation (QAD) and shipping matched DFlash-2 speculative drafters (verifying 8 tokens per step on Apple M5 Max and 16 tokens on discrete GPUs), Meta avoids the usual latency penalty of dense 30B inference. Batch-1 decode hits 271.8 tok/s at 128 tokens (and 182.7 tok/s at 128K context) on an RTX 5090 in INT4, 258.6 tok/s on RTX 5090 in NVFP4, and 55.6 tok/s (45.8 tok/s at 128K) on an Apple M5 Max. Even better, muse-inference lowers setup friction to three commands and can directly launch OpenAI-compatible clients like OpenCode or Open WebUI.
+
+Builders should still calibrate expectations around two caveats. First, Artificial Analysis highlights that world knowledge is Glimmer 1.5&#39;s main trade-off: its AA-Omniscience accuracy dropped from 28% to 21% as the model began abstaining on 51% of trivia/knowledge prompts (up from 5% in Glimmer 1.0), which sharply cuts hallucinations (84% down to 34%) but makes it much better suited to grounded coding and tool-use workflows than closed-book encyclopedic Q&amp;A. Second, Meta&#39;s published launch scores use xhigh reasoning effort, which spends more thinking tokens per task—so teams should benchmark medium vs. xhigh on their own repositories before defaulting to maximum effort.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Muse Glimmer 1.5 vs. Local &amp; Frontier Open-Weight Peers (Meta &amp; Artificial Analysis, Dec 18, 2026) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Model (Effort / Size)</th><th>AA Index v5.1</th><th>DeepSWE v1.1 / Terminal-Bench 4.1</th><th>FrontierCode-AA 2.0</th><th>4-Bit Min Hardware &amp; License</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Muse Glimmer 1.5 (xhigh · 30B dense)</td><td>31 (#1 &lt;40B)</td><td>74.1 / 34.8%–34.9%</td><td>26.2%</td><td>24 GB GPU (512K) · 32 GB RAM (1M) · Apache 2.0</td></tr>
+            
+            <tr><td>Qwen4-35B-A3B (xhigh · 35B MoE, 3.8B active)</td><td>24</td><td>63.0 / 21.2%</td><td>16.1%</td><td>24 GB GPU / 32 GB Mac · Apache 2.0</td></tr>
+            
+            <tr><td>Qwen 3.8-27B (xhigh · 27B dense)</td><td>— (v5.0.2: 20)</td><td>49.1 / 5.6%</td><td>14.9%</td><td>24 GB GPU / 32 GB Mac · Open Weights</td></tr>
+            
+            <tr><td>Inkling 2 Mini (xhigh · Small local)</td><td>— (v5.0.2: 20)</td><td>48.2 / 5.6%</td><td>15.1%</td><td>24 GB GPU / 32 GB Mac · Open Weights</td></tr>
+            
+            <tr><td>Muse Glimmer 1.0 (high · 30B dense)</td><td>6</td><td>4.4 / 0.5%</td><td>1.3%</td><td>24 GB GPU / 32 GB Mac · Apache 2.0</td></tr>
+            
+            <tr><td>Mistral Large 4 (1.05T MoE)</td><td>24</td><td>Trails Glimmer 1.5 on AA v5.1</td><td>—</td><td>Multi-GPU cluster · Open Weights</td></tr>
+            
+            <tr><td>MiMo-V2.6-Pro (1.02T MoE)</td><td>27</td><td>Trails Glimmer 1.5 on AA v5.1</td><td>—</td><td>Multi-GPU cluster · Open Weights</td></tr>
+            
+            <tr><td>Amazon Ergo (1.1T MoE, 55B active)</td><td>35</td><td>4 pts ahead of Glimmer 1.5 on AA v5.1</td><td>—</td><td>8×H200 (1.1 TB) node · Open Weights</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>If you have a 32 GB Mac (M4/M5), RTX 5090, or 24 GB GPU workstation (RTX 4090 / RX 7900 XTX), start with muse-inference and pull glimmer_1_5—it automatically selects the recommended INT4 or Blackwell NVFP4 ExecuTorch export with DFlash-2 speculative decoding and exposes an OpenAI-compatible server at http://127.0.0.1:8000/v1. Use INT4 on Apple Silicon, pre-Blackwell NVIDIA, AMD (via the GitHub ROCm wheel), or Intel hardware, and reserve NVFP4 for Blackwell+ GPUs where it cuts benchmark degradation from 2.0% down to 1.3%.
+
+Because Muse Glimmer 1.5 defaults to xhigh reasoning effort, test 10 real repository or tool-calling tasks at medium versus xhigh before locking in your agent configuration: medium keeps latency snappy for routine edits and triage, while xhigh is best reserved for multi-file debugging, screen-recording bug reproduction, or long-horizon agent loops. For multi-user server clusters, deploy the BF16 or quantized checkpoints on vLLM or SGLang, or run Unsloth&#39;s GGUF builds in llama.cpp when you need tighter VRAM budgets.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Run Muse Glimmer 1.5 Locally With muse-inference (OpenAI-Compatible Server &amp; Coding Agent)</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Create a Python 3.12 virtual environment with uv
+uv venv --python 3.12 .venv
+source .venv/bin/activate
+
+# 2. Install muse-inference (AMD GPU users: install the ROCm wheel from GitHub releases)
+uv pip install muse-inference
+
+# 3. Pull the platform-recommended Muse Glimmer 1.5 export (with DFlash-2 drafter)
+muse-inference pull glimmer_1_5
+
+# 4. Start the local OpenAI-compatible HTTP server at http://127.0.0.1:8000/v1
+muse-inference serve
+
+# 5. Optional: launch OpenCode or Open WebUI wired straight to the local server
+muse-inference serve opencode</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>How much RAM or VRAM do I need to run Meta Muse Glimmer 1.5 locally?</h3>
+          <p>With Meta&#39;s 4-bit quantized checkpoints (INT4 at ~22.1 GiB or Blackwell NVFP4 at ~21.8 GiB) and 4-bit KV-cache quantization, a machine with 32 GB of unified RAM or VRAM (such as a Mac M4/M5 or RTX 5090) fits the full 1M-token context window alongside ~2.5–3.5 GiB of runtime buffers. Single 24 GB GPUs like the RTX 4090 or RX 7900 XTX support up to 512K context, or 1M context with the vision encoder offloaded to CPU.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How does Muse Glimmer 1.5 compare to Alibaba&#39;s Qwen4-35B-A3B?</h3>
+          <p>In Artificial Analysis Intelligence Index v5.1 testing, Muse Glimmer 1.5 (30B dense, xhigh) leads Qwen4-35B-A3B (xhigh) by 7 points overall (31 vs. 24), outscoring it on Terminal-Bench 4.1 (34.8% vs. 21.2%), FrontierCode-AA 2.0 (26.2% vs. 16.1%), and DeepSWE v1.1 (74.1 vs. 63.0). However, Qwen4-35B-A3B activates only 3.8B parameters per token and scores higher on closed-book knowledge (AA-Omniscience v1.1: 2.0 vs. -5.9).</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What is muse-inference and is Muse Glimmer 1.5 commercially free to use?</h3>
+          <p>Both Muse Glimmer 1.5 and muse-inference are released under the permissive Apache 2.0 license for commercial and research use. muse-inference is Meta&#39;s open-source local inference engine built on PyTorch, ExecuTorch, and Helion that pulls the optimal platform export, enables DFlash-2 speculative decoding, and exposes an OpenAI-compatible HTTP server with tool calling and multi-session support.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What are the main limitations of Muse Glimmer 1.5?</h3>
+          <p>Artificial Analysis found that factual knowledge recall is its primary weakness—AA-Omniscience accuracy dropped to 21% because it declines to answer 51% of questions (though that lowers hallucinations from 84% to 34%). It also accepts text, images, and video but does not process or generate audio, has no first-party hosted Meta API at launch, and achieves its headline scores at xhigh reasoning effort.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Muse Glimmer 1.5</span><span class="tag">#Local AI Agents</span><span class="tag">#Apache 2.0</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://research.meta.ai/blog/muse-glimmer-1-5" target="_blank" rel="noopener">Meta AI Research, Artificial Analysis &amp; Hugging Face</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="perplexity-for-engineering-multi-model-coding-agent-code-mode-cli.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">Perplexity Launches Perplexity for Engineering: Multi-Model Coding Agent Tops Coding Agent Index at 60.2 &amp; Cuts Claude Code API Cost 28%</span>
+          <span class="related-meta">Dec 18, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="pleias-ocr-28m-cpu-onnx-modular-document-ocr-extended.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">Pleias Releases Pleias-OCR (28.3M) &amp; Extended (59.9M): Pure-CPU ONNX Modular OCR Beats 540M VLMs on olmOCR-bench</span>
+          <span class="related-meta">Dec 18, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="mistral-5-flash-and-nano-nemochonk-open-weight-models-nvidia.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Mistral AI and NVIDIA Release Mistral 5 Flash (422B) &amp; Nano (95B): 1M-Context Open-Weight Models Starting at $0.105/M &amp; 65.0 Cyber Index</span>
+          <span class="related-meta">Dec 18, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://research.meta.ai/blog/muse-glimmer-1-5" target="_blank" rel="noopener">Meta AI Research — Muse Glimmer 1.5: Pushing the Frontier of Local Agentic Models ↗</a></li>
+          
+          <li><a href="https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5" target="_blank" rel="noopener">Artificial Analysis — Independent Evaluation: Muse Glimmer 1.5 Is the #1 Open-Weights Model Under 40B ↗</a></li>
+          
+          <li><a href="https://huggingface.co/collections/meta-models/muse-glimmer-15" target="_blank" rel="noopener">Hugging Face — Official Meta Muse Glimmer 1.5 Collection (BF16, INT4, NVFP4 &amp; DFlash-2) ↗</a></li>
+          
+          <li><a href="https://github.com/meta-models/muse-inference" target="_blank" rel="noopener">GitHub — meta-models/muse-inference (Apache 2.0 Local Inference Engine) ↗</a></li>
+          
+          <li><a href="https://dev.meta.ai/docs/muse-glimmer/muse-inference" target="_blank" rel="noopener">Meta Developer Docs — Run Muse Glimmer Locally With Muse Inference ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html" target="_blank" rel="noopener">Related TechPulse Briefing: Alibaba Open-Sources Qwen4-35B-A3B With Native 1M Context ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/mistral-5-flash-and-nano-nemochonk-open-weight-models-nvidia.html" target="_blank" rel="noopener">Related TechPulse Briefing: Mistral AI &amp; NVIDIA Release Mistral 5 Flash &amp; Nano Open Weights ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/meta-muse-ember-1-1-sparse-attention-1m-context-30-percent-price-cut.html" target="_blank" rel="noopener">Related TechPulse Briefing: Meta Releases Muse Ember 1.1 With Sparse Attention &amp; 1M Context ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
