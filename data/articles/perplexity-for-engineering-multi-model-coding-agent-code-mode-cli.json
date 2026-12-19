@@ -1,0 +1,158 @@
+{
+  "id": "2026-12-19-perplexity-for-engineering-multi-model-coding-agent-code-mode-cli",
+  "slug": "perplexity-for-engineering-multi-model-coding-agent-code-mode-cli",
+  "category": "ai-agents",
+  "source_type": "official",
+  "title": "Perplexity Launches Perplexity for Engineering: Multi-Model Coding Agent Tops Coding Agent Index at 60.2 & Cuts Claude Code API Cost 28%",
+  "summary": "Perplexity has launched Perplexity for Engineering in its Mac app and macOS/Linux CLI for Pro, Max, and Enterprise subscribers, decoupling coding context from individual frontier models through its Code Mode harness. Pairing Gemini 4 Carbon as writer with Claude Opus 5.5 as critic, Perplexity CLI debuts at #1 on the Artificial Analysis Coding Agent Index v2.1 (60.2) while adding SSH-connected remote GPU execution and persistent background Teammates.",
+  "tags": [
+    "Perplexity",
+    "Coding Agents",
+    "Code Mode"
+  ],
+  "source_name": "Perplexity Blog, The Next Web & The New Stack",
+  "source_url": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering",
+  "published_at": "2026-12-18T18:55:00Z",
+  "display_date": "Dec 18, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "Mid-Task Multi-Model Switching in One Harness",
+      "text": "Every task runs inside Perplexity's Code Mode harness, keeping conversation history, codebase knowledge, and product decisions outside any single vendor's model so engineers can swap between Gemini, Claude, and GPT between two messages—or pair one model to write code and another to review it."
+    },
+    {
+      "label": "#1 on Artificial Analysis Coding Agent Index v2.1",
+      "text": "Running Gemini 4 Carbon (high) with a Claude Opus 5.5 (max) critic, Perplexity CLI ranks first across 322 tasks at 60.2 (46.3 FrontierCode-AA 2.0, 67.7 Terminal-Bench 4.1, 66.7 SWE-Atlas-QnA-AA), edging GitHub Copilot Fusion (60.1), Antigravity CLI with Gemini 4 Neon (58.6), and Claude Code with Claude Fable 5.2 (58.5)."
+    },
+    {
+      "label": "Connected Devices & Persistent Teammates",
+      "text": "Engineers can import existing SSH configs to dispatch jobs across laptops, private-VPC staging servers, and NVIDIA DGX GPUs while reviewing diffs from the web, Slack, iOS, or Android—and hand multi-day work to persistent Teammates that keep running after the laptop closes and pause for approval before consequential actions."
+    },
+    {
+      "label": "Lower Harness Cost & CobbleDB Proof Point",
+      "text": "In Perplexity's 66-task Terminal-Bench 4.1 evaluation, Computer matched native harnesses within two percentage points at 28% lower API cost than Claude Code ($3.04 vs. $4.31 per high-effort Claude Opus 5.5 task) and 21% lower than Codex; internally, two engineers with hundreds of agents rebuilt CobbleDB in two months, cutting median batch page-read latency from 31.4 ms to 5.6 ms."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "Native Windows and browser editions are not available at launch (macOS app and macOS/Linux CLI only), the 60.2 index lead is a razor-thin 0.1 points over GitHub Copilot Fusion, Perplexity's 21%–28% Terminal-Bench cost savings are self-reported, and heavy dual-model critic loops can burn through $20/month Pro Computer credits quickly."
+    }
+  ],
+  "what_happened": "Perplexity has formally entered the AI coding agent arena with Perplexity for Engineering, available today across the Perplexity Mac app and the Perplexity CLI (macOS and Linux) for all Pro, Max, and Enterprise subscribers. Rather than locking developers into a single model vendor's terminal wrapper, Perplexity built the workspace around its Code Mode harness—detailed in a companion Frontier Research post, The emerging computer architecture of intelligence—where repository context, architectural decisions, and tool state live inside the harness rather than inside any single LLM provider's session.\n\nThis separation allows engineers to assign different frontier models to different tasks, switch between Anthropic, Google, and OpenAI models mid-conversation without losing history, or run dual-model writer-and-critic pairs. Using that paired architecture—Google's Gemini 4 Carbon (high) generating code and Anthropic's Claude Opus 5.5 (max) reviewing it—Perplexity CLI debuted at #1 on the independent Artificial Analysis Coding Agent Index v2.1 (December 17, 2026) with a composite score of 60.2 across 322 tasks, beating both models' native first-party harnesses (Gemini 4 Carbon at 55.5 in Antigravity CLI and Claude Opus 5.5 at 58.2 in Claude Code).\n\nBeyond model orchestration, the release bundles two infrastructure primitives aimed at multi-agent scale. Connected Devices links local laptops, workstations, and remote Linux or NVIDIA DGX GPU hosts via imported SSH configurations so heavy builds, GPU load tests, or private staging-database integration tests run where the compute and network access live, while diffs can be monitored from the web, Slack, iOS, or Android. Perplexity Teammates adds persistent agents with standing assignments and chronological audit trails that continue tracking builds, rollouts, and follow-ups after a laptop lid closes, pausing for human sign-off before consequential actions. Teams already using Claude Code or OpenAI Codex can migrate existing chats, skills, and remote MCP servers directly into Perplexity Computer.",
+  "why_it_matters": "For most of 2026, the coding-agent race focused on which frontier lab owned the strongest base model. Perplexity's launch—alongside recent harness studies from UC Berkeley and Microsoft Research—underscores that the harness itself has become the primary performance and cost multiplier. By treating the context window like a CPU's L1 cache, deferring tool-schema loading, preserving prefix-cache locality, and letting models emit compact Code Mode programs that filter intermediate data in a deterministic runtime instead of dumping raw tool logs into context, Perplexity achieves a 2-to-5-point lift over single-vendor native harnesses while reporting 28% lower API costs than Claude Code and 21% lower costs than Codex on Terminal-Bench 4.1.\n\nPerplexity's internal adoption metrics also signal how multi-agent engineering is shifting from single-session PRs to continuous orchestration. According to CEO Aravind Srinivas, 80% of Perplexity's own pull requests in the first week of December 2026 were created with Perplexity, with merged PR volume growing 3.7x over six months while production incidents fell 11% and code reverts dropped more than 55% over the past three months. On CobbleDB, its search-time web-page storage engine, two engineers directing hundreds of agents shipped core infrastructure in two months and cut median batch page-read latency from 31.4 ms to 5.6 ms.\n\nAt the same time, builders should weigh the trade-offs carefully. The 0.1-point edge over GitHub Copilot Fusion (60.2 vs. 60.1) is well within benchmark variance, Perplexity's Terminal-Bench cost advantage has not yet been independently replicated, and orchestration still runs in Perplexity's cloud while tool execution lands on connected machines—making strict access scoping essential when linking production-adjacent SSH hosts.",
+  "comparison": {
+    "title": "Artificial Analysis Coding Agent Index v2.1 (Dec 17, 2026 — 322 Tasks Across 3 Benchmarks)",
+    "headers": [
+      "Coding Agent Harness",
+      "Model Configuration",
+      "Index Score",
+      "Key Architectural Note"
+    ],
+    "rows": [
+      [
+        "Perplexity CLI",
+        "Gemini 4 Carbon (high) + Claude Opus 5.5 critic (max)",
+        "60.2 (#1)",
+        "Code Mode harness; mid-task model swap & SSH Connected Devices"
+      ],
+      [
+        "GitHub Copilot",
+        "Copilot Fusion",
+        "60.1 (#2)",
+        "Multi-model IDE and CLI orchestration; 0.1 pts behind #1"
+      ],
+      [
+        "Antigravity CLI",
+        "Gemini 4 Neon",
+        "58.6 (#3)",
+        "Google native CLI harness; top single-model Gemini setup"
+      ],
+      [
+        "Claude Code",
+        "Claude Fable 5.2",
+        "58.5 (#4)",
+        "Anthropic native terminal harness; deep local hook ecosystem"
+      ],
+      [
+        "Devin Fusion CLI",
+        "Claude Opus 5.5 + GPT-6 Luna",
+        "58.4 (#5)",
+        "Paired multi-model autonomous software engineering CLI"
+      ],
+      [
+        "Claude Code",
+        "Claude Opus 5.5",
+        "58.2 (#6)",
+        "Single-model baseline ($4.31/task vs. $3.04 in Perplexity Computer on TB 4.1)"
+      ],
+      [
+        "Antigravity CLI",
+        "Gemini 4 Carbon",
+        "55.5",
+        "Single-model Gemini 4 Carbon baseline (+4.7 pts when paired in Perplexity CLI)"
+      ],
+      [
+        "Codex",
+        "GPT-6.2 Astra",
+        "53.5",
+        "OpenAI native repository and pull-request loop"
+      ]
+    ]
+  },
+  "builder_takeaway": "If your team already pays for Perplexity Pro ($20/month), Max, or Enterprise, test Perplexity for Engineering on 5–10 real repository tasks before adding another standalone coding-agent seat. Import your existing Claude Code or Codex skills and remote MCP servers, then benchmark a single-model run against a writer-plus-critic pair (for example, Gemini 4 Carbon writing and Claude Opus 5.5 reviewing) to see whether the accuracy lift justifies the higher dual-model credit draw on your codebase.\n\nFor infrastructure security when enabling Connected Devices, start with least-privilege controls: set switch-mode to ask so cloud sessions never silently jump onto a developer workstation, use ports-only exposure when an agent only needs to hit a local dev server without shell or file access, and isolate NVIDIA DGX or private-VPC staging boxes behind dedicated automation credentials rather than personal admin SSH keys.",
+  "quick_start": {
+    "label": "Connect Local & Remote SSH Machines With the Perplexity CLI (macOS / Linux)",
+    "code": "# 1. Connect your current macOS or Linux workstation to Perplexity Computer\nperplexity connect --name dev-workstation -C ~/projects/my-repo\n\n# 2. Require explicit confirmation before cloud sessions switch to this machine\nperplexity device edit --switch-mode ask\n\n# 3. Bootstrap and connect a remote Linux or GPU server via your existing SSH config\nperplexity device setup gpu-staging-host\n\n# 4. Optional: expose only a local service port without granting shell or file access\nperplexity connect --ports-only --expose-port 8080\n\n# 5. Optional: default new CLI sessions to Perplexity's cloud sandbox\nperplexity computer config set defaults.device cloud"
+  },
+  "resources": [
+    {
+      "label": "Introducing Perplexity for Engineering — Official Launch Blog & Benchmarks",
+      "url": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering"
+    },
+    {
+      "label": "The Emerging Computer Architecture of Intelligence — Perplexity Code Mode Research Post",
+      "url": "https://www.perplexity.ai/hub/blog/intelligence-architecture"
+    },
+    {
+      "label": "Perplexity Help Center — Connect a Device With the Perplexity CLI",
+      "url": "https://www.perplexity.ai/help-center/en/articles/2026121105-connect-a-device-with-the-perplexity-cli"
+    },
+    {
+      "label": "The Next Web — Perplexity Launches a Coding Agent That Swaps AI Models Mid-Task",
+      "url": "https://thenextweb.com/news/perplexity-for-engineering-coding-agent-claude-code-codex"
+    },
+    {
+      "label": "The New Stack — Perplexity's New Coding Agent Outscores Claude Code and Antigravity",
+      "url": "https://thenewstack.io/perplexity-engineering-coding-agent/"
+    },
+    {
+      "label": "Related TechPulse Briefing: Perplexity Adds a Managed Chromium Browser & Code Mode to Its Agent API",
+      "url": "https://subb7.github.io/techpulse-wire/posts/perplexity-agent-api-chromium-browser-accessibility-tree-code-mode.html"
+    },
+    {
+      "label": "Related TechPulse Briefing: UC Berkeley's HarnessTax Study on Coding-Agent Wrapper Overhead",
+      "url": "https://subb7.github.io/techpulse-wire/posts/uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html"
+    },
+    {
+      "label": "Related TechPulse Briefing: Sakana AI Open-Sources Sakana Code in Rust & Fugu Max v2",
+      "url": "https://subb7.github.io/techpulse-wire/posts/sakana-ai-sakana-code-fugu-max-v2-open-source-rust-coding-agent.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How does Perplexity for Engineering switch AI models mid-task without losing context?",
+      "a": "Perplexity separates task state from individual model providers inside its Code Mode harness. Conversation history, codebase context, tool outputs, and product decisions stay in the harness, allowing developers to switch between Gemini, Claude, and GPT between consecutive messages—or pair one model to write code and another to review it—without restarting the session."
+    },
+    {
+      "q": "What scored #1 on the Artificial Analysis Coding Agent Index v2.1?",
+      "a": "Perplexity CLI ranked first at 60.2 across 322 tasks using a paired setup where Gemini 4 Carbon (high) writes code and Claude Opus 5.5 (max) acts as a reviewing critic—scoring 46.3 on FrontierCode-AA 2.0, 67.7 on Terminal-Bench 4.1, and 66.7 on SWE-Atlas-QnA-AA. GitHub Copilot Fusion sits 0.1 points behind at 60.1, followed by Antigravity CLI with Gemini 4 Neon at 58.6 and Claude Code with Claude Fable 5.2 at 58.5."
+    },
+    {
+      "q": "Which platforms and Perplexity plans include Perplexity for Engineering?",
+      "a": "At launch, Perplexity for Engineering is included across all Perplexity Pro, Max, and Enterprise plans via the Perplexity Mac app and the Perplexity CLI on macOS and Linux, drawing from each plan's Computer credit pool. Native Windows and browser versions are planned for a later rollout, though developers can already track tasks and review diffs from the web, Slack, iOS, and Android."
+    },
+    {
+      "q": "Can teams migrate existing Claude Code or OpenAI Codex workflows to Perplexity?",
+      "a": "Yes. Perplexity includes a migration path to import existing chats, custom skills, and remote MCP servers from Claude Code or OpenAI Codex directly into Perplexity Computer, and engineers can also import their existing SSH configurations to link remote Linux workstations or GPU servers."
+    }
+  ]
+}
