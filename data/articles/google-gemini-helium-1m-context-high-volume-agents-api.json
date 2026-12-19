@@ -1,0 +1,174 @@
+{
+  "id": "2026-12-19-google-gemini-helium-1m-context-high-volume-agents-api",
+  "slug": "google-gemini-helium-1m-context-high-volume-agents-api",
+  "category": "ai-models",
+  "source_type": "official-release",
+  "title": "Google Releases Gemini Helium: Matches Claude Opus 5.5 at One-Third the Task Cost With 1M Context and Five Thinking Levels",
+  "summary": "Google DeepMind has released Gemini Helium (gemini-helium), a high-throughput successor to Gemini 4 Hydrogen priced at $1.50/$7.50 per million tokens with a 1M-token unified context window. Independent evaluations show Helium matching Claude Opus 5.5 on the Artificial Analysis Intelligence Index v5.1 at roughly one-third the cost per task while jumping nearly 30 points on long-context reasoning.",
+  "tags": [
+    "Gemini Helium",
+    "Agentic Coding",
+    "Google DeepMind"
+  ],
+  "source_name": "Google Blog, Google DeepMind & Artificial Analysis",
+  "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+  "published_at": "2026-12-19T12:30:00Z",
+  "display_date": "Dec 19, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "Opus-Tier Intelligence at Midrange Pricing",
+      "text": "On Artificial Analysis Intelligence Index v5.1, Gemini Helium (xhigh) scores 55 — matching Claude Opus 5.5 (max, 55) and edging past GPT-6.2 Sol (max, 54) at roughly 32% of Opus's cost per task ($3.80 vs. $11.99). At its default high setting, Helium scores 50, matching Gemini 4 Hydrogen (xhigh) at 37% lower cost per task ($2.28 vs. $3.61)."
+    },
+    {
+      "label": "Same API Price, Five Thinking Levels",
+      "text": "Priced at $1.50 per million input tokens and $7.50 per million output tokens ($0.075 cached input via 95% implicit caching discount), gemini-helium keeps Hydrogen's list pricing while reintroducing a minimal thinking level alongside low, medium, high (default), and xhigh for latency-sensitive routing."
+    },
+    {
+      "label": "Major Long-Context & Workflow Jumps",
+      "text": "Helium climbs from 58.5% to 86.8% on GraphWalks (256K–1M tokens, BFS F1), reaches 74.3% on Agents' Last Exam v1.1, leads its class on AutomationBench v1.5 (52.0% Pass^5), and sets a #1 Presentation Elo of 1,884 on AA-Briefcase (1,753 overall Elo, +190 over Hydrogen)."
+    },
+    {
+      "label": "Stronger Agent Discipline & Prompt-Injection Defense",
+      "text": "In Google's internal coding tests, Helium cut developer cancellations and reverts by 40% and repeat file reads by 54%, while holding indirect prompt-injection attack success to 1.3% over 15 attempts on Gray Swan's Indirect Prompt Injection Benchmark 2.0 (versus 3.7% for Hydrogen)."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "Hallucination rates rose compared to Hydrogen: on Artificial Analysis's AA-Omniscience benchmark, Helium (xhigh) more than doubles Hydrogen's hallucination rate from 8% to 18% (in exchange for +6 points in accuracy, 56% vs. 50%), climbing to 30% at low and 59% at minimal effort. It is also API-only with a March 2026 knowledge cutoff, and Google DeepMind could not rule out Biological or Cybersecurity CCLs under its Frontier Safety Framework."
+    }
+  ],
+  "what_happened": "Google DeepMind has launched Gemini Helium (`gemini-helium`), a generally available successor to Gemini 4 Hydrogen engineered for high-volume production workloads, parallel subagent execution, and everyday coding and enterprise tasks. Rolling out globally across the Gemini API, Google AI Studio, Google Antigravity, Gemini for business, the Gemini app, and AI Mode in Google Search (for Google AI Pro and Ultra subscribers), Helium retains Hydrogen's $1.50 per million input token and $7.50 per million output token pricing alongside a 95% implicit cache discount ($0.075 per million cached input tokens) and a unified 1,048,576-token context window supporting text, image, audio, video, and document inputs with up to 128K default synchronous output tokens (and up to 1M tokens via background long decode).\n\nIndependent testing by Artificial Analysis confirms a substantial capability jump across every reasoning tier. At `xhigh` effort, Gemini Helium scores 55 on the Artificial Analysis Intelligence Index v5.1 — five points ahead of Gemini 4 Hydrogen (50), one point ahead of GPT-6.2 Sol (max, 54), and level with Claude Opus 5.5 (max, 55) at roughly a third of Opus's average cost per task ($3.80 vs. $11.99). At its default `high` effort, Helium scores 50, matching Hydrogen's top `xhigh` score while cutting cost per task by about 37% ($2.28 vs. $3.61) and using over 40% fewer output tokens according to Google. On agentic terminal benchmarks run by Artificial Analysis, Helium (`xhigh`) jumps to 62% on Terminal-Bench 4.1 (up from 55% for Hydrogen) and 59% on Terminal-Bench-Science (up from 50%), matching or slightly exceeding Claude Opus 5.5 (max, 59% on each).\n\nGoogle's Model Card and launch benchmarks highlight even sharper gains on long-context reasoning and multi-step business workflows. On GraphWalks across 256K to 1M tokens (BFS F1), Helium surges 28.3 points over Hydrogen (86.8% vs. 58.5%), outperforming Claude Sonnet 5.5 (77.9%) and GPT-6.1 Terra (76.0%). It reaches 52.0% Pass^5 on Zapier's AutomationBench v1.5 (versus 44.0% for Hydrogen and 35.0% for Claude Sonnet 5.5), 74.3% on Agents' Last Exam v1.1 (versus 67.3% for Hydrogen), and 64.7% on HLE-Diamond (versus 58.8%). On Artificial Analysis's AA-Briefcase knowledge-work evaluation, Helium hits 1,753 Elo overall and takes #1 in Presentation Elo at 1,884, 82 points ahead of GPT-6.3 Astra (max, 1,802).",
+  "why_it_matters": "For engineering teams running multi-agent fleets, the biggest bottleneck in 2026 is rarely raw frontier intelligence — it is per-task cost, latency, and edit discipline when dozens of worker subagents run concurrently. Gemini Helium directly targets that operational layer. Because `gemini-helium` shares the exact request schema, 1M-token context window, and built-in tools (Google Search grounding, code execution, function calling, computer use, and structured outputs) with `gemini-4-neon` and `gemini-4-carbon`, teams can pair a flagship planner like Neon or Carbon with swarms of fast Helium worker subagents without rewriting orchestration code. Google's internal coding evaluations also address a common developer complaint about over-eager coding models: Helium cut unrequested actions by more than half, reduced repeat file reads by 54%, and lowered developer edit cancellations or reverts by 40% compared with Hydrogen.\n\nJust as important is the honest trade-off surfaced by independent testing. While Helium improves factual accuracy on AA-Omniscience from 50% to 56% at `xhigh`, it does so by abstaining less often — more than doubling Hydrogen's exceptionally low 8% hallucination rate to 18% at `xhigh`, 30% at `low`, and 59% at `minimal`. Teams migrating strict fact-checking, compliance, or low-effort extraction pipelines from Hydrogen cannot assume a blind drop-in upgrade; they will need to benchmark hallucination tolerance at their chosen `thinking_level` or pair `minimal`/`low` turns with explicit grounding or schema-constrained decision models.",
+  "comparison": {
+    "title": "Gemini Helium vs. Gemini 4 Hydrogen, Claude Sonnet 5.5 & GPT-6.1 Terra (Google Model Card & Artificial Analysis, Dec 2026)",
+    "headers": [
+      "Benchmark / Spec",
+      "Gemini Helium",
+      "Gemini 4 Hydrogen",
+      "Claude Sonnet 5.5",
+      "GPT-6.1 Terra"
+    ],
+    "rows": [
+      [
+        "AA Intelligence Index v5.1 (top effort)",
+        "55 (xhigh, $3.80/task)",
+        "50 (xhigh, $3.61/task)",
+        "52",
+        "47"
+      ],
+      [
+        "GraphWalks 256K–1M (BFS F1)",
+        "86.8%",
+        "58.5%",
+        "77.9%",
+        "76.0%"
+      ],
+      [
+        "Agents' Last Exam v1.1 (ALE Claw)",
+        "74.3%",
+        "67.3%",
+        "68.8%",
+        "65.0%"
+      ],
+      [
+        "AutomationBench v1.5 (Pass^5)",
+        "52.0%",
+        "44.0%",
+        "35.0%",
+        "24.0%"
+      ],
+      [
+        "HLE-Diamond",
+        "64.7%",
+        "58.8%",
+        "53.3%",
+        "47.3%"
+      ],
+      [
+        "Terminal-Bench 4.1 (Model Card / AA)",
+        "60.0% / 62%",
+        "59.7% / 55%",
+        "63.9%",
+        "53.3%"
+      ],
+      [
+        "SWE-sweep (mini-SWE / Antigravity CLI)",
+        "9.1% / 18.9%",
+        "5.3% / 13.5%",
+        "6.1% / —",
+        "6.2% / —"
+      ],
+      [
+        "AA-Omniscience Hallucination (xhigh)",
+        "18% (56% acc)",
+        "8% (50% acc)",
+        "— (Opus 5.5: 50%)",
+        "— (GPT-6.2 Sol: 55%)"
+      ],
+      [
+        "API List Price (Input / Output per 1M)",
+        "$1.50 / $7.50",
+        "$1.50 / $7.50",
+        "Provider tier",
+        "Provider tier"
+      ]
+    ]
+  },
+  "builder_takeaway": "Adopt `gemini-helium` as your default worker model for parallel subagents, repository-wide QA, and long-document synthesis where Hydrogen struggled past 256K tokens, while routing high-complexity architectural planning to `gemini-4-neon` or `gemini-4-carbon`. Because Helium reintroduces `minimal` thinking alongside `low`, `medium`, `high`, and `xhigh`, benchmark your own evaluation set across levels rather than leaving every call on `xhigh`: `medium` cuts latency and token spend sharply for interactive coding, `high` matches Hydrogen's `xhigh` intelligence at ~37% lower task cost, and `minimal` should be reserved for translation, formatting, or grounded extraction where unverified parametric recall is not required. For pure classification or routing branches, pair Helium with a zero-output-token decision model like `gemini-decision-2`.",
+  "quick_start": {
+    "label": "Call Gemini Helium with configurable thinking_level via Google Gen AI SDK (Python)",
+    "code": "pip install -U google-genai\n\npython3 - << 'EOF'\nfrom google import genai\nfrom google.genai import types\n\nclient = genai.Client()  # reads GEMINI_API_KEY\n\nresponse = client.models.generate_content(\n    model=\"gemini-helium\",\n    contents=\"Audit this repository diff for race conditions and return minimal patches.\",\n    config=types.GenerateContentConfig(\n        thinking_config=types.ThinkingConfig(thinking_level=\"high\"),  # minimal | low | medium | high | xhigh\n        max_output_tokens=65536,\n    ),\n)\nprint(response.text)\nEOF"
+  },
+  "resources": [
+    {
+      "label": "Official Google Blog: Introducing Gemini Helium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    },
+    {
+      "label": "Google DeepMind: Gemini Helium Model Card (Dec 2026)",
+      "url": "https://deepmind.google/models/model-cards/gemini-helium/"
+    },
+    {
+      "label": "Gemini API Docs: Choosing a Model (Helium vs. Neon vs. Carbon)",
+      "url": "https://ai.google.dev/gemini-api/docs/choosing-a-model"
+    },
+    {
+      "label": "Artificial Analysis: Independent Gemini Helium Benchmark Report",
+      "url": "https://artificialanalysis.ai/articles/gemini-helium"
+    },
+    {
+      "label": "Artificial Analysis: Gemini Helium Model Performance & Pricing Page",
+      "url": "https://artificialanalysis.ai/models/gemini-helium"
+    },
+    {
+      "label": "Related Briefing: Meta Releases Muse Glimmer 1.5 (30B) & muse-inference Under Apache 2.0",
+      "url": "https://subb7.github.io/techpulse-wire/posts/meta-muse-glimmer-1-5-30b-open-weights-muse-inference-local-agents.html"
+    },
+    {
+      "label": "Related Briefing: Google Releases Gemini Decision 2 Multimodal Decision Model API",
+      "url": "https://subb7.github.io/techpulse-wire/posts/google-gemini-decision-2-multimodal-256k-decision-model-api.html"
+    },
+    {
+      "label": "Related Briefing: Google DeepMind Unveils Gemini Titanium for Frontier Cyber Defense",
+      "url": "https://subb7.github.io/techpulse-wire/posts/google-gemini-titanium-cybersecurity-ai-model-fairwind-beacon.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How much does Gemini Helium cost compared to Gemini 4 Hydrogen and Claude Opus 5.5?",
+      "a": "Gemini Helium keeps Gemini 4 Hydrogen's exact list pricing of $1.50 per million input tokens and $7.50 per million output tokens, with a 95% implicit caching discount ($0.075 per million cached input tokens). On Artificial Analysis's Intelligence Index v5.1, Helium at xhigh matches Claude Opus 5.5 (max) at 55 while averaging $3.80 per task versus $11.99 for Opus — roughly one-third the cost."
+    },
+    {
+      "q": "What thinking levels does gemini-helium support in the Gemini API?",
+      "a": "Gemini Helium supports five thinking levels: minimal, low, medium, high (default), and xhigh. Google reintroduced the minimal tier specifically so developers migrating latency-sensitive routing, translation, and high-volume workloads from earlier Flash models can run near-zero thinking turns on Helium."
+    },
+    {
+      "q": "Is Gemini Helium a safe 1:1 replacement for Gemini 4 Hydrogen in strict fact-checking pipelines?",
+      "a": "Not without testing first. While Helium improves accuracy on Artificial Analysis's AA-Omniscience benchmark from 50% to 56% at xhigh, its hallucination rate more than doubles from Hydrogen's 8% to 18% at xhigh, and rises to 30% at low and 59% at minimal effort. Strict fact-checking pipelines should enable Google Search grounding or validate accuracy at high/xhigh before switching."
+    },
+    {
+      "q": "Where is Gemini Helium available today?",
+      "a": "Gemini Helium is generally available globally in the Gemini API (model ID gemini-helium), Google AI Studio, Google Antigravity, Gemini for business, the Gemini app for all users (via auto model selection on the free tier), select Google Workspace features, and AI Mode in Google Search for Google AI Pro and Ultra subscribers."
+    }
+  ]
+}
