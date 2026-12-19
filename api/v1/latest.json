@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-18 07:04 UTC",
-  "count": 70,
+  "generated_at": "2026-12-19 00:36 UTC",
+  "count": 71,
   "articles": [
+    {
+      "id": "2026-12-19-perplexity-for-engineering-multi-model-coding-agent-code-mode-cli",
+      "slug": "perplexity-for-engineering-multi-model-coding-agent-code-mode-cli",
+      "category": "ai-agents",
+      "category_name": "Agents & Automation",
+      "source_type": "official",
+      "title": "Perplexity Launches Perplexity for Engineering: Multi-Model Coding Agent Tops Coding Agent Index at 60.2 & Cuts Claude Code API Cost 28%",
+      "summary": "Perplexity has launched Perplexity for Engineering in its Mac app and macOS/Linux CLI for Pro, Max, and Enterprise subscribers, decoupling coding context from individual frontier models through its Code Mode harness. Pairing Gemini 4 Carbon as writer with Claude Opus 5.5 as critic, Perplexity CLI debuts at #1 on the Artificial Analysis Coding Agent Index v2.1 (60.2) while adding SSH-connected remote GPU execution and persistent background Teammates.",
+      "tags": [
+        "Perplexity",
+        "Coding Agents",
+        "Code Mode"
+      ],
+      "source_name": "Perplexity Blog, The Next Web & The New Stack",
+      "source_url": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering",
+      "published_at": "2026-12-18T18:55:00Z",
+      "display_date": "Dec 18, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/perplexity-for-engineering-multi-model-coding-agent-code-mode-cli.html"
+    },
     {
       "id": "2026-12-18-pleias-ocr-28m-cpu-onnx-modular-document-ocr-extended",
       "slug": "pleias-ocr-28m-cpu-onnx-modular-document-ocr-extended",
@@ -982,26 +1002,6 @@
       "display_date": "Dec 06, 2026",
       "read_minutes": 5,
       "canonical_url": "https://subb7.github.io/techpulse-wire/posts/amazon-chronos-3-time-series-foundation-model-natural-language-steering.html"
-    },
-    {
-      "id": "unsloth-v0-1-929-gguf-lora-training-2026-12-06",
-      "slug": "unsloth-v0-1-929-train-lora-on-gguf-exllamav3-strata-qwen4",
-      "category": "ai-tools",
-      "category_name": "AI Tools",
-      "source_type": "Official GitHub Release & Local AI Tooling",
-      "title": "Unsloth v0.1.929-beta Lets Builders Train LoRA Adapters Directly on GGUF Files, Adds ExLlamaV3 & Strata Engines, and Runs Qwen4-35B-A3B From 9.3 GB",
-      "summary": "Unsloth has shipped v0.1.929-beta across Unsloth Desktop, Python, and Docker, enabling local AI builders to train llama.cpp LoRA adapters directly on downloaded GGUF files and load them straight back into chat. The release also adds ExLlamaV3 (native Windows NVIDIA support) and Strata inference engines, Dynamic v3.1 GGUFs for Alibaba's Qwen4-35B-A3B starting at ~9.3 GB RAM/VRAM with automatic RAM-to-SSD Engram offloading, 4-bit AdamW (~1.06 bytes/param) and Muon optimizers, FP8 fine-tuning on L4/RTX 40 GPUs, and EmbeddingGemma 2 media search.",
-      "tags": [
-        "Unsloth",
-        "GGUF LoRA",
-        "Local AI"
-      ],
-      "source_name": "Unsloth / GitHub & ExplainX.ai",
-      "source_url": "https://github.com/unslothai/unsloth/releases",
-      "published_at": "2026-12-06T01:35:00Z",
-      "display_date": "Dec 06, 2026",
-      "read_minutes": 5,
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/unsloth-v0-1-929-train-lora-on-gguf-exllamav3-strata-qwen4.html"
     }
   ]
 }
