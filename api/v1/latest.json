@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-19 00:36 UTC",
-  "count": 71,
+  "generated_at": "2026-12-19 07:05 UTC",
+  "count": 72,
   "articles": [
+    {
+      "id": "2026-12-19-meta-muse-glimmer-1-5-30b-open-weights-muse-inference-local-agents",
+      "slug": "meta-muse-glimmer-1-5-30b-open-weights-muse-inference-local-agents",
+      "category": "ai-models",
+      "category_name": "AI & Models",
+      "source_type": "open-source",
+      "title": "Meta Releases Muse Glimmer 1.5 (30B) & muse-inference Under Apache 2.0: #1 Open Model Under 40B, 74.1 DeepSWE & 1M Context in 32 GB RAM",
+      "summary": "Meta Superintelligence Labs has open-sourced Muse Glimmer 1.5, a 30B dense multimodal model under Apache 2.0, alongside muse-inference—a local HTTP server engine powered by PyTorch, ExecuTorch, and Helion. Debuting at #1 among open-weight models under 40B parameters on Artificial Analysis Intelligence Index v5.1 (31) and jumping from 4.4 to 74.1 on DeepSWE v1.1, it fits a 1M-token context window in 32 GB of RAM using 4-bit KV-cache quantization and DFlash-2 speculative decoding.",
+      "tags": [
+        "Muse Glimmer 1.5",
+        "Local AI Agents",
+        "Apache 2.0"
+      ],
+      "source_name": "Meta AI Research, Artificial Analysis & Hugging Face",
+      "source_url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+      "published_at": "2026-12-19T06:55:00Z",
+      "display_date": "Dec 19, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/meta-muse-glimmer-1-5-30b-open-weights-muse-inference-local-agents.html"
+    },
     {
       "id": "2026-12-19-perplexity-for-engineering-multi-model-coding-agent-code-mode-cli",
       "slug": "perplexity-for-engineering-multi-model-coding-agent-code-mode-cli",
@@ -982,26 +1002,6 @@
       "display_date": "Dec 06, 2026",
       "read_minutes": 5,
       "canonical_url": "https://subb7.github.io/techpulse-wire/posts/icm-architect-folder-structure-agent-skill-markdown-orchestration.html"
-    },
-    {
-      "id": "amazon-chronos-3-text-steered-forecasting-2026-12-06",
-      "slug": "amazon-chronos-3-time-series-foundation-model-natural-language-steering",
-      "category": "ai-models",
-      "category_name": "AI & Models",
-      "source_type": "Official Release & Hugging Face Weights",
-      "title": "Amazon Releases Chronos-3: Apache 2.0 Time Series Foundation Model Family (25M–1.5B) Steered by Natural Language",
-      "summary": "Amazon has open-sourced Chronos-3 under the Apache 2.0 license in five sizes from 25M to 1.5B parameters, quadrupling context length to 32,768 steps and letting builders steer zero-shot forecasts with plain-text notes about holidays, store openings, or cloud failovers. Ranking first across fev-bench, GIFT-Eval, and TIME while cutting forecast error by ~30% on Amazon's fev-text benchmark, Chronos-3 also adds a dedicated aggregation head for direct horizon totals, peaks, and minimums at roughly 12x the speed and 98% lower cost than direct LLM forecast revision.",
-      "tags": [
-        "Chronos-3",
-        "Time Series AI",
-        "Amazon Science"
-      ],
-      "source_name": "Amazon Science / Hugging Face & MarkTechPost",
-      "source_url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
-      "published_at": "2026-12-06T07:35:00Z",
-      "display_date": "Dec 06, 2026",
-      "read_minutes": 5,
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/amazon-chronos-3-time-series-foundation-model-natural-language-steering.html"
     }
   ]
 }
