@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Perplexity Launches Perplexity for Engineering: Multi-Model Coding Agent Tops Coding Agent Index at 60.2 &amp; Cuts Claude Code API Cost 28%</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/perplexity-for-engineering-multi-model-coding-agent-code-mode-cli.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/perplexity-for-engineering-multi-model-coding-agent-code-mode-cli.html</guid>
+      <pubDate>2026-12-18T18:55:00Z</pubDate>
+      <description>Perplexity has launched Perplexity for Engineering in its Mac app and macOS/Linux CLI for Pro, Max, and Enterprise subscribers, decoupling coding context from individual frontier models through its Code Mode harness. Pairing Gemini 4 Carbon as writer with Claude Opus 5.5 as critic, Perplexity CLI debuts at #1 on the Artificial Analysis Coding Agent Index v2.1 (60.2) while adding SSH-connected remote GPU execution and persistent background Teammates.</description>
+      <category>ai-agents</category>
+    </item>
+    <item>
       <title>Pleias Releases Pleias-OCR (28.3M) &amp; Extended (59.9M): Pure-CPU ONNX Modular OCR Beats 540M VLMs on olmOCR-bench</title>
       <link>https://subb7.github.io/techpulse-wire/posts/pleias-ocr-28m-cpu-onnx-modular-document-ocr-extended.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/pleias-ocr-28m-cpu-onnx-modular-document-ocr-extended.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-11T06:55:00Z</pubDate>
       <description>Released under Apache 2.0 by Sakana AI (arXiv:2612.11280v1), AutoSim (@sakana-ai/autosim) is a programmatic regression framework where coding agents iteratively write, evaluate, and refine complete Julia or Python physics simulators directly from observed trajectories. Across 20 physical datasets and 7 baselines, AutoSim achieved the lowest median long-horizon prediction error on 9 of 20 benchmarks with 1.9-second median CPU rollouts—while running across 7 coding agent harnesses including Claude Code, Codex CLI, Gemini CLI, OpenCode, Pi, Cursor CLI, and Antigravity.</description>
       <category>ai-agents</category>
-    </item>
-    <item>
-      <title>Google Launches Gemini Transcribe 1 &amp; Transcribe Live 1: 2.2% WER Batch Audio (Up to 8 Hours), #1 Voice Arena Streaming &amp; 37% Lower Pricing</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/google-gemini-transcribe-1-live-speech-to-text-api.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/google-gemini-transcribe-1-live-speech-to-text-api.html</guid>
-      <pubDate>2026-12-11T00:30:00Z</pubDate>
-      <description>Released December 10, 2026 as the first models under Google&#x27;s new Gemini Audio naming system, Gemini Transcribe 1 (gemini-transcribe-1) and Gemini Transcribe Live 1 (gemini-transcribe-live-1) bring higher-accuracy batch and real-time speech-to-text to the Gemini API, Google AI Studio, and Google Cloud. Cutting batch API pricing 37% to $1.25/$7.50 per 1M tokens (~$0.0032/min) with 2.2% Artificial Analysis WER across 93 languages and up to 8-hour audio, the pair adds #1 Voice Arena streaming accuracy across 88 languages, 1,000-term custom vocabulary biasing, and Smart voice-editing modes.</description>
-      <category>ai-models</category>
     </item>
   </channel>
 </rss>
