@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-19 12:34 UTC",
-  "count": 73,
+  "generated_at": "2026-12-19 19:11 UTC",
+  "count": 74,
   "articles": [
+    {
+      "id": "2026-12-19-cinetic-v3-open-source-motion-design-skill-coding-agents-github-trending",
+      "slug": "cinetic-v3-open-source-motion-design-skill-coding-agents-github-trending",
+      "category": "trending-repos",
+      "category_name": "Trending Repos",
+      "source_type": "open-source",
+      "title": "Cinetic v3 Surges Past 5,000 GitHub Stars: MIT Motion Design Skill Lets Claude Code & Codex Direct 1080p60 Launch Films From Code",
+      "summary": "Leonxlnx/cinetic has crossed 5,048 GitHub stars and 325 forks on December 19, 2026—adding more than 1,300 stars in 24 hours after its v3 release turned Cinetic Studio into a renderer-agnostic motion design skill for Claude Code and Codex CLI. Instead of generating flat, uneditable video clips, Cinetic directs coding agents to script, animate, score, pace-check, and export 1080p60 launch films alongside the editable source code.",
+      "tags": [
+        "Cinetic v3",
+        "Agent Skills",
+        "Motion Design"
+      ],
+      "source_name": "GitHub (Leonxlnx/cinetic), BigGo Finance & explainx.ai",
+      "source_url": "https://github.com/Leonxlnx/cinetic",
+      "published_at": "2026-12-19T19:15:00Z",
+      "display_date": "Dec 19, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/cinetic-v3-open-source-motion-design-skill-coding-agents-github-trending.html"
+    },
     {
       "id": "2026-12-19-google-gemini-helium-1m-context-high-volume-agents-api",
       "slug": "google-gemini-helium-1m-context-high-volume-agents-api",
@@ -982,26 +1002,6 @@
       "display_date": "Dec 07, 2026",
       "read_minutes": 5,
       "canonical_url": "https://subb7.github.io/techpulse-wire/posts/openai-mcpfs-mount-mcp-servers-read-only-linux-filesystem.html"
-    },
-    {
-      "id": "datasette-agent-sqlite-ai-assistant-2026-12-06",
-      "slug": "datasette-agent-open-source-ai-assistant-sqlite-annotated-charts",
-      "category": "ai-tools",
-      "category_name": "AI Tools",
-      "source_type": "Open-Source Release & Advent Preview",
-      "title": "Datasette Agent Showcases Annotated SQLite Charts, Background Agents & Extensible Plugin Tools Under Apache 2.0",
-      "summary": "Highlighted on December 5–6, 2026 as part of Simon Willison's Datasette Advent showcase, the Apache 2.0 datasette-agent plugin embeds a tool-calling AI assistant directly into SQLite databases for natural-language SQL exploration, Observable Plot visualizations with automated gap annotations, and permission-gated background agents. Powered by datasette-llm, it works across frontier APIs (OpenAI, Anthropic, Gemini) and local open-weight models via LM Studio, with an extensible register_agent_tools plugin API.",
-      "tags": [
-        "Datasette",
-        "SQLite AI",
-        "Open Source"
-      ],
-      "source_name": "Datasette (GitHub) / explainx.ai & Emergent",
-      "source_url": "https://github.com/datasette/datasette-agent",
-      "published_at": "2026-12-06T19:25:00Z",
-      "display_date": "Dec 06, 2026",
-      "read_minutes": 5,
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/datasette-agent-open-source-ai-assistant-sqlite-annotated-charts.html"
     }
   ]
 }
