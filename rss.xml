@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Cinetic v3 Surges Past 5,000 GitHub Stars: MIT Motion Design Skill Lets Claude Code &amp; Codex Direct 1080p60 Launch Films From Code</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/cinetic-v3-open-source-motion-design-skill-coding-agents-github-trending.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/cinetic-v3-open-source-motion-design-skill-coding-agents-github-trending.html</guid>
+      <pubDate>2026-12-19T19:15:00Z</pubDate>
+      <description>Leonxlnx/cinetic has crossed 5,048 GitHub stars and 325 forks on December 19, 2026—adding more than 1,300 stars in 24 hours after its v3 release turned Cinetic Studio into a renderer-agnostic motion design skill for Claude Code and Codex CLI. Instead of generating flat, uneditable video clips, Cinetic directs coding agents to script, animate, score, pace-check, and export 1080p60 launch films alongside the editable source code.</description>
+      <category>trending-repos</category>
+    </item>
+    <item>
       <title>Google Releases Gemini Helium: Matches Claude Opus 5.5 at One-Third the Task Cost With 1M Context and Five Thinking Levels</title>
       <link>https://subb7.github.io/techpulse-wire/posts/google-gemini-helium-1m-context-high-volume-agents-api.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/google-gemini-helium-1m-context-high-volume-agents-api.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-12T00:55:00Z</pubDate>
       <description>Perplexity embeds a 23-function Chromium sandbox directly into its Agent API, letting frontier models read pages as diffed accessibility trees and script multi-step browser actions in JavaScript. On BU Bench V2.1, the harness lifts task completion 8.6 to 24.0 points over native vendor computer-use tools with zero per-call browser fees.</description>
       <category>ai-tools</category>
-    </item>
-    <item>
-      <title>OpenAI Launches GPT-6.3 Astra With Native Audio-Video Perception and 24-Hour Persistent Mode</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/openai-gpt-6-3-astra-native-audio-video-24-hour-persistent-mode.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/openai-gpt-6-3-astra-native-audio-video-24-hour-persistent-mode.html</guid>
-      <pubDate>2026-12-11T19:20:00Z</pubDate>
-      <description>Three weeks after GPT-6.2 Astra drew developer pushback, OpenAI ships GPT-6.3 Astra with native audio and video comprehension, 25% faster API serving, 3x ChatGPT usage limits, and an autonomous 24-hour Persistent mode across Codex and the Responses API.</description>
-      <category>ai-models</category>
     </item>
   </channel>
 </rss>
