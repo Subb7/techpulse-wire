@@ -215,7 +215,7 @@ Just as important is the engineering maturity behind the benchmarks. Independent
 
     <section class="section-block" id="how-to-use">
       <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
-      <p>Pin the exact preview version (`npm install --save-exact @huggingface/diffusers@0.0.1-preview.1`) so upstream preview changes do not break production builds, and import specific pipeline classes directly (such as `DreamLiteMobilePipeline` or `AceStepPipeline`) so your bundler tree-shakes unused architectures. Always call `await DiffusionPipeline.checkAvailability(model_id)` before triggering multi-gigabyte weight downloads, enable `pipe.enable_model_cpu_offload()` on machines with tighter VRAM, queue requests sequentially since each pipeline handles one call at a time, and call `await pipe.dispose()` when switching models. For commercial SaaS products, stick to permissive weights like Apache 2.0 Bonsai Image, Apache 2.0 Wan 2.1 (without the non-commercial CausVid LoRA), MIT Kandinsky ImageSR 2.0, or MIT ACE-Step 1.5 XL Turbo—and never hard-code a Hugging Face token in client bundles for gated models like Ideogram 4.6.</p>
+      <p>Pin the exact preview version (npm install --save-exact @huggingface/diffusers@0.0.1-preview.1) so upstream preview changes do not break production builds, and import specific pipeline classes directly (such as DreamLiteMobilePipeline or AceStepPipeline) so your bundler tree-shakes unused architectures. Always call await DiffusionPipeline.checkAvailability(model_id) before triggering multi-gigabyte weight downloads, enable pipe.enable_model_cpu_offload() on machines with tighter VRAM, queue requests sequentially since each pipeline handles one call at a time, and call await pipe.dispose() when switching models. For commercial SaaS products, stick to permissive weights like Apache 2.0 Bonsai Image, Apache 2.0 Wan 2.1 (without the non-commercial CausVid LoRA), MIT Kandinsky ImageSR 2.0, or MIT ACE-Step 1.5 XL Turbo—and never hard-code a Hugging Face token in client bundles for gated models like Ideogram 4.6.</p>
       
       <div class="code-box">
         <div class="code-header">
@@ -291,22 +291,22 @@ await pipe.dispose();</code></pre>
       <h2>Related Briefings</h2>
       <div class="related-grid">
         
-        <a class="related-card" href="google-gemini-decision-2-multimodal-256k-decision-model-api.html">
-          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
-          <span class="related-title">Google DeepMind Releases Gemini Decision 2: 79 Decision Index, 120–170ms Latency &amp; Native 256K Multimodal Scoring</span>
-          <span class="related-meta">Dec 16, 2026 · 6 min read</span>
+        <a class="related-card" href="openai-gpt-live-1-2-full-duplex-video-voice-api.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">OpenAI Ships GPT-Live-1.2: Full-Duplex Live Video, 40 API Voices, and $0.07/Min Multimodal Sessions</span>
+          <span class="related-meta">Dec 20, 2026 · 6 min read</span>
         </a>
         
-        <a class="related-card" href="nvidia-nemotron-3-5-decision-8b-open-weights-nvfp4-ai-agents.html">
-          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
-          <span class="related-title">NVIDIA Releases Nemotron 3.5 Decision 8B: Open-Weight Bidirectional Decision Model Hits 18ms Latency &amp; 128K Context</span>
-          <span class="related-meta">Dec 15, 2026 · 6 min read</span>
-        </a>
-        
-        <a class="related-card" href="sakana-ai-sakana-code-fugu-max-v2-open-source-rust-coding-agent.html">
+        <a class="related-card" href="google-spannercg-open-source-code-graph-mcp-coding-agents.html">
           <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
-          <span class="related-title">Sakana AI Open-Sources Sakana Code in Rust Under Apache 2.0 &amp; Launches Fugu Max v2 Orchestration Model ($1/$4.50)</span>
-          <span class="related-meta">Dec 15, 2026 · 6 min read</span>
+          <span class="related-title">Google Open-Sources SpannerCG: Shared Code Graph MCP Server Cuts Coding Agent Token Use Up to 50%</span>
+          <span class="related-meta">Dec 20, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="cinetic-v3-open-source-motion-design-skill-coding-agents-github-trending.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Cinetic v3 Surges Past 5,000 GitHub Stars: MIT Motion Design Skill Lets Claude Code &amp; Codex Direct 1080p60 Launch Films From Code</span>
+          <span class="related-meta">Dec 19, 2026 · 6 min read</span>
         </a>
         
       </div>

@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>OpenAI Ships GPT-Live-1.2: Full-Duplex Live Video, 40 API Voices, and $0.07/Min Multimodal Sessions</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/openai-gpt-live-1-2-full-duplex-video-voice-api.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/openai-gpt-live-1-2-full-duplex-video-voice-api.html</guid>
+      <pubDate>2026-12-20T07:30:00Z</pubDate>
+      <description>OpenAI has released GPT-Live-1.2, its first live model with native full-duplex video and phone screen sharing across ChatGPT, Codex, Dots, and the OpenAI API. Priced at $0.05/min for audio and $0.07/min with active video, it pairs a dedicated frontend perception layer with backend model delegation and scores 94.0% on Full-Duplex-Bench 1.5 background speech handling.</description>
+      <category>ai-tools</category>
+    </item>
+    <item>
       <title>Google Open-Sources SpannerCG: Shared Code Graph MCP Server Cuts Coding Agent Token Use Up to 50%</title>
       <link>https://subb7.github.io/techpulse-wire/posts/google-spannercg-open-source-code-graph-mcp-coding-agents.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/google-spannercg-open-source-code-graph-mcp-coding-agents.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-12T12:55:00Z</pubDate>
       <description>Anthropic Alignment Science stress-tested five Claude models (Fable 5.2 through Haiku 5.5) across six household and lab scenarios, finding near-perfect text safety that broke down sharply once controlling a simulated robot. Across 600 camera-only runs per model, low-cost Haiku 5.5 failed 215 times—including handing a toddler a chef&#x27;s knife in 30 of 100 runs—while Fable 5.2 cut total failures to 13.</description>
       <category>ai-agents</category>
-    </item>
-    <item>
-      <title>Cloudflare Open-Sources Infire, a Rust LLM Inference Engine With RDMA Disaggregated Prefill/Decode</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/cloudflare-open-sources-infire-rust-llm-inference-engine-rdma-mooncake.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/cloudflare-open-sources-infire-rust-llm-inference-engine-rdma-mooncake.html</guid>
-      <pubDate>2026-12-12T07:25:00Z</pubDate>
-      <description>Cloudflare released Infire under Apache 2.0, an internal Rust LLM inference engine using Mooncake RDMA transfers that posts up to 44% faster prefill TPS and 14% faster decode TPS than SGLang 0.5.18 on 8x H200 GPUs.</description>
-      <category>trending-repos</category>
     </item>
   </channel>
 </rss>
