@@ -1,0 +1,132 @@
+{
+  "id": "2026-12-20-mit-no-claude-license-mitnc-1-0-github-trending-anthropic",
+  "slug": "mit-no-claude-license-mitnc-1-0-github-trending-anthropic",
+  "category": "trending-repos",
+  "source_type": "open-source",
+  "title": "MIT + NO CLAUDE (MITNC-1.0) Surges Past 10,700 GitHub Stars in 29 Hours as Developers Protest Anthropic's Pretraining Research Block",
+  "summary": "Published on GitHub by the-shop/mitnc on December 19, 2026, the MIT + NO CLAUDE (MITNC-1.0) source-available license has crossed 10,783 stars and 288 forks in roughly 29 hours as backlash grows over Anthropic's December 18 decision to block public LLM pretraining research on its next Opus model. Granting standard MIT rights to everyone except Anthropic, its crawlers, and its training pipelines—and citing Article 4(3) of EU Directive 2019/790—the license explicitly warns maintainers that it is not OSI-approved open source and remains legally untested.",
+  "tags": [
+    "MITNC-1.0",
+    "AI Licensing",
+    "GitHub Trending"
+  ],
+  "source_name": "GitHub (the-shop/mitnc), Anthropic, The Next Web & explainx.ai",
+  "source_url": "https://github.com/the-shop/mitnc",
+  "published_at": "2026-12-20T18:35:00Z",
+  "display_date": "Dec 20, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    "<strong>Viral GitHub Surge:</strong> Created on December 19, 2026 at 13:24 UTC, the-shop/mitnc has surged past 10,783 GitHub stars and 288 forks by December 20, alongside a Hacker News thread exceeding 1,689 points and 410 comments.",
+    "<strong>Triggered by Anthropic's Dec 18 Safeguards:</strong> The protest license responds directly to Anthropic Responsible Scaling Officer Sam McCandlish's announcement that Anthropic's next Opus model will block public LLM pretraining research (data, tokenizers, architectures, optimizers, and scaling) while keeping Anthropic's own internal research models exempt.",
+    "<strong>Broad Scope With Flow-Down &amp; EU TDM Opt-Out:</strong> MITNC-1.0 grants MIT-style permissions to independent developers and companies across code, research papers, benchmarks, datasets, weights, and prompts, while barring Anthropic PBC, affiliates, Claude, Claude Code, ClaudeBot, and Anthropic's training or evaluation pipelines—adding a derivative flow-down clause and an Article 4(3) EU Directive 2019/790 text-and-data-mining reservation.",
+    "<strong>Industry Pushback Escalates:</strong> On December 20, NVIDIA's official AI account (@NVIDIAAI) drew more than 2.9 million views posting a Jensen Huang open-source clip with the caption 'Trying to restrict research confuses us,' with Elon Musk replying 'Good point.'",
+    "<strong>Watch Out For (Not OSI Open Source):</strong> MITNC-1.0 is explicitly source-available rather than OSI-compliant open source (GitHub displays it as Other), cannot strip upstream MIT/Apache/GPL licenses from dependencies, may fail enterprise procurement checks that require OSI-approved licenses, and has never been tested in court."
+  ],
+  "what_happened": [
+    "On December 19, 2026, a GitHub organization named The Shop published the-shop/mitnc, introducing MITNC-1.0—commonly called the MIT + NO CLAUDE License. Within roughly 29 hours, the repository climbed past 10,783 GitHub stars and 288 forks, while its Hacker News discussion topped 1,689 points and 410 comments.",
+    "The repository was written as an immediate response to Anthropic's December 18, 2026 policy post, Expanding our safeguards on AI research, authored by Co-Founder and Responsible Scaling Officer Sam McCandlish. In that post, Anthropic announced that starting with its next Opus model (not yet dated), Claude will block public users from conducting LLM pretraining research—covering pretraining data, tokenizers, model architectures, optimizers, and scaling across all model sizes—with visible blocks falling back to an earlier Claude model in Anthropic's apps and opt-in fallback for API developers. Crucially, McCandlish confirmed that Anthropic's internal research models do not carry those limits.",
+    "Anthropic framed the restriction around three risks tied to algorithmic compute multipliers: the spread of dangerous models, AI R&D outpacing human control, and narrowing the US-China lead. By December 20, however, the policy triggered broad ecosystem pushback. NVIDIA's official AI account on X (@NVIDIAAI) posted 'Trying to restrict research confuses us' alongside a March 2026 clip of CEO Jensen Huang advocating for open-source AI, surpassing 2.9 million views by Sunday afternoon, while Elon Musk replied 'Good point' and founders like Every CEO Dan Shipper criticized the asymmetry.",
+    "MITNC-1.0 mirrors the standard MIT grant—permission to use, copy, modify, merge, publish, distribute, sublicense, and sell covered work—but appends a blanket carve-out excluding Anthropic PBC, its affiliates (entities under common control or above 50% voting interest), employees and contractors acting for it, and named automated systems including Claude, Claude Code, ClaudeBot, Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai, and internal research models. It applies not only to source code, but also to research, prose, documentation, benchmarks, datasets, weights, prompts, and configs."
+  ],
+  "why_it_matters": [
+    "MITNC-1.0 highlights a growing reciprocity dispute at the heart of modern AI development. Open-source and open-weight builders increasingly question whether permissive licenses like MIT and Apache 2.0 make sense when frontier labs train on the public commons yet restrict external researchers from using their released models for reciprocal AI R&D.",
+    "Technically and legally, the license bundles two distinct mechanisms that builders have debated all year: a copyleft-style flow-down clause requiring derivatives—including trained weights, datasets, and benchmarks—to preserve the Anthropic exclusion, and an explicit reservation of text-and-data-mining (TDM) rights citing Article 4(3) of EU Directive 2019/790. While US fair-use doctrine around AI training remains heavily litigated, EU Article 4(3) opt-outs are a recognized statutory mechanism in European copyright law.",
+    "At the same time, MITNC-1.0 exposes the real trade-offs of protest licensing. Because the Open Source Initiative (OSI) Open Source Definition prohibits discriminating against specific persons or groups, adopting MITNC-1.0 immediately removes a project from OSI-approved open source. Many enterprise legal teams, corporate registries, and open-source foundations automatically block non-OSI 'Other' licenses—meaning a maintainer protesting Anthropic can inadvertently block adoption by neutral startups, universities, and enterprise engineering teams."
+  ],
+  "comparison": {
+    "title": "MITNC-1.0 vs. Standard MIT & Apache 2.0: Key Licensing Trade-Offs for Maintainers",
+    "headers": [
+      "Attribute",
+      "MITNC-1.0 (MIT + NO CLAUDE)",
+      "Standard MIT",
+      "Apache 2.0"
+    ],
+    "rows": [
+      [
+        "OSI Open-Source Status",
+        "No (Source-Available; GitHub shows Other)",
+        "Yes (OSI-approved)",
+        "Yes (OSI-approved)"
+      ],
+      [
+        "SPDX Identifier",
+        "LicenseRef-MITNC-1.0 (custom)",
+        "MIT",
+        "Apache-2.0"
+      ],
+      [
+        "Excluded Parties",
+        "Anthropic PBC, affiliates, Claude products, crawlers &amp; training/eval pipelines",
+        "None",
+        "None"
+      ],
+      [
+        "Covered Artifacts",
+        "Code, research, prose, docs, benchmarks, datasets, weights, prompts &amp; configs",
+        "Software &amp; associated documentation",
+        "Software, documentation &amp; patent grant"
+      ],
+      [
+        "AI Training / TDM Clause",
+        "Explicitly barred for Anthropic; cites EU Directive 2019/790 Art. 4(3)",
+        "Silent",
+        "Silent"
+      ],
+      [
+        "Enterprise Procurement Friction",
+        "High (blocked by OSI-only allowlists; legally untested)",
+        "Very Low",
+        "Very Low"
+      ]
+    ]
+  },
+  "builder_takeaway": [
+    "Before switching any repository to MITNC-1.0, maintainers should separate three different goals: making a public protest statement, asserting a legal TDM opt-out, and enforcing a technical crawl block. MITNC-1.0 is strongest as a visible statement and an EU Article 4(3) opt-out marker, whereas real crawler blocking on self-hosted documentation requires server-side rules alongside robots.txt (since robots.txt does not govern GitHub-hosted repositories).",
+    "Audit ownership and dependencies first. You can only relicense code, datasets, or prose that you solely own or have contributor agreement to relicense, and you must never strip upstream MIT, Apache 2.0, BSD, or GPL license notices from bundled dependencies. Also verify whether your package ecosystem or enterprise customers enforce OSI-only license allowlists.",
+    "If you do adopt MITNC-1.0 on an original repository, use the valid custom SPDX identifier LicenseRef-MITNC-1.0 rather than bare MITNC-1.0 (which fails SPDX validators), and replace the template copyright holder ('The Shop') with your own name or organization."
+  ],
+  "quick_start": {
+    "label": "Verified Package Metadata & Optional Self-Hosted robots.txt Rules (from the-shop/mitnc README)",
+    "code": "# 1. Package metadata (use LicenseRef-MITNC-1.0; bare MITNC-1.0 fails SPDX validators)\n# package.json (npm)\n\"license\": \"SEE LICENSE IN LICENSE\"\n\n# Cargo.toml (Rust — remove any `license = ...` key)\nlicense-file = \"LICENSE\"\n\n# pyproject.toml (Python PEP 639)\nlicense = \"LicenseRef-MITNC-1.0\"\nlicense-files = [\"LICENSE\"]\n\n# 2. Optional self-hosted docs/site robots.txt (does NOT govern GitHub-hosted repos)\nUser-agent: ClaudeBot\nUser-agent: Claude-Web\nUser-agent: Claude-User\nUser-agent: Claude-SearchBot\nUser-agent: anthropic-ai\nDisallow: /"
+  },
+  "resources": [
+    {
+      "label": "GitHub Repository: the-shop/mitnc (MITNC-1.0 License & README)",
+      "url": "https://github.com/the-shop/mitnc"
+    },
+    {
+      "label": "Anthropic Official Post: Expanding our safeguards on AI research (Dec 18, 2026)",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+    },
+    {
+      "label": "The Next Web: Nvidia joins the backlash over Anthropic's research block (Dec 20, 2026)",
+      "url": "https://thenextweb.com/news/nvidia-anthropic-research-block-musk-no-claude-licence"
+    },
+    {
+      "label": "explainx.ai Technical Breakdown: MIT + NO CLAUDE License (MITNC-1.0) Explained",
+      "url": "https://explainx.ai/blog/mit-no-claude-license-mitnc-anthropic-excluded-github-hacker-news-december-2026"
+    },
+    {
+      "label": "Innovative Production: MITNC-1.0 Scope, Conditions & Adoption Caveats",
+      "url": "https://innovative-production.jp/en/news/mitnc-1-0-license-excludes-anthropic-conditions"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is MIT + NO CLAUDE (MITNC-1.0) an OSI-approved open-source license?",
+      "a": "No. Even the the-shop/mitnc README explicitly labels MITNC-1.0 as source-available rather than open source. Because the Open Source Initiative's Open Source Definition forbids discriminating against specific people or organizations, GitHub displays MITNC-1.0 repositories as 'Other' rather than an open-source license."
+    },
+    {
+      "q": "Why did developers create MITNC-1.0 right now?",
+      "a": "It was published on December 19, 2026 in direct response to Anthropic's December 18 announcement that its next Opus model will block public users from conducting LLM pretraining research (data, tokenizers, architectures, optimizers, and scaling) while keeping Anthropic's own internal research models exempt."
+    },
+    {
+      "q": "Does adding MITNC-1.0 technically stop Anthropic from crawling a GitHub repository?",
+      "a": "No. A license file is a legal notice rather than an access control, and robots.txt rules only apply to self-hosted websites—not GitHub-hosted repositories. Enforcement depends on copyright law, where AI training fair-use questions remain unsettled in the US, though the license's Article 4(3) EU Directive 2019/790 text-and-data-mining reservation cites a recognized EU opt-out mechanism."
+    },
+    {
+      "q": "What happens if a project with outside contributors or MIT dependencies switches to MITNC-1.0?",
+      "a": "Maintainers cannot strip upstream MIT, Apache 2.0, BSD, or GPL licenses from third-party dependencies, and relicensing contributor-authored code generally requires copyright-holder consent. Switching to a custom non-OSI license can also block adoption by enterprise teams whose procurement policies only permit OSI-approved licenses."
+    }
+  ]
+}
