@@ -1,0 +1,180 @@
+{
+  "id": "2026-12-20-nvidia-nemotron-labs-cascade-3-30b-a3b-open-agentic-coding-model",
+  "slug": "nvidia-nemotron-labs-cascade-3-30b-a3b-open-agentic-coding-model",
+  "category": "ai-models",
+  "source_type": "official",
+  "title": "NVIDIA Releases Nemotron-Labs Cascade-3 (30B-A3B): Open Hybrid Mamba-MoE Coding Model With 1M Context & 85.3 Terminal-Bench 2.1",
+  "summary": "NVIDIA Research has released Nemotron-Labs Cascade-3 (30B-A3B), an open-weight hybrid Mamba-MoE coding model under OpenMDW-1.1 that activates roughly 3B of its 31.6B parameters per token across a 1,048,576-token context window. Trained across nearly 1 million agentic coding environments with Cascade RL and multi-domain on-policy distillation, it scores 85.3 on Terminal-Bench 2.1, 75.7 on SWE-bench Verified, and leads its open peer group on NL2Repo (55.6) and CyberGym (74.5).",
+  "tags": [
+    "NVIDIA Nemotron",
+    "Cascade-3",
+    "Agentic Coding"
+  ],
+  "source_name": "NVIDIA Research, Hugging Face, MindStudio & ShiftDelete.Net",
+  "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+  "published_at": "2026-12-20T13:05:00Z",
+  "display_date": "Dec 20, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "3B Active Hybrid Mamba-MoE",
+      "text": "Post-trained from NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16, Cascade-3 interleaves 23 Mamba, 23 MoE, and 6 attention layers (52 total; 31.58B parameters, 128 routed experts with 6 active plus 1 shared) and supports a 1,048,576-token context limit."
+    },
+    {
+      "label": "1M Agentic Environments + Cascade RL",
+      "text": "NVIDIA scaled training to nearly 1 million environments and tasks across software engineering, terminal use, front-end coding, cybersecurity, and 3D creation using Cascade RL and multi-domain on-policy distillation (MOPD)."
+    },
+    {
+      "label": "Competitive Coding & Terminal Scores",
+      "text": "Cascade-3 hits 75.7 on SWE-bench Verified, 73.1 on SWE Multilingual, 85.3 on Terminal-Bench 2.1 (nearly matching Qwen4 35B-A3B at 85.7), and leads NVIDIA's comparison table on SWE Pro V2 Hard (79.2), NL2Repo (55.6), and CyberGym (74.5)."
+    },
+    {
+      "label": "Ready for Major Agent Harnesses",
+      "text": "The model card documents first-class support for mini-swe-agent, Claude Code, OpenCode, and OpenHands, alongside a single-GPU vLLM (>=0.25.1) serving recipe with the nano_v3 reasoning parser and qwen3_coder tool-call parser."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "NVIDIA's technical report on data curation and training is not published yet, tool-free general knowledge recall drops sharply on Humanity's Last Exam (15.4 vs. 30.0 for Qwen3.8 27B), Qwen4 35B-A3B still leads on DeepSWE v1.1 (61.8 vs. 55.4) and Terminal-Bench 4.1 (21.2 vs. 18.5), and the weights use NVIDIA's OpenMDW-1.1 license rather than Apache 2.0 or MIT."
+    }
+  ],
+  "what_happened": "NVIDIA Research has published open weights for Nemotron-Labs Cascade-3 (nvidia/Nemotron-Labs-Cascade-3-30B-A3B) on Hugging Face under the OpenMDW License Agreement v1.1, following its earlier Nemotron-Cascade and Cascade-2 releases. Post-trained from the same NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16 checkpoint as Cascade-2, the new model is purpose-built for autonomous software engineering, terminal execution, front-end coding, cybersecurity, and 3D creation. According to NVIDIA's project page and model card, the team built nearly 1 million agentic environments and tasks and trained Cascade-3 with Cascade RL alongside multi-domain on-policy distillation (MOPD).\n\nUnder the hood, Cascade-3 uses NVIDIA's NemotronHForCausalLM hybrid architecture: 52 layers combining 23 Mamba state-space layers, 23 Mixture-of-Experts layers, and 6 attention layers with 32 query heads, 2 KV heads, a 2,688 hidden size, and a 131,072-token vocabulary. Out of 31,577,937,344 total parameters, each token activates 6 of 128 routed experts plus 1 shared expert—keeping active compute near 3B parameters while exposing a 1,048,576-token context window. Both thinking and instruct modes live in a single ChatML template, retaining prior reasoning across multi-turn sessions by default unless truncate_history_thinking=True is passed.\n\nIn NVIDIA's benchmark table across 30B-class open coding models, Cascade-3 posts 75.7 on SWE-bench Verified, 73.1 on SWE Multilingual, 59.4 on SWE Pro V1, 95.3 on SWE Pro V2, and 79.2 on SWE Pro V2 (Hard). On terminal and repo-level tasks, it reaches 85.3 on Terminal-Bench 2.1, 19.1 on Terminal-Bench 4.0, 18.5 on Terminal-Bench 4.1, 55.6 on NL2Repo, and 74.5 on CyberGym. Outside coding, it ties Qwen3.8 27B on BrowseComp (70.5), scores 72.9 on Tau3, 93.8 on AIME26, 84.2 on LiveCodeBench v6, and 84.8 on GPQA-Diamond, though it falls to 15.4 on Humanity's Last Exam without tools. NVIDIA tested serving on Hopper (1-8x H100 and H200) and Blackwell GB200 hardware with vLLM 0.25.1+, SGLang, and Docker Model Runner.",
+  "why_it_matters": "The open-weight agentic coding tier around 30B total parameters has turned into the most fiercely contested slice of the model market in late December 2026. Within two weeks, builders have gained Alibaba's Qwen4-35B-A3B, Meta's dense 30B Muse Glimmer 1.5, Thinking Machines' Inkling2 Mini 26B-A5B, and now NVIDIA's Cascade-3 30B-A3B. What sets Cascade-3 apart is its Mamba-heavy hybrid topology: only 6 of its 52 layers use standard attention (with just 2 KV heads), while 23 Mamba layers and 3B-active MoE routing keep long-context KV-cache memory and per-token latency dramatically lower than dense 27B–30B competitors when agents loop across hundreds of shell commands and file diffs.\n\nJust as important is where NVIDIA spent its post-training budget. Instead of chasing every general-knowledge leaderboard, scaling to nearly 1 million verifiable coding, terminal, cybersecurity, and front-end environments pushed Cascade-3 to the top of its peer group on NL2Repo (55.6 vs. Qwen4's 51.7) and CyberGym (74.5 vs. Qwen3.8's 73.6) while closing within 0.4 points of Qwen4 on Terminal-Bench 2.1. That specialization shows its trade-off clearly on Humanity's Last Exam without tools (15.4), confirming that Cascade-3 is engineered as a fast execution and repository-worker model rather than a closed-book trivia generalist.\n\nOperationally, shipping documented harness compatibility for mini-swe-agent, Claude Code, OpenCode, and OpenHands—along with an explicit single-GPU vLLM command, dedicated nano_v3 reasoning parser, and qwen3_coder tool-call parser—removes the usual integration friction that slows adoption of hybrid state-space models. Teams still need to verify OpenMDW-1.1 license terms (which include a patent/copyright litigation termination clause) and wait for NVIDIA's forthcoming technical report before treating every benchmark number as independently reproduced.",
+  "comparison": {
+    "title": "Nemotron-Labs Cascade-3 (30B-A3B) vs. Open 30B-Class Coding Models (NVIDIA Model Card, Dec 2026)",
+    "headers": [
+      "Benchmark",
+      "Cascade-3 (30B-A3B)",
+      "Qwen4 35B-A3B",
+      "Muse Glimmer 30B",
+      "Inkling2 Mini 26B-A5B",
+      "Qwen3.8 27B"
+    ],
+    "rows": [
+      [
+        "SWE-bench Verified",
+        "75.7",
+        "—",
+        "76.0",
+        "79.2 (loop)",
+        "—"
+      ],
+      [
+        "SWE Multilingual",
+        "73.1",
+        "—",
+        "66.9",
+        "73.7 (loop)",
+        "—"
+      ],
+      [
+        "SWE Pro V2 (Hard)",
+        "79.2",
+        "—",
+        "—",
+        "77.9 (loop)",
+        "—"
+      ],
+      [
+        "DeepSWE v1.1",
+        "55.4",
+        "61.8",
+        "—",
+        "48.2",
+        "42.2"
+      ],
+      [
+        "Terminal-Bench 2.1",
+        "85.3",
+        "85.7",
+        "51.7",
+        "71.6",
+        "73.0"
+      ],
+      [
+        "Terminal-Bench 4.0 / 4.1",
+        "19.1 / 18.5",
+        "19.9 / 21.2",
+        "—",
+        "5.6 / —",
+        "3.3 / —"
+      ],
+      [
+        "NL2Repo",
+        "55.6",
+        "51.7",
+        "—",
+        "—",
+        "42.3"
+      ],
+      [
+        "CyberGym",
+        "74.5",
+        "—",
+        "—",
+        "—",
+        "73.6"
+      ],
+      [
+        "HLE (No Tool)",
+        "15.4",
+        "—",
+        "22.0",
+        "—",
+        "30.0"
+      ]
+    ]
+  },
+  "builder_takeaway": "Deploy Cascade-3 as a high-throughput coding, terminal, and security subagent on a single H100/H200 or Blackwell GPU when you need 1M-token repository context without paying dense-30B inference costs. Serve it with vLLM 0.25.1 or newer using NVIDIA's nano_v3 reasoning parser plugin, qwen3_coder tool-call parser, float32 Mamba SSM cache, and temperature=1.0 / top_p=0.95 to match official SWE and terminal evaluation behavior, then point Claude Code, OpenCode, OpenHands, or mini-swe-agent at http://localhost:8000/v1. If your workflow relies on multi-turn sessions with long reasoning traces, test truncate_history_thinking=True to control prompt growth, and route closed-book knowledge or non-coding research queries to a broader generalist model.",
+  "quick_start": {
+    "label": "Serve Nemotron-Labs Cascade-3 on 1 GPU with vLLM >= 0.25.1 (OpenAI-Compatible API)",
+    "code": "MODEL_ID=nvidia/Nemotron-Labs-Cascade-3-30B-A3B\nPARSER_PATH=$(hf download \"$MODEL_ID\" scripts/nano_v3_reasoning_parser.py)\nexport CUDA_VISIBLE_DEVICES=0\nexport VLLM_USE_DEEP_GEMM=0\n\nvllm serve \"$MODEL_ID\" \\\n  --served-model-name nemotron-cascade-3 \\\n  --host 127.0.0.1 --port 8000 \\\n  --tensor-parallel-size 1 --dtype bfloat16 \\\n  --max-model-len 1048576 --enable-prefix-caching \\\n  --mamba-cache-mode align --mamba-ssm-cache-dtype float32 \\\n  --moe-backend flashinfer_cutlass \\\n  --reasoning-parser nano_v3 --reasoning-parser-plugin \"$PARSER_PATH\" \\\n  --enable-auto-tool-choice --tool-call-parser qwen3_coder \\\n  --trust-remote-code \\\n  --override-generation-config '{\"temperature\":1.0,\"top_p\":0.95,\"top_k\":-1}'"
+  },
+  "resources": [
+    {
+      "label": "Hugging Face Model Card: nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+    },
+    {
+      "label": "NVIDIA Research Project Page: Nemotron-Labs Cascade-3",
+      "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/"
+    },
+    {
+      "label": "MindStudio Technical Breakdown: Nemotron Cascade-3 Agentic Coding",
+      "url": "https://www.mindstudio.ai/blog/nemotron-cascade-3-agentic-coding"
+    },
+    {
+      "label": "ShiftDelete.Net Coverage: Nvidia Nemotron-Labs Cascade-3 Open AI Coding Model",
+      "url": "https://shiftdelete.net/en/nvidia-nemotron-labs-cascade-3-open-coding-model"
+    },
+    {
+      "label": "Related TechPulse Wire: Alibaba Qwen4-35B-A3B Open Multimodal MoE",
+      "url": "https://subb7.github.io/techpulse-wire/posts/alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html"
+    },
+    {
+      "label": "Related TechPulse Wire: Meta Muse Glimmer 1.5 (30B) & muse-inference",
+      "url": "https://subb7.github.io/techpulse-wire/posts/meta-muse-glimmer-1-5-30b-open-weights-muse-inference-local-agents.html"
+    },
+    {
+      "label": "Related TechPulse Wire: NVIDIA Nemotron 3.5 Decision 8B Open Weights",
+      "url": "https://subb7.github.io/techpulse-wire/posts/nvidia-nemotron-3-5-decision-8b-open-weights-nvfp4-ai-agents.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does 30B-A3B mean in NVIDIA Nemotron-Labs Cascade-3?",
+      "a": "Cascade-3 is a hybrid Mamba-Mixture-of-Experts model with 31,577,937,344 total parameters (30B class) that activates roughly 3B parameters per token by routing each token through 6 of 128 routed experts plus 1 shared expert across 52 layers (23 Mamba, 23 MoE, and 6 attention)."
+    },
+    {
+      "q": "How does Cascade-3 compare to Qwen4 35B-A3B and Muse Glimmer 30B?",
+      "a": "In NVIDIA's model card benchmarks, Cascade-3 leads on NL2Repo (55.6 vs. Qwen4's 51.7) and CyberGym (74.5), nearly ties Qwen4 on Terminal-Bench 2.1 (85.3 vs. 85.7), and scores 75.7 on SWE-bench Verified (just behind Muse Glimmer-30B at 76.0). However, Qwen4 leads on DeepSWE v1.1 (61.8 vs. 55.4) and Terminal-Bench 4.1 (21.2 vs. 18.5)."
+    },
+    {
+      "q": "Which coding agent frameworks work with Nemotron-Labs Cascade-3?",
+      "a": "NVIDIA officially lists mini-swe-agent, Claude Code, OpenCode, and OpenHands as supported coding-agent harnesses. The model exposes an OpenAI-compatible endpoint via vLLM 0.25.1+ or SGLang using the nano_v3 reasoning parser and qwen3_coder tool-call parser."
+    },
+    {
+      "q": "What license does Nemotron-Labs Cascade-3 use?",
+      "a": "Cascade-3 is released under NVIDIA's OpenMDW License Agreement, version 1.1 (OpenMDW-1.1), which allows free commercial and non-commercial use, modification, and redistribution with attribution and no restrictions on model outputs, subject to its patent and copyright litigation termination clause."
+    }
+  ]
+}
