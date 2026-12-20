@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Google Open-Sources SpannerCG: Shared Code Graph MCP Server Cuts Coding Agent Token Use Up to 50%</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/google-spannercg-open-source-code-graph-mcp-coding-agents.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/google-spannercg-open-source-code-graph-mcp-coding-agents.html</guid>
+      <pubDate>2026-12-20T01:35:00Z</pubDate>
+      <description>Google Cloud has open-sourced SpannerCG (@google-cloud/spannercg v0.1.19, MIT), an MCP code-graph indexer backed by Cloud Spanner Enterprise or local Docker Spanner Omni that lets coding agents query symbol definitions, call paths, and blast radius instead of scanning raw files. In internal A/B tests across open-source repositories, Google reports up to 50% fewer tokens and up to 65% fewer tool calls across Claude Code, Google Antigravity, and OpenAI Codex.</description>
+      <category>ai-agents</category>
+    </item>
+    <item>
       <title>Cinetic v3 Surges Past 5,000 GitHub Stars: MIT Motion Design Skill Lets Claude Code &amp; Codex Direct 1080p60 Launch Films From Code</title>
       <link>https://subb7.github.io/techpulse-wire/posts/cinetic-v3-open-source-motion-design-skill-coding-agents-github-trending.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/cinetic-v3-open-source-motion-design-skill-coding-agents-github-trending.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-12T07:25:00Z</pubDate>
       <description>Cloudflare released Infire under Apache 2.0, an internal Rust LLM inference engine using Mooncake RDMA transfers that posts up to 44% faster prefill TPS and 14% faster decode TPS than SGLang 0.5.18 on 8x H200 GPUs.</description>
       <category>trending-repos</category>
-    </item>
-    <item>
-      <title>Perplexity Adds a Managed Chromium Browser to Its Agent API With Accessibility-Tree Diffs and Code Mode</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/perplexity-agent-api-chromium-browser-accessibility-tree-code-mode.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/perplexity-agent-api-chromium-browser-accessibility-tree-code-mode.html</guid>
-      <pubDate>2026-12-12T00:55:00Z</pubDate>
-      <description>Perplexity embeds a 23-function Chromium sandbox directly into its Agent API, letting frontier models read pages as diffed accessibility trees and script multi-step browser actions in JavaScript. On BU Bench V2.1, the harness lifts task completion 8.6 to 24.0 points over native vendor computer-use tools with zero per-call browser fees.</description>
-      <category>ai-tools</category>
     </item>
   </channel>
 </rss>

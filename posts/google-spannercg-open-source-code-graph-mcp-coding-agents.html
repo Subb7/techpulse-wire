@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Google Open-Sources SpannerCG: Shared Code Graph MCP Server Cuts Coding Agent Token Use Up to 50% — TechPulse Wire</title>
+  <meta name="description" content="Google Cloud has open-sourced SpannerCG (@google-cloud/spannercg v0.1.19, MIT), an MCP code-graph indexer backed by Cloud Spanner Enterprise or local Docker Spanner Omni that lets coding agents query symbol definitions, call paths, and blast radius instead of scanning raw files. In internal A/B tests across open-source repositories, Google reports up to 50% fewer tokens and up to 65% fewer tool calls across Claude Code, Google Antigravity, and OpenAI Codex." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/google-spannercg-open-source-code-graph-mcp-coding-agents.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Google Open-Sources SpannerCG: Shared Code Graph MCP Server Cuts Coding Agent Token Use Up to 50%" />
+  <meta property="og:description" content="Google Cloud has open-sourced SpannerCG (@google-cloud/spannercg v0.1.19, MIT), an MCP code-graph indexer backed by Cloud Spanner Enterprise or local Docker Spanner Omni that lets coding agents query symbol definitions, call paths, and blast radius instead of scanning raw files. In internal A/B tests across open-source repositories, Google reports up to 50% fewer tokens and up to 65% fewer tool calls across Claude Code, Google Antigravity, and OpenAI Codex." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/google-spannercg-open-source-code-graph-mcp-coding-agents.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Google Open-Sources SpannerCG: Shared Code Graph MCP Server Cuts Coding Agent Token Use Up to 50%",
+  "description": "Google Cloud has open-sourced SpannerCG (@google-cloud/spannercg v0.1.19, MIT), an MCP code-graph indexer backed by Cloud Spanner Enterprise or local Docker Spanner Omni that lets coding agents query symbol definitions, call paths, and blast radius instead of scanning raw files. In internal A/B tests across open-source repositories, Google reports up to 50% fewer tokens and up to 65% fewer tool calls across Claude Code, Google Antigravity, and OpenAI Codex.",
+  "datePublished": "2026-12-20T01:35:00Z",
+  "dateModified": "2026-12-20T01:35:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/google-spannercg-open-source-code-graph-mcp-coding-agents.html"
+  },
+  "articleSection": "Agents & Automation",
+  "keywords": "SpannerCG, MCP, Coding Agents",
+  "citation": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does SpannerCG require a paid Google Cloud Spanner instance to try?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No for local testing, yes for shared team deployments. Individual developers can run SpannerCG completely locally at zero cloud cost using the free Spanner Omni Developer Edition Docker container (up to 4 vCPUs on Linux x86_64 or Apple Silicon macOS). However, shared multi-developer team graphs require a billed Cloud Spanner Enterprise Edition instance because Standard Edition does not support property graphs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does SpannerCG work with Claude Code and OpenAI Codex, or only Google tools?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SpannerCG is cross-vendor over the Model Context Protocol (MCP). It ships with official plugins for Anthropic's Claude Code, OpenAI Codex, and Google Antigravity, and any other MCP-compatible coding agent can connect directly using spannercg serve --mcp or npx -y @google-cloud/spannercg connect."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does SpannerCG upload my proprietary source code to Google's AI models?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Parsing runs locally on developer workstations or inside your CI/CD runners, and graph metadata lives inside your own customer-managed Cloud Spanner instance governed by IAM, regional residency, and CMEK encryption keys. Verbatim source files are only stored inside your Spanner database if you explicitly pass --store-source (or set storeSource: true) for zero-clone snippet retrieval."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does adding SCIP indexing change compared to default AST mode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Default AST mode indexes 34 languages quickly using best-effort name matching (showing 0% compiler-verified edges). Overlaying a SCIP index generated by a compiler-backed indexer such as scip-python, scip-typescript, scip-java, or scip-go upgrades references to compiler-verified bindings, eliminating ambiguous matches on overloaded methods and polymorphic calls across 10 major language families."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-agents">Agents &amp; Automation</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #14b8a6">Agents &amp; Automation</span>
+      
+      <span class="meta-dot">Dec 20, 2026 · 6 min read</span>
+    </div>
+
+    <h1>Google Open-Sources SpannerCG: Shared Code Graph MCP Server Cuts Coding Agent Token Use Up to 50%</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/google-spannercg-open-source-code-graph-mcp-coding-agents.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Google Cloud has open-sourced SpannerCG (@google-cloud/spannercg v0.1.19, MIT), an MCP code-graph indexer backed by Cloud Spanner Enterprise or local Docker Spanner Omni that lets coding agents query symbol definitions, call paths, and blast radius instead of scanning raw files. In internal A/B tests across open-source repositories, Google reports up to 50% fewer tokens and up to 65% fewer tool calls across Claude Code, Google Antigravity, and OpenAI Codex.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>Up to 50% Fewer Tokens &amp; 65% Fewer Tool Calls:</strong> Google Cloud engineers Charlie Qian and Piyush Mathur report that AI coding agents typically burn 40% to 60% of their turns and token budgets searching code with grep and full-file reads. Replacing file scans with SpannerCG graph queries cut token consumption by up to 50% and tool calls by up to 65% in Google&#39;s internal A/B benchmarks.</li>
+        
+        <li><strong>Cross-Vendor MCP Plugins:</strong> SpannerCG ships under the MIT license with native plugins for Claude Code, Google Antigravity, and OpenAI Codex, plus standard stdio MCP support (spannercg serve --mcp) for any other MCP-compatible coding harness.</li>
+        
+        <li><strong>34 Languages &amp; Optional SCIP Compiler Accuracy:</strong> Out of the box, SpannerCG parses 34 programming languages into a unified ISO GQL property graph (cg_graph) of symbols and call, import, inheritance, and reference edges. Teams can overlay SCIP indexes for compiler-verified references across TypeScript, JavaScript, Python, Java, Kotlin, C#, Go, Rust, Ruby, and C/C++.</li>
+        
+        <li><strong>Shared Cloud Spanner or Free Local Spanner Omni:</strong> Platform teams index repositories once in CI/CD and publish incremental deltas via spannercg sync to a customer-managed Cloud Spanner Enterprise instance with CMEK and regional residency. Individual developers can also test locally at zero cloud cost using Spanner Omni Developer Edition in Docker.</li>
+        
+        <li><strong>Watch Out For (Billing, Benchmarks &amp; Source Storage):</strong> While the CLI is MIT-licensed, shared team deployments require a billed Cloud Spanner Enterprise Edition instance (Standard Edition does not support property graphs), and Google&#39;s 50% and 65% figures are vendor-reported ceilings without independent median benchmarks yet. Enabling --store-source for zero-clone snippets also uploads verbatim non-gitignored files, so teams must keep secrets out of working trees.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>On December 19, 2026, Google Cloud officially open-sourced Spanner Code Graph (SpannerCG, published on npm as @google-cloud/spannercg v0.1.19 under the MIT license and hosted at cloudspannerecosystem/spannercg). Built as a derivative of Colby Mchenry&#39;s MIT-licensed CodeGraph project, SpannerCG indexes a repository&#39;s syntax structures, symbol definitions, call chains, and cross-repository dependencies into a Spanner property graph named cg_graph, then exposes deterministic traversal queries to AI coding agents over the Model Context Protocol (MCP).
+
+Rather than having every developer&#39;s coding agent repeatedly run grep, find, and full-file reads across large microservice estates, SpannerCG splits the workflow into two roles. Platform teams run spannercg census, spannercg index, and post-merge spannercg sync jobs in CI/CD so each repository is indexed once and kept current through incremental deltas. Individual engineers then install a lightweight agent plugin for Google Antigravity, Claude Code, or OpenAI Codex (or connect any MCP client via spannercg serve --mcp) and immediately query the shared graph—including cross-repo callers and blast-radius test suites—without local indexing or even cloning every dependency repository.
+
+In the accompanying official Google Codelab, indexing google/adk-python (2,211 files) produced 63,562 symbols and 200,068 relationships in roughly 15 to 20 seconds of local parsing, followed by a 3 to 5 minute initial upload on a minimal 100-PU Cloud Spanner Enterprise instance (or 1 to 2 minutes on a 4-vCPU local Spanner Omni Docker container). Incremental spannercg sync updates finished in roughly 20 seconds on Cloud Spanner and about 4 seconds on local Spanner Omni. Passing a Sourcegraph SCIP artifact (such as scip-python for the src/ tree) upgraded compiler-verified edge coverage from 0% in AST-only mode to roughly 22% across the full repository, resolving about 60% of cross-file references.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Token burn during codebase exploration has quietly become the largest hidden tax in enterprise AI software engineering. As Google Cloud&#39;s authors note, LLM coding sessions are stateful: when an agent loads 50,000 tokens of raw files during early exploration, those tokens are not paid once—they are re-sent and re-billed (even at cached rates) on every subsequent turn of the task, compounding cost while diluting model reasoning accuracy. This aligns closely with recent independent research such as UC Berkeley&#39;s HarnessTax study showing how coding-agent wrappers inflate real-world token bills well beyond raw model pricing.
+
+Strategically, SpannerCG highlights two major shifts in late-2026 agent infrastructure. First, Google is deliberately meeting developers inside competing agent harnesses by shipping first-class plugins for Anthropic&#39;s Claude Code and OpenAI&#39;s Codex alongside Google Antigravity over open MCP—betting that the durable enterprise layer is the shared, governed context graph rather than a single CLI wrapper. Second, it reflects a broader convergence toward persistent, database-backed context layers for agents, mirroring moves like Databricks Unity Ontology for enterprise data governance.
+
+At the same time, engineering leaders should evaluate the net economics carefully. Independent coverage from Emergent News Desk and AI Weekly underscored two critical caveats: Google&#39;s up-to-50% token reduction and up-to-65% tool-call reduction are vendor-run best-case ceilings that vary by language, repo structure, and reasoning effort, and Cloud Spanner Enterprise Edition is a continuously billed managed service. Small teams with compact repositories may spend more on Spanner compute than they save in LLM tokens, whereas organizations running dozens or hundreds of agents across sprawling multi-repo microservices stand to capture compounding savings.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Codebase Context Approaches for AI Coding Agents (Dec 2026) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Approach</th><th>Storage &amp; Setup</th><th>Cross-Repo &amp; Blast Radius</th><th>Token &amp; Cost Profile</th><th>Best Fit</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Standard Agent File Search (grep / find / read)</td><td>Zero extra infra; runs locally per developer session</td><td>Requires local checkouts; frequently misses indirect callers across repos</td><td>40%–60% of turns spent exploring; early file reads re-billed every turn</td><td>Small single-repo prototypes and quick ad-hoc edits</td></tr>
+            
+            <tr><td>SpannerCG + Cloud Spanner Enterprise (Track A)</td><td>MIT CLI + billed Cloud Spanner Enterprise (min 100 PU); CMEK &amp; IAM</td><td>Shared team graph; zero-clone cross-repo queries + optional SCIP accuracy</td><td>Up to 50% fewer tokens &amp; 65% fewer tool calls (vendor A/B); ongoing Spanner bill</td><td>Multi-developer orgs running coding agents across large microservice estates</td></tr>
+            
+            <tr><td>SpannerCG + Local Spanner Omni Docker (Track B)</td><td>Free Developer Edition container (up to 4 vCPUs, 4–16 GB RAM, Linux/Apple Silicon)</td><td>Full ISO GQL property graph &amp; SCIP support on one workstation</td><td>Zero cloud Spanner billing; unauthenticated loopback gRPC (single-user only)</td><td>Individual engineers benchmarking token savings before cloud rollout</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Before provisioning a shared Cloud Spanner Enterprise instance, benchmark SpannerCG locally on one of your own multi-file repositories using Track B (Spanner Omni Developer Edition in Docker, requiring Node.js 22.16+ and 4 to 16 GB RAM). Run the same architecture or bug-fix prompt twice in fresh Claude Code, Codex, or Antigravity sessions—once without MCP and once with spannercg_explore—and compare total context tokens, tool calls, and edit accuracy against your current monthly API spend.
+
+If you move to a shared Cloud Spanner Enterprise deployment, avoid running the interactive spannercg setup wizard in a test project because its default creates an autoscaling multi-node Enterprise instance; instead, provision a minimal 100-PU Enterprise instance with --default-backup-schedule-type=NONE for Git-rebuildable graphs, wire spannercg sync --ephemeral into post-merge CI/CD, and pass language-specific --scip files for mission-critical services. Finally, if you enable --store-source for zero-clone snippets, enforce secret scanning on tracked and untracked files and grant engineers read-only roles/spanner.databaseReader per repository database.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Install SpannerCG CLI, Index a Repo &amp; Connect Claude Code / Codex / Antigravity</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Platform team: install CLI (requires Node.js 22.16+) and index a repo
+npm install -g @google-cloud/spannercg
+gcloud auth application-default login
+spannercg census --yes .
+spannercg index --scip path/to/index.scip
+
+# Optional: keep graph fresh in stateless post-merge CI/CD
+spannercg sync --ephemeral --scip path/to/index.scip
+
+# 2. Individual engineers: install the native agent plugin
+# Claude Code
+claude plugin marketplace add cloudspannerecosystem/spannercg
+claude plugin install spannercg@spannercg
+
+# OpenAI Codex
+codex plugin marketplace add cloudspannerecosystem/spannercg
+codex plugin add spannercg@spannercg
+
+# Google Antigravity
+agy plugin install https://github.com/cloudspannerecosystem/spannercg/plugin</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>Does SpannerCG require a paid Google Cloud Spanner instance to try?</h3>
+          <p>No for local testing, yes for shared team deployments. Individual developers can run SpannerCG completely locally at zero cloud cost using the free Spanner Omni Developer Edition Docker container (up to 4 vCPUs on Linux x86_64 or Apple Silicon macOS). However, shared multi-developer team graphs require a billed Cloud Spanner Enterprise Edition instance because Standard Edition does not support property graphs.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Does SpannerCG work with Claude Code and OpenAI Codex, or only Google tools?</h3>
+          <p>SpannerCG is cross-vendor over the Model Context Protocol (MCP). It ships with official plugins for Anthropic&#39;s Claude Code, OpenAI Codex, and Google Antigravity, and any other MCP-compatible coding agent can connect directly using spannercg serve --mcp or npx -y @google-cloud/spannercg connect.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Does SpannerCG upload my proprietary source code to Google&#39;s AI models?</h3>
+          <p>No. Parsing runs locally on developer workstations or inside your CI/CD runners, and graph metadata lives inside your own customer-managed Cloud Spanner instance governed by IAM, regional residency, and CMEK encryption keys. Verbatim source files are only stored inside your Spanner database if you explicitly pass --store-source (or set storeSource: true) for zero-clone snippet retrieval.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What does adding SCIP indexing change compared to default AST mode?</h3>
+          <p>Default AST mode indexes 34 languages quickly using best-effort name matching (showing 0% compiler-verified edges). Overlaying a SCIP index generated by a compiler-backed indexer such as scip-python, scip-typescript, scip-java, or scip-go upgrades references to compiler-verified bindings, eliminating ambiguous matches on overloaded methods and polymorphic calls across 10 major language families.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#SpannerCG</span><span class="tag">#MCP</span><span class="tag">#Coding Agents</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner" target="_blank" rel="noopener">Google Cloud Blog, GitHub (cloudspannerecosystem/spannercg) &amp; Emergent News Desk</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="cinetic-v3-open-source-motion-design-skill-coding-agents-github-trending.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Cinetic v3 Surges Past 5,000 GitHub Stars: MIT Motion Design Skill Lets Claude Code &amp; Codex Direct 1080p60 Launch Films From Code</span>
+          <span class="related-meta">Dec 19, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="google-gemini-helium-1m-context-high-volume-agents-api.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Google Releases Gemini Helium: Matches Claude Opus 5.5 at One-Third the Task Cost With 1M Context and Five Thinking Levels</span>
+          <span class="related-meta">Dec 19, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="meta-muse-glimmer-1-5-30b-open-weights-muse-inference-local-agents.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Meta Releases Muse Glimmer 1.5 (30B) &amp; muse-inference Under Apache 2.0: #1 Open Model Under 40B, 74.1 DeepSWE &amp; 1M Context in 32 GB RAM</span>
+          <span class="related-meta">Dec 19, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner" target="_blank" rel="noopener">Official Google Cloud Blog: Cut AI Coding Agent Token Costs With Code Graphs on Spanner ↗</a></li>
+          
+          <li><a href="https://github.com/cloudspannerecosystem/spannercg" target="_blank" rel="noopener">Official GitHub Repository: cloudspannerecosystem/spannercg (MIT, v0.1.19) ↗</a></li>
+          
+          <li><a href="https://codelabs.developers.google.com/spannercg-code-graphs-ai-agents" target="_blank" rel="noopener">Official Google Codelab: Accelerate AI Coding Agents With Spanner Code Graphs ↗</a></li>
+          
+          <li><a href="https://emergent.sh/news/google-launches-spannercg-cut-coding-agent-token-use" target="_blank" rel="noopener">Emergent News Desk: Google Launches SpannerCG to Cut Coding Agent Token Use ↗</a></li>
+          
+          <li><a href="https://aiweekly.co/alerts/google-open-sources-spannercg-says-agents-use-50-fewer-tokens" target="_blank" rel="noopener">AI Weekly: Google Open-Sources SpannerCG, Says Agents Use 50% Fewer Tokens ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html" target="_blank" rel="noopener">Related Briefing: UC Berkeley HarnessTax Study on Coding-Agent Wrapper Costs ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/databricks-unity-ontology-open-governed-context-layer-mcp-agents.html" target="_blank" rel="noopener">Related Briefing: Databricks Unity Ontology Governed Context Layer for MCP Agents ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/perplexity-for-engineering-multi-model-coding-agent-code-mode-cli.html" target="_blank" rel="noopener">Related Briefing: Perplexity for Engineering Multi-Model Coding Agent &amp; CLI ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
