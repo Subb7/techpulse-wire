@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>MIT + NO CLAUDE (MITNC-1.0) Surges Past 10,700 GitHub Stars in 29 Hours as Developers Protest Anthropic&#x27;s Pretraining Research Block</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/mit-no-claude-license-mitnc-1-0-github-trending-anthropic.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/mit-no-claude-license-mitnc-1-0-github-trending-anthropic.html</guid>
+      <pubDate>2026-12-20T18:35:00Z</pubDate>
+      <description>Published on GitHub by the-shop/mitnc on December 19, 2026, the MIT + NO CLAUDE (MITNC-1.0) source-available license has crossed 10,783 stars and 288 forks in roughly 29 hours as backlash grows over Anthropic&#x27;s December 18 decision to block public LLM pretraining research on its next Opus model. Granting standard MIT rights to everyone except Anthropic, its crawlers, and its training pipelines—and citing Article 4(3) of EU Directive 2019/790—the license explicitly warns maintainers that it is not OSI-approved open source and remains legally untested.</description>
+      <category>trending-repos</category>
+    </item>
+    <item>
       <title>NVIDIA Releases Nemotron-Labs Cascade-3 (30B-A3B): Open Hybrid Mamba-MoE Coding Model With 1M Context &amp; 85.3 Terminal-Bench 2.1</title>
       <link>https://subb7.github.io/techpulse-wire/posts/nvidia-nemotron-labs-cascade-3-30b-a3b-open-agentic-coding-model.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/nvidia-nemotron-labs-cascade-3-30b-a3b-open-agentic-coding-model.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-13T01:05:00Z</pubDate>
       <description>OpenAI added 12 manuscripts across families 382 to 384 to its public openai/math GitHub repository, claiming proofs of the abc conjecture, Schanuel&#x27;s conjecture, and the extended Riemann hypothesis for Dedekind zeta functions alongside partial Lean Comparator files and strict peer-review caveats.</description>
       <category>ai-models</category>
-    </item>
-    <item>
-      <title>Databricks Instructed-Retriever-2 Brings Wide &amp; Deep Agentic Search Across Enterprise Data at Up to 2x Faster Speeds</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/databricks-instructed-retriever-2-wide-deep-enterprise-agent-search.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/databricks-instructed-retriever-2-wide-deep-enterprise-agent-search.html</guid>
-      <pubDate>2026-12-12T18:35:00Z</pubDate>
-      <description>Databricks released Instructed-Retriever-2 (IR2), a specialized small search sub-agent powering Genie Agents and Genie One across workspace tables, unstructured documents, and apps like Slack, Jira, Google Drive, and MCP connections. Using Wide &amp; Deep test-time scaling, IR2 achieves the highest overall score on Databricks&#x27; IR Search Index while cutting median serving latency by ~77% and claiming up to 2x faster speed and 30x lower cost than frontier models.</description>
-      <category>ai-tools</category>
     </item>
   </channel>
 </rss>
