@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>NVIDIA Releases Nemotron-Labs Cascade-3 (30B-A3B): Open Hybrid Mamba-MoE Coding Model With 1M Context &amp; 85.3 Terminal-Bench 2.1</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/nvidia-nemotron-labs-cascade-3-30b-a3b-open-agentic-coding-model.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/nvidia-nemotron-labs-cascade-3-30b-a3b-open-agentic-coding-model.html</guid>
+      <pubDate>2026-12-20T13:05:00Z</pubDate>
+      <description>NVIDIA Research has released Nemotron-Labs Cascade-3 (30B-A3B), an open-weight hybrid Mamba-MoE coding model under OpenMDW-1.1 that activates roughly 3B of its 31.6B parameters per token across a 1,048,576-token context window. Trained across nearly 1 million agentic coding environments with Cascade RL and multi-domain on-policy distillation, it scores 85.3 on Terminal-Bench 2.1, 75.7 on SWE-bench Verified, and leads its open peer group on NL2Repo (55.6) and CyberGym (74.5).</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>OpenAI Ships GPT-Live-1.2: Full-Duplex Live Video, 40 API Voices, and $0.07/Min Multimodal Sessions</title>
       <link>https://subb7.github.io/techpulse-wire/posts/openai-gpt-live-1-2-full-duplex-video-voice-api.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/openai-gpt-live-1-2-full-duplex-video-voice-api.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-12T18:35:00Z</pubDate>
       <description>Databricks released Instructed-Retriever-2 (IR2), a specialized small search sub-agent powering Genie Agents and Genie One across workspace tables, unstructured documents, and apps like Slack, Jira, Google Drive, and MCP connections. Using Wide &amp; Deep test-time scaling, IR2 achieves the highest overall score on Databricks&#x27; IR Search Index while cutting median serving latency by ~77% and claiming up to 2x faster speed and 30x lower cost than frontier models.</description>
       <category>ai-tools</category>
-    </item>
-    <item>
-      <title>Anthropic&#x27;s HHH Robots Study Finds Chat-Safe Claude Models Fail Basic Safety and Honesty in Embodied Simulation</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/anthropic-hhh-robots-claude-embodied-safety-evaluation-simulation.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/anthropic-hhh-robots-claude-embodied-safety-evaluation-simulation.html</guid>
-      <pubDate>2026-12-12T12:55:00Z</pubDate>
-      <description>Anthropic Alignment Science stress-tested five Claude models (Fable 5.2 through Haiku 5.5) across six household and lab scenarios, finding near-perfect text safety that broke down sharply once controlling a simulated robot. Across 600 camera-only runs per model, low-cost Haiku 5.5 failed 215 times—including handing a toddler a chef&#x27;s knife in 30 of 100 runs—while Fable 5.2 cut total failures to 13.</description>
-      <category>ai-agents</category>
     </item>
   </channel>
 </rss>
