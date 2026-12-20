@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>OpenAI Ships GPT-Live-1.2: Full-Duplex Live Video, 40 API Voices, and $0.07/Min Multimodal Sessions — TechPulse Wire</title>
+  <meta name="description" content="OpenAI has released GPT-Live-1.2, its first live model with native full-duplex video and phone screen sharing across ChatGPT, Codex, Dots, and the OpenAI API. Priced at $0.05/min for audio and $0.07/min with active video, it pairs a dedicated frontend perception layer with backend model delegation and scores 94.0% on Full-Duplex-Bench 1.5 background speech handling." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/openai-gpt-live-1-2-full-duplex-video-voice-api.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="OpenAI Ships GPT-Live-1.2: Full-Duplex Live Video, 40 API Voices, and $0.07/Min Multimodal Sessions" />
+  <meta property="og:description" content="OpenAI has released GPT-Live-1.2, its first live model with native full-duplex video and phone screen sharing across ChatGPT, Codex, Dots, and the OpenAI API. Priced at $0.05/min for audio and $0.07/min with active video, it pairs a dedicated frontend perception layer with backend model delegation and scores 94.0% on Full-Duplex-Bench 1.5 background speech handling." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/openai-gpt-live-1-2-full-duplex-video-voice-api.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "OpenAI Ships GPT-Live-1.2: Full-Duplex Live Video, 40 API Voices, and $0.07/Min Multimodal Sessions",
+  "description": "OpenAI has released GPT-Live-1.2, its first live model with native full-duplex video and phone screen sharing across ChatGPT, Codex, Dots, and the OpenAI API. Priced at $0.05/min for audio and $0.07/min with active video, it pairs a dedicated frontend perception layer with backend model delegation and scores 94.0% on Full-Duplex-Bench 1.5 background speech handling.",
+  "datePublished": "2026-12-20T07:30:00Z",
+  "dateModified": "2026-12-20T07:30:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/openai-gpt-live-1-2-full-duplex-video-voice-api.html"
+  },
+  "articleSection": "AI Tools",
+  "keywords": "OpenAI, GPT-Live-1.2, Multimodal API",
+  "citation": "https://openai.com/index/introducing-gpt-live-1-2/"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does OpenAI GPT-Live-1.2 cost in the API?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OpenAI bills GPT-Live-1.2 per second at $0.05/min for active audio, $0.07/min when active video is shared ($0.05 audio plus a $0.02 video supplement), and $0.02/min during eligible WebRTC standby with paused inference. Backend model tokens and tool calls triggered via Responses or client delegation are billed separately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between GPT-Live-1.2 and GPT-Live-1.2 Quip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GPT-Live-1.2 supports full-duplex audio and live video, is the default voice model for Plus, Pro, Business, and Enterprise users across ChatGPT, Codex, and Dots, and is available in the OpenAI API. GPT-Live-1.2 Quip is an audio-only variant serving Free and Go ChatGPT users (Go gets 3 hours per rolling 24 hours) and is not available via the API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the GPT-Live-1.2 frontend model call tools directly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. In OpenAI's two-part live architecture, the frontend GPT-Live-1.2 model only handles listening, speaking, and visual perception, and its only actions are delegating a request to a backend model (such as GPT-6.3 Astra) or ending the call."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is live camera and phone screen sharing available today?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In ChatGPT, live camera video and phone screen sharing with GPT-Live-1.2 are available on iOS and Android for Plus, Pro, Business, and Enterprise users without consuming plan limits faster than audio-only voice. Developers can build cross-platform live video apps using the OpenAI Live API over WebRTC, WebSockets, or SIP."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-tools">AI Tools</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #8b5cf6">AI Tools</span>
+      
+      <span class="meta-dot">Dec 20, 2026 · 6 min read</span>
+    </div>
+
+    <h1>OpenAI Ships GPT-Live-1.2: Full-Duplex Live Video, 40 API Voices, and $0.07/Min Multimodal Sessions</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/openai-gpt-live-1-2-full-duplex-video-voice-api.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">OpenAI has released GPT-Live-1.2, its first live model with native full-duplex video and phone screen sharing across ChatGPT, Codex, Dots, and the OpenAI API. Priced at $0.05/min for audio and $0.07/min with active video, it pairs a dedicated frontend perception layer with backend model delegation and scores 94.0% on Full-Duplex-Bench 1.5 background speech handling.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>Native Full-Duplex Video:</strong> GPT-Live-1.2 simultaneously listens, speaks, and sees live camera feeds or shared phone screens on iOS and Android, adjusting answers in real time and proactively speaking up when visual context changes.</li>
+        
+        <li><strong>Two-Part Delegation Architecture:</strong> The frontend model handles voice, interruption timing, and vision but cannot invoke tools directly; instead, it delegates complex reasoning and tool execution to a separate backend model such as GPT-6.3 Astra via Responses or client delegation.</li>
+        
+        <li><strong>Session Pricing &amp; Controls:</strong> API sessions via POST /v1/live/sessions run over WebRTC (with Instant Connect), WebSockets, or SIP at $0.05/min for active audio, $0.07/min when video is active, and $0.02/min in eligible WebRTC standby, plus a new speech_eagerness tuning parameter.</li>
+        
+        <li><strong>Voice &amp; Video Benchmarks:</strong> Paired with GPT-6.3 Astra, GPT-Live-1.2 leads 4 of 5 voice and 4 of 5 video benchmarks in OpenAI&#39;s launch evaluation, hitting 91.3% on English tau-Voice 2.0, 94.0% on Full-Duplex-Bench 1.5 side-conversation filtering (up from 60.0% on 1.1), and 80.0% on AV-SpeakerBench.</li>
+        
+        <li><strong>Watch Out For:</strong> Frontend session pricing excludes separate backend model and tool token charges, live camera and screen sharing in ChatGPT are currently iOS and Android only, GPT-Live-1.2 Quip is excluded from the API, and OpenAI rates the frontend model High under its Preparedness Framework for biological and chemical risks while noting video can still miss fast motion or tiny text.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>On December 18, 2026, OpenAI launched GPT-Live-1.2 and its audio-only sibling GPT-Live-1.2 Quip, replacing the legacy Advanced Voice mode retired earlier this month. GPT-Live-1.2 is now the default voice model in ChatGPT, Codex, and Dots for Plus, Pro, Business, and Enterprise subscribers, adding live camera video and phone screen sharing on iOS and Android without burning through subscription allowances faster when video is enabled. Free and Go tiers receive GPT-Live-1.2 Quip (with Go capped at 3 hours per rolling 24-hour window), though Quip remains consumer-only and is not exposed in the developer API.
+
+Architecturally, GPT-Live-1.2 doubles down on a strict two-layer design. The frontend voice-and-video model manages real-time listening, speaking, and visual tracking, and has only two permitted actions: delegating a request to a backend model or ending the call. Deeper reasoning, enterprise CRM lookups, and tool calls are handed off via Responses delegation (which now supports an include_input_audio flag to forward raw caller audio alongside transcripts) or client delegation to a separate backend model such as GPT-6.3 Astra. OpenAI also rolled out 15 new voices in ChatGPT—bringing the catalog to 41 voices across 11 languages including UK, Indian, Australian, and Irish English, Egyptian Arabic, Mandarin, Peninsular Spanish, and Turkish—alongside 10 new API voices (including aabha for Indian English) for 40 API voices in total.
+
+In OpenAI&#39;s published benchmark tables (tested with GPT-6.3 Astra as backend), GPT-Live-1.2 finished first or tied on 4 of 5 streaming video tests and 4 of 5 voice tests. Highlights include 88.3% on multilingual tau-Voice 2.0, 91.3% on English tau-Voice 2.0, 60.8% pass^3 on multilingual tau-Entity (versus 50.2% for Gemini Live 1 High and 34.0% for GPT-Live-1.1), and a 34-point leap to 94.0% on Full-Duplex-Bench 1.5 side-conversation and background-speech rejection. On video, it reached 52.3% on ProactiveVideoQA, 37.7% mean temporal IoU on Charades, 44.7% on RepCount-A, 80.0% on AV-SpeakerBench, and 61.5% on OmniInteract (trailing Gemini 4 Live High at 62.0%). Early launch partners reported concrete production lifts: Fin Voice cited roughly 20% higher answer reliability and an order-of-magnitude drop in voice hallucinations over GPT-Live-1.1, HubSpot Breeze saw 79 of 80 spoken CRM requests delegated accurately, Sable Aidan hit 94% click-timing accuracy, noon E-Commerce improved dialectal Arabic number recognition, and Be My Eyes deployed live visual guidance for blind and low-vision users.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>GPT-Live-1.2 arrives just one day after Google introduced Gemini Live 1 and Gemini Live Duplex 1, turning real-time multimodal voice-and-video agents into a head-to-head infrastructure race for developers. Rather than forcing a single monolithic model to balance sub-second conversational acoustics with heavy enterprise reasoning, OpenAI&#39;s split frontend-backend delegation lets engineering teams lock in predictable per-second media billing ($0.05/min audio, $0.07/min audio plus video) while independently swapping or scaling their backend reasoning model such as GPT-6.3 Astra.
+
+The biggest practical win for production voice apps is the jump from 60.0% to 94.0% on background speech and side-conversation filtering. Real-world contact centers, retail floors, kitchens, and field-service technicians rarely operate in quiet rooms; models that constantly interrupt whenever a bystander speaks or a TV plays in the background are unusable outside demos. Pairing that noise resilience with the new speech_eagerness knob (low, medium, high) and WebRTC Instant Connect pre-negotiation removes two of the most common failure modes in live agent deployments: awkward turn-taking and slow call pickup.
+
+At the same time, OpenAI&#39;s Deployment Safety Hub system card marks a milestone for multimodal governance: GPT-Live-1.2 is the first GPT-Live model assessed at the High risk threshold for biological and chemical capabilities under OpenAI&#39;s Preparedness Framework, and that rating applies to the frontend perception model itself regardless of which backend model a developer attaches. Teams shipping healthcare, lab, or industrial visual assistants should also weigh OpenAI&#39;s explicit caveat that live video can still miss rapid movements, misread small printed text, or assume a skipped step was completed.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>GPT-Live-1.2 vs. Leading Realtime Voice &amp; Video Models (Dec 2026) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Capability / Metric</th><th>GPT-Live-1.2 (Astra 6.3)</th><th>Gemini Live Duplex 1 Med</th><th>Gemini 4 Live High</th><th>GPT-Live-1.1</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Native Full-Duplex Video</td><td>Yes ($0.07/min active)</td><td>Yes (streaming audio/video)</td><td>Yes (multimodal live)</td><td>Audio only ($0.05/min)</td></tr>
+            
+            <tr><td>tau-Voice 2.0 (Multilingual)</td><td>88.3%</td><td>82.0%*</td><td>79.0%*</td><td>83.6%</td></tr>
+            
+            <tr><td>Full-Duplex-Bench 1.5 (Background Speech)</td><td>94.0%</td><td>81.0%*</td><td>21.5%*</td><td>60.0%</td></tr>
+            
+            <tr><td>Full-Duplex-Bench 1.5 (Interruptions)</td><td>95.5%</td><td>92.7%</td><td>N/A in table</td><td>94.7%</td></tr>
+            
+            <tr><td>ProactiveVideoQA (PAUC@0.5)</td><td>52.3% (50.6% WEB+EGO)</td><td>37.7%</td><td>49.8% (WEB+EGO)</td><td>N/A</td></tr>
+            
+            <tr><td>OmniInteract (Global IA-QTF1)</td><td>61.5%</td><td>57.8%</td><td>62.0%</td><td>N/A</td></tr>
+            
+            <tr><td>AV-SpeakerBench (Streaming MCQ)</td><td>80.0%</td><td>54.4%</td><td>N/A in table</td><td>N/A</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Budget GPT-Live-1.2 as a two-tier bill before moving to production: the headline $0.05/min audio and $0.07/min video rates cover only the frontend live session, while every delegated backend reasoning call and tool invocation (for example on GPT-6.3 Astra) bills separately. Use WebRTC Instant Connect to pre-negotiate SDP before the user taps Talk, tune speech_eagerness to low for dictation or noisy environments and high for rapid customer support, and remember that muting a microphone does not trigger the $0.02/min standby rate—you must explicitly pause inference via eligible WebRTC standby when users are idle. Because live video can misread small labels or miss fast hand motions, pair visual guidance flows with an explicit confirmation prompt or still-frame check before triggering irreversible actions.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Create a GPT-Live-1.2 WebRTC Session with Responses Delegation (cURL)</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code>curl -X POST https://api.openai.com/v1/live/sessions \
+  -H &#34;Authorization: Bearer $OPENAI_API_KEY&#34; \
+  -H &#34;Content-Type: application/json&#34; \
+  -d &#39;{
+    &#34;model&#34;: &#34;gpt-live-1.2&#34;,
+    &#34;voice&#34;: &#34;aabha&#34;,
+    &#34;speech_eagerness&#34;: &#34;medium&#34;,
+    &#34;modalities&#34;: [&#34;audio&#34;, &#34;video&#34;],
+    &#34;delegation&#34;: {
+      &#34;type&#34;: &#34;responses&#34;,
+      &#34;model&#34;: &#34;gpt-6.3-astra&#34;,
+      &#34;include_input_audio&#34;: true
+    }
+  }&#39;</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>How much does OpenAI GPT-Live-1.2 cost in the API?</h3>
+          <p>OpenAI bills GPT-Live-1.2 per second at $0.05/min for active audio, $0.07/min when active video is shared ($0.05 audio plus a $0.02 video supplement), and $0.02/min during eligible WebRTC standby with paused inference. Backend model tokens and tool calls triggered via Responses or client delegation are billed separately.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What is the difference between GPT-Live-1.2 and GPT-Live-1.2 Quip?</h3>
+          <p>GPT-Live-1.2 supports full-duplex audio and live video, is the default voice model for Plus, Pro, Business, and Enterprise users across ChatGPT, Codex, and Dots, and is available in the OpenAI API. GPT-Live-1.2 Quip is an audio-only variant serving Free and Go ChatGPT users (Go gets 3 hours per rolling 24 hours) and is not available via the API.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Can the GPT-Live-1.2 frontend model call tools directly?</h3>
+          <p>No. In OpenAI&#39;s two-part live architecture, the frontend GPT-Live-1.2 model only handles listening, speaking, and visual perception, and its only actions are delegating a request to a backend model (such as GPT-6.3 Astra) or ending the call.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Where is live camera and phone screen sharing available today?</h3>
+          <p>In ChatGPT, live camera video and phone screen sharing with GPT-Live-1.2 are available on iOS and Android for Plus, Pro, Business, and Enterprise users without consuming plan limits faster than audio-only voice. Developers can build cross-platform live video apps using the OpenAI Live API over WebRTC, WebSockets, or SIP.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#OpenAI</span><span class="tag">#GPT-Live-1.2</span><span class="tag">#Multimodal API</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://openai.com/index/introducing-gpt-live-1-2/" target="_blank" rel="noopener">OpenAI Official Blog, Deployment Safety Hub &amp; Build Fast with AI</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="google-spannercg-open-source-code-graph-mcp-coding-agents.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">Google Open-Sources SpannerCG: Shared Code Graph MCP Server Cuts Coding Agent Token Use Up to 50%</span>
+          <span class="related-meta">Dec 20, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="cinetic-v3-open-source-motion-design-skill-coding-agents-github-trending.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Cinetic v3 Surges Past 5,000 GitHub Stars: MIT Motion Design Skill Lets Claude Code &amp; Codex Direct 1080p60 Launch Films From Code</span>
+          <span class="related-meta">Dec 19, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="google-gemini-helium-1m-context-high-volume-agents-api.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Google Releases Gemini Helium: Matches Claude Opus 5.5 at One-Third the Task Cost With 1M Context and Five Thinking Levels</span>
+          <span class="related-meta">Dec 19, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://openai.com/index/introducing-gpt-live-1-2/" target="_blank" rel="noopener">OpenAI Official Announcement: Introducing GPT-Live-1.2 ↗</a></li>
+          
+          <li><a href="https://deploymentsafety.openai.com/gpt-live-1-2" target="_blank" rel="noopener">OpenAI Deployment Safety Hub: GPT-Live-1.2 System Card ↗</a></li>
+          
+          <li><a href="https://developers.openai.com/api/docs/guides/live" target="_blank" rel="noopener">OpenAI Developers: Live API Guide ↗</a></li>
+          
+          <li><a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">OpenAI Developers: API Pricing (Live Session Rates) ↗</a></li>
+          
+          <li><a href="https://www.buildfastwithai.com/blogs/gpt-live-1-2-review" target="_blank" rel="noopener">Build Fast with AI: Independent Technical Review of GPT-Live-1.2 ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/google-gemini-live-1-and-gemini-live-duplex-1-full-duplex-audio-video.html" target="_blank" rel="noopener">Related TechPulse Wire: Google Gemini Live 1 &amp; Gemini Live Duplex 1 ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/openai-skydive-real-time-voice-computer-use-macos-gpt-6-1-terra.html" target="_blank" rel="noopener">Related TechPulse Wire: OpenAI Skydive Real-Time Voice Computer Use ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/openai-gpt-6-3-astra-native-audio-video-24-hour-persistent-mode.html" target="_blank" rel="noopener">Related TechPulse Wire: OpenAI GPT-6.3 Astra Native Audio-Video &amp; 24-Hour Mode ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
