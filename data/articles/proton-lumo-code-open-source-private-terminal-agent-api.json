@@ -4,7 +4,7 @@
   "category": "ai-tools",
   "source_type": "github",
   "title": "Proton Launches Lumo Code & Lumo API: Open-Source Rust Terminal Coding Agent With Client-Side Encryption, Local PII Masking & Swiss/EU Inference",
-  "summary": "Launched December 10, 2026 by Swiss privacy provider Proton, Lumo Code (ProtonLumo/lumo-code, GPL-3.0, Rust) brings an open-source terminal coding agent to macOS, Windows, and Linux alongside an OpenAI-compatible Lumo API priced at $0.25/$1.00 (Lite) and $1.50/$5.00 (Max) per million tokens. Combining device-side request encryption, zero-access session storage, local `/privacy on` PII masking, hash-chained `lumo verify` audit logs, MCP/ACP integrations, and BYO-model support (OpenAI, Anthropic, Ollama, LM Studio), it gives privacy-sensitive engineering teams a verifiable alternative to US-hosted wrappers.",
+  "summary": "Launched December 10, 2026 by Swiss privacy provider Proton, Lumo Code (ProtonLumo/lumo-code, GPL-3.0, Rust) brings an open-source terminal coding agent to macOS, Windows, and Linux alongside an OpenAI-compatible Lumo API priced at $0.25/$1.00 (Lite) and $1.50/$5.00 (Max) per million tokens. Combining device-side request encryption, zero-access session storage, local /privacy on PII masking, hash-chained lumo verify audit logs, MCP/ACP integrations, and BYO-model support (OpenAI, Anthropic, Ollama, LM Studio), it gives privacy-sensitive engineering teams a verifiable alternative to US-hosted wrappers.",
   "tags": [
     "Lumo Code",
     "Proton AI",
