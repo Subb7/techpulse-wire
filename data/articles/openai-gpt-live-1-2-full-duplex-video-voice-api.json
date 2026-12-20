@@ -1,0 +1,160 @@
+{
+  "id": "2026-12-20-openai-gpt-live-1-2-full-duplex-video-voice-api",
+  "slug": "openai-gpt-live-1-2-full-duplex-video-voice-api",
+  "category": "ai-tools",
+  "source_type": "official",
+  "title": "OpenAI Ships GPT-Live-1.2: Full-Duplex Live Video, 40 API Voices, and $0.07/Min Multimodal Sessions",
+  "summary": "OpenAI has released GPT-Live-1.2, its first live model with native full-duplex video and phone screen sharing across ChatGPT, Codex, Dots, and the OpenAI API. Priced at $0.05/min for audio and $0.07/min with active video, it pairs a dedicated frontend perception layer with backend model delegation and scores 94.0% on Full-Duplex-Bench 1.5 background speech handling.",
+  "tags": [
+    "OpenAI",
+    "GPT-Live-1.2",
+    "Multimodal API"
+  ],
+  "source_name": "OpenAI Official Blog, Deployment Safety Hub & Build Fast with AI",
+  "source_url": "https://openai.com/index/introducing-gpt-live-1-2/",
+  "published_at": "2026-12-20T07:30:00Z",
+  "display_date": "Dec 20, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "Native Full-Duplex Video",
+      "text": "GPT-Live-1.2 simultaneously listens, speaks, and sees live camera feeds or shared phone screens on iOS and Android, adjusting answers in real time and proactively speaking up when visual context changes."
+    },
+    {
+      "label": "Two-Part Delegation Architecture",
+      "text": "The frontend model handles voice, interruption timing, and vision but cannot invoke tools directly; instead, it delegates complex reasoning and tool execution to a separate backend model such as GPT-6.3 Astra via Responses or client delegation."
+    },
+    {
+      "label": "Session Pricing & Controls",
+      "text": "API sessions via POST /v1/live/sessions run over WebRTC (with Instant Connect), WebSockets, or SIP at $0.05/min for active audio, $0.07/min when video is active, and $0.02/min in eligible WebRTC standby, plus a new speech_eagerness tuning parameter."
+    },
+    {
+      "label": "Voice & Video Benchmarks",
+      "text": "Paired with GPT-6.3 Astra, GPT-Live-1.2 leads 4 of 5 voice and 4 of 5 video benchmarks in OpenAI's launch evaluation, hitting 91.3% on English tau-Voice 2.0, 94.0% on Full-Duplex-Bench 1.5 side-conversation filtering (up from 60.0% on 1.1), and 80.0% on AV-SpeakerBench."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "Frontend session pricing excludes separate backend model and tool token charges, live camera and screen sharing in ChatGPT are currently iOS and Android only, GPT-Live-1.2 Quip is excluded from the API, and OpenAI rates the frontend model High under its Preparedness Framework for biological and chemical risks while noting video can still miss fast motion or tiny text."
+    }
+  ],
+  "what_happened": "On December 18, 2026, OpenAI launched GPT-Live-1.2 and its audio-only sibling GPT-Live-1.2 Quip, replacing the legacy Advanced Voice mode retired earlier this month. GPT-Live-1.2 is now the default voice model in ChatGPT, Codex, and Dots for Plus, Pro, Business, and Enterprise subscribers, adding live camera video and phone screen sharing on iOS and Android without burning through subscription allowances faster when video is enabled. Free and Go tiers receive GPT-Live-1.2 Quip (with Go capped at 3 hours per rolling 24-hour window), though Quip remains consumer-only and is not exposed in the developer API.\n\nArchitecturally, GPT-Live-1.2 doubles down on a strict two-layer design. The frontend voice-and-video model manages real-time listening, speaking, and visual tracking, and has only two permitted actions: delegating a request to a backend model or ending the call. Deeper reasoning, enterprise CRM lookups, and tool calls are handed off via Responses delegation (which now supports an include_input_audio flag to forward raw caller audio alongside transcripts) or client delegation to a separate backend model such as GPT-6.3 Astra. OpenAI also rolled out 15 new voices in ChatGPT—bringing the catalog to 41 voices across 11 languages including UK, Indian, Australian, and Irish English, Egyptian Arabic, Mandarin, Peninsular Spanish, and Turkish—alongside 10 new API voices (including aabha for Indian English) for 40 API voices in total.\n\nIn OpenAI's published benchmark tables (tested with GPT-6.3 Astra as backend), GPT-Live-1.2 finished first or tied on 4 of 5 streaming video tests and 4 of 5 voice tests. Highlights include 88.3% on multilingual tau-Voice 2.0, 91.3% on English tau-Voice 2.0, 60.8% pass^3 on multilingual tau-Entity (versus 50.2% for Gemini Live 1 High and 34.0% for GPT-Live-1.1), and a 34-point leap to 94.0% on Full-Duplex-Bench 1.5 side-conversation and background-speech rejection. On video, it reached 52.3% on ProactiveVideoQA, 37.7% mean temporal IoU on Charades, 44.7% on RepCount-A, 80.0% on AV-SpeakerBench, and 61.5% on OmniInteract (trailing Gemini 4 Live High at 62.0%). Early launch partners reported concrete production lifts: Fin Voice cited roughly 20% higher answer reliability and an order-of-magnitude drop in voice hallucinations over GPT-Live-1.1, HubSpot Breeze saw 79 of 80 spoken CRM requests delegated accurately, Sable Aidan hit 94% click-timing accuracy, noon E-Commerce improved dialectal Arabic number recognition, and Be My Eyes deployed live visual guidance for blind and low-vision users.",
+  "why_it_matters": "GPT-Live-1.2 arrives just one day after Google introduced Gemini Live 1 and Gemini Live Duplex 1, turning real-time multimodal voice-and-video agents into a head-to-head infrastructure race for developers. Rather than forcing a single monolithic model to balance sub-second conversational acoustics with heavy enterprise reasoning, OpenAI's split frontend-backend delegation lets engineering teams lock in predictable per-second media billing ($0.05/min audio, $0.07/min audio plus video) while independently swapping or scaling their backend reasoning model such as GPT-6.3 Astra.\n\nThe biggest practical win for production voice apps is the jump from 60.0% to 94.0% on background speech and side-conversation filtering. Real-world contact centers, retail floors, kitchens, and field-service technicians rarely operate in quiet rooms; models that constantly interrupt whenever a bystander speaks or a TV plays in the background are unusable outside demos. Pairing that noise resilience with the new speech_eagerness knob (low, medium, high) and WebRTC Instant Connect pre-negotiation removes two of the most common failure modes in live agent deployments: awkward turn-taking and slow call pickup.\n\nAt the same time, OpenAI's Deployment Safety Hub system card marks a milestone for multimodal governance: GPT-Live-1.2 is the first GPT-Live model assessed at the High risk threshold for biological and chemical capabilities under OpenAI's Preparedness Framework, and that rating applies to the frontend perception model itself regardless of which backend model a developer attaches. Teams shipping healthcare, lab, or industrial visual assistants should also weigh OpenAI's explicit caveat that live video can still miss rapid movements, misread small printed text, or assume a skipped step was completed.",
+  "comparison": {
+    "title": "GPT-Live-1.2 vs. Leading Realtime Voice & Video Models (Dec 2026)",
+    "headers": [
+      "Capability / Metric",
+      "GPT-Live-1.2 (Astra 6.3)",
+      "Gemini Live Duplex 1 Med",
+      "Gemini 4 Live High",
+      "GPT-Live-1.1"
+    ],
+    "rows": [
+      [
+        "Native Full-Duplex Video",
+        "Yes ($0.07/min active)",
+        "Yes (streaming audio/video)",
+        "Yes (multimodal live)",
+        "Audio only ($0.05/min)"
+      ],
+      [
+        "tau-Voice 2.0 (Multilingual)",
+        "88.3%",
+        "82.0%*",
+        "79.0%*",
+        "83.6%"
+      ],
+      [
+        "Full-Duplex-Bench 1.5 (Background Speech)",
+        "94.0%",
+        "81.0%*",
+        "21.5%*",
+        "60.0%"
+      ],
+      [
+        "Full-Duplex-Bench 1.5 (Interruptions)",
+        "95.5%",
+        "92.7%",
+        "N/A in table",
+        "94.7%"
+      ],
+      [
+        "ProactiveVideoQA (PAUC@0.5)",
+        "52.3% (50.6% WEB+EGO)",
+        "37.7%",
+        "49.8% (WEB+EGO)",
+        "N/A"
+      ],
+      [
+        "OmniInteract (Global IA-QTF1)",
+        "61.5%",
+        "57.8%",
+        "62.0%",
+        "N/A"
+      ],
+      [
+        "AV-SpeakerBench (Streaming MCQ)",
+        "80.0%",
+        "54.4%",
+        "N/A in table",
+        "N/A"
+      ]
+    ]
+  },
+  "builder_takeaway": "Budget GPT-Live-1.2 as a two-tier bill before moving to production: the headline $0.05/min audio and $0.07/min video rates cover only the frontend live session, while every delegated backend reasoning call and tool invocation (for example on GPT-6.3 Astra) bills separately. Use WebRTC Instant Connect to pre-negotiate SDP before the user taps Talk, tune speech_eagerness to low for dictation or noisy environments and high for rapid customer support, and remember that muting a microphone does not trigger the $0.02/min standby rate—you must explicitly pause inference via eligible WebRTC standby when users are idle. Because live video can misread small labels or miss fast hand motions, pair visual guidance flows with an explicit confirmation prompt or still-frame check before triggering irreversible actions.",
+  "quick_start": {
+    "label": "Create a GPT-Live-1.2 WebRTC Session with Responses Delegation (cURL)",
+    "code": "curl -X POST https://api.openai.com/v1/live/sessions \\\n  -H \"Authorization: Bearer $OPENAI_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"model\": \"gpt-live-1.2\",\n    \"voice\": \"aabha\",\n    \"speech_eagerness\": \"medium\",\n    \"modalities\": [\"audio\", \"video\"],\n    \"delegation\": {\n      \"type\": \"responses\",\n      \"model\": \"gpt-6.3-astra\",\n      \"include_input_audio\": true\n    }\n  }'"
+  },
+  "resources": [
+    {
+      "label": "OpenAI Official Announcement: Introducing GPT-Live-1.2",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+    },
+    {
+      "label": "OpenAI Deployment Safety Hub: GPT-Live-1.2 System Card",
+      "url": "https://deploymentsafety.openai.com/gpt-live-1-2"
+    },
+    {
+      "label": "OpenAI Developers: Live API Guide",
+      "url": "https://developers.openai.com/api/docs/guides/live"
+    },
+    {
+      "label": "OpenAI Developers: API Pricing (Live Session Rates)",
+      "url": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "label": "Build Fast with AI: Independent Technical Review of GPT-Live-1.2",
+      "url": "https://www.buildfastwithai.com/blogs/gpt-live-1-2-review"
+    },
+    {
+      "label": "Related TechPulse Wire: Google Gemini Live 1 & Gemini Live Duplex 1",
+      "url": "https://subb7.github.io/techpulse-wire/posts/google-gemini-live-1-and-gemini-live-duplex-1-full-duplex-audio-video.html"
+    },
+    {
+      "label": "Related TechPulse Wire: OpenAI Skydive Real-Time Voice Computer Use",
+      "url": "https://subb7.github.io/techpulse-wire/posts/openai-skydive-real-time-voice-computer-use-macos-gpt-6-1-terra.html"
+    },
+    {
+      "label": "Related TechPulse Wire: OpenAI GPT-6.3 Astra Native Audio-Video & 24-Hour Mode",
+      "url": "https://subb7.github.io/techpulse-wire/posts/openai-gpt-6-3-astra-native-audio-video-24-hour-persistent-mode.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How much does OpenAI GPT-Live-1.2 cost in the API?",
+      "a": "OpenAI bills GPT-Live-1.2 per second at $0.05/min for active audio, $0.07/min when active video is shared ($0.05 audio plus a $0.02 video supplement), and $0.02/min during eligible WebRTC standby with paused inference. Backend model tokens and tool calls triggered via Responses or client delegation are billed separately."
+    },
+    {
+      "q": "What is the difference between GPT-Live-1.2 and GPT-Live-1.2 Quip?",
+      "a": "GPT-Live-1.2 supports full-duplex audio and live video, is the default voice model for Plus, Pro, Business, and Enterprise users across ChatGPT, Codex, and Dots, and is available in the OpenAI API. GPT-Live-1.2 Quip is an audio-only variant serving Free and Go ChatGPT users (Go gets 3 hours per rolling 24 hours) and is not available via the API."
+    },
+    {
+      "q": "Can the GPT-Live-1.2 frontend model call tools directly?",
+      "a": "No. In OpenAI's two-part live architecture, the frontend GPT-Live-1.2 model only handles listening, speaking, and visual perception, and its only actions are delegating a request to a backend model (such as GPT-6.3 Astra) or ending the call."
+    },
+    {
+      "q": "Where is live camera and phone screen sharing available today?",
+      "a": "In ChatGPT, live camera video and phone screen sharing with GPT-Live-1.2 are available on iOS and Android for Plus, Pro, Business, and Enterprise users without consuming plan limits faster than audio-only voice. Developers can build cross-platform live video apps using the OpenAI Live API over WebRTC, WebSockets, or SIP."
+    }
+  ]
+}
