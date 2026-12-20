@@ -1,8 +1,28 @@
 {
   "site": "TechPulse Wire",
-  "generated_at": "2026-12-19 19:11 UTC",
-  "count": 74,
+  "generated_at": "2026-12-20 01:31 UTC",
+  "count": 75,
   "articles": [
+    {
+      "id": "2026-12-20-google-spannercg-open-source-code-graph-mcp-coding-agents",
+      "slug": "google-spannercg-open-source-code-graph-mcp-coding-agents",
+      "category": "ai-agents",
+      "category_name": "Agents & Automation",
+      "source_type": "official",
+      "title": "Google Open-Sources SpannerCG: Shared Code Graph MCP Server Cuts Coding Agent Token Use Up to 50%",
+      "summary": "Google Cloud has open-sourced SpannerCG (@google-cloud/spannercg v0.1.19, MIT), an MCP code-graph indexer backed by Cloud Spanner Enterprise or local Docker Spanner Omni that lets coding agents query symbol definitions, call paths, and blast radius instead of scanning raw files. In internal A/B tests across open-source repositories, Google reports up to 50% fewer tokens and up to 65% fewer tool calls across Claude Code, Google Antigravity, and OpenAI Codex.",
+      "tags": [
+        "SpannerCG",
+        "MCP",
+        "Coding Agents"
+      ],
+      "source_name": "Google Cloud Blog, GitHub (cloudspannerecosystem/spannercg) & Emergent News Desk",
+      "source_url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+      "published_at": "2026-12-20T01:35:00Z",
+      "display_date": "Dec 20, 2026",
+      "read_minutes": 6,
+      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/google-spannercg-open-source-code-graph-mcp-coding-agents.html"
+    },
     {
       "id": "2026-12-19-cinetic-v3-open-source-motion-design-skill-coding-agents-github-trending",
       "slug": "cinetic-v3-open-source-motion-design-skill-coding-agents-github-trending",
@@ -982,26 +1002,6 @@
       "display_date": "Dec 07, 2026",
       "read_minutes": 5,
       "canonical_url": "https://subb7.github.io/techpulse-wire/posts/basalt-v0-7-1-blackwell-local-inference-engine-qwen4-35b-a3b.html"
-    },
-    {
-      "id": "openai-mcpfs-linux-fuse-virtiofs-2026-12-07",
-      "slug": "openai-mcpfs-mount-mcp-servers-read-only-linux-filesystem",
-      "category": "ai-agents",
-      "category_name": "Agents & Automation",
-      "source_type": "Open-Source Release & Agent Infrastructure",
-      "title": "OpenAI Open-Sources mcpfs: Rust Adapter Mounting MCP Servers as Read-Only Linux Filesystems for Shell & VM Agents",
-      "summary": "Surging past 2,560 GitHub stars by December 7, 2026 under the Apache 2.0 license, OpenAI's Rust workspace openai/mcpfs mounts one or more Model Context Protocol (MCP) servers as a read-only Linux filesystem over FUSE 3 or vhost-user virtio-fs. Agents read MCP resources and SHA-256-verified skills with cat and grep while invoking MCP tools as executable Bash scripts—keeping host credentials isolated outside sandboxed QEMU guest VMs.",
-      "tags": [
-        "OpenAI mcpfs",
-        "MCP Agents",
-        "Linux FUSE"
-      ],
-      "source_name": "OpenAI (GitHub) / DVNC Dev & Emergent",
-      "source_url": "https://github.com/openai/mcpfs",
-      "published_at": "2026-12-07T01:15:00Z",
-      "display_date": "Dec 07, 2026",
-      "read_minutes": 5,
-      "canonical_url": "https://subb7.github.io/techpulse-wire/posts/openai-mcpfs-mount-mcp-servers-read-only-linux-filesystem.html"
     }
   ]
 }
