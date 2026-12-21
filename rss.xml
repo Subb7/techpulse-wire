@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Earendil Releases Pi Roam: Open-Source Multiplayer Agentic OS Built on Pi Durable, Raises $25M Seed</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/earendil-pi-roam-open-source-agentic-os-25m-seed.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/earendil-pi-roam-open-source-agentic-os-25m-seed.html</guid>
+      <pubDate>2026-12-21T19:15:00Z</pubDate>
+      <description>Vienna-based Earendil, maker of the 128k-star MIT-licensed Pi agent harness, has released Pi Roam in public alpha—an open-source, multiplayer agentic operating system built on Pi Durable that lets teams spin up, reprogram, share, and wind down live agentic apps on their own hardware. Alongside the launch, the Public Benefit Corporation closed a $25 million seed round led by Union Square Ventures, Accel, and Balderton to pair open-source Pi with its optional Radius cloud service.</description>
+      <category>ai-agents</category>
+    </item>
+    <item>
       <title>RedAmon v8: MIT-Licensed Self-Hosted AI Pentesting Framework Hits 101/104 on XBOW, Adds White-Box Mode &amp; Bidirectional MCP</title>
       <link>https://subb7.github.io/techpulse-wire/posts/redamon-v8-open-source-ai-penetration-testing-mcp-xbow.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/redamon-v8-open-source-ai-penetration-testing-mcp-xbow.html</guid>
@@ -234,14 +242,6 @@
       <guid>https://subb7.github.io/techpulse-wire/posts/aleph-alpha-bienenelfe-mini-11-9b-moe-open-weights-apache-2.html</guid>
       <pubDate>2026-12-14T01:05:00Z</pubDate>
       <description>German AI lab Aleph Alpha has open-sourced Bienenelfe-Mini under Apache 2.0, an English-German sparse Mixture-of-Experts model activating just 0.65B of its 11.9B parameters per token across a 262K native context window. Built as a single-GPU research proxy for the 78.1B Bienenelfe family, the release publishes open checkpoints at every training stage—from pre-training and SFT to RL with and without on-policy distillation.</description>
-      <category>ai-models</category>
-    </item>
-    <item>
-      <title>Google DeepMind Releases AlphaFold Kinome: 154.7M Kinase Signaling Predictions Across 6 Species</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/google-deepmind-alphafold-kinome-154m-kinase-signaling-predictions.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/google-deepmind-alphafold-kinome-154m-kinase-signaling-predictions.html</guid>
-      <pubDate>2026-12-13T19:30:00Z</pubDate>
-      <description>Built on a frozen AlphaFold 3 trunk with LoRA adapters and a 16-head ensemble, AlphaFold Kinome predicts which serine/threonine kinase phosphorylates a given protein site in 3D space. DeepMind and EMBL-EBI have published 154,683,151 precomputed predictions across six species in the AlphaFold Database alongside a Science Skill for Google Antigravity.</description>
       <category>ai-models</category>
     </item>
   </channel>
