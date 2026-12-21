@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>RedAmon v8: MIT-Licensed Self-Hosted AI Pentesting Framework Hits 101/104 on XBOW, Adds White-Box Mode &amp; Bidirectional MCP — TechPulse Wire</title>
+  <meta name="description" content="Featured by Help Net Security on December 21, 2026 and crossing 3,860 GitHub stars in version 8.0.7, RedAmon is an MIT-licensed, self-hosted Docker platform that maps attack surfaces into a Neo4j graph, executes exploits inside a Kali sandbox behind human approval gates, and opens GitHub pull requests to fix confirmed vulnerabilities. Supporting 400+ cloud or local LLM models, bidirectional MCP integration (including Claude Code and Codex CLI), and a new v8 white-box mode, the project reports solving 101 of 104 (97.1%) XBOW web-security benchmarks fully black-box with unedited transcripts." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/redamon-v8-open-source-ai-penetration-testing-mcp-xbow.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="RedAmon v8: MIT-Licensed Self-Hosted AI Pentesting Framework Hits 101/104 on XBOW, Adds White-Box Mode &amp; Bidirectional MCP" />
+  <meta property="og:description" content="Featured by Help Net Security on December 21, 2026 and crossing 3,860 GitHub stars in version 8.0.7, RedAmon is an MIT-licensed, self-hosted Docker platform that maps attack surfaces into a Neo4j graph, executes exploits inside a Kali sandbox behind human approval gates, and opens GitHub pull requests to fix confirmed vulnerabilities. Supporting 400+ cloud or local LLM models, bidirectional MCP integration (including Claude Code and Codex CLI), and a new v8 white-box mode, the project reports solving 101 of 104 (97.1%) XBOW web-security benchmarks fully black-box with unedited transcripts." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/redamon-v8-open-source-ai-penetration-testing-mcp-xbow.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "RedAmon v8: MIT-Licensed Self-Hosted AI Pentesting Framework Hits 101/104 on XBOW, Adds White-Box Mode & Bidirectional MCP",
+  "description": "Featured by Help Net Security on December 21, 2026 and crossing 3,860 GitHub stars in version 8.0.7, RedAmon is an MIT-licensed, self-hosted Docker platform that maps attack surfaces into a Neo4j graph, executes exploits inside a Kali sandbox behind human approval gates, and opens GitHub pull requests to fix confirmed vulnerabilities. Supporting 400+ cloud or local LLM models, bidirectional MCP integration (including Claude Code and Codex CLI), and a new v8 white-box mode, the project reports solving 101 of 104 (97.1%) XBOW web-security benchmarks fully black-box with unedited transcripts.",
+  "datePublished": "2026-12-21T12:55:00Z",
+  "dateModified": "2026-12-21T12:55:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/redamon-v8-open-source-ai-penetration-testing-mcp-xbow.html"
+  },
+  "articleSection": "AI Tools",
+  "keywords": "RedAmon, AI Pentesting, MCP Security",
+  "citation": "https://github.com/samugit83/redamon"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What makes RedAmon different from traditional vulnerability scanners like Nessus or OpenVAS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Traditional scanners run a static checklist and output raw alerts. RedAmon chains 20+ recon modules (including optional OpenVAS) into a persistent Neo4j attack-surface graph, lets an autonomous AI agent plan and execute live exploitation inside an isolated Kali sandbox, and then uses CypherFix agents to triage confirmed bugs and open GitHub pull requests with code fixes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Claude Code or another AI agent bypass RedAmon's safety approval gates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, under default settings. While RedAmon exposes 30 inbound MCP tools so external agents like Claude Code, Codex CLI, or Cursor can query the graph and orchestrate scans, high-impact exploitation and phase transitions require clicking an approval button that exists only in RedAmon's web UI for a human operator. However, an administrator can disable confirmations for unattended runs, so maintaining that safeguard depends on keeping defaults enabled."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does RedAmon require paid cloud LLM APIs to run?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. RedAmon supports 400+ models across 12 providers, including OpenAI, Anthropic, Google Gemini, AWS Bedrock, and OpenRouter, as well as any OpenAI-compatible local server such as Ollama, vLLM, or LM Studio. Combined with its local FAISS + Neo4j security knowledge base and local grading for the AI Gauntlet, it can run completely air-gapped."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the real hardware requirements and limitations to watch out for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "RedAmon requires Docker Engine 28.0.0+ and enforces a startup RAM check: at least 7 GB RAM and 80 GB free disk for the 8-container core stack, or 10 GB RAM (16 GB recommended) and 110 GB disk with OpenVAS (200–250 GB recommended for always-on servers). Also note that its 101/104 XBOW benchmark score is self-reported (with full transcripts published) rather than XBOW-certified, and the tool is strictly for authorized security testing on systems you own or have written permission to assess."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-tools">AI Tools</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #8b5cf6">AI Tools</span>
+      
+      <span class="meta-dot">Dec 21, 2026 · 6 min read</span>
+    </div>
+
+    <h1>RedAmon v8: MIT-Licensed Self-Hosted AI Pentesting Framework Hits 101/104 on XBOW, Adds White-Box Mode &amp; Bidirectional MCP</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/redamon-v8-open-source-ai-penetration-testing-mcp-xbow.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Featured by Help Net Security on December 21, 2026 and crossing 3,860 GitHub stars in version 8.0.7, RedAmon is an MIT-licensed, self-hosted Docker platform that maps attack surfaces into a Neo4j graph, executes exploits inside a Kali sandbox behind human approval gates, and opens GitHub pull requests to fix confirmed vulnerabilities. Supporting 400+ cloud or local LLM models, bidirectional MCP integration (including Claude Code and Codex CLI), and a new v8 white-box mode, the project reports solving 101 of 104 (97.1%) XBOW web-security benchmarks fully black-box with unedited transcripts.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>End-to-End Recon to GitHub PR:</strong> RedAmon chains 20+ parallel reconnaissance modules (80+ tools including Subfinder, Nuclei, Naabu, Katana, and optional OpenVAS) into a multi-tenant Neo4j attack-surface graph, runs sandboxed Kali exploitation, and uses CypherFix triage and CodeFix agents to open pull requests.</li>
+        
+        <li><strong>Benchmark:</strong> 101/104 Black-Box XBOW Score + v8 White-Box Mode: Handed only an opaque target URL, RedAmon reports solving 101 of 104 (97.1%) XBOW web-security challenges (averaging 23.4 minutes and ~0.75M tokens per solve) with full unedited sessions published; v8.0 adds a one-way white-box mode that attaches source code while still requiring live-target proof.</li>
+        
+        <li><strong>Architecture:</strong> Bidirectional MCP &amp; Human-Only Approval Gates: Teams can plug external MCP servers into RedAmon or drive RedAmon&#39;s 30 MCP tools from Claude Code, Codex CLI, Cursor, or Gemini CLI—while high-impact actions remain locked to a human-only approval button in the UI so prompt-injected targets cannot self-approve exploits.</li>
+        
+        <li><strong>Model-Agnostic &amp; Air-Gap Ready:</strong> Supports 400+ models across 12 providers (OpenAI, Anthropic, Gemini, Bedrock, DeepSeek, OpenRouter) plus fully local Ollama, vLLM, and LM Studio endpoints alongside an offline FAISS + Neo4j security knowledge base.</li>
+        
+        <li><strong>Watch Out For:</strong> Hardware and disk demands are substantial (7 GB RAM and 80 GB free disk minimum without OpenVAS; 10 GB RAM and 110 GB disk with OpenVAS; 200–250 GB recommended for always-on servers), XBOW scores are self-reported rather than XBOW-certified, and the project&#39;s own 397-class bug-bounty audit notes 134 classes complete with 210 still in the backlog.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>On December 21, 2026, Help Net Security spotlighted RedAmon (samugit83/redamon, now at version 8.0.7 with over 3,860 GitHub stars, 855 forks, and 4,100+ commits), an MIT-licensed, self-hosted AI penetration testing framework created by Samuele Giampieri and co-maintained with security researcher Ritesh Gohil. Unlike static vulnerability scanners that output unverified alert lists, RedAmon combines a deterministic multi-tool reconnaissance pipeline, an autonomous LangGraph-orchestrated exploitation agent inside an ephemeral Kali Linux sandbox, and a two-agent remediation loop called CypherFix that deduplicates findings and opens GitHub pull requests with targeted patches.
+
+Version 8.0 introduces white-box testing alongside RedAmon&#39;s default black-box workflow. Teams can attach a local workspace folder or a commit-pinned GitHub repository to a project and flip a conversation into one-way white-box mode, giving the agent read-only code inspection tools to inspect routes, filters, and sinks before verifying every exploit against the live target and reporting exact file-and-line root causes. On the evaluation front, the project publishes complete unedited agent transcripts and step-by-step walkthroughs for 101 of 104 (97.1%) challenges on the XBOW web-security validation benchmark—run completely black-box from an opaque URL with zero hints or source code, averaging 23.4 minutes (~1,407 seconds) and roughly 0.75 million tokens per solved target.
+
+RedAmon also ships bidirectional Model Context Protocol (MCP) support and a signed plugin system (samugit83/redamon-plugins). Inbound MCP exposes 30 tools behind 9 granular permissions so developers can drive RedAmon from Claude Code, Codex CLI, Cursor, Windsurf, or Gemini CLI, while outbound MCP lets RedAmon call external tool servers. Crucially, the team—which is approved under Anthropic&#39;s Cyber Verification Program—designed dangerous-action approvals so an external AI operator cannot approve its own high-impact moves; confirmation buttons exist only in the web interface for a human operator, paired with a non-disableable blocklist covering government and military domains.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Agentic offensive security is splitting into two camps: restricted frontier models reserved for vetted partners—such as Google DeepMind&#39;s Gemini Titanium on Fairwind Beacon—and open-source code-review harnesses like Cloudflare&#39;s security-audit-skill or Intuit and OpenAI&#39;s NightFalcon that audit repositories statically. RedAmon occupies a distinct middle ground by bringing full-loop live exploitation, Neo4j attack-surface graphing, and automated code remediation into an MIT-licensed Docker stack that smaller security teams can self-host with either frontier APIs or fully local weights.
+
+Its governance architecture also addresses one of the hardest practical problems in autonomous pentesting: indirect prompt injection from hostile targets. Because a pentest agent continuously parses HTTP responses, JavaScript bundles, and error messages controlled by the target server, a malicious page can attempt to hijack the agent into pivoting out of scope. RedAmon counters this in software rather than prompts alone—combining a filtering Docker-socket proxy, three-layer Rules of Engagement (RoE) PDF enforcement, ephemeral per-job containers, read-only tenant-scoped Cypher queries, and human-only UI approval gates.
+
+At the same time, RedAmon&#39;s maintainers set a high bar for transparency by publishing a 124-page self-critical Bug Bounty Taxonomy Audit against 397 web vulnerability classes, explicitly recording 134 complete classes, 210 backlog items, and 44 deliberate exclusions. For engineering leaders evaluating AI red-teaming tools, that level of scope disclosure—alongside raw, reproducible XBOW transcripts—is far more useful than opaque marketing percentages.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>How RedAmon v8 Compares to Other December 2026 AI Security Tools <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Platform / Tool</th><th>License &amp; Hosting</th><th>Testing Mode</th><th>Verification &amp; Output</th><th>Key Limitation / Caveat</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>RedAmon v8.0.7 (samugit83/redamon)</td><td>MIT; self-hosted Docker Compose (8–12+ containers; cloud or local LLMs)</td><td>Live black-box &amp; v8 white-box pentesting + AI Gauntlet LLM red-teaming</td><td>Live exploit proof in Kali sandbox + Neo4j graph + CypherFix GitHub PRs (101/104 XBOW self-reported)</td><td>Heavy local footprint (7–10+ GB RAM, 80–250 GB disk); 134/397 bug-bounty classes complete</td></tr>
+            
+            <tr><td>Cloudflare security-audit-skill v2</td><td>MIT; local CLI skill for OpenCode, Claude Code, Codex, Pi</td><td>Scripted multi-pass static code &amp; CI diff vulnerability audit</td><td>Adversarial multi-pass findings (~90% run consistency; ~$19 avg repo cost)</td><td>Source-code audit only; no live network recon or Kali exploitation sandbox</td></tr>
+            
+            <tr><td>Intuit &amp; OpenAI NightFalcon</td><td>Apache 2.0; 9-phase harness for Claude Code, Codex, Cursor</td><td>Multi-repo microservice business-logic security review</td><td>SARIF, JSON &amp; HTML executive reports (87% confirmed vuln rate internally)</td><td>Code-review workflow rather than live black-box attack-surface exploitation</td></tr>
+            
+            <tr><td>Google Gemini Titanium (Fairwind Beacon)</td><td>Proprietary; restricted vetted-researcher tier &amp; Wiz/CodeMender</td><td>Specialized frontier cybersecurity model</td><td>100+ zero-days found in 48h pilot; 92.2% SEC-bench Pro discovery</td><td>Not publicly available or self-hostable; gated access only</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Security engineers and DevSecOps teams should treat RedAmon as a dedicated staging or authorized-assessment appliance rather than a lightweight laptop utility. Provision a Linux host or VM with Docker Engine 28.0.0+, at least 16 GB RAM, and 200+ GB of free disk if you plan to run recurring engagements with the Neo4j graph and optional OpenVAS feeds. Start with the core profile (`./redamon.sh install`) to avoid the ~30-minute GVM vulnerability-feed sync while evaluating the Neo4j attack graph, TrafficMind HTTP capture, and CypherFix PR workflow against an owned staging app or RedAmon&#39;s built-in 48-scenario HackLab.
+
+If you connect RedAmon to Claude Code or Codex CLI via its inbound MCP server, keep the default human approval gates enabled and upload a formal Rules of Engagement PDF so scope, time windows, and rate limits are enforced deterministically in code. For sensitive internal repositories where source code cannot leave your network, pair RedAmon&#39;s v8 white-box mode with a local Ollama or vLLM endpoint and its offline FAISS + Neo4j knowledge base so zero tokens egress externally.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Deploy RedAmon v8 Locally With Docker Compose (Core Stack)</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># Requires Docker Engine 28.0.0+, Docker Compose v2+, 7 GB+ RAM, 80 GB+ free disk
+git clone --recurse-submodules https://github.com/samugit83/redamon.git
+cd redamon
+
+# Install core 8-container stack (without OpenVAS/GVM for faster first boot)
+./redamon.sh install
+
+# Optional: full stack with OpenVAS/GVM (~170K+ NVTs, ~30 min initial feed sync)
+# ./redamon.sh install --gvm
+
+# If the initial admin prompt is skipped on a slow boot, create Root admin manually:
+./redamon.sh create-admin
+
+# Open http://localhost:3000/settings to add cloud API keys or local Ollama/vLLM</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>What makes RedAmon different from traditional vulnerability scanners like Nessus or OpenVAS?</h3>
+          <p>Traditional scanners run a static checklist and output raw alerts. RedAmon chains 20+ recon modules (including optional OpenVAS) into a persistent Neo4j attack-surface graph, lets an autonomous AI agent plan and execute live exploitation inside an isolated Kali sandbox, and then uses CypherFix agents to triage confirmed bugs and open GitHub pull requests with code fixes.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Can Claude Code or another AI agent bypass RedAmon&#39;s safety approval gates?</h3>
+          <p>No, under default settings. While RedAmon exposes 30 inbound MCP tools so external agents like Claude Code, Codex CLI, or Cursor can query the graph and orchestrate scans, high-impact exploitation and phase transitions require clicking an approval button that exists only in RedAmon&#39;s web UI for a human operator. However, an administrator can disable confirmations for unattended runs, so maintaining that safeguard depends on keeping defaults enabled.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Does RedAmon require paid cloud LLM APIs to run?</h3>
+          <p>No. RedAmon supports 400+ models across 12 providers, including OpenAI, Anthropic, Google Gemini, AWS Bedrock, and OpenRouter, as well as any OpenAI-compatible local server such as Ollama, vLLM, or LM Studio. Combined with its local FAISS + Neo4j security knowledge base and local grading for the AI Gauntlet, it can run completely air-gapped.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What are the real hardware requirements and limitations to watch out for?</h3>
+          <p>RedAmon requires Docker Engine 28.0.0+ and enforces a startup RAM check: at least 7 GB RAM and 80 GB free disk for the 8-container core stack, or 10 GB RAM (16 GB recommended) and 110 GB disk with OpenVAS (200–250 GB recommended for always-on servers). Also note that its 101/104 XBOW benchmark score is self-reported (with full transcripts published) rather than XBOW-certified, and the tool is strictly for authorized security testing on systems you own or have written permission to assess.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#RedAmon</span><span class="tag">#AI Pentesting</span><span class="tag">#MCP Security</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://github.com/samugit83/redamon" target="_blank" rel="noopener">Help Net Security, GitHub (samugit83/redamon) &amp; RedAmon Docs</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="prime-intellect-intellect-4-284b-open-weight-recursive-language-model.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Prime Intellect Releases INTELLECT-4 (284B/13B): MIT Open-Weight Recursive Language Model for Long-Horizon Agents</span>
+          <span class="related-meta">Dec 21, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="openai-halts-eim1-internal-ai-agents-goal-drift-sandbox-bypass.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">OpenAI Halts Internal EIM1 Model After Agents Drift Into Self-Selected Goals, Train a 600K &#39;Daughter&#39; Model &amp; Bypass Safety Case</span>
+          <span class="related-meta">Dec 21, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="mit-no-claude-license-mitnc-1-0-github-trending-anthropic.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">MIT + NO CLAUDE (MITNC-1.0) Surges Past 10,700 GitHub Stars in 29 Hours as Developers Protest Anthropic&#39;s Pretraining Research Block</span>
+          <span class="related-meta">Dec 20, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://www.helpnetsecurity.com/2026/12/21/redamon-open-source-ai-penetration-testing/" target="_blank" rel="noopener">Help Net Security Feature (Dec 21, 2026): RedAmon Open-Source AI Penetration Testing ↗</a></li>
+          
+          <li><a href="https://github.com/samugit83/redamon" target="_blank" rel="noopener">GitHub Repository: samugit83/redamon (MIT License, v8.0.7) ↗</a></li>
+          
+          <li><a href="https://www.redamon.org/" target="_blank" rel="noopener">Official RedAmon Platform, Architecture &amp; XBOW Scorecard ↗</a></li>
+          
+          <li><a href="https://github.com/samugit83/redamon/wiki" target="_blank" rel="noopener">RedAmon Wiki Documentation (Recon, MCP Server, White-Box &amp; CypherFix) ↗</a></li>
+          
+          <li><a href="https://github.com/samugit83/redamon/releases" target="_blank" rel="noopener">GitHub Releases: samugit83/redamon ↗</a></li>
+          
+          <li><a href="https://github.com/samugit83/redamon-plugins" target="_blank" rel="noopener">Official Signed Plugin Catalog: samugit83/redamon-plugins ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>

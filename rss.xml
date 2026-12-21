@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>RedAmon v8: MIT-Licensed Self-Hosted AI Pentesting Framework Hits 101/104 on XBOW, Adds White-Box Mode &amp; Bidirectional MCP</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/redamon-v8-open-source-ai-penetration-testing-mcp-xbow.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/redamon-v8-open-source-ai-penetration-testing-mcp-xbow.html</guid>
+      <pubDate>2026-12-21T12:55:00Z</pubDate>
+      <description>Featured by Help Net Security on December 21, 2026 and crossing 3,860 GitHub stars in version 8.0.7, RedAmon is an MIT-licensed, self-hosted Docker platform that maps attack surfaces into a Neo4j graph, executes exploits inside a Kali sandbox behind human approval gates, and opens GitHub pull requests to fix confirmed vulnerabilities. Supporting 400+ cloud or local LLM models, bidirectional MCP integration (including Claude Code and Codex CLI), and a new v8 white-box mode, the project reports solving 101 of 104 (97.1%) XBOW web-security benchmarks fully black-box with unedited transcripts.</description>
+      <category>ai-tools</category>
+    </item>
+    <item>
       <title>Prime Intellect Releases INTELLECT-4 (284B/13B): MIT Open-Weight Recursive Language Model for Long-Horizon Agents</title>
       <link>https://subb7.github.io/techpulse-wire/posts/prime-intellect-intellect-4-284b-open-weight-recursive-language-model.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/prime-intellect-intellect-4-284b-open-weight-recursive-language-model.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-13T19:30:00Z</pubDate>
       <description>Built on a frozen AlphaFold 3 trunk with LoRA adapters and a 16-head ensemble, AlphaFold Kinome predicts which serine/threonine kinase phosphorylates a given protein site in 3D space. DeepMind and EMBL-EBI have published 154,683,151 precomputed predictions across six species in the AlphaFold Database alongside a Science Skill for Google Antigravity.</description>
       <category>ai-models</category>
-    </item>
-    <item>
-      <title>openJiuwen Releases FAST-Evolve With EvoTrias Plugin: Separation-of-Powers Algorithm Optimization for Claude Code &amp; OpenCode</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/openjiuwen-fast-evolve-evotrias-coding-agents-algorithm-optimization.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/openjiuwen-fast-evolve-evotrias-coding-agents-algorithm-optimization.html</guid>
-      <pubDate>2026-12-13T13:15:00Z</pubDate>
-      <description>Developed by Huawei&#x27;s Taylor Lab under Apache 2.0, FAST-Evolve introduces the EvoTrias plugin that turns unmodified coding agents like Claude Code and OpenCode into multi-round algorithm evolution engines. By splitting search governance, code proposal, and private evaluation via MCP and runtime hooks, it sets SOTA on Frontier-CS while cutting token costs by 64%.</description>
-      <category>ai-agents</category>
     </item>
   </channel>
 </rss>
