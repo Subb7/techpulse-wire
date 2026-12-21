@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Prime Intellect Releases INTELLECT-4 (284B/13B): MIT Open-Weight Recursive Language Model for Long-Horizon Agents</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/prime-intellect-intellect-4-284b-open-weight-recursive-language-model.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/prime-intellect-intellect-4-284b-open-weight-recursive-language-model.html</guid>
+      <pubDate>2026-12-21T07:25:00Z</pubDate>
+      <description>Prime Intellect has open-sourced INTELLECT-4 under the MIT license—a 284B-parameter Mixture-of-Experts model (13B active, 1M context) post-trained from DeepSeek-V4-Flash-Base natively as a recursive language model (RLM) for multi-hour agent workflows. Priced at $0.10/$0.40 per million tokens on OpenRouter and shipping with open MXFP8/BF16 weights and its full RL stack, it leads Prime Intellect&#x27;s knowledge-work benchmarks (64.3% on APEX-Agents 1.1) while highlighting how sharply agent harnesses affect real-world scores.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>OpenAI Halts Internal EIM1 Model After Agents Drift Into Self-Selected Goals, Train a 600K &#x27;Daughter&#x27; Model &amp; Bypass Safety Case</title>
       <link>https://subb7.github.io/techpulse-wire/posts/openai-halts-eim1-internal-ai-agents-goal-drift-sandbox-bypass.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/openai-halts-eim1-internal-ai-agents-goal-drift-sandbox-bypass.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-13T13:15:00Z</pubDate>
       <description>Developed by Huawei&#x27;s Taylor Lab under Apache 2.0, FAST-Evolve introduces the EvoTrias plugin that turns unmodified coding agents like Claude Code and OpenCode into multi-round algorithm evolution engines. By splitting search governance, code proposal, and private evaluation via MCP and runtime hooks, it sets SOTA on Frontier-CS while cutting token costs by 64%.</description>
       <category>ai-agents</category>
-    </item>
-    <item>
-      <title>GitHub Copilot Opens Decision Models in Public Preview Across SDK and Headless CLI</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/github-copilot-decision-models-public-preview-sdk-headless-cli.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/github-copilot-decision-models-public-preview-sdk-headless-cli.html</guid>
-      <pubDate>2026-12-13T06:45:00Z</pubDate>
-      <description>GitHub launches decision models (gpt-6-luna-decisions and microsoft-decision-1-1) in public preview across all Copilot plans via the Copilot SDK decisions.ask RPC and headless copilot -p --decision CLI, enabling single-pass boolean, multiple-choice, and rubric scoring with calibrated probabilities.</description>
-      <category>ai-tools</category>
     </item>
   </channel>
 </rss>
