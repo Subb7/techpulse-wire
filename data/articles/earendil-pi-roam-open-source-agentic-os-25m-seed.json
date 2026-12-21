@@ -1,0 +1,141 @@
+{
+  "id": "2026-12-21-earendil-pi-roam-open-source-agentic-os-25m-seed",
+  "slug": "earendil-pi-roam-open-source-agentic-os-25m-seed",
+  "category": "ai-agents",
+  "source_type": "official-release",
+  "title": "Earendil Releases Pi Roam: Open-Source Multiplayer Agentic OS Built on Pi Durable, Raises $25M Seed",
+  "summary": "Vienna-based Earendil, maker of the 128k-star MIT-licensed Pi agent harness, has released Pi Roam in public alpha—an open-source, multiplayer agentic operating system built on Pi Durable that lets teams spin up, reprogram, share, and wind down live agentic apps on their own hardware. Alongside the launch, the Public Benefit Corporation closed a $25 million seed round led by Union Square Ventures, Accel, and Balderton to pair open-source Pi with its optional Radius cloud service.",
+  "tags": [
+    "Pi Roam",
+    "Agentic OS",
+    "Earendil"
+  ],
+  "source_name": "Earendil Official Blog, TechCrunch & GitHub (earendil-works/pi)",
+  "source_url": "https://earendil.com/posts/announcing-roam-and-seed/",
+  "published_at": "2026-12-21T19:15:00Z",
+  "display_date": "Dec 21, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "Open-Source Multiplayer Agentic OS",
+      "text": "Pi Roam launches in public alpha as an open-source workspace for building, sharing, and running agentic applications collaboratively over the internet on user-controlled hardware, with role-based permissions inside each shared space."
+    },
+    {
+      "label": "Built on Pi Durable & 128k-Star Monorepo",
+      "text": "Pi Roam runs on Pi Durable (Earendil's long-running agent runtime released in October 2026, now seeing 2.4 million weekly downloads according to CEO Colin Daymond Hanna) inside the MIT-licensed earendil-works/pi monorepo (128k stars, 16.7k forks, 15,578 commits)."
+    },
+    {
+      "label": "Enterprise Adoption & 2x Lower Cost Signal",
+      "text": "Earendil lists public integrations or usage across Adobe, Cloudflare, Coinbase, DeepSeek, GitHub Next, Hugging Face, NVIDIA, OpenRouter, Salesforce, and Shopify. In the HarnessTax benchmark study cited by TechCrunch, Claude Code cost roughly twice as much as Pi on identical SWE-bench Lite runs with similar success rates."
+    },
+    {
+      "label": "$25M Seed + Optional Radius Service",
+      "text": "Earendil closed a $25 million Series Seed led by USV (Fred Wilson), Accel (Daniel Levine), and Balderton (Daniel Waterhouse), plus angels including Tobi Lütke, Peter Steinberger, and Karri Saarinen. Optional Radius Roaming is free during public alpha, with paid inference, storage, and compute planned."
+    },
+    {
+      "label": "Watch Out For / Limitations",
+      "text": "Pi Roam is explicitly in public alpha under active development. In addition, the core Pi harness intentionally omits a built-in permission sandbox for restricting filesystem, process, network, or credential access—teams deploying untrusted workloads must containerize it with Gondolin micro-VMs, Docker, or OpenShell."
+    }
+  ],
+  "what_happened": [
+    "On December 21, 2026, Earendil Inc. (founded in 2025 as a Public Benefit Corporation) announced both the public alpha release of Pi Roam and a $25 million seed round led by Union Square Ventures, Accel, and Balderton. Co-founded by Armin Ronacher and joined in April 2026 by Pi creator Mario Zechner, Earendil develops the minimalist, model-agnostic Pi agent harness—whose flagship repository (earendil-works/pi) has reached 128k GitHub stars, 16.7k forks, and 321 contributors.",
+    "Pi Roam extends Pi Durable—released in October 2026 for persistent, long-running agents and now pulling 2.4 million weekly downloads according to CEO Colin Daymond Hanna—into a collaborative, browser-accessible operating environment. Rather than running single-player terminal sessions, multiple users can connect to a shared Pi instance running on hardware they control, assign different roles and permissions, and prompt live software to reprogram itself on the fly.",
+    "Speaking to TechCrunch, Ronacher described real internal examples of this ephemeral software model: triaging software issues with internal bots, spinning up a live collaborative glyph editor to modify a font before winding it down, and letting colleagues prompt a live feature boost into an office multiplayer game that refreshed instantly for everyone. Alongside Pi Roam, Earendil introduced Radius, an optional companion service offering free Radius Roaming during public alpha and planned paid inference, storage, and compute.",
+    "Earendil's official post documents a notable roster of public integrations built on Pi packages: Cloudflare's Agents SDK (pi harness), DeepSeek's deepseek-harness (built on pi-ai), GitHub Next's Ace (built on pi-durable), Hugging Face's hf-agents, Salesforce's sf-pi, NVIDIA's SoL-Pi, and Adobe's second-o-pi-nion—alongside OpenClaw, whose creator Peter Steinberger joined the seed round as an angel investor."
+  ],
+  "why_it_matters": [
+    "Most major AI labs push developers into vertically integrated, single-player coding harnesses tied closely to their own models. Pi Roam bets on the opposite architecture: a minimal, MIT-licensed core with zero vendor lock-in, full transparency over context and tool loops, and multiplayer collaboration that keeps execution on user-owned hardware.",
+    "Cost efficiency is turning harness selection into a CFO-level decision. The 21 model-harness pair HarnessTax study (reported by TechCrunch and analyzed in detail by Webiano Digital) found that average harness effects stayed within roughly 2 percentage points on SWE-bench Lite while costs diverged sharply: running Claude Fable 5 averaged $1.33 per task in Claude Code versus $0.67 in Pi, and GPT-5.6 Sol on Terminal-Bench 2.0 averaged $0.76 in Codex CLI versus $0.42 in Pi.",
+    "By pairing an open-source client and runtime (Pi, Pi Durable, and Pi Roam) with an optional hosted networking and inference layer (Radius), Earendil is pursuing the classic open-core enterprise playbook—USV's Fred Wilson explicitly compared the opportunity to MongoDB. For builders and engineering teams, the shift from static internal tools to ephemeral, prompt-reprogrammable multiplayer apps signals a broader move toward agent-native operating layers."
+  ],
+  "comparison": {
+    "title": "How Pi & Pi Roam Compare to Competing Agent Harnesses (Verified Public Benchmarks & Architecture)",
+    "headers": [
+      "Platform / Harness",
+      "License & Hosting",
+      "Multiplayer & Durability",
+      "Verified Cost Signal (HarnessTax)",
+      "Key Limitation / Caveat"
+    ],
+    "rows": [
+      [
+        "Pi / Pi Roam (Earendil)",
+        "MIT open source; user-controlled hardware + optional Radius service",
+        "Public alpha multiplayer spaces on Pi Durable (2.4M weekly downloads)",
+        "Claude Fable 5: $0.67/task (SWE-bench Lite); GPT-5.6 Sol: $0.42/task (Terminal-Bench 2.0)",
+        "Pi Roam is public alpha; core Pi lacks a built-in permission sandbox (requires Docker/micro-VM)"
+      ],
+      [
+        "Claude Code (Anthropic)",
+        "Proprietary; terminal, IDE, desktop, and web surfaces",
+        "Primarily single-user sessions; native Anthropic model tuning",
+        "Claude Fable 5: $1.33/task (SWE-bench Lite — ~2x Pi cost)",
+        "Higher token/task cost on shared benchmarks; tighter Anthropic ecosystem coupling"
+      ],
+      [
+        "Codex CLI (OpenAI)",
+        "Vendor-backed coding harness tuned for OpenAI models",
+        "Single-user CLI and managed OpenAI task workflows",
+        "GPT-5.6 Sol: $0.76/task (Terminal-Bench 2.0 — ~1.8x Pi cost)",
+        "Higher cost per run than Pi in the same 21-pair study; OpenAI-centric defaults"
+      ],
+      [
+        "OpenCode 2",
+        "Open source; server-first architecture with plugin system",
+        "API/server model supporting third-party subscriptions and BYOK",
+        "Not evaluated in the HarnessTax 21-pair benchmark study",
+        "No direct apples-to-apples cost comparison available from HarnessTax"
+      ]
+    ]
+  },
+  "builder_takeaway": [
+    "Start with the core Pi CLI (requires Node.js 22.19+) or the Nix flake (nix run github:earendil-works/pi/stable) to benchmark your own coding tasks across multiple providers with identical models and measure actual dollar savings before switching teams.",
+    "For production or multi-user agent apps, build on @earendil-works/pi-durable and @earendil-works/chord (the monorepo's cross-process object runtime with contracts, hot-reload plugins, HTTP, workers, and web/terminal clients) instead of stuffing state into ad-hoc CLI scripts.",
+    "Always wrap Pi in an isolation boundary when running untrusted repositories or team-shared agents. Earendil documents three supported sandboxing patterns in packages/coding-agent/docs/containerization.md: the Gondolin Linux micro-VM extension (host auth, sandboxed tools), plain Docker containers, or OpenShell policy-controlled sandboxes.",
+    "If you want to keep dependency supply chains tight, prefer the official pi.dev installer (which pins transitive dependencies from packages/coding-agent/install-lock/) and always pass --ignore-scripts when installing via npm."
+  ],
+  "quick_start": {
+    "label": "Install Pi CLI & Run Locally (Node.js 22.19+ or Nix)",
+    "code": "# Recommended installer (pins direct and transitive dependencies)\ncurl -fsSL https://pi.dev/install.sh | sh\n\n# Windows (PowerShell)\npowershell -c \"irm https://pi.dev/install.ps1 | iex\"\n\n# Alternative: npm with supply-chain hardening (--ignore-scripts)\nnpm install -g --ignore-scripts @earendil-works/pi-coding-agent\n\n# Or run directly via Nix (Linux/macOS, ARM64 & x86-64)\nnix run github:earendil-works/pi/stable\n\n# Launch inside any project directory and connect a provider\ncd /path/to/project\npi\n# Inside Pi, run /login to connect an API key or supported subscription"
+  },
+  "resources": [
+    {
+      "label": "Official Earendil Announcement (Dec 21, 2026): Announcing Pi Roam & Our Seed Round",
+      "url": "https://earendil.com/posts/announcing-roam-and-seed/"
+    },
+    {
+      "label": "TechCrunch (Dec 21, 2026): Earendil releases Pi Roam, an open-source agentic operating system",
+      "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/"
+    },
+    {
+      "label": "GitHub Repository: earendil-works/pi (MIT License, 128k stars, v1.10.0)",
+      "url": "https://github.com/earendil-works/pi"
+    },
+    {
+      "label": "Webiano Digital Analysis: HarnessTax 21-Pair Study (Claude Code vs Pi vs Codex)",
+      "url": "https://webiano.digital/claude-code-vs-pi-vs-opencode-the-2x-price-tag-nobody-checks/"
+    },
+    {
+      "label": "AI Weekly Alert (Dec 21, 2026): Earendil $25M Seed & Pi Roam Summary",
+      "url": "https://aiweekly.co/alerts/armin-ronachers-earendil-raises-25m-seed-from-usv-accel-and-balderton-launches"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is Pi Roam and how is it different from the Pi coding CLI?",
+      "a": "The Pi CLI is a minimal, single-user terminal coding agent harness. Pi Roam is a higher-level, open-source multiplayer agentic operating system built on Pi Durable that lets multiple users collaboratively build, run, reprogram, and share live agentic applications over the internet on hardware they control."
+    },
+    {
+      "q": "Is Pi Roam free and do I have to pay for Radius?",
+      "a": "Pi Roam and the core Pi monorepo (including Pi Durable, pi-ai, and pi-agent-core) are open source under the MIT license and free to run on your own hardware. Radius is an optional companion service from Earendil whose Radius Roaming relay is free during public alpha, with paid inference, storage, and compute planned later."
+    },
+    {
+      "q": "Why does the HarnessTax study show Pi costing roughly half as much as Claude Code?",
+      "a": "Using the same underlying models across two open benchmarks (30 tasks each), the HarnessTax study found similar success rates but roughly double the cost for Claude Code on SWE-bench Lite ($1.33 vs. $0.67 for Claude Fable 5) and higher costs for Codex CLI on Terminal-Bench 2.0 ($0.76 vs. $0.42 for GPT-5.6 Sol), reflecting Pi's leaner context and four-tool core design. Teams should still benchmark their own repositories before switching."
+    },
+    {
+      "q": "Does Pi include built-in security permissions for blocking shell commands?",
+      "a": "No. By design, the core Pi harness runs with the permissions of the user and process that launched it and does not ship a built-in permission popup system. For isolation, Earendil recommends running Pi inside the Gondolin Linux micro-VM extension, plain Docker, or an OpenShell policy-controlled sandbox."
+    }
+  ]
+}
