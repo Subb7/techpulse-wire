@@ -1,0 +1,159 @@
+{
+  "id": "2026-12-21-prime-intellect-intellect-4-284b-open-weight-recursive-language-model",
+  "slug": "prime-intellect-intellect-4-284b-open-weight-recursive-language-model",
+  "category": "ai-models",
+  "source_type": "official",
+  "title": "Prime Intellect Releases INTELLECT-4 (284B/13B): MIT Open-Weight Recursive Language Model for Long-Horizon Agents",
+  "summary": "Prime Intellect has open-sourced INTELLECT-4 under the MIT license—a 284B-parameter Mixture-of-Experts model (13B active, 1M context) post-trained from DeepSeek-V4-Flash-Base natively as a recursive language model (RLM) for multi-hour agent workflows. Priced at $0.10/$0.40 per million tokens on OpenRouter and shipping with open MXFP8/BF16 weights and its full RL stack, it leads Prime Intellect's knowledge-work benchmarks (64.3% on APEX-Agents 1.1) while highlighting how sharply agent harnesses affect real-world scores.",
+  "tags": [
+    "INTELLECT-4",
+    "Recursive LM",
+    "Open Weights"
+  ],
+  "source_name": "Prime Intellect Blog, Hugging Face, vLLM Recipes & MarkTechPost",
+  "source_url": "https://www.primeintellect.ai/blog/intellect-4",
+  "published_at": "2026-12-21T07:25:00Z",
+  "display_date": "Dec 21, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "284B/13B Native RLM (MIT)",
+      "text": "Post-trained from DeepSeek-V4-Flash-Base with a 1M-token text-only context window, INTELLECT-4 ships under the MIT license in both MXFP8 (~296 GB weights) and BF16 alongside prime-rl, verifiers, and Prime Agent."
+    },
+    {
+      "label": "Python-First Action Space",
+      "text": "Co-designed with Prime Agent, INTELLECT-4 uses only two native tools (ipython and wait), executing all other tools as Python functions in a persistent kernel, delegating to sub-agents, and self-compacting context under a shared 10M-token budget."
+    },
+    {
+      "label": "Strong Knowledge-Work Economics",
+      "text": "In Prime Intellect's self-reported 6-model comparison, INTELLECT-4 ranks first on 7 of 14 suites (including 64.3% on APEX-Agents 1.1 and 74.5% on AutomationBench v1.0.6) while API pricing starts at $0.10 input and $0.40 output per 1M tokens."
+    },
+    {
+      "label": "8.6-Point Harness Sensitivity",
+      "text": "Running identical INTELLECT-4 weights on a Terminal-Bench subset scored 71.6% ($0.067/episode) in Prime Agent versus 66.7% ($0.192/episode) in Claude Code and 63.0% ($0.054/episode) in Pi—proving the co-trained harness drives a major share of performance."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "Free-tier Prime Agent usage collects traces to train INTELLECT-4.1 (avoid it for proprietary code), all benchmarks are self-reported with newer rivals like DeepSeek-V4.1-Flash omitted from the primary chart, and self-hosting requires vLLM nightly with custom intellect4 parsers because the model has no Jinja chat template."
+    }
+  ],
+  "what_happened": "Prime Intellect has released INTELLECT-4, an open-weight 284B-parameter Mixture-of-Experts model (13B active parameters per token, 1,048,576-token text-only context window) published under the MIT license on Hugging Face in both MXFP8 (~296 GB) and BF16 checkpoints. Rather than pre-training a new base from scratch, Prime Intellect started from DeepSeek-V4-Flash-Base and ran full end-to-end post-training on its Model Factory platform—publishing not only the model weights, but also the open-source training and serving stack (prime-rl, verifiers, Prime Agent, and the renderers library).\n\nWhat separates INTELLECT-4 from standard chat-tuned models is its native Recursive Language Model (RLM) training. Instead of emitting standalone JSON tool calls through a generic wrapper, INTELLECT-4 is co-trained with Prime Agent to treat a persistent IPython kernel as its primary action space. In Prime Agent, it sees only two native tools—ipython and wait—and invokes every other capability as Python functions inside that kernel, storing intermediate results as variables, delegating subtasks to sub-agents across four shared model-call slots, and compacting its own context to keep operating past the 1M-token window under a shared 10M-token budget.\n\nPrime Intellect disclosed unusually concrete post-training telemetry: its multi-agent Data Factory pipeline generated 5.2 million SFT sequences and roughly 21,400 RL tasks across software engineering, terminal work, enterprise knowledge work, and science. Asynchronous RL then ran for 1,130 steps over 9.5 days on 456 NVIDIA B200 GPUs, executing over 5 million rollouts (with more than 20,000 in flight and single rollouts lasting up to 48 hours) inside isolated Prime Sandboxes microVMs peaking above 60,000 concurrent instances. A single RL run jointly trained three reasoning effort levels (low, high, and max); on DeepSWE, max-effort pass@1 climbed from 38.0% to 56.6% (five-checkpoint average), while low effort finished above the initial max score using 33% fewer tokens.",
+  "why_it_matters": "INTELLECT-4 is a clear marker of two structural shifts in open-weight AI engineering: post-training scale now rivals pre-training for agent capability, and models are increasingly co-designed with their execution harnesses rather than treated as drop-in chat endpoints. Against DeepSeek-V4-Flash-0731—which shares the exact same 284B/13B base—INTELLECT-4 wins 13 of 14 evaluated suites in Prime Intellect's table, jumping from 55.3% to 64.3% on APEX-Agents 1.1, 65.3% to 74.5% on AutomationBench v1.0.6, and 6.5% to 16.5% on ProgramBench.\n\nFor builders comparing open-weight models, the tradeoff profile is sharp. INTELLECT-4 averages 62.0% across knowledge-work suites (ahead of Inkling 2 Small at 59.8% and GLM-5.3 Flash at 54.5%) at an aggressive $0.10 input / $0.40 output per million tokens on OpenRouter and Prime Inference. On pure software engineering, however, it averages 43.2%—trailing Inkling 2 Small (72.1% vs. 58.0% on DeepSWE 1.1) and GLM-5.3 Flash (84.3% vs. 81.0% on Terminal-Bench 2.1), as well as newer models like DeepSeek-V4.1-Flash that were excluded from Prime Intellect's launch table.\n\nEqually important for agent architects is Prime Intellect's harness ablation, which echoes UC Berkeley's recent HarnessTax findings: running identical INTELLECT-4 weights on a Terminal-Bench subset produced 71.6% at $0.067/episode in Prime Agent, 66.7% at $0.192/episode in Claude Code, and 63.0% at $0.054/episode in Pi. Teams planning to plug INTELLECT-4 into third-party wrappers should benchmark inside their own harness before assuming headline scores transfer, and teams self-hosting should note that MXFP8 weights run natively on Blackwell tensor cores (with ~20-minute first-run FlashInfer autotuning) while Hopper GPUs fall back to slower Marlin dequantization.",
+  "comparison": {
+    "title": "INTELLECT-4 vs. Open-Weight Agent Peers (Self-Reported & Official Specs)",
+    "headers": [
+      "Metric / Spec",
+      "INTELLECT-4",
+      "DeepSeek-V4-Flash-0731",
+      "GLM-5.3 Flash",
+      "Inkling 2 Small"
+    ],
+    "rows": [
+      [
+        "Total / Active Params",
+        "284B / 13B (MoE)",
+        "284B / 13B (MoE)",
+        "320B / 18B (MoE)",
+        "594B / 17B (MoE)"
+      ],
+      [
+        "Context / Modalities",
+        "1M / Text only",
+        "1M / Text only",
+        "1M / Text, image, video, file",
+        "1M / Text, image"
+      ],
+      [
+        "License",
+        "MIT",
+        "MIT",
+        "MIT",
+        "Apache 2.0"
+      ],
+      [
+        "APEX-Agents 1.1 (pass@1)",
+        "64.3%",
+        "55.3%",
+        "52.8%",
+        "56.2%"
+      ],
+      [
+        "AutomationBench v1.0.6",
+        "74.5%",
+        "65.3%",
+        "70.0%",
+        "64.1%"
+      ],
+      [
+        "DeepSWE 1.1",
+        "58.0%",
+        "54.4%",
+        "63.7%",
+        "72.1%"
+      ],
+      [
+        "Terminal-Bench 2.1",
+        "81.0%",
+        "82.7%",
+        "84.3%",
+        "81.3%"
+      ],
+      [
+        "API Price (In / Out per 1M)",
+        "$0.10 / $0.40",
+        "Retired on DeepSeek API",
+        "$0.15 / $0.50",
+        "From $0.15 / $0.50"
+      ]
+    ]
+  },
+  "builder_takeaway": "Use INTELLECT-4 first for long-horizon knowledge work, multi-step research, and stateful Python-driven automation where $0.10/$0.40 per million tokens and native context compaction deliver strong ROI—especially inside Prime Agent or a persistent IPython harness. For proprietary repositories, skip the free Prime Agent tier (which collects traces for INTELLECT-4.1) and call the paid Prime Inference / OpenRouter API or self-host on 4x B200/H200 (or 8x H100) using vLLM nightly with the required intellect4 tokenizer and parser flags. If your primary bottleneck is pure repo-level SWE coding or multimodal vision input, benchmark INTELLECT-4 directly against DeepSeek-V4.1-Flash, GLM-5.3 Flash, or NVIDIA Cascade-3 on your own tasks before switching.",
+  "quick_start": {
+    "label": "Serve INTELLECT-4 Locally with vLLM Nightly (4x B200/H200) or Call Prime Inference API",
+    "code": "# 1) Self-host with vLLM nightly (until vLLM 0.37.0 ships)\nuv pip install -U vllm --torch-backend=auto \\\n  --extra-index-url https://wheels.vllm.ai/nightly\n\nvllm serve PrimeIntellect/INTELLECT-4 \\\n  --tensor-parallel-size 4 \\\n  --kv-cache-dtype fp8 \\\n  --tokenizer-mode intellect4 \\\n  --reasoning-parser intellect4 \\\n  --tool-call-parser intellect4 \\\n  --enable-auto-tool-choice\n\n# 2) Or call the OpenAI-compatible Prime Inference API\ncurl https://api.pinference.ai/api/v1/chat/completions \\\n  -H \"Authorization: Bearer $PRIME_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"model\": \"PrimeIntellect/INTELLECT-4\",\n    \"messages\": [{\"role\": \"user\", \"content\": \"Summarize this CSV and flag anomalies using Python.\"}],\n    \"reasoning_effort\": \"high\",\n    \"temperature\": 1.0,\n    \"top_p\": 0.95\n  }'"
+  },
+  "resources": [
+    {
+      "label": "Official Launch Blog: Prime Intellect — INTELLECT-4",
+      "url": "https://www.primeintellect.ai/blog/intellect-4"
+    },
+    {
+      "label": "Hugging Face Model Card: PrimeIntellect/INTELLECT-4 (MXFP8)",
+      "url": "https://huggingface.co/PrimeIntellect/INTELLECT-4"
+    },
+    {
+      "label": "Hugging Face Collection: INTELLECT-4 (MXFP8 & BF16)",
+      "url": "https://huggingface.co/collections/PrimeIntellect/intellect-4"
+    },
+    {
+      "label": "Official vLLM Serving Recipe: PrimeIntellect/INTELLECT-4",
+      "url": "https://recipes.vllm.ai/PrimeIntellect/INTELLECT-4"
+    },
+    {
+      "label": "OpenRouter Listing: prime-intellect/intellect-4 (Free & Paid API)",
+      "url": "https://openrouter.ai/prime-intellect/intellect-4:free"
+    },
+    {
+      "label": "MarkTechPost Analysis: Prime Intellect Releases INTELLECT-4",
+      "url": "https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What makes INTELLECT-4 a Recursive Language Model (RLM)?",
+      "a": "Instead of relying on traditional JSON chat tool-calling wrappers, INTELLECT-4 was post-trained inside Prime Agent to operate through a persistent Python kernel using just two native tools (ipython and wait). It invokes other tools as Python functions, stores intermediate state in variables, delegates subtasks to sub-agents, and compacts its own context past the 1M-token window under a shared 10M-token budget."
+    },
+    {
+      "q": "What GPU hardware is required to self-host INTELLECT-4?",
+      "a": "According to the official vLLM recipe and Hugging Face model card, the 296 GB MXFP8 checkpoint requires 4 GPUs with at least 141 GB VRAM each (such as NVIDIA B200, B300, GB200, or H200) or 8x NVIDIA H100 GPUs. Blackwell GPUs execute the MXFP8 experts natively on MX tensor cores, whereas Hopper GPUs fall back to Marlin weight-only dequantization."
+    },
+    {
+      "q": "Why does INTELLECT-4 need special vLLM flags and no Jinja chat template?",
+      "a": "INTELLECT-4 does not ship a Jinja chat template. To serve it with vLLM (nightly build until vLLM 0.37.0), you must pass --tokenizer-mode intellect4, --reasoning-parser intellect4, and --tool-call-parser intellect4—or render Chat Completions directly into token IDs using Prime Intellect's open-source renderers library."
+    },
+    {
+      "q": "Is the free tier of Prime Agent safe for private or enterprise code?",
+      "a": "No. Prime Intellect notes that free-tier usage traces in Prime Agent are collected to train the upcoming INTELLECT-4.1 model. Teams working with private code or sensitive data should use the paid API tier or self-host the MIT-licensed weights."
+    }
+  ]
+}
