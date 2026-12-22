@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>NVIDIA/NOCA Surges Past 8,100 GitHub Stars as #1 Trending Repo: Apache 2.0 Computer-Use Agent With OpenShell Isolation &amp; Five Security Controls</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/nvidia-noca-open-computer-agent-openshell-github-trending.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/nvidia-noca-open-computer-agent-openshell-github-trending.html</guid>
+      <pubDate>2026-12-22T18:40:00Z</pubDate>
+      <description>NVIDIA&#x27;s Apache 2.0 Open Computer Agent (NVIDIA/NOCA) has climbed to #1 on GitHub Trending on December 22, 2026—crossing 8,115 stars and 738 forks after adding roughly 2,494 stars in 24 hours. Built around NVIDIA OpenShell sandboxing, host-held credentials, and three authenticated HTTPS controllers, NOCA puts deterministic security controls outside the model while hitting 88.1% full success on OSWorld 1.0 (90.8% partial credit) with Claude Opus 5.5.</description>
+      <category>trending-repos</category>
+    </item>
+    <item>
       <title>Google Launches Antigravity Mobile App for Android and iOS: Cloud Remote Agents, Encrypted WebRTC Control &amp; One-Handed Diff Approvals</title>
       <link>https://subb7.github.io/techpulse-wire/posts/google-antigravity-mobile-app-android-ios-remote-agents-webrtc.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/google-antigravity-mobile-app-android-ios-remote-agents-webrtc.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-15T01:30:00Z</pubDate>
       <description>Cloudflare has rebuilt its MIT-licensed security-audit-skill repository (now surpassing 87,600 GitHub stars and 6,200 forks, with fresh updates continuing on December 14–15, 2026) from a prompt-driven agent skill into a scripted, multi-pass vulnerability audit harness for OpenCode, Claude Code, Codex, and Pi / oh-my-pi. Using zero-dependency Node.js orchestration scripts, isolated read-only unit reviewers, independent adversarial checkers, and baseline-aware CI diff reviews, the new version caught 7 of 10 real historical bugs (plus the critical part of an eighth) blind at an average cost of $19 per repository while reaching nearly 90% run-to-run consistency.</description>
       <category>trending-repos</category>
-    </item>
-    <item>
-      <title>DeepSeek Releases DeepSeek-V4.1-Flash-1214 Under MIT: Parallel Tool Calling, 83.3% OSWorld Computer Use &amp; Day-Zero Workers AI</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/deepseek-v4-1-flash-1214-mit-open-weights-parallel-tools-computer-use.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/deepseek-v4-1-flash-1214-mit-open-weights-parallel-tools-computer-use.html</guid>
-      <pubDate>2026-12-14T19:25:00Z</pubDate>
-      <description>DeepSeek has released DeepSeek-V4.1-Flash-1214 across its web app, API, Hugging Face, and ModelScope under the MIT License, pairing a 552B multimodal MoE backbone (8B active prefill / 16B active decode) with a 1M-token context window and parallel tool calling. The upgrade jumps from 39.2 to 61.1 on Terminal-Bench 4.1, hits 13.1 on SWE-sweep ahead of GPT 6.2 Sol and Claude Opus 5.5, and launches day-zero on Cloudflare Workers AI at $0.30 per million input tokens.</description>
-      <category>ai-models</category>
     </item>
   </channel>
 </rss>
