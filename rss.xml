@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>OpenAI Unveils GPT-Ada in Invite-Only Voyager Program on Amazon Bedrock, Open-Sources Safe-Rust JS Engine jillclimb</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/openai-voyager-gpt-ada-amazon-bedrock-jillclimb-rust-js-engine.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/openai-voyager-gpt-ada-amazon-bedrock-jillclimb-rust-js-engine.html</guid>
+      <pubDate>2026-12-22T01:30:00Z</pubDate>
+      <description>OpenAI has introduced Voyager—an invitation-only enterprise and research partnership program also launching in gated preview on Amazon Bedrock—anchored by GPT-Ada, a multimodal reasoning model that designs Linux-booting RISC-V CPUs, cuts simulated GPU inference hardware bills by up to 72%, and solves 25 of 68 open FrontierMath Erdős problems in Lean. While GPT-Ada itself has no public API or published token pricing, OpenAI open-sourced jillclimb under Apache 2.0: an experimental, dependency-free, 100% safe-Rust JavaScript and WebAssembly engine built by roughly 70 concurrent GPT-Ada agents in two days.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>Earendil Releases Pi Roam: Open-Source Multiplayer Agentic OS Built on Pi Durable, Raises $25M Seed</title>
       <link>https://subb7.github.io/techpulse-wire/posts/earendil-pi-roam-open-source-agentic-os-25m-seed.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/earendil-pi-roam-open-source-agentic-os-25m-seed.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-14T06:55:00Z</pubDate>
       <description>Infisical is back on GitHub&#x27;s trending list with Agent Vault (in Preview), a network-boundary credential proxy and control plane that lets coding and autonomous agents reach HTTP APIs, remote MCP servers, PostgreSQL/MySQL databases, and SSH hosts without ever seeing raw secrets. Instead of injecting API keys into .env files or container environments, orchestrators issue time-bound session tokens while an isolated proxy attaches real credentials, enforces per-method and per-tool policies, and records encrypted session logs.</description>
       <category>ai-agents</category>
-    </item>
-    <item>
-      <title>Aleph Alpha Releases Bienenelfe-Mini: 11.9B Open-Weight MoE (0.65B Active) With Full Stage Checkpoints Under Apache 2.0</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/aleph-alpha-bienenelfe-mini-11-9b-moe-open-weights-apache-2.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/aleph-alpha-bienenelfe-mini-11-9b-moe-open-weights-apache-2.html</guid>
-      <pubDate>2026-12-14T01:05:00Z</pubDate>
-      <description>German AI lab Aleph Alpha has open-sourced Bienenelfe-Mini under Apache 2.0, an English-German sparse Mixture-of-Experts model activating just 0.65B of its 11.9B parameters per token across a 262K native context window. Built as a single-GPU research proxy for the 78.1B Bienenelfe family, the release publishes open checkpoints at every training stage—from pre-training and SFT to RL with and without on-policy distillation.</description>
-      <category>ai-models</category>
     </item>
   </channel>
 </rss>
