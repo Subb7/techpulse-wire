@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>NVIDIA/NOCA Surges Past 8,100 GitHub Stars as #1 Trending Repo: Apache 2.0 Computer-Use Agent With OpenShell Isolation &amp; Five Security Controls — TechPulse Wire</title>
+  <meta name="description" content="NVIDIA&#39;s Apache 2.0 Open Computer Agent (NVIDIA/NOCA) has climbed to #1 on GitHub Trending on December 22, 2026—crossing 8,115 stars and 738 forks after adding roughly 2,494 stars in 24 hours. Built around NVIDIA OpenShell sandboxing, host-held credentials, and three authenticated HTTPS controllers, NOCA puts deterministic security controls outside the model while hitting 88.1% full success on OSWorld 1.0 (90.8% partial credit) with Claude Opus 5.5." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/nvidia-noca-open-computer-agent-openshell-github-trending.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="NVIDIA/NOCA Surges Past 8,100 GitHub Stars as #1 Trending Repo: Apache 2.0 Computer-Use Agent With OpenShell Isolation &amp; Five Security Controls" />
+  <meta property="og:description" content="NVIDIA&#39;s Apache 2.0 Open Computer Agent (NVIDIA/NOCA) has climbed to #1 on GitHub Trending on December 22, 2026—crossing 8,115 stars and 738 forks after adding roughly 2,494 stars in 24 hours. Built around NVIDIA OpenShell sandboxing, host-held credentials, and three authenticated HTTPS controllers, NOCA puts deterministic security controls outside the model while hitting 88.1% full success on OSWorld 1.0 (90.8% partial credit) with Claude Opus 5.5." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/nvidia-noca-open-computer-agent-openshell-github-trending.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "NVIDIA/NOCA Surges Past 8,100 GitHub Stars as #1 Trending Repo: Apache 2.0 Computer-Use Agent With OpenShell Isolation & Five Security Controls",
+  "description": "NVIDIA's Apache 2.0 Open Computer Agent (NVIDIA/NOCA) has climbed to #1 on GitHub Trending on December 22, 2026—crossing 8,115 stars and 738 forks after adding roughly 2,494 stars in 24 hours. Built around NVIDIA OpenShell sandboxing, host-held credentials, and three authenticated HTTPS controllers, NOCA puts deterministic security controls outside the model while hitting 88.1% full success on OSWorld 1.0 (90.8% partial credit) with Claude Opus 5.5.",
+  "datePublished": "2026-12-22T18:40:00Z",
+  "dateModified": "2026-12-22T18:40:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/nvidia-noca-open-computer-agent-openshell-github-trending.html"
+  },
+  "articleSection": "Trending Repos",
+  "keywords": "NVIDIA NOCA, Computer Use, Open Source",
+  "citation": "https://github.com/NVIDIA/NOCA"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does NVIDIA NOCA include its own open-weight AI model?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. NOCA bundles zero model weights—it is an Apache 2.0 computer-use harness, CLI, and target-controller stack. You configure any OpenAI-compatible API endpoint (cloud or local) for its Planner/Assessor, computer_use, browser_use, terminal_use, and vision roles, or use Lite mode to drive the controllers directly from an external coding agent without a NOCA model route."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does NOCA stop a compromised or prompt-injected agent from stealing API keys?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "NOCA runs the agent inside an NVIDIA OpenShell sandbox with egress allowlists while keeping all model API keys, host-relayed tool credentials, and SSH logins on the operator host. The sandbox never holds provider credentials directly; host services validate every outbound request and inject credentials only when authorized."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are NOCA's OSWorld and WebArena benchmark scores?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In NVIDIA's self-reported single-attempt evaluations (with observation-bound actions and evidence-gated completion enabled, no best-of-N), NOCA paired with Claude Opus 5.5 achieved 88.1% full success (90.8% partial credit) on OSWorld 1.0 (360 tasks), 44.4% full success (83.0% partial credit) on OSWorld 2.1 (108 tasks), and a 76.4% pass rate on WebArena-Verified (678 of 812 tasks)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What platforms and prerequisites do I need to run NOCA locally?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The operator host must run Linux (amd64/arm64 with a systemd user service), macOS on Apple Silicon (with a logged-in launchd session), or Windows via WSL2, with Docker Engine (accessible via a Unix socket) and Cosign installed for default image signature verification. Target machines require a logged-in desktop session, and Linux visual capture/input currently requires X11."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#trending-repos">Trending Repos</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #ef4444">Trending Repos</span>
+      
+      <span class="meta-dot">Dec 22, 2026 · 6 min read</span>
+    </div>
+
+    <h1>NVIDIA/NOCA Surges Past 8,100 GitHub Stars as #1 Trending Repo: Apache 2.0 Computer-Use Agent With OpenShell Isolation &amp; Five Security Controls</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/nvidia-noca-open-computer-agent-openshell-github-trending.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">NVIDIA&#39;s Apache 2.0 Open Computer Agent (NVIDIA/NOCA) has climbed to #1 on GitHub Trending on December 22, 2026—crossing 8,115 stars and 738 forks after adding roughly 2,494 stars in 24 hours. Built around NVIDIA OpenShell sandboxing, host-held credentials, and three authenticated HTTPS controllers, NOCA puts deterministic security controls outside the model while hitting 88.1% full success on OSWorld 1.0 (90.8% partial credit) with Claude Opus 5.5.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>#1 on GitHub Trending With 8,100+ Stars:</strong> NVIDIA/NOCA (Apache 2.0) surged by roughly 2,494 stars in 24 hours to pass 8,115 stars and 738 forks on December 22, 2026, giving researchers and developers a model-agnostic CLI and agent runtime for automating desktop, browser, and terminal workflows across isolated machines.</li>
+        
+        <li><strong>Authority Kept Outside the Model via Five Controls:</strong> Rather than trusting an LLM to restrain itself, NOCA runs the agent inside an NVIDIA OpenShell sandbox (v0.1.4) and enforces five deterministic controls outside the model: separation of authority (host-held keys and SSH logins), observation-bound desktop actions, reconciliation instead of replay, exact-call approvals, and evidence-gated task completion.</li>
+        
+        <li><strong>Three Authenticated HTTPS Target Controllers &amp; Three Modes:</strong> The sandboxed agent drives a separate target VM or machine over HTTPS via Computer (port 8000, UI Automation / AT-SPI / macOS Accessibility), Browser (port 8001, browser-use + CDP), and Terminal (port 8002, persistent Bash/PowerShell + filesystem). Operators can run autonomous Native mode, Codex mode, or model-free Lite mode.</li>
+        
+        <li><strong>Strong Self-Reported Multi-Benchmark Results:</strong> With observation-bound actions and evidence-gated completion enabled (single attempt, no best-of-N), NVIDIA reports 88.1% full success (90.8% partial) on OSWorld 1.0 (360 tasks), 44.4% full (83.0% partial) on OSWorld 2.1 (108 tasks), and 76.4% on WebArena-Verified (678/812 tasks) using Claude Opus 5.5, plus 63.6% on MyPCBench with Claude Opus 4.8 and 60.3% with GPT-5.6-sol.</li>
+        
+        <li><strong>Watch Out For / Experimental v0.0.1 Scope &amp; Permission Limits:</strong> NOCA v0.0.1 is an experimental research toolkit, not a turnkey consumer app: it bundles zero model weights (bring your own OpenAI-compatible API keys or local endpoints), requires Docker, Cosign, and X11 for Linux visual capture, and inherits the full permissions of the target OS user account. Native-mode safeguards like approvals, reconciliation, and evidence-gated completion do not apply when driving the controllers via Codex or Lite mode.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>On December 22, 2026, NVIDIA&#39;s open-source repository NVIDIA/NOCA (NVIDIA-Labs Open Computer Agent, licensed under Apache 2.0) surged to #1 on GitHub Trending, adding roughly 2,494 stars in 24 hours to surpass 8,115 stars and 738 forks with active commits continuing on December 22. Originally accompanied by a December 18 NVIDIA Research technical post authored by Joe Li, Abhishek Pillai, Samir Kumar Nayak, Yuan Chen, and Samyak Shrimali, NOCA packages a Python agent runtime (noca-agent), a host CLI, and three target-side HTTPS controllers into a reproducible framework for running computer-use agents across isolated virtual or physical machines.
+
+NOCA splits every deployment into three security domains: the operator host, an NVIDIA OpenShell sandbox (managed at OpenShell v0.1.4), and one or more linked target machines (Multipass VMs, remote SSH machines, or a local desktop via vm add local). Crucially, model API keys, host-relayed tool credentials, and SSH logins stay on the operator host and never enter the sandbox. The sandboxed agent communicates with its linked target exclusively through three authenticated HTTPS controllers: the Computer controller on port 8000 (native screen capture/input plus Windows UI Automation, Linux AT-SPI, or macOS Accessibility), the Browser controller on port 8001 (browser-use and Chrome DevTools Protocol against Chrome/Chromium), and the Terminal controller on port 8002 (a persistent Bash or PowerShell shell plus direct file I/O). Operators can even script parallel fleets—NVIDIA&#39;s demo runs eight VMs, eight sandboxes, and eight concurrent tasks from a single terminal.
+
+Inside the native runtime, a deterministic Orchestrator owns the task lifecycle, budgets, SQLite event store, and final status—models only propose plans, step executions, and assessments, and can never mark a task complete on their own. Five deterministic controls enforce boundaries outside the model: (1) Separation of Authority with egress allowlists and signed, argument-bound tool relays; (2) Observation-bound actions using optimistic concurrency control (each desktop action carries the observation ID/version and fails preflight if focus, geometry, or occlusion changed); (3) Reconciliation instead of replay so interrupted in-flight actions are never blindly duplicated; (4) Exact-call approvals tied to one observed state and invalidated on target changes (with file overwrites always requiring explicit approval even under --approve-tools); and (5) Evidence-gated completion requiring an Assessor to cite eligible recorded observations for every plan requirement. Across five benchmarks (one attempt per task, no best-of-N), NVIDIA reports 88.1% full success (90.8% partial credit) on OSWorld 1.0 (360 tasks) and 44.4% full (83.0% partial) on OSWorld 2.1 (108 tasks) with Claude Opus 5.5, 76.4% pass rate on WebArena-Verified (678 of 812 tasks, Claude Opus 5.5), 63.6% perfect tasks on MyPCBench (184 tasks, Claude Opus 4.8) vs. 60.3% with GPT-5.6-sol, and 42.1% pass rate (score &gt;= 0.80) on WeaveBench (114 tasks, Claude Opus 4.7).</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Computer-use agents have rapidly moved from demos to daily workflows—from OpenAI&#39;s proprietary macOS Skydive client to community open-source tools like Freefall—yet security has remained their weakest link. Because GUI agents read untrusted web pages, emails, and documents while operating with a logged-in user&#39;s authority, a single prompt injection or stale screenshot click can trigger unintended shell commands or data exfiltration. NOCA&#39;s core architectural insight is treating a misled sandbox as compromised attacker code by default and moving enforcement into deterministic infrastructure outside the LLM.
+
+Just as important for engineering teams, NOCA decouples the harness from any single frontier lab. Builders can assign different OpenAI-compatible endpoints to the Planner/Assessor, computer_use, browser_use, terminal_use, and vision roles, connect external MCP servers, attach folder-based SKILL.md modules with explicit Verification sections, or drop down to Lite mode so an existing coding agent (such as Claude Code or Codex) drives the target controllers directly without a NOCA model route. At the same time, NVIDIA&#39;s research team is unusually candid about where the security boundary stops: the agent still inherits the full permissions of the logged-in target OS user account, blocking one controller does not stop the same action via another path (such as opening a terminal through desktop input), and native safeguards like exact-call approvals, crash reconciliation, and evidence-gated completion apply only in Native mode—not when driving controllers via Codex or Lite mode. All published benchmark numbers are also NVIDIA&#39;s own self-reported evaluations on v0.0.1 rather than independent third-party audits.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>NVIDIA NOCA vs. Freefall &amp; OpenAI Skydive: Computer-Use Agent Architectures (Verified Dec 2026) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Platform</th><th>License &amp; Target OS</th><th>Isolation &amp; Credential Model</th><th>Model &amp; Mode Flexibility</th><th>Key Verified Caveat</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>NVIDIA/NOCA (v0.0.1)</td><td>Apache 2.0; Linux (X11), macOS Apple Silicon, Windows/WSL2 targets &amp; Multipass VMs</td><td>OpenShell v0.1.4 sandbox; host-held API/SSH keys; signed relays; 3 authenticated HTTPS controllers (8000/8001/8002)</td><td>BYO OpenAI-compatible models per role; Native, Codex, and model-free Lite modes + MCP &amp; SKILL.md</td><td>Experimental v0.0.1 research toolkit; no bundled weights; requires Docker + Cosign; inherits target account permissions</td></tr>
+            
+            <tr><td>Freefall (Open Source)</td><td>MIT License; macOS desktop</td><td>Local execution with on-device speech-to-text and a 9-tool MCP server</td><td>Model-agnostic voice computer use &amp; background app control without a $100/mo ChatGPT Pro plan</td><td>macOS-focused community project without NOCA&#39;s OpenShell multi-VM sandbox or observation-version preflight</td></tr>
+            
+            <tr><td>OpenAI Skydive</td><td>Proprietary (ChatGPT desktop app for macOS; Pro &amp; Business Premium)</td><td>Managed OpenAI desktop integration with live video/audio streaming and user interruption</td><td>Locked to OpenAI GPT-6.1 Terra (10x faster than prior screenshot-and-wait computer use)</td><td>Closed-source, macOS-only, requires paid Pro/Business Premium tier; no BYO models or self-hosted VM fleet</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Use NOCA if you are evaluating computer-use models side-by-side, building automated GUI/browser QA fleets across Ubuntu Multipass VMs, or designing enterprise agent harnesses where API keys and SSH credentials must never sit inside the agent container. Start with a dedicated low-privilege target VM account rather than your personal daily-driver desktop, keep Cosign image verification enabled by default, and stick to Native mode whenever you rely on exact-call approvals, crash reconciliation, and evidence-gated completion. Note that Linux targets require X11 (not Wayland-only sessions) for visual capture and input, and long multi-step runs can generate substantial model request volume across Planner, Executor, and Assessor roles.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Install NOCA CLI (v0.0.1), verify host credential storage, and boot the OpenShell gateway (macOS Apple Silicon, Linux amd64/arm64, or WSL2)</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Install the NOCA CLI (requires Docker Engine, Multipass, Cosign, curl, tar, sha256sum)
+NOCA_TAG=v0.0.1
+curl -fsSL &#34;https://github.com/NVIDIA/NOCA/releases/download/$NOCA_TAG/install.sh&#34; | bash
+
+# 2. Verify host-side credential storage (Linux/WSL2; optional on macOS)
+noca credentials doctor
+
+# 3. Start and verify the OpenShell gateway (auto-downloads OpenShell v0.1.4 on first run)
+noca gateway start
+noca gateway status
+
+# 4. Inspect target VM and task commands
+noca vm --help
+noca --help</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>Does NVIDIA NOCA include its own open-weight AI model?</h3>
+          <p>No. NOCA bundles zero model weights—it is an Apache 2.0 computer-use harness, CLI, and target-controller stack. You configure any OpenAI-compatible API endpoint (cloud or local) for its Planner/Assessor, computer_use, browser_use, terminal_use, and vision roles, or use Lite mode to drive the controllers directly from an external coding agent without a NOCA model route.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How does NOCA stop a compromised or prompt-injected agent from stealing API keys?</h3>
+          <p>NOCA runs the agent inside an NVIDIA OpenShell sandbox with egress allowlists while keeping all model API keys, host-relayed tool credentials, and SSH logins on the operator host. The sandbox never holds provider credentials directly; host services validate every outbound request and inject credentials only when authorized.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What are NOCA&#39;s OSWorld and WebArena benchmark scores?</h3>
+          <p>In NVIDIA&#39;s self-reported single-attempt evaluations (with observation-bound actions and evidence-gated completion enabled, no best-of-N), NOCA paired with Claude Opus 5.5 achieved 88.1% full success (90.8% partial credit) on OSWorld 1.0 (360 tasks), 44.4% full success (83.0% partial credit) on OSWorld 2.1 (108 tasks), and a 76.4% pass rate on WebArena-Verified (678 of 812 tasks).</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What platforms and prerequisites do I need to run NOCA locally?</h3>
+          <p>The operator host must run Linux (amd64/arm64 with a systemd user service), macOS on Apple Silicon (with a logged-in launchd session), or Windows via WSL2, with Docker Engine (accessible via a Unix socket) and Cosign installed for default image signature verification. Target machines require a logged-in desktop session, and Linux visual capture/input currently requires X11.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#NVIDIA NOCA</span><span class="tag">#Computer Use</span><span class="tag">#Open Source</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://github.com/NVIDIA/NOCA" target="_blank" rel="noopener">NVIDIA/NOCA GitHub, NVIDIA Research, NOCA Docs &amp; TokenPost</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="google-antigravity-mobile-app-android-ios-remote-agents-webrtc.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">Google Launches Antigravity Mobile App for Android and iOS: Cloud Remote Agents, Encrypted WebRTC Control &amp; One-Handed Diff Approvals</span>
+          <span class="related-meta">Dec 22, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="anthropic-claude-opus-5-6-sonnet-5-6-benchmarks-pricing-safeguards.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Anthropic Launches Claude Opus 5.6 and Sonnet 5.6 at Unchanged API Prices With FrontierCode Gains, Multi-Agent Safeguards &amp; Breaking API Changes</span>
+          <span class="related-meta">Dec 22, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="openai-voyager-gpt-ada-amazon-bedrock-jillclimb-rust-js-engine.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">OpenAI Unveils GPT-Ada in Invite-Only Voyager Program on Amazon Bedrock, Open-Sources Safe-Rust JS Engine jillclimb</span>
+          <span class="related-meta">Dec 22, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://github.com/NVIDIA/NOCA" target="_blank" rel="noopener">GitHub Repository: NVIDIA/NOCA (Apache 2.0, 8,115+ Stars) ↗</a></li>
+          
+          <li><a href="https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope" target="_blank" rel="noopener">NVIDIA Research Blog: Five Controls That Help Keep Computer-Use Agents Within Scope ↗</a></li>
+          
+          <li><a href="https://docs.nvidia.com/noca/docs/overview" target="_blank" rel="noopener">Official NOCA Documentation: Overview, Controllers &amp; Execution Modes ↗</a></li>
+          
+          <li><a href="https://docs.nvidia.com/noca/docs/how-it-works/agent" target="_blank" rel="noopener">Official NOCA Docs: Native Agent Architecture, Approvals &amp; Skills ↗</a></li>
+          
+          <li><a href="https://www.tokenpost.com/news/technology/80613" target="_blank" rel="noopener">TokenPost: NVIDIA&#39;s NOCA Project Adds 2,494 GitHub Stars in 24 Hours ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/freefall-open-source-openai-skydive-alternative-macos-mcp-agent.html" target="_blank" rel="noopener">Related Briefing: Freefall Hits 13,700+ GitHub Stars as Open-Source Alternative to OpenAI Skydive ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/openai-skydive-real-time-voice-computer-use-macos-gpt-6-1-terra.html" target="_blank" rel="noopener">Related Briefing: OpenAI Launches Skydive for macOS on GPT-6.1 Terra ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/deepseek-v4-1-flash-1214-mit-open-weights-parallel-tools-computer-use.html" target="_blank" rel="noopener">Related Briefing: DeepSeek Releases DeepSeek-V4.1-Flash-1214 With 83.3% OSWorld Computer Use ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
