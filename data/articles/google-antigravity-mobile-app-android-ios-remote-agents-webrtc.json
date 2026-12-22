@@ -1,0 +1,139 @@
+{
+  "id": "2026-12-22-google-antigravity-mobile-app-android-ios-remote-agents-webrtc",
+  "slug": "google-antigravity-mobile-app-android-ios-remote-agents-webrtc",
+  "category": "ai-tools",
+  "source_type": "official-release",
+  "title": "Google Launches Antigravity Mobile App for Android and iOS: Cloud Remote Agents, Encrypted WebRTC Control & One-Handed Diff Approvals",
+  "summary": "Google has launched the native Google Antigravity mobile app on Android 14+ and iOS/iPadOS 26+, arriving a day after opening Antigravity Remote Agents to all users including the Free tier. The app turns smartphones, foldables, and iPads into a unified mission control for both Google-managed cloud sandboxes and local desktop/CLI/Googlebook sessions over encrypted WebRTC—though it launches without EEA, UK, or Switzerland availability and excludes Gemini Enterprise accounts.",
+  "tags": [
+    "Google Antigravity",
+    "AI Coding",
+    "Mobile Agents"
+  ],
+  "source_name": "Google Antigravity Blog, Antigravity Docs, Google Play, GbookHub & India Today",
+  "source_url": "https://antigravity.google/blog/antigravity-mobile/",
+  "published_at": "2026-12-22T12:55:00Z",
+  "display_date": "Dec 22, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "Cloud Remote Agents Now Open to Free Tier + Mobile",
+      "text": "Following Google's expansion of Remote Agents beyond paid Pro and Ultra tiers, the new Android and iOS Antigravity app lets any personal Google Account kick off coding tasks in isolated, Google-managed cloud sandboxes—with live app/browser previews and GitHub repo integration—even when your laptop is closed."
+    },
+    {
+      "label": "Encrypted WebRTC Remote Control for Desktop, CLI & Googlebook",
+      "text": "Developers can QR-pair their phone over encrypted WebRTC (gated by Face ID, Touch ID, or Android biometrics by default) to Antigravity Desktop (2.11.0+; 2.40.0+ work), Antigravity CLI (1.1.18+; 1.5.28+ work), or Googlebook (2026.11.30+) to steer heavy local builds, stream forwarded localhost apps, and take over browser subagents."
+    },
+    {
+      "label": "Built for One-Handed Diff Review & Command Approvals",
+      "text": "The app opens to a unified dashboard separating Needs you, Running, Pinned, and Finished runs—complete with syntax-highlighted line-by-line Review Changes diffs, inline plan comments, terminal command approvals, and lock-screen redaction so private repo names stay hidden until unlocked."
+    },
+    {
+      "label": "Foldable & iPad Split Workspace + Plugin Marketplace",
+      "text": "On 600dp+ foldables (such as Pixel 11 Pro Fold) and iPad, the UI expands into a two-pane workspace with a draggable divider, while supporting @ mentions, / skills, up to 10 attachments (8 MiB each), and Google Workspace/Cloud plugins (Gmail, Docs, Sheets, Slides, Antigravity Apps)."
+    },
+    {
+      "label": "Watch Out For / Regional, Account & IDE Limitations",
+      "text": "Antigravity Mobile is currently unavailable in the EEA, UK, and Switzerland (only Googlebook is supported there for now), Gemini Enterprise accounts are ineligible, and Workspace accounts (Gemini Team/pay-as-you-go) are Android-only for now with GitHub Remote Agent links and OAuth plugins restricted to personal @gmail.com accounts. Mobile also omits a file tree, terminal, Git UI, Live Voice mode, and MCP/rules editing."
+    }
+  ],
+  "what_happened": "On December 21–22, 2026, Google officially launched Google Antigravity Mobile on Google Play (com.google.android.apps.antigravity) and the Apple App Store, bringing native Android (Android 14 / API 34+) and iOS/iPadOS (iOS 26+ / iPadOS 26+) support to its autonomous coding platform. The mobile launch follows directly on the heels of Google opening Antigravity's cloud-hosted Remote Agents to all users—previously restricted to paid Google AI Pro and Ultra subscribers—giving developers a phone-first control plane for asynchronous coding runs.\n\nA single switcher at the top of the mobile Home screen unifies two execution paths: Remote Agents and Remote Control. With Remote Agents, tasks execute inside isolated, Google-managed cloud sandboxes connected to your GitHub repositories, allowing builds, tests, and live web previews to keep running with your laptop shut. With Remote Control, developers scan a QR code to pair their phone over an encrypted WebRTC tunnel to an existing workstation running Antigravity Desktop (version 2.11.0+ for personal accounts; 2.40.0+ for work accounts on macOS 13+, Windows 10 64-bit+, or Linux), Antigravity CLI (1.1.18+ personal; 1.5.28+ work), or Googlebook (2026.11.30+, served via the same Play Store listing). Remote Control connections require device biometrics or screen lock by default and even let you stream active browser subagents or forwarded localhost apps on your phone, take over manually to sign in or click through UI flows, and hand control back to the agent.\n\nInside the app, Google organized the workflow around calm triage rather than full IDE editing. Push notifications split into two independent channels—Needs you (for blocking questions, tool/command approvals, or external URLs) and Finished runs—with automatic lock-screen redaction that hides sensitive repository names and prompt details until unlocked. Developers can inspect syntax-highlighted line-by-line Review Changes diffs, highlight plan passages to leave inline comments, send mid-task follow-ups via typing or dictation, attach up to 10 files or photos (up to 8 MiB each), and trigger Google Workspace or Google Cloud: Antigravity Apps plugins. On unfolded foldables (600dp+) and iPads, the one-handed phone UI expands into a two-pane side-by-side workspace with a draggable divider.",
+  "why_it_matters": "Agentic coding is rapidly shifting from synchronous IDE autocomplete to asynchronous fleet management—where engineers kick off multi-file tasks, step away from their desk, and unblock agents on demand. By pairing free-tier Remote Agents with a dedicated encrypted-WebRTC mobile client, Google is positioning Antigravity directly against mobile coding experiences from Claude Code (inside the main Claude app) and Grok Build (formerly Cursor, which offers dedicated Android/iOS mobile apps), while also competing with open-source remote agent platforms like Earendil's newly launched Pi Roam.\n\nCrucially, Google's architecture avoids trying to cram a tiny terminal and file explorer onto a six-inch screen. Instead, Antigravity Mobile focuses strictly on high-leverage human-in-the-loop checkpoints: reviewing diffs, approving terminal commands, commenting on plans, and handling interactive OAuth/browser handoffs. For enterprise and European teams, however, the rollout has sharp edges. Regulatory holds keep the phone app temporarily unavailable across the EEA, UK, and Switzerland; Gemini Enterprise accounts cannot sign in; and Google Workspace accounts (Gemini Team and pay-as-you-go) currently work on Android only, require admin enablement in the Gemini Admin Console, and cannot yet connect GitHub repositories to Remote Agents or use OAuth-connected Marketplace plugins—features currently gated to personal @gmail.com accounts. GbookHub also flagged that Wi-Fi-only Android tablets are excluded on Google Play despite Google's documentation highlighting 600dp+ tablet split views.",
+  "comparison": {
+    "title": "Google Antigravity Mobile vs. Claude Code Mobile, Grok Build (Cursor) & Pi Roam (Verified Dec 2026)",
+    "headers": [
+      "Platform",
+      "Mobile Client & OS Support",
+      "Execution Model",
+      "Human-in-the-Loop Controls",
+      "Key Caveat / Restriction"
+    ],
+    "rows": [
+      [
+        "Google Antigravity Mobile",
+        "Dedicated native apps on Android 14+ & iOS/iPadOS 26+ (same Play package as Googlebook)",
+        "Cloud Remote Agents (Free + Pro/Ultra) & local Desktop/CLI/Googlebook via encrypted WebRTC",
+        "Line-by-line diffs, plan inline comments, command approvals, localhost/browser takeover, lock-screen redaction",
+        "Unavailable in EEA, UK & Switzerland; no Gemini Enterprise; Workspace Android-only; no mobile file tree/terminal"
+      ],
+      [
+        "Claude Code (Anthropic)",
+        "Accessible inside the main Claude iOS & Android apps",
+        "Cloud & connected coding sessions via Claude plans / API",
+        "Start and manage coding sessions, review updates and approvals inside Claude threads",
+        "No standalone coding-only mobile app; Claude 5.6 models carry strict cyber/crypto/pretraining auto-downgrades"
+      ],
+      [
+        "Grok Build (formerly Cursor)",
+        "Dedicated Android & iOS mobile apps",
+        "Launch cloud agents and connect remotely to local computers",
+        "Review coding changes and manage remote runs on mobile",
+        "Proprietary ecosystem tied to Grok Build / SpaceX stack"
+      ],
+      [
+        "Pi Roam (Earendil)",
+        "Web/multiplayer OS interface (public alpha)",
+        "Self-hosted on user hardware (Pi Durable) or optional Radius cloud; MIT open-source",
+        "Live multiplayer agentic apps that teams can inspect, reprogram, and share",
+        "Early public alpha; requires self-hosting or Radius rather than turnkey native mobile push apps"
+      ]
+    ]
+  },
+  "builder_takeaway": "If you are outside the EEA, UK, and Switzerland and run long Antigravity Desktop or CLI builds, install the mobile app and upgrade your host machine to at least Antigravity Desktop 2.11.0 (2.40.0 for Workspace) or Antigravity CLI 1.1.18 (1.5.28 for Workspace) to enable encrypted WebRTC Remote Control. Keep biometric authentication enabled under Settings > Connected machines and leave lock-screen notification redaction on so private repository names never leak on your lock screen. If you work inside a Google Workspace or Gemini Enterprise organization—or need to edit MCP servers, rules, or hooks—keep your primary configuration on desktop/CLI for now, since GitHub Remote Agent connections and OAuth Marketplace plugins currently require a personal @gmail.com account.",
+  "quick_start": {
+    "label": "Install or update Antigravity CLI (v1.1.18+ personal / v1.5.28+ work) to pair with Antigravity Mobile over WebRTC",
+    "code": "# Install Antigravity CLI on macOS, Linux, or Googlebook (Linux Terminal)\ncurl -fsSL https://antigravity.google/cli/install.sh | bash\n\n# Verify your CLI version meets Remote Control requirements (1.1.18+ personal / 1.5.28+ work)\nantigravity --version\n\n# Then enable Remote Control in the desktop app or CLI and scan the QR code\n# inside Google Antigravity Mobile (Android 14+ or iOS/iPadOS 26+)."
+  },
+  "resources": [
+    {
+      "label": "Google Antigravity Official Blog: Introducing Antigravity on Android and iOS",
+      "url": "https://antigravity.google/blog/antigravity-mobile/"
+    },
+    {
+      "label": "Google Antigravity Mobile Product Page",
+      "url": "https://antigravity.google/product/antigravity-mobile/"
+    },
+    {
+      "label": "Official Docs: Get Started With Antigravity Mobile",
+      "url": "https://antigravity.google/docs/mobile/getting-started/"
+    },
+    {
+      "label": "Google Play Store: Google Antigravity (com.google.android.apps.antigravity)",
+      "url": "https://play.google.com/store/apps/details?id=com.google.android.apps.antigravity"
+    },
+    {
+      "label": "GbookHub: Remote Control Host Versions, Workspace Limits & Tablet Coverage",
+      "url": "https://gbookhub.io/articles/google-antigravity-mobile-app-android-ios"
+    },
+    {
+      "label": "India Today: Antigravity Mobile Launch & Regional Rollout Details",
+      "url": "https://www.indiatoday.in/technology/news/story/google-launches-antigravity-mobile-app-lets-you-code-on-the-go-without-laptop-3066571-2026-12-22"
+    },
+    {
+      "label": "Related Briefing: Google Open-Sources SpannerCG Code Graph MCP for Antigravity & Codex",
+      "url": "https://subb7.github.io/techpulse-wire/posts/google-spannercg-open-source-code-graph-mcp-coding-agents.html"
+    },
+    {
+      "label": "Related Briefing: Earendil Releases Pi Roam Open-Source Multiplayer Agentic OS",
+      "url": "https://subb7.github.io/techpulse-wire/posts/earendil-pi-roam-open-source-agentic-os-25m-seed.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Do I need a paid Google AI Pro or Ultra plan to use Google Antigravity Mobile?",
+      "a": "No. A day before the mobile launch, Google opened cloud Remote Agents to all Antigravity users, including personal @gmail.com accounts on the Free tier (paid Google AI Pro and Ultra plans still receive higher usage limits). Remote Control pairing with your own desktop, CLI, or Googlebook is also included."
+    },
+    {
+      "q": "What are the minimum OS and host software versions required for Antigravity Mobile Remote Control?",
+      "a": "On mobile, you need Android 14 (API 34) or later, or iOS 26 / iPadOS 26 or later. On your paired host machine, Remote Control requires Antigravity Desktop 2.11.0+ (2.40.0+ for work accounts), Antigravity CLI 1.1.18+ (1.5.28+ for work accounts), or Googlebook 2026.11.30+."
+    },
+    {
+      "q": "Why can't I download Google Antigravity Mobile in Europe or sign in with Gemini Enterprise?",
+      "a": "Google confirmed that the mobile phone app is temporarily unavailable in the EEA, the UK, and Switzerland—only the Googlebook app is supported in those regions for now. Additionally, Gemini Enterprise accounts are not eligible, while eligible Google Workspace accounts (Gemini Team and pay-as-you-go) are currently supported on Android only and require admin enablement."
+    },
+    {
+      "q": "Can I edit files directly or open a full terminal inside the Antigravity mobile app?",
+      "a": "No. Antigravity Mobile is designed for starting runs, monitoring progress, reviewing syntax-highlighted code diffs, leaving inline plan comments, approving terminal commands, and taking over live browser/localhost previews. It does not include a file tree, interactive terminal, Git UI, Live Voice mode, or MCP/rules editor—those remain on the desktop app and CLI."
+    }
+  ]
+}
