@@ -1,0 +1,146 @@
+{
+  "id": "2026-12-23-moonshot-ai-kimi-k3-2-flash-1m-context-pricing-benchmarks-ascend-chips",
+  "slug": "moonshot-ai-kimi-k3-2-flash-1m-context-pricing-benchmarks-ascend-chips",
+  "category": "ai-models",
+  "source_type": "official-release",
+  "title": "Moonshot AI Launches Kimi K3.2 Flash: 1M Context, Native Video, $0.30/$1.20 Planned API & Huawei/Alibaba Chip Optimization",
+  "summary": "Moonshot AI has released Kimi K3.2 Flash, its first speed- and cost-optimized Flash-series model, featuring a 1,048,576-token context window, native image and video inputs, and domestic inference tuning for Huawei Ascend 950DT and Alibaba T-Head Zhenwu M890 chips. Live today across Kimi Web, Mobile, Work, and Code with planned $0.30/$1.20 API pricing and open weights coming in the next few weeks, it ties flagship K3.1 Pro at 43 on the Artificial Analysis Intelligence Index v5.1—but writes 3.4x more output tokens per task.",
+  "tags": [
+    "Moonshot AI",
+    "Kimi K3.2 Flash",
+    "AI Models"
+  ],
+  "source_name": "Moonshot AI Tech Blog, Kimi API Docs, TechNode & Kingy AI",
+  "source_url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+  "published_at": "2026-12-23T07:20:00Z",
+  "display_date": "Dec 23, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "First Flash-Series Kimi Model With 1M Context & Native Video",
+      "text": "Kimi K3.2 Flash brings a 1,048,576-token context window, native image and video input, and always-on reasoning to Kimi.ai, Kimi mobile apps (iOS, Android, HarmonyOS), Kimi Work, and Kimi Code (Plus tier and above via /model)."
+    },
+    {
+      "label": "Aggressive Planned API Pricing With 98% Cache-Hit Discount",
+      "text": "Scheduled for the Kimi API Platform in the coming weeks alongside open weights, kimi-k3.2-flash lists flat full-context rates of $0.30/1M input tokens, $1.20/1M output tokens, and $0.006/1M cached input hits (plus $0.30 5-minute or $0.60 1-hour cache writes)—matching DeepSeek V4.1 Flash's peak rates."
+    },
+    {
+      "label": "Matches K3.1 Pro at 43 on Intelligence Index, Leads on Subagent Pairing",
+      "text": "On Artificial Analysis Intelligence Index v5.1 at Max effort, K3.2 Flash scores 43 (tying K3.1 Pro and MiniMax-M4, and 5 points ahead of DeepSeek V4.1 Flash 1214), hits 1,747 Elo on AA-Briefcase, and—when paired as 10 parallel subagents under K3.1 Pro in a 72-scene Blender test—cut runtime from 3.5 to 1.8 hours and token use by ~65%."
+    },
+    {
+      "label": "Optimized for Domestic Chinese AI Accelerators",
+      "text": "Moonshot adapted K3.2 Flash for inference on Huawei's Ascend 950DT and Alibaba T-Head's Zhenwu M890 chips, stating it runs with no loss in model quality while reducing reliance on export-constrained Nvidia GPUs for high-volume serving."
+    },
+    {
+      "label": "Watch Out For / 3.4x Output Verbosity, No Live API/Weights Yet & Scope Overreach",
+      "text": "At Max effort, K3.2 Flash emits ~276.5K output tokens per weighted Intelligence Index task versus ~81.2K for K3.1 Pro—shrinking an 88% per-token output discount into a ~59% real output saving ($0.33 vs. $0.81/task). Public API access, open weights, parameter count, and license are not live yet, and Moonshot warns the model tends to over-explain, overthink at Max effort, and wander outside target directories unless sandboxed."
+    }
+  ],
+  "what_happened": "On December 22, 2026, Moonshot AI introduced Kimi K3.2 Flash, its first smaller, cost- and speed-focused Flash-series model designed for everyday high-volume work underneath its 3-trillion-class Kimi K3.1 Pro flagship. Despite its lightweight positioning, K3.2 Flash retains the full 1,048,576-token context window of the K3 family and natively accepts text, images, and video as input while outputting text with always-on reasoning.\n\nThe model is rolling out immediately across Moonshot's consumer and developer surfaces: Kimi.ai on the web, the Kimi mobile apps (iOS, Android, and HarmonyOS), the Kimi Work desktop client for Windows and macOS, and Kimi Code (available on Plus plans and above, selectable via /model). Public pay-as-you-go API access on the Kimi API Platform and open model weights are not yet live; Moonshot says both will ship in the coming weeks, and has not yet disclosed the model's parameter count, architecture breakdown, or open-weight license.\n\nMoonshot published the full planned API schedule ahead of launch: flat, non-tiered rates across the 1M context window of $0.30 per million uncached input tokens, $1.20 per million output tokens, and $0.006 per million cached input tokens—a 98% discount on reused prefixes—with automatic prefix caching billed separately at $0.30/1M for a default 5-minute TTL or $0.60/1M for a 1-hour TTL (and domestic China API rates listed at ¥2.00 input / ¥8.00 output / ¥0.04 cache hit). Strategically, Moonshot also revealed that K3.2 Flash has been adapted and optimized for Chinese AI accelerators—specifically Huawei's Ascend 950DT and Alibaba T-Head's Zhenwu M890—claiming full compute utilization without quality loss.",
+  "why_it_matters": "Independent pre-launch evaluations on Artificial Analysis Intelligence Index v5.1 show why builders must look past headline per-token list prices and inspect tokens per completed task. At Max reasoning effort, Kimi K3.2 Flash scores 43—matching Kimi K3.1 Pro (43.06) and MiniMax-M4 (42.71), beating DeepSeek V4.1 Flash 1214 (38) by 5 points, and reaching 1,747 Elo on AA-Briefcase v1.1 (virtually overlapping GPT-6.3 Astra's 1,748–1,750). It even edges K3.1 Pro on FrontierCode-AA 2.0 (30.3% vs. 25.5%) and matches it closely on long-document GDP.pdf v1.1 (49.0% vs. 50.6%), while trailing Pro on shell-heavy Terminal-Bench 4.1 (57.1% vs. 68.2%) and sitting well behind frontier leaders like Claude Opus 5.6 (65).\n\nThe catch lies in verbosity. To hit that 43 score, K3.2 Flash consumed 276,543 weighted output tokens per task (158,002 reasoning plus 118,541 answer tokens)—3.4 times K3.1 Pro's 81,184 output tokens and 17.5% more total output than DeepSeek V4.1 Flash 1214 (235,363 tokens). Multiplying output volume by list price turns Flash's 88% cheaper per-token output rate into a ~59% actual output saving against Pro (~$0.33 vs. ~$0.81 per weighted task), while DeepSeek V4.1 Flash still undercuts it on off-peak weekday/weekend batch jobs ($0.15/$0.60, ~$0.14 output/task) and already ships MIT-licensed open weights today.\n\nWhere Kimi K3.2 Flash shines is as a high-concurrency execution worker paired with a stronger orchestrator. In Moonshot's 72-scene Blender reconstruction benchmark, using K3.1 Pro to decompose and review while dispatching 10 K3.2 Flash subagents in parallel cut total wall-clock time from 3.5 hours to 1.8 hours and reduced total token spend by roughly 65% compared to running K3.1 Pro solo. Combined with native Huawei Ascend 950DT and Alibaba Zhenwu M890 optimization, Moonshot is also signaling supply-chain resilience: serving high-frequency subagent fleets on domestic silicon while reserving scarce Nvidia clusters for frontier training.",
+  "comparison": {
+    "title": "Kimi K3.2 Flash vs. K3.1 Pro, DeepSeek V4.1 Flash & Frontier Peers (Artificial Analysis v5.1 at Max Effort)",
+    "headers": [
+      "Model",
+      "Intelligence Index v5.1",
+      "FrontierCode-AA / Terminal-Bench 4.1",
+      "Weighted Output Tokens / Task",
+      "API Price (In / Cache / Out per 1M)"
+    ],
+    "rows": [
+      [
+        "Kimi K3.2 Flash (Planned API)",
+        "43 (42.86)",
+        "30.3% / 57.1% (GDP.pdf: 49.0%)",
+        "276,543 (158.0K reason + 118.5K ans)",
+        "$0.30 / $0.006 / $1.20 (API & weights pending)"
+      ],
+      [
+        "Kimi K3.1 Pro (Live)",
+        "43 (43.06)",
+        "25.5% / 68.2% (GDP.pdf: 50.6%)",
+        "81,184 (46.3K reason + 34.9K ans)",
+        "$2.00 / $0.20 / $10.00 (Open weights live)"
+      ],
+      [
+        "DeepSeek V4.1 Flash 1214 (Live)",
+        "38",
+        "28.4% / 53.0% (GDP.pdf: 38.8%)",
+        "235,363 (162.3K reason + 73.1K ans)",
+        "$0.30 / $0.006 / $1.20 peak ($0.15/$0.60 off-peak; MIT)"
+      ],
+      [
+        "MiniMax-M4 (Live)",
+        "43 (42.71)",
+        "32.9% / 56.1% (GDP.pdf: 35.6%)",
+        "174,446 (120.2K reason + 54.2K ans)",
+        "Proprietary (No open weights)"
+      ],
+      [
+        "GPT-6.3 Astra / Claude Opus 5.6",
+        "61 / 65",
+        "48.4% & 66.2% / 50.9% & 73.2%",
+        "Opus 5.6: ~199K at Max",
+        "Frontier tier ($8/$40 Astra; $4/$20 Opus 5.6)"
+      ]
+    ]
+  },
+  "builder_takeaway": "Treat Kimi K3.2 Flash as a parallel executor and document/video extraction worker rather than a standalone frontier architect. In Kimi Code today—and once the OpenAI-compatible kimi-k3.2-flash API opens—explicitly set reasoning_effort to low, medium, or high for routine tasks (defaulting to max inflates latency and token spend), enforce strict output length or JSON schemas to curb over-explaining, and lock down directory boundaries in AGENTS.md plus filesystem sandboxing because Moonshot notes Flash can wander outside requested folders. If you need self-hosted weights or off-peak batch pricing right now, benchmark against MIT-licensed DeepSeek V4.1 Flash 1214 until Moonshot publishes K3.2 Flash's weights and license.",
+  "quick_start": {
+    "label": "Call kimi-k3.2-flash with explicit reasoning_effort and 1-hour prefix caching (once Kimi API access opens)",
+    "code": "from openai import OpenAI\nimport os\n\n# Note: Public kimi-k3.2-flash API rolls out in the coming weeks\nclient = OpenAI(\n    api_key=os.environ[\"MOONSHOT_API_KEY\"],\n    base_url=\"https://api.moonshot.cn/v1\",\n)\n\n# Always-on thinking mode: set reasoning_effort to 'low', 'medium', or 'high'\n# for everyday tasks instead of default 'max' to control verbosity & spend.\ncompletion = client.chat.completions.create(\n    model=\"kimi-k3.2-flash\",\n    extra_body={\n        \"reasoning_effort\": \"high\",\n        \"prompt_cache_options\": {\"ttl\": \"1h\"},\n    },\n    messages=[\n        {\n            \"role\": \"system\",\n            \"content\": \"Be concise. Return valid JSON only with keys: summary, risks.\",\n        },\n        {\n            \"role\": \"user\",\n            \"content\": \"Extract the renewal deadline and termination risks from this contract.\",\n        },\n    ],\n)\n\nprint(completion.choices[0].message.content)"
+  },
+  "resources": [
+    {
+      "label": "Official Moonshot AI Tech Blog: Meet Kimi K3.2 Flash",
+      "url": "https://www.kimi.ai/blog/kimi-k3-2-flash"
+    },
+    {
+      "label": "Official Kimi K3.2 Flash Subscription Plans & Planned API Pricing",
+      "url": "https://www.kimi.ai/resources/kimi-k3-2-flash-pricing"
+    },
+    {
+      "label": "Official Kimi API Platform: Kimi K3.2 Flash Quickstart & Parameters",
+      "url": "https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart"
+    },
+    {
+      "label": "TechNode: Moonshot AI Launches Kimi K3.2 Flash With Huawei and Alibaba Chip Support",
+      "url": "https://technode.com/2026/12/22/moonshot-ai-launches-kimi-k3-2-flash-with-support-for-huawei-and-alibaba-chips/"
+    },
+    {
+      "label": "Kingy AI: Kimi K3.2 Flash Ties Pro at 43 but Uses 3.4x the Output Tokens",
+      "url": "https://kingy.ai/blog/kimi-k3-2-flash/"
+    },
+    {
+      "label": "Related Briefing: DeepSeek Releases DeepSeek-V4.1-Flash-1214 Under MIT",
+      "url": "https://subb7.github.io/techpulse-wire/posts/deepseek-v4-1-flash-1214-mit-open-weights-parallel-tools-computer-use.html"
+    },
+    {
+      "label": "Related Briefing: Google Releases Gemini Helium With 1M Context & Five Thinking Levels",
+      "url": "https://subb7.github.io/techpulse-wire/posts/google-gemini-helium-1m-context-high-volume-agents-api.html"
+    },
+    {
+      "label": "Related Briefing: Mistral AI & NVIDIA Release Mistral 5 Flash (422B) & Nano (95B)",
+      "url": "https://subb7.github.io/techpulse-wire/posts/mistral-5-flash-and-nano-nemochonk-open-weight-models-nvidia.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can developers call the Kimi K3.2 Flash API or download open weights today?",
+      "a": "Not yet. As of launch on December 22–23, 2026, Kimi K3.2 Flash is live in Kimi.ai, the Kimi mobile apps, Kimi Work, and Kimi Code (Plus plan and higher). Moonshot says pay-as-you-go API access and open model weights will arrive in the coming weeks, and has not yet announced the parameter count or open-weight license."
+    },
+    {
+      "q": "Why doesn't Kimi K3.2 Flash's 88% lower output token price translate into an 88% lower bill?",
+      "a": "On Artificial Analysis Intelligence Index v5.1 at Max effort, K3.2 Flash generated ~276,543 output tokens per weighted task (reasoning plus answer) compared with ~81,184 for Kimi K3.1 Pro—a 3.4x increase in verbosity. At planned rates ($1.20/1M vs. $10/1M output), that yields roughly $0.33 vs. $0.81 per task on output alone, or about a 59% saving before input and caching."
+    },
+    {
+      "q": "Can you disable thinking mode on Kimi K3.2 Flash to cut latency and output tokens?",
+      "a": "No. Moonshot's API documentation confirms that thinking mode is always enabled on Kimi K3.2 Flash and cannot be switched off. To reduce latency and overthinking on everyday tasks, set reasoning_effort explicitly to low, medium, or high instead of leaving it at the default max setting."
+    },
+    {
+      "q": "How does Kimi K3.2 Flash compare to DeepSeek V4.1 Flash 1214?",
+      "a": "Kimi K3.2 Flash scores 5 points higher on Artificial Analysis Intelligence Index v5.1 (43 vs. 38) and beats DeepSeek on GDP.pdf v1.1 (49.0% vs. 38.8%) while matching DeepSeek's peak API pricing ($0.30/$0.006/$1.20 per 1M tokens). However, DeepSeek V4.1 Flash 1214 is already live on API and MIT open weights today, uses 17.5% fewer output tokens on the index, and cuts rates in half ($0.15/$0.60) during off-peak hours."
+    }
+  ]
+}
