@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Anthropic Launches Resumable Messages Beta on the Claude API: 24-Hour Continuation Tokens, Auto-Resume Middleware &amp; ZDR Support</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/anthropic-resumable-messages-beta-claude-api-continuation-tokens-zdr.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/anthropic-resumable-messages-beta-claude-api-continuation-tokens-zdr.html</guid>
+      <pubDate>2026-12-23T01:20:00Z</pubDate>
+      <description>Anthropic has launched Resumable Messages in beta on the Claude Messages API (header resumption-2026-10-08), allowing a single long assistant turn to span multiple requests when interrupted by max_tokens, a 15-to-60-minute server timeout, or a server-side tool pause. Available across the Claude API, AWS, Google Cloud, and Microsoft Foundry with Zero Data Retention (ZDR) eligibility and SDK auto-resume middleware, the feature prevents wasted long-horizon agent work—but bills every resumed request and counts prior output as input tokens.</description>
+      <category>ai-agents</category>
+    </item>
+    <item>
       <title>NVIDIA/NOCA Surges Past 8,100 GitHub Stars as #1 Trending Repo: Apache 2.0 Computer-Use Agent With OpenShell Isolation &amp; Five Security Controls</title>
       <link>https://subb7.github.io/techpulse-wire/posts/nvidia-noca-open-computer-agent-openshell-github-trending.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/nvidia-noca-open-computer-agent-openshell-github-trending.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-15T07:05:00Z</pubDate>
       <description>OpenAI has launched Skydive inside the ChatGPT desktop app for macOS, replacing slow screenshot-and-wait computer use with a rebuilt live video and audio streaming interface powered by GPT-6.1 Terra. Operating over 10x faster than ChatGPT&#x27;s previous computer use—cutting benchmark task times from 11 minutes to roughly 2 minutes—Skydive lets Pro and Business Premium users control desktop apps by voice or text, interrupt mid-task, and receive live on-screen annotations.</description>
       <category>ai-tools</category>
-    </item>
-    <item>
-      <title>Cloudflare Rebuilds security-audit-skill Around a Scripted Unit-Review Harness: 87.7k GitHub Stars, ~90% Run Consistency &amp; Incremental CI Diff Audits</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/cloudflare-security-audit-skill-v2-scripted-unit-review-harness-mit.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/cloudflare-security-audit-skill-v2-scripted-unit-review-harness-mit.html</guid>
-      <pubDate>2026-12-15T01:30:00Z</pubDate>
-      <description>Cloudflare has rebuilt its MIT-licensed security-audit-skill repository (now surpassing 87,600 GitHub stars and 6,200 forks, with fresh updates continuing on December 14–15, 2026) from a prompt-driven agent skill into a scripted, multi-pass vulnerability audit harness for OpenCode, Claude Code, Codex, and Pi / oh-my-pi. Using zero-dependency Node.js orchestration scripts, isolated read-only unit reviewers, independent adversarial checkers, and baseline-aware CI diff reviews, the new version caught 7 of 10 real historical bugs (plus the critical part of an eighth) blind at an average cost of $19 per repository while reaching nearly 90% run-to-run consistency.</description>
-      <category>trending-repos</category>
     </item>
   </channel>
 </rss>
