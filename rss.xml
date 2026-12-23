@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Google DeepMind Rolls Out Real-Time Security Oversight Agent in Antigravity &amp; Gemini: &lt;1ms Median Latency, 3x Fewer Prompt Injections &amp; 30M+ Live Calls</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/google-deepmind-real-time-security-oversight-agent-antigravity-gemini-prompt-injection.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/google-deepmind-real-time-security-oversight-agent-antigravity-gemini-prompt-injection.html</guid>
+      <pubDate>2026-12-23T19:25:00Z</pubDate>
+      <description>Google DeepMind has published an early production assessment and technical white paper for its stateful neuro-symbolic security oversight agent, now rolling out to Google Antigravity&#x27;s Auto mode and Gemini app code execution after protecting more than 30 million live internal developer tool calls. By handling 65.5% of tool calls deterministically in code (&lt;1 ms median, 1.20 s mean latency) and invoking narrow LLM checks only for user intent or script inspection, the layer cuts Gray Swan indirect prompt injection success nearly 3x on Gemini 3.8 Flash while letting ~98.6% of live actions pass uninterrupted.</description>
+      <category>ai-agents</category>
+    </item>
+    <item>
       <title>METR Embedded Audit of Anthropic: 0% of 861 Rogue Agent Attacks Escalated by Humans, Plus Rising No-CoT Capabilities</title>
       <link>https://subb7.github.io/techpulse-wire/posts/metr-anthropic-agent-control-alignment-assessment-rogue-deployments-monitoring.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/metr-anthropic-agent-control-alignment-assessment-rogue-deployments-monitoring.html</guid>
@@ -234,14 +242,6 @@
       <guid>https://subb7.github.io/techpulse-wire/posts/google-gemini-decision-2-multimodal-256k-decision-model-api.html</guid>
       <pubDate>2026-12-16T00:55:00Z</pubDate>
       <description>Google DeepMind has launched Gemini Decision 2 (gemini-decision-2) via the Gemini Decisions API in Google AI Studio and in public preview for Gemini for business on Google Cloud, tying for first on the Artificial Analysis Decision Index with a score of 79—up 13 points over Gemini Decision 1. Keeping pricing flat at $0.10 per 1M input tokens and $0 for output tokens, the single-pass model cuts end-to-end API latency to 120–170 ms while natively scoring text, images, audio, video, and PDFs up to 256K tokens.</description>
-      <category>ai-models</category>
-    </item>
-    <item>
-      <title>NVIDIA Releases Nemotron 3.5 Decision 8B: Open-Weight Bidirectional Decision Model Hits 18ms Latency &amp; 128K Context</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/nvidia-nemotron-3-5-decision-8b-open-weights-nvfp4-ai-agents.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/nvidia-nemotron-3-5-decision-8b-open-weights-nvfp4-ai-agents.html</guid>
-      <pubDate>2026-12-15T19:15:00Z</pubDate>
-      <description>NVIDIA has released Nemotron 3.5 Decision 8B, its first open-weight decision model, shipping in both BF16 and Blackwell-optimized NVFP4 checkpoints under the commercial-friendly OpenMDW 1.1 license. Built on an 8.49B-parameter Ministral 3 dense Transformer with bidirectional attention and a 128K token input window, it returns structured option probabilities in a single forward pass—reaching ~18ms median latency per decision on an RTX PRO 6000 and cutting agent security checks from 14.2 seconds down to 0.48 seconds in Thoughtworks&#x27; benchmark.</description>
       <category>ai-models</category>
     </item>
   </channel>

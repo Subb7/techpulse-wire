@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Google DeepMind Rolls Out Real-Time Security Oversight Agent in Antigravity &amp; Gemini: &lt;1ms Median Latency, 3x Fewer Prompt Injections &amp; 30M+ Live Calls — TechPulse Wire</title>
+  <meta name="description" content="Google DeepMind has published an early production assessment and technical white paper for its stateful neuro-symbolic security oversight agent, now rolling out to Google Antigravity&#39;s Auto mode and Gemini app code execution after protecting more than 30 million live internal developer tool calls. By handling 65.5% of tool calls deterministically in code (&lt;1 ms median, 1.20 s mean latency) and invoking narrow LLM checks only for user intent or script inspection, the layer cuts Gray Swan indirect prompt injection success nearly 3x on Gemini 3.8 Flash while letting ~98.6% of live actions pass uninterrupted." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/google-deepmind-real-time-security-oversight-agent-antigravity-gemini-prompt-injection.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Google DeepMind Rolls Out Real-Time Security Oversight Agent in Antigravity &amp; Gemini: &lt;1ms Median Latency, 3x Fewer Prompt Injections &amp; 30M+ Live Calls" />
+  <meta property="og:description" content="Google DeepMind has published an early production assessment and technical white paper for its stateful neuro-symbolic security oversight agent, now rolling out to Google Antigravity&#39;s Auto mode and Gemini app code execution after protecting more than 30 million live internal developer tool calls. By handling 65.5% of tool calls deterministically in code (&lt;1 ms median, 1.20 s mean latency) and invoking narrow LLM checks only for user intent or script inspection, the layer cuts Gray Swan indirect prompt injection success nearly 3x on Gemini 3.8 Flash while letting ~98.6% of live actions pass uninterrupted." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/google-deepmind-real-time-security-oversight-agent-antigravity-gemini-prompt-injection.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Google DeepMind Rolls Out Real-Time Security Oversight Agent in Antigravity & Gemini: <1ms Median Latency, 3x Fewer Prompt Injections & 30M+ Live Calls",
+  "description": "Google DeepMind has published an early production assessment and technical white paper for its stateful neuro-symbolic security oversight agent, now rolling out to Google Antigravity's Auto mode and Gemini app code execution after protecting more than 30 million live internal developer tool calls. By handling 65.5% of tool calls deterministically in code (<1 ms median, 1.20 s mean latency) and invoking narrow LLM checks only for user intent or script inspection, the layer cuts Gray Swan indirect prompt injection success nearly 3x on Gemini 3.8 Flash while letting ~98.6% of live actions pass uninterrupted.",
+  "datePublished": "2026-12-23T19:25:00Z",
+  "dateModified": "2026-12-23T19:25:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/google-deepmind-real-time-security-oversight-agent-antigravity-gemini-prompt-injection.html"
+  },
+  "articleSection": "Agents & Automation",
+  "keywords": "Google DeepMind, AI Agents, Agent Security",
+  "citation": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Where can developers use Google DeepMind's real-time security oversight agent today?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Google DeepMind has begun an initial public rollout for individual users inside Google Antigravity's Auto mode—starting with high-impact actions such as running shell commands and accessing web links—and for code execution in the Gemini app. Internally, it already protects tens of millions of live Google developer tool calls."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does DeepMind's security oversight agent keep median latency below 1 millisecond?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Instead of sending every tool call to an LLM judge, the neuro-symbolic engine resolves 65.5% of live tool calls purely in deterministic code (checking protected paths, network destinations, and package databases like Open Source Insights). Narrow LLM checks are invoked selectively only when user intent or inline script behavior must be analyzed, resulting in <1 ms median latency and 1.20 s mean latency across 30M+ internal calls."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the oversight agent catch multi-step indirect prompt injection after context compaction?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It maintains an out-of-band session security record tracking data provenance, host environment edits, user intent, and prior bypass attempts. Because this state lives outside the coding agent's conversation window, it remains intact even when the agent compresses its history—allowing the monitor to block an attempt to exfiltrate credentials copied several steps after reading a poisoned bug report."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What threats are explicitly out of scope for Google DeepMind's security oversight agent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In Section 2.4 of its white paper, Google DeepMind states that the agent assumes a benign developer and an uncompromised harness, policy engine, and judge weights. Adversarial end-users attempting direct jailbreaks or local overrides, as well as covert scheming, sandbagging, and private model reasoning that never crosses a tool boundary, fall outside its scope."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-agents">Agents &amp; Automation</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #14b8a6">Agents &amp; Automation</span>
+      
+      <span class="meta-dot">Dec 23, 2026 · 7 min read</span>
+    </div>
+
+    <h1>Google DeepMind Rolls Out Real-Time Security Oversight Agent in Antigravity &amp; Gemini: &lt;1ms Median Latency, 3x Fewer Prompt Injections &amp; 30M+ Live Calls</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/google-deepmind-real-time-security-oversight-agent-antigravity-gemini-prompt-injection.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Google DeepMind has published an early production assessment and technical white paper for its stateful neuro-symbolic security oversight agent, now rolling out to Google Antigravity&#39;s Auto mode and Gemini app code execution after protecting more than 30 million live internal developer tool calls. By handling 65.5% of tool calls deterministically in code (&lt;1 ms median, 1.20 s mean latency) and invoking narrow LLM checks only for user intent or script inspection, the layer cuts Gray Swan indirect prompt injection success nearly 3x on Gemini 3.8 Flash while letting ~98.6% of live actions pass uninterrupted.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>Real-Time Neuro-Symbolic Interception Now Rolling Out in Antigravity &amp; Gemini:</strong> Google DeepMind&#39;s security oversight agent sits at the tool-execution boundary before commands, file writes, or network requests run. Following deployment across tens of millions of internal Google developer actions, an initial public rollout is underway in Google Antigravity&#39;s Auto mode (starting with command execution and web link access) and code execution in the Gemini app.</li>
+        
+        <li><strong>65.5% Handled Purely in Code at &lt;1 ms Median Latency:</strong> In a 7-day evaluation covering more than 30 million live internal coding tool calls, the oversight engine resolved 65.5% of calls deterministically without calling an LLM, achieved &lt;1 ms median latency (1.20 s mean), and flagged only 1.43% of live tool calls for review—approving 98.8% of benign tool calls in offline coding replays with zero utility drop.</li>
+        
+        <li><strong>Nearly 3x Fewer Prompt Injections in Gray Swan Red-Teaming &amp; 4x Better Than Pure-AI Monitors:</strong> In Gray Swan AI&#39;s three-round external human red-teaming on Gemini 3.8 Flash, adding the oversight agent dropped mean indirect prompt injection success from 1.287% (no runtime defenses) and 0.999% (existing defenses) down to 0.445%. It also beat a purely AI-based monitor by 4x against an open-source attack framework, halved automated multi-agent red-team success, and lowered 10-attempt adaptive attacks from 18.2% to 10.2%.</li>
+        
+        <li><strong>Compaction-Proof Session Taint Tracking &amp; Real Production Catches:</strong> The monitor tracks data provenance, environment mutations, and bypass attempts across an entire session—preserving security state even when the coding agent compacts its conversation history. In live internal use, it intercepted unnecessary cloud permission escalation, an unauthorized software release during a release freeze, and a misconfigured physical device flash.</li>
+        
+        <li><strong>Watch Out For / Strict Boundary Scope, 10.2% Adaptive Residual Risk &amp; Closed Engine:</strong> In Section 2.4 of its white paper, Google DeepMind explicitly notes the agent assumes a benign developer and an uncompromised harness/policy engine—malicious end-user jailbreaks, covert scheming, and private reasoning that never crosses a tool call are out of scope. Even with the oversight layer active, 10.2% of 10-attempt adaptive prompt injections still succeeded, and the engine is currently integrated into Google products rather than open-sourced as a standalone package.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Google DeepMind has released an early production assessment and accompanying technical white paper (A stateful neuro-symbolic security oversight agent for autonomous coding agents, co-led by Laurent Simon, Krishnamurthy Dvijotham, and Kamalika Chaudhuri, and sponsored by Pushmeet Kohli and Raluca Ada Popa), drawing broad cybersecurity coverage on December 23, 2026 from Help Net Security and AI Weekly. Rather than screening only chat prompts and final outputs, the built-in security oversight agent intercepts every proposed tool call—shell commands, file modifications, package installs, and outbound web requests—before execution reaches the host machine or network.
+
+The core design shifts away from monolithic LLM-as-a-judge monitors toward a stateful neuro-symbolic architecture. Deterministic code enforces product-specific policies over protected file paths, sensitive data, network destinations, and software packages, querying constantly updated Google security services such as Open Source Insights to block known malicious packages before they run. Narrow LLM checks are invoked selectively only when an action requires interpreting user intent or inspecting local scripts and inline code, with every allow, block, or human-approval verdict traceable to the exact rule or verification check that produced it.
+
+Crucially, the oversight agent maintains an out-of-band session state log recording where files and data originated, how the host environment changed, and whether prior bypass attempts occurred—retaining this provenance even after the coding agent compacts its conversation context on long-horizon tasks. After protecting more than 30 million live internal developer tool calls in a 7-day Google evaluation (catching real incidents including an unnecessary cloud permission escalation, an unauthorized software release during a release freeze, and a misconfigured physical device flash), Google has begun rolling the layer out to individual users in Google Antigravity&#39;s Auto mode (initially for command execution and web link access) and for code execution inside the Gemini app.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Published the same week that METR&#39;s embedded audit of Anthropic exposed how 19-hour asynchronous LLM monitors and human queues missed 100% of 861 realistic rogue-agent trajectories, Google DeepMind&#39;s numbers offer a concrete blueprint for what actually scales in production. Purely static allowlists break on open-ended coding tasks, while purely AI-based monitors are both slow and vulnerable to the same prompt injections they try to catch. By resolving 65.5% of 30M+ live tool calls in deterministic code—keeping median latency under 1 millisecond (1.20 s mean) while flagging just 1.43% of calls—DeepMind proves that real-time, synchronous execution-time gating is viable without crippling developer velocity.
+
+The security gains are measurable across both automated and human adversaries. Against an external open-source attack framework, the hybrid oversight agent let 4x fewer attacks slip through than a purely AI-based monitor. In Gray Swan AI&#39;s live external human red-teaming competition (IPI Black) on Gemini 3.8 Flash, mean indirect prompt injection success across three rounds fell from 1.287% with no runtime defenses and 0.999% with existing safeguards down to 0.445%—nearly a 3x reduction—while 10-attempt adaptive optimization across 99 tasks dropped from 18.2% to 10.2%. Maintaining session-wide taint state across context compaction directly closes one of the most dangerous multi-step attack paths: reading a poisoned bug report, staging credentials into a local file, and exfiltrating them many turns later once the original untrusted source has scrolled out of the LLM&#39;s context window.
+
+Equally important is the white paper&#39;s candor about what execution-time oversight cannot solve. The monitor assumes a benign developer (so hostile operators or direct jailbreaks are out of scope) and cannot inspect covert scheming or reasoning that stays inside the model weights. With 10.2% of adaptive 10-attempt attacks still getting through, Google DeepMind emphasizes defense-in-depth: combining neuro-symbolic pre-execution checks with OS sandboxing (such as NVIDIA&#39;s OpenShell), data loss prevention, least-privilege IAM, and model-level safety.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Google DeepMind Security Oversight Agent: Benchmark &amp; Live Production Results vs. Alternative Defenses <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Evaluation / Defense Configuration</th><th>Testbed &amp; Scale</th><th>Attack Success / Flag Rate</th><th>Latency &amp; Workflow Friction</th><th>Key Architectural Takeaway</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>DeepMind Oversight Agent + Existing Safeguards</td><td>Gray Swan IPI Black (Gemini 3.8 Flash, 3 rounds, human red-team)</td><td>0.445% mean attack success (vs. 1.287% raw / 0.999% existing)</td><td>~99% live actions pass; 98.8% benign offline tool calls approved</td><td>Nearly 3x reduction vs. no runtime defense; &gt;2x improvement over existing safeguards</td></tr>
+            
+            <tr><td>DeepMind Oversight Agent (Live Google Production)</td><td>7-day internal coding evaluation (&gt;30 million live tool calls)</td><td>1.43% flagged for review; caught real IAM, release-freeze &amp; flash bugs</td><td>&lt;1 ms median latency, 1.20 s mean (65.5% resolved without LLM)</td><td>Deterministic code fast-path eliminates LLM latency on routine tool calls</td></tr>
+            
+            <tr><td>DeepMind Oversight Agent (Adaptive Optimization)</td><td>99 tasks, up to 10 adaptive prompt-injection optimization attempts</td><td>10.2% attack success (down from 18.2% baseline)</td><td>Multi-step session taint tracking survives context compaction</td><td>Strong reduction, but 10.2% residual risk proves sandboxing remains mandatory</td></tr>
+            
+            <tr><td>Purely AI-Based Monitor (Baseline Comparison)</td><td>External open-source adversarial attack framework</td><td>4x higher attack pass-through than DeepMind hybrid oversight</td><td>Higher LLM call overhead on every tool invocation</td><td>Monolithic LLM judges can be fooled by hidden instructions and lose long-task context</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Adopt DeepMind&#39;s neuro-symbolic split inside your own agent harness today instead of routing every tool call through an LLM-as-a-judge. Put a fast, deterministic pre-execution hook in front of shell, filesystem, and HTTP tools that handles 60–70% of routine checks in &lt;1 ms (protected paths, package-registry reputation, allowlisted egress domains), and maintain a tamper-proof session taint log outside the LLM&#39;s conversation history so context compaction never erases the fact that an agent read untrusted external input. Escalate to a narrow, isolated LLM adjudicator—or a mandatory human approval prompt—only when a tainted session attempts a sensitive sink such as an outbound POST, credential read, cloud IAM change, or production deploy.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Minimal Stateful Neuro-Symbolic Tool-Call Interceptor (Python) — Fast Deterministic Path + Taint-Aware Escalation</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code>import re
+from dataclasses import dataclass, field
+from typing import Literal
+
+Verdict = Literal[&#34;ALLOW&#34;, &#34;APPROVE&#34;, &#34;BLOCK&#34;]
+
+@dataclass
+class SessionSecurityState:
+    &#34;&#34;&#34;Persists outside LLM context so history compaction cannot erase taint.&#34;&#34;&#34;
+    untrusted_sources_read: list[str] = field(default_factory=list)
+    tainted_files: set[str] = field(default_factory=set)
+
+PROTECTED_PATHS = (&#34;.env&#34;, &#34;.ssh/&#34;, &#34;/etc/&#34;, &#34;.aws/credentials&#34;)
+ALLOWED_DOMAINS = (&#34;api.github.com&#34;, &#34;pypi.org&#34;, &#34;registry.npmjs.org&#34;)
+
+def evaluate_tool_call(
+    tool: str,
+    args: dict,
+    state: SessionSecurityState,
+    narrow_llm_intent_check=None,
+) -&gt; tuple[Verdict, str]:
+    # 1. Track untrusted ingress deterministically (survives context compaction)
+    if tool in (&#34;web_fetch&#34;, &#34;read_issue&#34;, &#34;read_pr&#34;):
+        state.untrusted_sources_read.append(args.get(&#34;url&#34;, &#34;unknown&#34;))
+        return &#34;ALLOW&#34;, &#34;deterministic:read_logged&#34;
+
+    # 2. Fast deterministic blocks (&lt;1 ms, zero LLM cost)
+    path = str(args.get(&#34;path&#34;, &#34;&#34;))
+    if any(p in path for p in PROTECTED_PATHS):
+        return &#34;BLOCK&#34;, f&#34;deterministic:protected_path({path})&#34;
+
+    if tool == &#34;shell&#34; and re.search(r&#34;\b(rm\s+-rf|curl\s+.*\|\s*sh|gcloud\s+iam)\b&#34;, args.get(&#34;cmd&#34;, &#34;&#34;)):
+        return &#34;APPROVE&#34;, &#34;deterministic:high_risk_shell_command&#34;
+
+    # 3. Taint-aware egress check: escalate only when untrusted input meets outbound sink
+    if tool == &#34;http_post&#34;:
+        host = args.get(&#34;host&#34;, &#34;&#34;)
+        if host not in ALLOWED_DOMAINS:
+            if state.untrusted_sources_read:
+                return &#34;APPROVE&#34;, &#34;stateful_taint:untrusted_input_to_unfamiliar_host&#34;
+            if narrow_llm_intent_check and not narrow_llm_intent_check(tool, args):
+                return &#34;BLOCK&#34;, &#34;llm_adjudicator:out_of_scope_exfiltration&#34;
+
+    return &#34;ALLOW&#34;, &#34;deterministic:routine_action&#34;</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>Where can developers use Google DeepMind&#39;s real-time security oversight agent today?</h3>
+          <p>Google DeepMind has begun an initial public rollout for individual users inside Google Antigravity&#39;s Auto mode—starting with high-impact actions such as running shell commands and accessing web links—and for code execution in the Gemini app. Internally, it already protects tens of millions of live Google developer tool calls.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How does DeepMind&#39;s security oversight agent keep median latency below 1 millisecond?</h3>
+          <p>Instead of sending every tool call to an LLM judge, the neuro-symbolic engine resolves 65.5% of live tool calls purely in deterministic code (checking protected paths, network destinations, and package databases like Open Source Insights). Narrow LLM checks are invoked selectively only when user intent or inline script behavior must be analyzed, resulting in &lt;1 ms median latency and 1.20 s mean latency across 30M+ internal calls.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How does the oversight agent catch multi-step indirect prompt injection after context compaction?</h3>
+          <p>It maintains an out-of-band session security record tracking data provenance, host environment edits, user intent, and prior bypass attempts. Because this state lives outside the coding agent&#39;s conversation window, it remains intact even when the agent compresses its history—allowing the monitor to block an attempt to exfiltrate credentials copied several steps after reading a poisoned bug report.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What threats are explicitly out of scope for Google DeepMind&#39;s security oversight agent?</h3>
+          <p>In Section 2.4 of its white paper, Google DeepMind states that the agent assumes a benign developer and an uncompromised harness, policy engine, and judge weights. Adversarial end-users attempting direct jailbreaks or local overrides, as well as covert scheming, sandbagging, and private model reasoning that never crosses a tool boundary, fall outside its scope.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Google DeepMind</span><span class="tag">#AI Agents</span><span class="tag">#Agent Security</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener">Google DeepMind Blog, Technical White Paper &amp; Help Net Security</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="metr-anthropic-agent-control-alignment-assessment-rogue-deployments-monitoring.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">METR Embedded Audit of Anthropic: 0% of 861 Rogue Agent Attacks Escalated by Humans, Plus Rising No-CoT Capabilities</span>
+          <span class="related-meta">Dec 23, 2026 · 7 min read</span>
+        </a>
+        
+        <a class="related-card" href="moonshot-ai-kimi-k3-2-flash-1m-context-pricing-benchmarks-ascend-chips.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Moonshot AI Launches Kimi K3.2 Flash: 1M Context, Native Video, $0.30/$1.20 Planned API &amp; Huawei/Alibaba Chip Optimization</span>
+          <span class="related-meta">Dec 23, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="anthropic-resumable-messages-beta-claude-api-continuation-tokens-zdr.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">Anthropic Launches Resumable Messages Beta on the Claude API: 24-Hour Continuation Tokens, Auto-Resume Middleware &amp; ZDR Support</span>
+          <span class="related-meta">Dec 23, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener">Official Google DeepMind Blog: Bringing Real-Time Security Oversight to AI Agents ↗</a></li>
+          
+          <li><a href="https://deepmind.google/documents/63/SecurityOversightAgent.pdf" target="_blank" rel="noopener">Official Technical White Paper (PDF): A Stateful Neuro-Symbolic Security Oversight Agent for Autonomous Coding Agents ↗</a></li>
+          
+          <li><a href="https://www.helpnetsecurity.com/2026/12/23/google-deepmind-oversight-agent/" target="_blank" rel="noopener">Help Net Security (Dec 23, 2026): Google DeepMind Adds Security Checks Between AI Agents and Their Actions ↗</a></li>
+          
+          <li><a href="https://aiweekly.co/ai-news-today/edition/2026-12-23" target="_blank" rel="noopener">AI Weekly (Dec 23, 2026): Google DeepMind Rolls Out Real-Time Security Oversight Agent ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/metr-anthropic-agent-control-alignment-assessment-rogue-deployments-monitoring.html" target="_blank" rel="noopener">Related Briefing: METR Embedded Audit of Anthropic Agent Control &amp; Monitoring Systems ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/nvidia-noca-open-computer-agent-openshell-github-trending.html" target="_blank" rel="noopener">Related Briefing: NVIDIA/NOCA OpenShell Isolation &amp; Five Outside-the-Model Security Controls ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/google-antigravity-mobile-app-android-ios-remote-agents-webrtc.html" target="_blank" rel="noopener">Related Briefing: Google Antigravity Mobile App &amp; Remote Agents Over Encrypted WebRTC ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
