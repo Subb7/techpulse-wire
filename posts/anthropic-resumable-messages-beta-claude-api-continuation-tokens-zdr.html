@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Anthropic Launches Resumable Messages Beta on the Claude API: 24-Hour Continuation Tokens, Auto-Resume Middleware &amp; ZDR Support — TechPulse Wire</title>
+  <meta name="description" content="Anthropic has launched Resumable Messages in beta on the Claude Messages API (header resumption-2026-10-08), allowing a single long assistant turn to span multiple requests when interrupted by max_tokens, a 15-to-60-minute server timeout, or a server-side tool pause. Available across the Claude API, AWS, Google Cloud, and Microsoft Foundry with Zero Data Retention (ZDR) eligibility and SDK auto-resume middleware, the feature prevents wasted long-horizon agent work—but bills every resumed request and counts prior output as input tokens." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/anthropic-resumable-messages-beta-claude-api-continuation-tokens-zdr.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Anthropic Launches Resumable Messages Beta on the Claude API: 24-Hour Continuation Tokens, Auto-Resume Middleware &amp; ZDR Support" />
+  <meta property="og:description" content="Anthropic has launched Resumable Messages in beta on the Claude Messages API (header resumption-2026-10-08), allowing a single long assistant turn to span multiple requests when interrupted by max_tokens, a 15-to-60-minute server timeout, or a server-side tool pause. Available across the Claude API, AWS, Google Cloud, and Microsoft Foundry with Zero Data Retention (ZDR) eligibility and SDK auto-resume middleware, the feature prevents wasted long-horizon agent work—but bills every resumed request and counts prior output as input tokens." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/anthropic-resumable-messages-beta-claude-api-continuation-tokens-zdr.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Anthropic Launches Resumable Messages Beta on the Claude API: 24-Hour Continuation Tokens, Auto-Resume Middleware & ZDR Support",
+  "description": "Anthropic has launched Resumable Messages in beta on the Claude Messages API (header resumption-2026-10-08), allowing a single long assistant turn to span multiple requests when interrupted by max_tokens, a 15-to-60-minute server timeout, or a server-side tool pause. Available across the Claude API, AWS, Google Cloud, and Microsoft Foundry with Zero Data Retention (ZDR) eligibility and SDK auto-resume middleware, the feature prevents wasted long-horizon agent work—but bills every resumed request and counts prior output as input tokens.",
+  "datePublished": "2026-12-23T01:20:00Z",
+  "dateModified": "2026-12-23T01:20:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/anthropic-resumable-messages-beta-claude-api-continuation-tokens-zdr.html"
+  },
+  "articleSection": "Agents & Automation",
+  "keywords": "Anthropic, Claude API, AI Agents",
+  "citation": "https://platform.claude.com/docs/en/build-with-claude/resumption"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does resuming a cut-off Claude response cost extra API tokens?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Anthropic bills every request in a resumed turn, including retries, and all earlier output that the model sees on a resumed request is billed as input tokens. Because max_tokens and server_timeout_minutes cap only one request at a time, you should set a max_resumes limit and track cumulative usage across the full turn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long do Resumable Messages tokens stay valid, and are they ZDR-compatible?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Resumption tokens expire 24 hours after the response that issued them and can only be used by the organization and workspace that received them. Resumable Messages are eligible for Zero Data Retention (ZDR) because your application holds the opaque token (which cannot be read by the holder) and pausing adds no server retention, though baseline model retention rules still apply."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I send incomplete_content back to the API when resuming a turn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. You must append only the completed blocks from content into a single assistant message at the end of messages and pass the token in resumption.token. The API automatically replays the unfinished block from the token and delivers the completed block whole once finished."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use Resumable Messages with the Message Batches API or Amazon Bedrock Converse?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Resumable Messages are not supported in the Message Batches API (enabling resumption there yields no token, and passing a token fails). On Amazon Bedrock bedrock-runtime, resumption works through InvokeModel only—not the Converse API—and is not available in AWS GovCloud."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-agents">Agents &amp; Automation</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #14b8a6">Agents &amp; Automation</span>
+      
+      <span class="meta-dot">Dec 23, 2026 · 6 min read</span>
+    </div>
+
+    <h1>Anthropic Launches Resumable Messages Beta on the Claude API: 24-Hour Continuation Tokens, Auto-Resume Middleware &amp; ZDR Support</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/anthropic-resumable-messages-beta-claude-api-continuation-tokens-zdr.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Anthropic has launched Resumable Messages in beta on the Claude Messages API (header resumption-2026-10-08), allowing a single long assistant turn to span multiple requests when interrupted by max_tokens, a 15-to-60-minute server timeout, or a server-side tool pause. Available across the Claude API, AWS, Google Cloud, and Microsoft Foundry with Zero Data Retention (ZDR) eligibility and SDK auto-resume middleware, the feature prevents wasted long-horizon agent work—but bills every resumed request and counts prior output as input tokens.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>Continue Cut-Off Agent Turns Instead of Starting Over:</strong> Enabled via the anthropic-beta header resumption-2026-10-08 and resumption: {type: &#39;enabled&#39;}, the Messages API returns a 24-hour opaque resumption token whenever a long turn stops at max_tokens, server_timeout (configurable from 15 to 60 minutes), or pause_turn during server-side tool execution.</li>
+        
+        <li><strong>Zero Manual String Stitching &amp; Official Auto-Resume SDK Middleware:</strong> Completed blocks arrive in content while unfinished fragments stay in incomplete_content (which clients never send back). When resumed, the API returns the finished block whole—marking replayed stream chunks with replayed: true—and official SDKs add BetaAutoResumeMiddleware(max_resumes=N) to stitch multi-request turns automatically.</li>
+        
+        <li><strong>Broad Model &amp; Multi-Cloud Rollout With ZDR Eligibility:</strong> Resumable Messages support Claude Opus 4.8 and Claude 5+ models—including Claude Opus 5.6, Sonnet 5.6, Haiku 5.5, Fable 5.2, and Mythos 5.2—across the Claude API, Google Cloud, AWS, and Microsoft Foundry, and qualify for Zero Data Retention (ZDR) because the client holds the opaque token.</li>
+        
+        <li><strong>Platform Model Gaps to Check Before Deploying:</strong> Cloud support is uneven at launch: standard Amazon Bedrock Messages API excludes Opus 5.6 and Sonnet 5.6 (and bedrock-runtime supports InvokeModel only, not Converse, with AWS GovCloud excluded), while Azure-hosted Microsoft Foundry currently lists Sonnet 5.6 and Haiku 5.5 rather than Opus 5.6.</li>
+        
+        <li><strong>Watch Out For / Compounding Billing, Per-Request Limits &amp; No Batch Support:</strong> Every resumed request (including retries) is billed separately, with all prior output visible to the model billed as input tokens—potentially triggering long-context pricing or expiring a 5-minute prompt cache. Because max_tokens, server_timeout_minutes, and tool max_uses cap only one request, builders must enforce turn-level budgets themselves; Message Batches are unsupported, and some SDK helpers do not work with resumption.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>On December 22, 2026—one day after releasing Claude Opus 5.6 and Sonnet 5.6—Anthropic launched Resumable Messages in beta on the Claude Messages API, enabling a single long-running assistant turn to span multiple sequential API requests. Activated by passing the beta header anthropic-beta: resumption-2026-10-08 alongside &#34;resumption&#34;: {&#34;type&#34;: &#34;enabled&#34;}, the feature addresses a recurring failure mode for long-horizon coding and research agents: hitting an output cap or network/server timeout deep into a multi-step generation and having to discard the entire turn.
+
+Three stop reasons can trigger a resumable pause: max_tokens, server_timeout (60 minutes by default, adjustable between 15 and 60 minutes via server_timeout_minutes, returning HTTP 200 with stop_reason: &#34;server_timeout&#34;), and pause_turn during server-side tool execution. When paused, the response separates finished blocks (such as a completed thinking block) in content from any unfinished fragment in incomplete_content, while returning an opaque continuation token inside stop_details.resumption. Tokens remain valid for 24 hours and are scoped strictly to the organization and workspace that received them.
+
+To continue the turn, the client appends only the completed content blocks to a single assistant message at the end of messages, leaves out incomplete_content, attaches the token in resumption.token (plus the latest container ID if one was returned), and resends the request. On continuation, Claude picks up from the exact interruption point and delivers the finished block whole—eliminating fragile client-side text stitching—while streaming clients receive replayed: true flags on previously emitted deltas so UIs can avoid duplicate display. For developers who do not want to manage the loop manually, Anthropic&#39;s official SDKs (Python, TypeScript, C#, Go, Java, PHP, Ruby, and Rust) ship BetaAutoResumeMiddleware(max_resumes=3) for client.beta.messages, which automatically resumes paused turns and merges them into a single clean stream. The feature is also eligible for Zero Data Retention (ZDR) because the opaque token is held client-side and adds no server retention, though each model&#39;s baseline retention rules still apply.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Long-horizon agentic workflows—generating 30,000-word technical specifications, refactoring large repositories, or chaining multi-minute server-side tool calls—routinely collide with single-request token caps and HTTP timeouts. Previously, developers had to hack around truncated outputs by injecting synthetic &#34;please continue&#34; user prompts, which risked broken JSON tool calls, duplicated reasoning, and degraded instruction following. Resumable Messages turn continuation into a first-class Messages API primitive across Anthropic&#39;s recently Rust-rewritten API stack.
+
+However, builders need to treat Resumable Messages as a cost-sensitive orchestration primitive rather than a free safety net. Anthropic bills every resumed request (including retries) and counts all prior output visible to the model as input tokens on each continuation. On long turns, that expanding input context can cross long-context pricing thresholds or miss a 5-minute prompt cache window—forcing a fresh cache write. Moreover, existing guardrails such as max_tokens, server_timeout_minutes, and a server tool&#39;s max_uses apply only to an individual request, not the full turn. Production teams must therefore cap max_resumes and track cumulative token spend per turn. Teams using Message Threads alongside Resumable Messages must also persist their own local copy of the conversation, because thread storage expires well before the 24-hour resumption token, and Message Threads and Message Batches are both ineligible for ZDR.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Anthropic Resumable Messages Beta: Cloud Platform &amp; Model Availability Matrix (Verified Dec 22, 2026) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Platform</th><th>Latest Supported Models</th><th>Additional Supported Models</th><th>Key Platform Constraints</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Claude API (First-Party)</td><td>Claude Fable 5.2, Mythos 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5</td><td>Fable 5.1/5, Mythos 5.1/5, Opus 5.5/5/4.8, Sonnet 5.5/5</td><td>Beta header resumption-2026-10-08; ZDR eligible; earlier models pause only after server tool calls/results</td></tr>
+            
+            <tr><td>Google Cloud (Anthropic- &amp; Google-managed)</td><td>Claude Fable 5.2, Mythos 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5</td><td>Fable 5.1/5, Mythos 5.1/5, Opus 5.5/5/4.8, Sonnet 5.5/5</td><td>Full parity with first-party Claude API latest lineup on both managed modes</td></tr>
+            
+            <tr><td>Claude Platform on AWS</td><td>Claude Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5</td><td>Fable 5.1/5, Opus 5.5/5/4.8, Sonnet 5.5/5</td><td>Supports Opus 5.6 and Sonnet 5.6; Mythos 5.2 not listed</td></tr>
+            
+            <tr><td>Amazon Bedrock / bedrock-runtime</td><td>Haiku 5.5 (Messages API); Fable 5.2, Mythos 5.2, Haiku 5.5 (bedrock-runtime)</td><td>Fable 5.1/5, Mythos 5.1/5, Opus 5.5/5/4.8, Sonnet 5.5/5</td><td>bedrock-runtime via InvokeModel only (not Converse); not available in AWS GovCloud; no Opus/Sonnet 5.6 listed yet</td></tr>
+            
+            <tr><td>Microsoft Foundry (Azure vs. Anthropic-hosted)</td><td>Sonnet 5.6, Haiku 5.5 (Azure-hosted); Full 5.2/5.6 lineup (Anthropic-hosted)</td><td>Opus 5.5/5/4.8, Sonnet 5.5/5 (+ Fable/Mythos 5.1/5 on Anthropic-hosted)</td><td>Opus 5.6, Fable 5.2, and Mythos 5.2 require Anthropic-hosted Foundry rather than Azure-hosted</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Adopt BetaAutoResumeMiddleware with an explicit max_resumes cap (such as 2 to 4) on long-horizon Claude Opus 5.6 or Sonnet 5.6 agent loops that generate large artifacts or run server-side tools, and set your HTTP client timeout equal to or above your server_timeout_minutes value so your client does not drop the connection before the API returns the resumption token. Keep your request fields, beta headers, and JSON key order in tools and output_config identical across resumed requests—changing only allowed fields like max_tokens, stream, server_timeout_minutes, service_tier, or thread—and never execute tool calls from a response that ends with refusal or schema_enforcement_failed.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Auto-resume long Claude Opus 5.6 turns in Python using BetaAutoResumeMiddleware (with a strict max_resumes budget)</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code>from anthropic import Anthropic, BetaAutoResumeMiddleware
+
+# Cap automatic continuations per turn to control cumulative input-token billing
+client = Anthropic(
+    middleware=[BetaAutoResumeMiddleware(max_resumes=3)]
+)
+
+with client.beta.messages.stream(
+    model=&#34;claude-opus-5-6&#34;,
+    max_tokens=32768,
+    messages=[
+        {&#34;role&#34;: &#34;user&#34;, &#34;content&#34;: &#34;Write a 30,000-word guide to SQL indexes.&#34;}
+    ],
+) as stream:
+    response = stream.get_final_message()
+
+print(response.stop_reason, response.stop_details)</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>Does resuming a cut-off Claude response cost extra API tokens?</h3>
+          <p>Yes. Anthropic bills every request in a resumed turn, including retries, and all earlier output that the model sees on a resumed request is billed as input tokens. Because max_tokens and server_timeout_minutes cap only one request at a time, you should set a max_resumes limit and track cumulative usage across the full turn.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How long do Resumable Messages tokens stay valid, and are they ZDR-compatible?</h3>
+          <p>Resumption tokens expire 24 hours after the response that issued them and can only be used by the organization and workspace that received them. Resumable Messages are eligible for Zero Data Retention (ZDR) because your application holds the opaque token (which cannot be read by the holder) and pausing adds no server retention, though baseline model retention rules still apply.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Should I send incomplete_content back to the API when resuming a turn?</h3>
+          <p>No. You must append only the completed blocks from content into a single assistant message at the end of messages and pass the token in resumption.token. The API automatically replays the unfinished block from the token and delivers the completed block whole once finished.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Can I use Resumable Messages with the Message Batches API or Amazon Bedrock Converse?</h3>
+          <p>No. Resumable Messages are not supported in the Message Batches API (enabling resumption there yields no token, and passing a token fails). On Amazon Bedrock bedrock-runtime, resumption works through InvokeModel only—not the Converse API—and is not available in AWS GovCloud.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Anthropic</span><span class="tag">#Claude API</span><span class="tag">#AI Agents</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://platform.claude.com/docs/en/build-with-claude/resumption" target="_blank" rel="noopener">Claude Platform Docs, The Next Web (TNW) &amp; Unite.AI</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="nvidia-noca-open-computer-agent-openshell-github-trending.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">NVIDIA/NOCA Surges Past 8,100 GitHub Stars as #1 Trending Repo: Apache 2.0 Computer-Use Agent With OpenShell Isolation &amp; Five Security Controls</span>
+          <span class="related-meta">Dec 22, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="google-antigravity-mobile-app-android-ios-remote-agents-webrtc.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">Google Launches Antigravity Mobile App for Android and iOS: Cloud Remote Agents, Encrypted WebRTC Control &amp; One-Handed Diff Approvals</span>
+          <span class="related-meta">Dec 22, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="anthropic-claude-opus-5-6-sonnet-5-6-benchmarks-pricing-safeguards.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Anthropic Launches Claude Opus 5.6 and Sonnet 5.6 at Unchanged API Prices With FrontierCode Gains, Multi-Agent Safeguards &amp; Breaking API Changes</span>
+          <span class="related-meta">Dec 22, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://platform.claude.com/docs/en/build-with-claude/resumption" target="_blank" rel="noopener">Official Claude Platform Docs: Resumable Messages (Beta) ↗</a></li>
+          
+          <li><a href="https://thenextweb.com/news/anthropic-resumable-messages-beta-claude-api-long-responses" target="_blank" rel="noopener">The Next Web (TNW): Anthropic&#39;s New API Beta Lets Claude Resume Cut-Off Responses ↗</a></li>
+          
+          <li><a href="https://www.unite.ai/anthropic-launches-resumable-messages-beta-for-long-api-responses/" target="_blank" rel="noopener">Unite.AI: Anthropic Launches Resumable Messages Beta for Long API Responses ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/anthropic-claude-opus-5-6-sonnet-5-6-benchmarks-pricing-safeguards.html" target="_blank" rel="noopener">Related Briefing: Anthropic Launches Claude Opus 5.6 &amp; Sonnet 5.6 at Unchanged API Prices ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html" target="_blank" rel="noopener">Related Briefing: UC Berkeley HarnessTax Study on Coding-Agent Token Cost Inflation ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/nvidia-noca-open-computer-agent-openshell-github-trending.html" target="_blank" rel="noopener">Related Briefing: NVIDIA/NOCA Open Computer Agent With OpenShell Isolation &amp; Five Security Controls ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
