@@ -1,0 +1,149 @@
+{
+  "id": "inferrax-rust-metal-4-1-llm-engine-mistral-5-95b-moe-23-gib-apple-silicon",
+  "slug": "inferrax-rust-metal-4-1-llm-engine-mistral-5-95b-moe-23-gib-apple-silicon",
+  "category": "trending-repos",
+  "source_type": "github-repo",
+  "title": "Inferrax: Open-Source Rust & Metal 4.1 Engine Runs Mistral 5 95B MoE in 23.19 GiB on Apple Silicon",
+  "summary": "Inferrax is an MIT-licensed Rust and Metal 4.1 LLM inference engine that reads MLX SafeTensors directly via read-only mmap and runs 95B-parameter Mistral 5 MoE models in 23.19 GiB of unified memory with zero macOS swap. The repo surged past 570 GitHub stars and 315 Hacker News points within 48 hours by reporting 1.55x to 3.37x decode speedups over Apple MLX using bounded selective MoE residency and DFlash2 speculative decoding.",
+  "tags": [
+    "Rust Inference",
+    "Apple Silicon",
+    "MoE Local AI"
+  ],
+  "source_name": "GitHub (erfanzar/inferrax)",
+  "source_url": "https://github.com/erfanzar/inferrax",
+  "published_at": "2026-12-24T13:20:00Z",
+  "display_date": "Dec 24, 2026",
+  "read_minutes": 5,
+  "tldr": [
+    {
+      "label": "The Breakthrough",
+      "text": "Inferrax (erfanzar/inferrax) is an independent Rust + Metal 4.1 inference engine and OpenAI/Anthropic server for Apple Silicon that reads MLX SafeTensors directly without Python, the MLX runtime, or llama.cpp."
+    },
+    {
+      "label": "95B MoE in 23.19 GiB",
+      "text": "Using bounded SLRU GPU slab caching and on-load MXFP4 shared-weight quantization, Inferrax runs Mistral 5 95B-A7B (46.55 GiB on disk) at 23.19 GiB peak memory and 0.00 GiB swap—nearly half of Apple MLX's 42.62 GiB (+5.20 GiB swap)."
+    },
+    {
+      "label": "Reported Speedups",
+      "text": "On an Apple M5 Max (64 GiB, macOS 27.3), Inferrax reports 182.8 tok/s on Qwen4-35B-A3B (2.2x MLX), 274.9 tok/s with DFlash2 speculative decoding (3.37x MLX), and 91.1 to 160.1 tok/s on Mistral 5 95B-A7B (1.55x to 2.72x MLX)."
+    },
+    {
+      "label": "Agent-Ready Server",
+      "text": "Ships with a zero-dependency OpenAI and Anthropic HTTP/SSE server (/v1/messages, /v1/chat/completions), multi-checkpoint rolling prefix caching for edited tool loops, and direct Claude Code compatibility."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "All benchmarks are self-reported on an M5 Max and not yet independently audited; the runtime is macOS Apple Silicon text-only, supports only three model families (Mistral Large 5, Qwen4 MoE, Qwen3.5/Qwen3-Next), and early HN testers noted Hugging Face CLI symlinked snapshots fail unless downloaded with --local-dir."
+    }
+  ],
+  "what_happened": "Within 48 hours of its December 22, 2026 release, erfanzar/inferrax crossed 574 GitHub stars and 315 points on Hacker News by tackling the single biggest bottleneck in local Mixture-of-Experts (MoE) deployment on Apple Silicon: unified memory ceilings. Conventional local runtimes such as Apple MLX eagerly load or mmap-fault an entire checkpoint into RAM. On Mistral 5 95B-A7B (46.55 GiB on disk, 512 routed experts per layer), Apple MLX (0.32.5) consumes 42.62 GiB of peak physical memory and spills +5.20 GiB into macOS swap even on a 64 GiB M5 Max—making the model impossible to run cleanly inside the ~27 GiB default GPU wired limit of a 32–36 GiB M5 Pro. Inferrax exploits MoE sparsity directly: each token activates only 10 of 512 experts (1.95%), and real sessions exhibit heavily skewed expert working sets where over 50% of weights never need to leave SSD. Built from scratch in Rust, native Metal 4.1 Shading Language (including M5 NAX tensor_ops::matmul2d kernels with Metal 3+ fallback), and a thin Objective-C bridge, Inferrax memory-maps SafeTensors read-only, runs a ~0.8 ms Metal routing pass to fetch only missing expert planes asynchronously while GPU attention executes, pins hot experts in a hard-bounded SLRU GPU slab pool with zero swap, and requantizes non-routed shared weights on load to MXFP4 (shrinking 4.31 GiB native shared weights to 2.67 GiB at 0.07791 mean KL divergence, or down to 2.27 GiB under aggressive shared packing).",
+  "why_it_matters": "For local AI builders and privacy-sensitive engineering teams, Inferrax shifts the hardware threshold for frontier-class open-weight MoE models down an entire Mac tier. Instead of requiring a 64 GiB or 128 GiB Mac Studio just to avoid swap thrashing on 95B-class models, bounded SLRU slab residency lets developers trade a fixed memory cap for predictable throughput—degrading smoothly from 160.1 tok/s (24.95 GiB) to 91.1 tok/s (23.19 GiB) and 52.8 tok/s (20.32 GiB) without ever OOMing or hitting macOS swap. Equally important for coding agents is Inferrax's server architecture: it exposes native Anthropic /v1/messages and OpenAI /v1/chat/completions endpoints with multi-checkpoint rolling prefix caching. By cloning small fixed-size recurrent states at message boundaries, multi-turn agent harnesses like Claude Code retain prefix cache hits even when earlier messages, tool JSON schemas, or stop-sequence aborts mutate the prompt history.",
+  "comparison": {
+    "title": "Reported Apple M5 Max Benchmarks: Inferrax vs. Apple MLX (Greedy, 128 Output Tokens)",
+    "headers": [
+      "Model & Engine Configuration",
+      "Decode Speed",
+      "TTFT",
+      "Peak Phys Memory",
+      "Swap / Notes"
+    ],
+    "rows": [
+      [
+        "Mistral 5 95B-A7B — Apple MLX 0.32.5 (full load)",
+        "58.8 tok/s",
+        "72–82 ms",
+        "42.62 GiB",
+        "+5.20 GiB swap; overflows 36 GiB M5 Pro"
+      ],
+      [
+        "Mistral 5 95B-A7B — Inferrax MXFP4 + MTP (19 GiB cap)",
+        "91.1 tok/s (1.55x)",
+        "166 ms",
+        "23.19 GiB",
+        "0.00 GiB swap; fits 36 GiB M5 Pro ceiling"
+      ],
+      [
+        "Mistral 5 95B-A7B — Inferrax MXFP4 + MTP (28 GiB cap)",
+        "160.1 tok/s (2.72x)",
+        "105 ms",
+        "24.95 GiB",
+        "0.00 GiB swap; full warm cache"
+      ],
+      [
+        "Qwen4-35B-A3B (4-bit) — Apple MLX 0.32.5 (full load)",
+        "81.5 tok/s",
+        "55.4 ms",
+        "19.72 GiB",
+        "Coding prompt baseline"
+      ],
+      [
+        "Qwen4-35B-A3B (4-bit) — Inferrax (ordinary greedy)",
+        "182.8 tok/s (2.2x)",
+        "71.0 ms",
+        "11.0–12.5 GiB",
+        "Read-only mmap + Metal 4.1 NAX kernels"
+      ],
+      [
+        "Qwen4-35B-A3B (4-bit) — Inferrax + DFlash2 (MXFP4)",
+        "274.9 tok/s (3.37x)",
+        "74.3 ms",
+        "12.51 GiB",
+        "Exact greedy parity; 227.5 tok/s on chat"
+      ]
+    ]
+  },
+  "builder_takeaway": "Treat Inferrax as a high-upside local inference candidate to benchmark on your own Apple Silicon hardware—not a blind drop-in replacement for MLX or llama.cpp yet. If you run coding agents on a 32–36 GiB M4/M5 Pro Mac, test Mistral 5 95B-A7B with --quant mxfp4 --expert-cache-mib 19456 or Qwen4-35B-A3B with DFlash2 speculation, and download weights via hf download --local-dir so SafeTensors paths avoid symlink resolution failures. Keep an eye on workloads with unusually broad domain switching across prompts, where higher cold-expert SSD misses could narrow the warm-cache throughput advantage, and verify quality on your own evals when using 4-bit shared-weight requantization.",
+  "quick_start": {
+    "label": "Build Inferrax, Serve Mistral 5 95B in ~23 GiB, and Connect Claude Code",
+    "code": "git clone https://github.com/erfanzar/inferrax.git && cd inferrax\ncargo build --release --locked\n\n# Serve Mistral 5 95B-A7B (downloaded via hf download --local-dir) in ~23 GiB RAM:\n./target/release/inferrax serve /path/to/Mistral-Large-5-95B-A7B \\\n  --quant mxfp4 --expert-cache-mib 19456 --max-model-len 131072 --cc 4 --port 8085\n\n# Point Claude Code directly at the local Anthropic-compatible server:\nANTHROPIC_BASE_URL=http://127.0.0.1:8085 ANTHROPIC_API_KEY=local claude"
+  },
+  "resources": [
+    {
+      "label": "GitHub: erfanzar/inferrax (MIT License, Benchmarks & Source)",
+      "url": "https://github.com/erfanzar/inferrax"
+    },
+    {
+      "label": "Show HN: Inferrax – Rust and Metal 4.1 LLM Engine Discussion",
+      "url": "https://news.ycombinator.com/item?id=51022963"
+    },
+    {
+      "label": "Emergent: Inferrax Reports Mistral 5 95B MoE in 23 GiB on M5 Pro",
+      "url": "https://emergent.sh/news/inferrax-rust-engine-mistral-5-moe-apple-silicon"
+    },
+    {
+      "label": "AI Weekly: Inferrax Rust/Metal 4.1 Engine Benchmark Breakdown",
+      "url": "https://aiweekly.co/alerts/inferrax-rustmetal-41-engine-runs-mistral-5-95b-moe-in-23-gib-on-m5-pro-22x"
+    },
+    {
+      "label": "TechPulse Wire: Mistral 5 Flash & Nano Open-Weight Models",
+      "url": "https://subb7.github.io/techpulse-wire/posts/mistral-5-flash-and-nano-nemochonk-open-weight-models-nvidia.html"
+    },
+    {
+      "label": "TechPulse Wire: Basalt v0.7.1 Local Inference Engine on Qwen4-35B-A3B",
+      "url": "https://subb7.github.io/techpulse-wire/posts/basalt-v0-7-1-blackwell-local-inference-engine-qwen4-35b-a3b.html"
+    },
+    {
+      "label": "TechPulse Wire: Cloudflare Open-Sources Infire Rust LLM Engine",
+      "url": "https://subb7.github.io/techpulse-wire/posts/cloudflare-open-sources-infire-rust-llm-inference-engine-rdma-mooncake.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How does Inferrax fit a 46.55 GiB Mistral 5 95B MoE checkpoint into 23.19 GiB of RAM?",
+      "a": "Instead of eagerly loading all 512 routed experts per layer into unified memory, Inferrax memory-maps the SafeTensors files as read-only and keeps cold experts on SSD. Because each token activates only 10 of 512 experts (1.95%), a ~0.8 ms Metal routing pass streams missing expert planes on demand into a hard-bounded SLRU GPU slab pool (19 GiB) while requantizing shared non-routed weights on load to MXFP4."
+    },
+    {
+      "q": "Does Inferrax require an Apple M5 Mac, or will it work on M1–M4 Apple Silicon?",
+      "a": "Inferrax runs on Apple Silicon macOS machines with Metal 3+ support. Its Metal 4.1 NAX tensor_ops::matmul2d kernels activate automatically on M5 hardware and fall back cleanly on earlier Metal 3+ Apple Silicon chips, though the published 160–275 tok/s benchmarks were measured specifically on an M5 Max."
+    },
+    {
+      "q": "Can I use Inferrax directly with Claude Code or OpenAI SDKs?",
+      "a": "Yes. The inferrax serve command includes a zero-dependency HTTP/SSE server supporting both OpenAI (/v1/chat/completions, /v1/completions) and Anthropic (/v1/messages, /v1/messages/count_tokens) APIs. Setting ANTHROPIC_BASE_URL=http://127.0.0.1:8085 lets Claude Code run directly against your local model with rolling prefix caching."
+    },
+    {
+      "q": "What are the main limitations of Inferrax compared to Apple MLX or llama.cpp?",
+      "a": "Inferrax is currently macOS Apple Silicon only, text-only (multimodal attachments are replaced with deterministic placeholders), and supports only three architecture families: Mistral Large 5, Qwen4 MoE, and Qwen3.5/Qwen3-Next. All published speedups are also self-reported by the author and should be verified on your own prompts and hardware."
+    }
+  ]
+}
