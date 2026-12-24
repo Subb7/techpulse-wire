@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Microsoft Exposes $30 Agentic Cyberattack Economics: 1.6B Tokens, 17,000+ Calls &amp; 19.25M Stolen Records Left Open</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/microsoft-agentic-attack-economics-30-dollars-1-6b-tokens-cyberstrikeai-artex.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/microsoft-agentic-attack-economics-30-dollars-1-6b-tokens-cyberstrikeai-artex.html</guid>
+      <pubDate>2026-12-24T19:15:00Z</pubDate>
+      <description>Microsoft Security Research analyzed hundreds of publicly exposed attacker servers running Agentic Offensive Frameworks—including CyberStrikeAI, DeepSeek Harness, and ARTEX—revealing how threat actors targeted 25 financial hostnames for roughly $30 in inference costs using 95% prompt caching. The recovered agent transcripts also document multi-agent autonomy, hilarious alignment failures, and a separate ARTEX server holding 19.25 million exfiltrated financial database records exported in just nine minutes.</description>
+      <category>ai-agents</category>
+    </item>
+    <item>
       <title>Inferrax: Open-Source Rust &amp; Metal 4.1 Engine Runs Mistral 5 95B MoE in 23.19 GiB on Apple Silicon</title>
       <link>https://subb7.github.io/techpulse-wire/posts/inferrax-rust-metal-4-1-llm-engine-mistral-5-95b-moe-23-gib-apple-silicon.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/inferrax-rust-metal-4-1-llm-engine-mistral-5-95b-moe-23-gib-apple-silicon.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-17T00:35:00Z</pubDate>
       <description>Google DeepMind released Gemini Live 1 (Stable/GA) for global production voice agents across 70+ languages and Gemini Live Duplex 1 (v1beta), its first full-duplex model that sees live 1 FPS video, listens, and talks simultaneously without rigid turn-taking. Both models add implicit context caching at a 95% input discount, debut at #1 and #3 on the Artificial Analysis Speech-to-Speech Index, and are live today in Google AI Studio and the Gemini Live Interactions API.</description>
       <category>ai-models</category>
-    </item>
-    <item>
-      <title>Databricks Launches Unity Ontology: Open-Source Governed Context Layer With MCP Tools for Any AI Agent</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/databricks-unity-ontology-open-governed-context-layer-mcp-agents.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/databricks-unity-ontology-open-governed-context-layer-mcp-agents.html</guid>
-      <pubDate>2026-12-16T18:40:00Z</pubDate>
-      <description>Databricks has evolved Genie Ontology into Unity Ontology, an open-source enterprise context layer built directly into Unity Catalog with Ontology Manager now Generally Available. Any MCP-compatible agent—including Claude, ChatGPT, Claude Code, and custom agents—can retrieve OntoRanked business definitions and submit draft updates back for human stewardship, though teams should note current caveats around external BI permissions and customer-managed keys.</description>
-      <category>ai-agents</category>
     </item>
   </channel>
 </rss>
