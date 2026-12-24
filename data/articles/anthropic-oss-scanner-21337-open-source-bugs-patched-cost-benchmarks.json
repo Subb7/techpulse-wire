@@ -1,0 +1,134 @@
+{
+  "id": "anthropic-oss-scanner-21337-open-source-bugs-patched-cost-benchmarks",
+  "slug": "anthropic-oss-scanner-21337-open-source-bugs-patched-cost-benchmarks",
+  "category": "ai-tools",
+  "source_type": "official-release",
+  "title": "Anthropic OSS Scanner Results: 21,337 Open-Source Bugs Patched in 11 Weeks at $79/Report",
+  "summary": "Anthropic's Frontier Red Team published two-month production results for OSS Scanner, showing 594 enrolled open-source projects patched 21,337 of 85,077 AI-reported vulnerabilities with a 4.7-day median fix time for high and critical flaws. The report also reveals real unit economics ($8.7 million in API spend, or $550 per high/critical find), lower revert rates for Claude-written patches than human fixes, and new GitHub Security Advisory integration.",
+  "tags": [
+    "AI Security",
+    "Open Source",
+    "Anthropic"
+  ],
+  "source_name": "Anthropic Frontier Red Team",
+  "source_url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+  "published_at": "2026-12-24T01:25:00Z",
+  "display_date": "Dec 24, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "Massive Patch Velocity",
+      "text": "Between October and December 15, 2026, OSS Scanner sent 85,077 vulnerability reports across 594 enrolled open-source projects; maintainers patched 21,337 overall (25%) and 4,378 of 12,253 high/critical findings (36%), matching six months of manual disclosure within two weeks."
+    },
+    {
+      "label": "99% High-Severity Precision",
+      "text": "External Coordinated Vulnerability Disclosure (CVD) reviewers verified that 99 of 100 sampled high/critical findings in December met the real-vulnerability bar (with 94% for medium and 76% for low), while maintainers flagged only 3.5% of commented advisories as non-bugs."
+    },
+    {
+      "label": "Lower Revert Rates Than Human Fixes",
+      "text": "84% of reports (71,199) shipped with at least one agent-vetted patch. Unchanged Claude patches had a 0.2% 14-day revert rate versus 2.3% for maintainer-written patches (0.5% vs. 2.3% after controlling for patch size and complexity) and introduced four times fewer new bugs (5% vs. 22%)."
+    },
+    {
+      "label": "Real Unit Economics & New Features",
+      "text": "Two months of unoptimized multi-stage scanning across 827 packets cost roughly $8.7 million in API usage ($79 per report, $550 per high/critical find), funded by Anthropic's Defender Advantage Fund. New updates add private GitHub Security Advisories, severity cutoffs, dependency CVE alerts, and custom report/patch guidelines."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "Scan results still show roughly 11% run-to-run variance on identical codebases, severity ratings mismatched external reviewers 22% of the time (usually by one tier), and Anthropic notes that patch-quality comparisons carry selection confounders because maintainers tend to hand-write fixes for trickier, larger bugs."
+    }
+  ],
+  "what_happened": "On December 22, 2026, Anthropic's Frontier Red Team—Milad Nasr, Sam Barani, Punit Shah, and Nicholas Carlini—released the first comprehensive production audit of OSS Scanner, a free, opt-in vulnerability discovery and patching tool for open-source maintainers launched in October 2026. Prior to OSS Scanner, Anthropic's manual Coordinated Vulnerability Disclosure (CVD) pipeline had hit a severe bottleneck after Claude Mythos Preview began uncovering tens of thousands of potential flaws in April 2026: manual validation yielded 1,338 disclosures and 496 patches (37%) over six months. Switching to automated, self-service batched packets changed the throughput curve overnight. Within two weeks of its first October 15 reports, maintainers patched as many high- and critical-severity flaws as they had across the entire preceding six months of manual reporting. By December 15, 594 enrolled projects had received 85,077 reports across 827 packets and merged 21,337 fixes—a 25% overall patch rate and 36% for high/critical issues, with median time-to-fix holding steady at 6.6 days overall and 4.7 days for high/critical flaws. Model and prompting upgrades also nearly doubled scan recall on the same test codebases, rising from 369 findings at launch to 584 in November (+58%) and 734 in December (+26%). Alongside the metrics, Anthropic shipped five maintainer-requested features configurable via each project's project.yaml file: individual private GitHub Security Advisories, dependency risk notifications for major CVEs, custom report and patch guideline files (allowing separate formatting for human reviewers versus coding agents), minimum severity cutoffs, and no-finding notifications with automatic scan pausing when a project's backlog grows.",
+  "why_it_matters": "For the past two years, open-source maintainers have rightfully feared that LLM-powered security tools would flood bug trackers with hallucinated 'AI slop' reports. Anthropic's dataset is the clearest production evidence yet that frontier cyber-defense pipelines have crossed the signal-to-noise threshold—and it establishes the first public cost-and-quality benchmark for automated vulnerability remediation. When external CVD reviewers audited December's high- and critical-severity findings, 99 out of 100 qualified as genuine security vulnerabilities (the single exception was a real flaw already disclosed publicly). Maintainers across major ecosystems—including Express/Lodash, nvm, Incus, and Lustre—reported near-zero hallucinations, with fewer than 5% of roughly 1,600 commented advisories drawing complaints. Even more striking is the exploit-persistence asymmetry: Anthropic detailed an OpenBSD fork race condition that human researchers initially considered unexploitable, which Claude Mythos Preview turned into a reliable 1-in-5 root privilege escalation exploit over 48 hours of autonomous work. At the same time, the $8.7 million API bill ($8,200 average per packet; $79 per report; $550 per high/critical finding) exposes the current economic reality of multi-stage agentic security pipelines—where every finding passes through over a dozen validation, deduplication, patch-generation, and second-agent verification stages. Traditional AppSec vendors like Snyk and GitHub Advanced Security now face an explicit empirical bar: not just finding bugs, but shipping agent-vetted patches that maintainers actually merge.",
+  "comparison": {
+    "title": "Claude-Written vs. Maintainer-Written Patches in OSS Scanner (Oct–Dec 2026)",
+    "headers": [
+      "Evaluation Metric",
+      "Claude-Written Patches",
+      "Maintainer-Written Patches",
+      "Key Context & Caveats"
+    ],
+    "rows": [
+      [
+        "14-Day Revert / Correction Rate (Unadjusted)",
+        "0.2% (unchanged merges)",
+        "2.3% (3.2% for modified Claude patches)",
+        "Tracked by Claude monitoring enrolled repos for rollbacks or follow-up fixes"
+      ],
+      [
+        "14-Day Revert Rate (Complexity-Adjusted)",
+        "0.5%",
+        "2.3%",
+        "Statistically significant gap remains after controlling for patch size and complexity"
+      ],
+      [
+        "Clean Fix Rate (Full Fix, Zero New Bugs)",
+        "85%",
+        "62%",
+        "Maintainers may self-select harder edge cases when writing custom patches"
+      ],
+      [
+        "Introduced New Bugs",
+        "5%",
+        "22%",
+        "Anthropic found 82% of maintainer-introduced bugs could have been avoided by unedited Claude fixes"
+      ],
+      [
+        "Incomplete Fix Rate",
+        "10%",
+        "22%",
+        "64% of incomplete human fixes could have been avoided using the unedited Claude patch"
+      ],
+      [
+        "Median Patch Size",
+        "27 lines added",
+        "45 lines added",
+        "17% of merged fixes used Claude's patch as-is; 49% lightly edited; 34% rewritten"
+      ]
+    ]
+  },
+  "builder_takeaway": "If you maintain an open-source repository or build internal AppSec automation, three architectural lessons stand out immediately from Anthropic's report. First, never ship a vulnerability alert without a vetted patch or reproducer: OSS Scanner issues that included a second-agent-vetted patch were roughly 40% more likely to be fixed within two weeks, and even when maintainers rewrote the fix (34% of cases), the proposed patch cut root-cause triage time dramatically. Second, decouple human-readable summaries from coding-agent payloads—Anthropic's new dual-guideline pattern (concise advisories for volunteer maintainers, exhaustive technical specs for downstream coding agents) is the right design for hybrid human-agent security workflows. Third, treat severity scoring as threat-model-dependent rather than absolute: 78% agreement with external reviewers still leaves 22% off by a tier, so always enforce minimum severity cutoffs and explicit threat-model files before routing automated findings into issue trackers or GitHub Security Advisories. Finally, if you are budgeting your own LLM security pipeline, expect multi-stage verification (discovery + PoC + patch generation + second-agent review + deduplication) to cost tens to hundreds of dollars per confirmed finding until cost-routing optimizations mature.",
+  "quick_start": {
+    "label": "Conceptual project.yaml pattern for enabling OSS Scanner's Dec 2026 maintainer controls",
+    "code": "# Update via PR to Anthropic's public OSS Scanner enrollment repo\nproject:\n  repository: \"org/your-open-source-repo\"\n  delivery_mode: \"github_security_advisories\"  # Private GHSA instead of batched packets\n  min_severity: \"medium\"                       # Filter out low-severity hardening noise\n  threat_model: \"SECURITY_THREAT_MODEL.md\"     # Guides severity calibration\n  report_guidelines: \"docs/report-style.md\"    # e.g., concise for humans, detailed for agents\n  patch_guidelines: \"docs/patch-style.md\"      # Scope limits & required regression tests"
+  },
+  "resources": [
+    {
+      "label": "Anthropic Frontier Red Team: OSS Scanner Early Results and Updates (Official Report)",
+      "url": "https://www.anthropic.com/research/oss-scanner-dec-2026"
+    },
+    {
+      "label": "AI Weekly Coverage: Anthropic OSS Scanner Sends 85,077 Reports Across 594 Projects",
+      "url": "https://aiweekly.co/alerts/anthropic-oss-scanner-sends-85077-vulnerability-reports-across-594-projects"
+    },
+    {
+      "label": "Related TechPulse Briefing: Google Gemini Titanium Cybersecurity AI Model & Fairwind Beacon",
+      "url": "https://subb7.github.io/techpulse-wire/posts/google-gemini-titanium-cybersecurity-ai-model-fairwind-beacon.html"
+    },
+    {
+      "label": "Related TechPulse Briefing: Cloudflare Security Audit Skill v2 Scripted Review Harness",
+      "url": "https://subb7.github.io/techpulse-wire/posts/cloudflare-security-audit-skill-v2-scripted-unit-review-harness-mit.html"
+    },
+    {
+      "label": "Related TechPulse Briefing: Google DeepMind Real-Time Security Oversight Agent in Antigravity & Gemini",
+      "url": "https://subb7.github.io/techpulse-wire/posts/google-deepmind-real-time-security-oversight-agent-antigravity-gemini-prompt-injection.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How many open-source vulnerabilities has Anthropic's OSS Scanner actually gotten patched?",
+      "a": "As of December 15, 2026, OSS Scanner sent 85,077 vulnerability reports across 594 enrolled open-source projects, and maintainers patched 21,337 of them (25% overall). For the 12,253 high- and critical-severity findings, maintainers patched 4,378 (36%) with a median time-to-fix of 4.7 days."
+    },
+    {
+      "q": "Does OSS Scanner flood maintainers with hallucinated or false-positive bugs?",
+      "a": "No. In early December 2026, external CVD reviewers judged that 99 out of 100 sampled high/critical findings met the bar for real security vulnerabilities, alongside 94% of medium and 76% of low findings. Across roughly 1,600 maintainer advisory comments in 76 projects, only 3.5% were flagged as non-bugs and fewer than 5% drew complaints."
+    },
+    {
+      "q": "How much does it cost Anthropic to run OSS Scanner per vulnerability?",
+      "a": "Over two months and 827 report packets, Anthropic spent an estimated $8.7 million in API usage (covered by its Defender Advantage Fund) plus tens of thousands in server costs. That averages $8,200 per packet, $79 per report overall, or $550 per high- or critical-severity finding because each bug passes through over a dozen validation and patching stages."
+    },
+    {
+      "q": "Are Claude-written security patches safe to merge directly?",
+      "a": "While Anthropic emphasizes that human review is still required, unchanged Claude patches had a 0.2% 14-day revert rate compared to 2.3% for maintainer-written patches (0.5% vs. 2.3% when controlling for patch size and complexity). Overall, 85% of Claude patches cleanly resolved the issue without introducing new bugs, compared to 62% of human patches—though maintainers often hand-write fixes for trickier bugs."
+    }
+  ]
+}
