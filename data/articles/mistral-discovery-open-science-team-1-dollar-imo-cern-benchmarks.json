@@ -1,0 +1,146 @@
+{
+  "id": "mistral-discovery-open-science-team-1-dollar-imo-cern-benchmarks",
+  "slug": "mistral-discovery-open-science-team-1-dollar-imo-cern-benchmarks",
+  "category": "ai-models",
+  "source_type": "official-release",
+  "title": "Mistral Launches Mistral Discovery Open-Science Team: Sub-$1 Perfect IMO Run, CERN & ASML Partnerships, and Open-Weight Physics Benchmarks",
+  "summary": "Mistral AI has unveiled Mistral Discovery, a dedicated Bell Labs-style open-science team partnering with CERN, CNRS, INRIA, ASML, and Samsung to build physics-aware simulation models and open mathematical datasets. Alongside the launch, Mistral reported that its open-weight Mistral 5 Flash (422B) matched Claude Fable 5's perfect 42/42 score on the 2026 IMO for under $1 versus $51, while leading open-weight models on CritPt v2 (53.5%) and Riemann-bench v1.1 (73.3%).",
+  "tags": [
+    "Mistral AI",
+    "AI for Science",
+    "Open Weights"
+  ],
+  "source_name": "Mistral AI",
+  "source_url": "https://mistral.ai/news/mistral-discovery/",
+  "published_at": "2026-12-24T06:45:00Z",
+  "display_date": "Dec 24, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "Dedicated Open-Science Lab",
+      "text": "Mistral Discovery brings together roughly a dozen domain scientists, AI researchers, and engineers (with faculty ties to École Polytechnique and ENS Paris) to publish open methodologies, datasets, thinking traces, and physics-aware neural simulators."
+    },
+    {
+      "label": "Sub-$1 IMO & Laptop Erdős Claims",
+      "text": "Mistral reports that Mistral 5 Flash (422B) and Claude Fable 5 both scored 42/42 on the 2026 IMO—at under $1 for Flash versus $51 for Claude—while Mistral 5 Nano cleared the 29-point gold threshold for ~$2, solved 4 Erdős problems on a student laptop for under $3, and matched Flash at 11/12 on the December 5, 2026 Putnam exam."
+    },
+    {
+      "label": "Open-Weight Physics & Math Lead",
+      "text": "At 7x fewer parameters than Kimi K3.1 Pro (2.8T), Mistral 5 Flash (422B) leads all open-weight models on CritPt v2 (53.5% vs. Claude Fable 5.1's 52.5%) and Riemann-bench v1.1 (73.3% vs. Claude Fable 5.1's 71.2%), trailing only closed leaders Muse Wonder Full and Gemini 4 Argon."
+    },
+    {
+      "label": "CERN, CNRS, INRIA & ASML Projects",
+      "text": "Mistral signed a statement of intent with CERN to train a physical model on billions of simulated LHC collisions, launched an open mathematical dataset initiative with CNRS and INRIA, co-authored an ASML fluid-field transformer (arXiv:2610.14687), and highlighted Crashtral for millimeter-accuracy crash simulation."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "Mistral has not yet published raw inference logs or the exact cost-accounting methodology behind the sub-$1 IMO figure (whether it reflects API pricing or raw open-weight compute), independent third parties have not yet reproduced the IMO/Putnam runs, and the CERN collaboration is currently a statement of intent with no published delivery date."
+    }
+  ],
+  "what_happened": "On December 22, 2026, Mistral AI announced Mistral Discovery, a dedicated scientific research division designed to pair domain scientists with frontier open-weight AI models and compute. Operating quietly for several months with roughly a dozen scientists—including researchers teaching at École Polytechnique and École Normale Supérieure in Paris—the team is structured around two goals: pursuing fundamental scientific problems directly and feeding those hard constraints back into Mistral's general-purpose and specialized open models. On the reasoning front, Mistral published new scientific benchmarks for its recently released Mistral 5 Flash (422B) and Mistral 5 Nano (95B) models. In sandboxed, tool-free evaluations judged by an independent frontier model with contamination controls, Mistral 5 Flash earned a perfect 42/42 on the 2026 International Mathematical Olympiad (IMO) for less than $1 in inference cost compared to $51 for Claude Fable 5, while Mistral 5 Nano cleared the 29-point gold-medal threshold for roughly $2 and produced four Erdős problem solutions on a student laptop for under $3. Both models also solved 11 of 12 problems on the December 5, 2026 William Lowell Putnam Mathematical Competition (missing C2 on Nano and D3 on Flash). Beyond LLMs, Mistral Discovery outlined a portfolio of physical-world neural instruments: two quantum-matter spectroscopy preprints with École Polytechnique (arXiv:2612.08449 and arXiv:2612.15105, accompanied by the Mistral 5 Flash + Voxtral interactive demo Magnon Atlas), a pressure-and-velocity field forecasting transformer with ASML (arXiv:2610.14687), the Crashtral vehicle-deformation foundation model, an open mathematical dataset with CNRS and INRIA, and a statement of intent with CERN to train a physics model on billions of simulated Large Hadron Collider (LHC) collisions.",
+  "why_it_matters": "As frontier scientific reasoning accelerates—exemplified just days earlier by OpenAI's invite-only Voyager/GPT-Ada program—academic and public-sector researchers face a widening access divide where the strongest math and physics models are locked behind proprietary APIs or hyperscaler budgets. Mistral Discovery is an explicit strategic counter-bet on 'scientific sovereignty': delivering open-weight models, thinking traces, and open mathematical datasets cheap enough to run on university clusters or even a single laptop. If independent researchers verify Mistral's sub-$1 versus $51 IMO cost curve, the 50x inference-cost advantage matters far beyond bragging rights—it changes how aggressively scientists can run parallel proof searches, Monte Carlo simulations, and hypothesis sweeps ('the cheaper it becomes to be wrong, the more adventurous we can afford to be'). On Surge AI's Riemann-bench v1.1 and the hard subset of CritPt v2, Mistral 5 Flash (422B) not only leads much larger open-weight peers like Kimi K3.1 Pro (2.8T) and Amazon Ergo (1.1T), but edges past proprietary Claude Fable 5.1, proving that compact MoE architectures trained with domain-scientist feedback can compete directly with frontier closed models on graduate-level STEM tasks.",
+  "comparison": {
+    "title": "Frontier Physics & Math Benchmarks Reported by Mistral Discovery (Dec 2026)",
+    "headers": [
+      "Model",
+      "Weights / Size",
+      "CritPt v2 (Hard Physics)",
+      "Riemann-bench v1.1 (Math)"
+    ],
+    "rows": [
+      [
+        "Mistral 5 Flash",
+        "Open-weight (422B MoE)",
+        "53.5%",
+        "73.3% (Surge Terminus 2, max reasoning)"
+      ],
+      [
+        "Gemini 4 Argon",
+        "Proprietary",
+        "Not listed",
+        "74.4%"
+      ],
+      [
+        "Muse Wonder Full",
+        "Proprietary",
+        "56.5%",
+        "63.2%"
+      ],
+      [
+        "Claude Fable 5.1",
+        "Proprietary",
+        "52.5%",
+        "71.2%"
+      ],
+      [
+        "Kimi K3.1 Pro",
+        "Open-weight (2.8T)",
+        "49.5%",
+        "60.8%"
+      ],
+      [
+        "DeepSeek V4.1 Flash",
+        "Open-weight (763B on Riemann)",
+        "42.0%",
+        "38.4%"
+      ],
+      [
+        "Amazon Ergo",
+        "Open-weight (1.1T)",
+        "38.0%",
+        "41.6%"
+      ],
+      [
+        "Mistral Large 4",
+        "Open-weight (1T)",
+        "27.0%",
+        "20.0%"
+      ]
+    ]
+  },
+  "builder_takeaway": "For AI engineers, R&D teams, and academic labs, Mistral Discovery highlights two immediately actionable patterns. First, test Mistral 5 Flash and Mistral 5 Nano on your own domain-specific math, simulation, or code-generation benchmarks before defaulting to expensive closed frontier models—especially for high-fanout search workflows (best-of-N proof verification, parameter sweeps, or test-time scaling) where a 10x–50x per-run cost drop unlocks completely different agent architectures. Second, note Mistral's 'paper-to-instrument' workflow using vibe-cli: pairing Mistral 5 Flash with existing CUDA or numerical reference code to generate interactive WebGPU visualizers and FFT simulators shows how coding agents can compress scientific prototyping from weeks to hours. Before relying on the sub-$1 IMO cost figure for production budgeting, however, measure real token consumption and wall-clock latency on your own hardware or Mistral API tier, and check the modified MIT terms on Mistral 5 weights if you operate a hosted model service or exceed $1 billion in annual revenue.",
+  "quick_start": {
+    "label": "Query Mistral 5 Flash via OpenAI-compatible API for sandboxed math/physics reasoning",
+    "code": "curl https://api.mistral.ai/v1/chat/completions \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer $MISTRAL_API_KEY\" \\\n  -d '{\n    \"model\": \"mistral-5-flash\",\n    \"messages\": [\n      {\n        \"role\": \"system\",\n        \"content\": \"Show step-by-step formal derivations and verify boundary conditions.\"\n      },\n      {\n        \"role\": \"user\",\n        \"content\": \"Derive the dispersion relation for a 2D square-lattice J1-J2 Heisenberg antiferromagnet.\"\n      }\n    ]\n  }'"
+  },
+  "resources": [
+    {
+      "label": "Mistral AI Official Announcement: Mistral Discovery — Frontier AI in the Hands of Scientists",
+      "url": "https://mistral.ai/news/mistral-discovery/"
+    },
+    {
+      "label": "AI Weekly Analysis: Mistral Unveils Discovery Team, Touts $1 IMO Run vs Claude's $51",
+      "url": "https://aiweekly.co/alerts/mistral-unveils-discovery-team-touts-1-imo-run-vs-claudes-51"
+    },
+    {
+      "label": "Related TechPulse Briefing: Mistral 5 Flash (422B) & Nano (95B) Open-Weight Models With NVIDIA",
+      "url": "https://subb7.github.io/techpulse-wire/posts/mistral-5-flash-and-nano-nemochonk-open-weight-models-nvidia.html"
+    },
+    {
+      "label": "Related TechPulse Briefing: OpenAI Voyager & GPT-Ada on Amazon Bedrock (25/68 Erdős Problems)",
+      "url": "https://subb7.github.io/techpulse-wire/posts/openai-voyager-gpt-ada-amazon-bedrock-jillclimb-rust-js-engine.html"
+    },
+    {
+      "label": "Related TechPulse Briefing: Google DeepMind Formal Papers & PaperLib Lean 4 Megatheorems",
+      "url": "https://subb7.github.io/techpulse-wire/posts/google-deepmind-formal-papers-paperlib-lean-4-megatheorems.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is Mistral Discovery?",
+      "a": "Mistral Discovery is a dedicated scientific research division launched by Mistral AI on December 22, 2026. Modeled after Bell Labs, it pairs roughly a dozen domain scientists with AI researchers and compute to build physics-aware simulation models, open mathematical datasets, and affordable open-weight reasoning models alongside partners like CERN, CNRS, INRIA, ASML, and Samsung."
+    },
+    {
+      "q": "How did Mistral 5 Flash perform on the 2026 IMO and Putnam competitions?",
+      "a": "According to Mistral's sandboxed, tool-free evaluations, Mistral 5 Flash (422B) scored a perfect 42/42 on the 2026 IMO for under $1 in inference cost—matching Claude Fable 5's 42/42 at a reported $51—while Mistral 5 Nano scored past the 29-point gold threshold for about $2. Both models solved 11 of 12 problems on the December 5, 2026 Putnam competition."
+    },
+    {
+      "q": "How does Mistral 5 Flash compare to Claude Fable 5.1 and open-weight peers on physics and math?",
+      "a": "On the hard subset of CritPt v2 (research-level physics), Mistral 5 Flash scored 53.5%, ahead of Claude Fable 5.1 (52.5%), Kimi K3.1 Pro (49.5%), DeepSeek V4.1 Flash (42.0%), and Amazon Ergo (38.0%), and behind Muse Wonder Full (56.5%). On Riemann-bench v1.1, Flash scored 73.3%—beating Claude Fable 5.1 (71.2%) and Kimi K3.1 Pro (60.8%), just behind Gemini 4 Argon (74.4%)."
+    },
+    {
+      "q": "Have independent labs verified Mistral's sub-$1 IMO cost claim?",
+      "a": "Not yet. While the Riemann-bench competitor baselines come from the Surge AI leaderboard (Dec 21, 2026), the sub-$1 IMO run, $2 Nano gold run, and laptop Erdős results are self-reported by Mistral without published inference logs or a detailed cost-accounting breakdown."
+    }
+  ]
+}
