@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Inferrax: Open-Source Rust &amp; Metal 4.1 Engine Runs Mistral 5 95B MoE in 23.19 GiB on Apple Silicon</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/inferrax-rust-metal-4-1-llm-engine-mistral-5-95b-moe-23-gib-apple-silicon.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/inferrax-rust-metal-4-1-llm-engine-mistral-5-95b-moe-23-gib-apple-silicon.html</guid>
+      <pubDate>2026-12-24T13:20:00Z</pubDate>
+      <description>Inferrax is an MIT-licensed Rust and Metal 4.1 LLM inference engine that reads MLX SafeTensors directly via read-only mmap and runs 95B-parameter Mistral 5 MoE models in 23.19 GiB of unified memory with zero macOS swap. The repo surged past 570 GitHub stars and 315 Hacker News points within 48 hours by reporting 1.55x to 3.37x decode speedups over Apple MLX using bounded selective MoE residency and DFlash2 speculative decoding.</description>
+      <category>trending-repos</category>
+    </item>
+    <item>
       <title>Mistral Launches Mistral Discovery Open-Science Team: Sub-$1 Perfect IMO Run, CERN &amp; ASML Partnerships, and Open-Weight Physics Benchmarks</title>
       <link>https://subb7.github.io/techpulse-wire/posts/mistral-discovery-open-science-team-1-dollar-imo-cern-benchmarks.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/mistral-discovery-open-science-team-1-dollar-imo-cern-benchmarks.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-16T18:40:00Z</pubDate>
       <description>Databricks has evolved Genie Ontology into Unity Ontology, an open-source enterprise context layer built directly into Unity Catalog with Ontology Manager now Generally Available. Any MCP-compatible agent—including Claude, ChatGPT, Claude Code, and custom agents—can retrieve OntoRanked business definitions and submit draft updates back for human stewardship, though teams should note current caveats around external BI permissions and customer-managed keys.</description>
       <category>ai-agents</category>
-    </item>
-    <item>
-      <title>Freefall Hits 13,700+ GitHub Stars in Under 48 Hours as Open-Source Alternative to OpenAI Skydive</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/freefall-open-source-openai-skydive-alternative-macos-mcp-agent.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/freefall-open-source-openai-skydive-alternative-macos-mcp-agent.html</guid>
-      <pubDate>2026-12-16T13:15:00Z</pubDate>
-      <description>MIT-licensed Freefall brings model-agnostic voice computer use, background app control, on-device speech-to-text, and a 9-tool MCP server to macOS without a $100/month ChatGPT Pro subscription.</description>
-      <category>trending-repos</category>
     </item>
   </channel>
 </rss>
