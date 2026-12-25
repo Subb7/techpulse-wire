@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Things 3.26 Ships Dual MCP Servers (Public Beta): Full-Access Local thingscli for Claude Code &amp; Codex, Plus Write-Only Cloud MCP — TechPulse Wire</title>
+  <meta name="description" content="Cultured Code has launched official Model Context Protocol (MCP) support in Things 3.26 (public beta), pairing a full read/write local Mac binary (thingscli mcp) for Claude Code, Codex CLI, Claude Desktop, and ChatGPT Desktop with a write-only Things Cloud MCP endpoint for mobile AI apps and background agents like ChatGPT&#39;s Dot. By splitting full local database access from write-only cloud data entry—and warning against unsafe third-party database hacks—Things introduces a practical least-privilege MCP blueprint for personal productivity apps." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/cultured-code-things-3-26-dual-mcp-servers-local-thingscli-write-only-cloud.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Things 3.26 Ships Dual MCP Servers (Public Beta): Full-Access Local thingscli for Claude Code &amp; Codex, Plus Write-Only Cloud MCP" />
+  <meta property="og:description" content="Cultured Code has launched official Model Context Protocol (MCP) support in Things 3.26 (public beta), pairing a full read/write local Mac binary (thingscli mcp) for Claude Code, Codex CLI, Claude Desktop, and ChatGPT Desktop with a write-only Things Cloud MCP endpoint for mobile AI apps and background agents like ChatGPT&#39;s Dot. By splitting full local database access from write-only cloud data entry—and warning against unsafe third-party database hacks—Things introduces a practical least-privilege MCP blueprint for personal productivity apps." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/cultured-code-things-3-26-dual-mcp-servers-local-thingscli-write-only-cloud.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Things 3.26 Ships Dual MCP Servers (Public Beta): Full-Access Local thingscli for Claude Code & Codex, Plus Write-Only Cloud MCP",
+  "description": "Cultured Code has launched official Model Context Protocol (MCP) support in Things 3.26 (public beta), pairing a full read/write local Mac binary (thingscli mcp) for Claude Code, Codex CLI, Claude Desktop, and ChatGPT Desktop with a write-only Things Cloud MCP endpoint for mobile AI apps and background agents like ChatGPT's Dot. By splitting full local database access from write-only cloud data entry—and warning against unsafe third-party database hacks—Things introduces a practical least-privilege MCP blueprint for personal productivity apps.",
+  "datePublished": "2026-12-25T18:55:00Z",
+  "dateModified": "2026-12-25T18:55:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/cultured-code-things-3-26-dual-mcp-servers-local-thingscli-write-only-cloud.html"
+  },
+  "articleSection": "Agents & Automation",
+  "keywords": "MCP Servers, AI Agents, Productivity",
+  "citation": "https://culturedcode.com/things/blog/2026/12/hi-there-mcp/"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can ChatGPT, Claude, or Grok read my existing Things to-dos over the Cloud MCP server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Cultured Code intentionally scoped the Things Cloud MCP server (https://api.culturedcode.com/mcp-beta) for data entry only. It cannot read your existing Inbox, projects, or notes, though the AI can continue modifying to-dos and projects that it creates during your active chat session. Full read access requires the Local Mac MCP server (thingscli mcp)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I connect Things Cloud MCP before updating all my devices to 3.26?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cultured Code warns that once you connect to the Cloud MCP server, syncing with versions of Things older than 3.26 is permanently no longer supported. You should update Things to version 3.26 or later on every Mac, iPhone, iPad, Watch, and Vision device before enabling Cloud MCP."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does registering Things in Claude Code also add it to Claude Desktop Chat mode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Running `claude mcp add --scope user things -- /Applications/Things3.app/Contents/MacOS/thingscli mcp` makes the local server available to Claude Code CLI and Claude Code sessions inside Claude Desktop, but not Claude Desktop's standard Chat mode. For Chat mode, Cultured Code provides a separate Things desktop extension."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Cultured Code warn against third-party Things MCP servers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cultured Code states that unofficial third-party MCP servers directly accessing or modifying Things' local database have caused app crashes, database corruption, and data loss, forcing affected users to restore from backups."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-agents">Agents &amp; Automation</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #14b8a6">Agents &amp; Automation</span>
+      
+      <span class="meta-dot">Dec 25, 2026 · 5 min read</span>
+    </div>
+
+    <h1>Things 3.26 Ships Dual MCP Servers (Public Beta): Full-Access Local thingscli for Claude Code &amp; Codex, Plus Write-Only Cloud MCP</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/cultured-code-things-3-26-dual-mcp-servers-local-thingscli-write-only-cloud.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Cultured Code has launched official Model Context Protocol (MCP) support in Things 3.26 (public beta), pairing a full read/write local Mac binary (thingscli mcp) for Claude Code, Codex CLI, Claude Desktop, and ChatGPT Desktop with a write-only Things Cloud MCP endpoint for mobile AI apps and background agents like ChatGPT&#39;s Dot. By splitting full local database access from write-only cloud data entry—and warning against unsafe third-party database hacks—Things introduces a practical least-privilege MCP blueprint for personal productivity apps.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>The Launch:</strong> Cultured Code released Things 3.26 with official public-beta MCP support—disabled by default—covering both macOS desktop workflows and mobile/web AI assistants across ChatGPT, Claude, and Grok.</li>
+        
+        <li><strong>Local Mac MCP (Full Read/Write):</strong> Bundled directly inside Things for Mac (/Applications/Things3.app/Contents/MacOS/thingscli mcp), the local server lets Claude Code, OpenAI Codex CLI, Claude Desktop, and ChatGPT Desktop read lists, triage Inbox, schedule/complete projects, control app windows, and manage settings.</li>
+        
+        <li><strong>Cloud MCP (Write-Only Data Entry):</strong> Hosted at https://api.culturedcode.com/mcp-beta, the remote Things Cloud server lets mobile AI apps (ChatGPT, Claude, Grok) and background agents like ChatGPT&#39;s Dot create and edit chat-originated to-dos without reading existing Things lists or Inbox data.</li>
+        
+        <li><strong>Third-Party Warning:</strong> Cultured Code explicitly advises against third-party MCP servers that directly modify Things&#39; SQLite database, noting that unsupported database writes have caused crashes, corruption, and data loss.</li>
+        
+        <li><strong>Watch Out For:</strong> Connecting to the Cloud MCP server permanently breaks sync with any device running Things older than 3.26; Cloud MCP currently supports only ChatGPT, Claude, and Grok (with reported setup flakiness on Grok&#39;s side); and enabling Local MCP shares personal task text with your chosen AI provider.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Cultured Code—maker of Things, named Apple&#39;s 2026 Mac App of the Year—has launched official Model Context Protocol (MCP) support in Things 3.26 as a public beta, expanding its AI integrations beyond the Siri AI support added in September 2026. All AI connections remain completely disabled until a user opts in, and Cultured Code even embeds a copyable setup prompt on its support page so an AI assistant can walk users through installation.
+
+Rather than shipping a single all-or-nothing connector, Cultured Code architected two separate MCP servers with distinct trust boundaries. On macOS, Things 3.26 bundles a native local MCP binary at /Applications/Things3.app/Contents/MacOS/thingscli (invoked with the mcp subcommand). Connected desktop clients—including Claude Code, OpenAI Codex CLI, ChatGPT Desktop, and Claude Desktop (via a downloadable desktop extension or an enterprise Organization Desktop Extension Allowlist)—gain full read/write control: creating to-dos with notes, checklists, tags, and dates; scaffolding projects with headings; reading and processing Inbox or custom lists; opening and positioning Things windows; and modifying app settings.
+
+For iPhone, iPad, web, and always-on background agents such as ChatGPT&#39;s Dot, Cultured Code launched a remote Things Cloud MCP server at https://api.culturedcode.com/mcp-beta. Once configured on the web in ChatGPT, Claude, or Grok, the connector becomes available across the user&#39;s devices and can be audited or revoked inside Things Cloud account settings. Crucially, the Cloud MCP server is strictly write-only for existing data: an AI assistant cannot query or read your Inbox or existing projects, though it can keep updating to-dos and projects created during the active chat conversation.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>With Notion, Asana, ClickUp, and Todoist already supporting MCP, personal and team task managers have converged on MCP as the standard plumbing for AI assistants. What makes Things 3.26 notable for agent builders is its explicit permission split: keeping sensitive, full-read personal context strictly local on macOS via a first-party CLI binary while exposing a constrained, write-only remote endpoint for mobile chat apps and autonomous background agents.
+
+That pattern solves two real-world MCP headaches at once. First, it gives privacy-conscious users a middle ground where background agents can drop action items into Things without gaining read visibility into private notes or schedules. Second, by shipping an official thingscli mcp binary directly inside the Mac app bundle, Cultured Code eliminates the fragile community workarounds that directly mutated Things&#39; internal database—and caused real corruption and data loss.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Things 3.26 Local MCP vs. Cloud MCP Server Capabilities <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Dimension</th><th>Local Mac MCP (thingscli mcp)</th><th>Things Cloud MCP (mcp-beta)</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Where It Runs</td><td>Locally on macOS inside Things3.app</td><td>Remotely via https://api.culturedcode.com/mcp-beta</td></tr>
+            
+            <tr><td>Read Existing Data</td><td>Full read access (Inbox, lists, notes, projects)</td><td>No — cannot read existing Things lists or Inbox</td></tr>
+            
+            <tr><td>Write &amp; Edit Scope</td><td>Full CRUD, scheduling, window control &amp; settings</td><td>Create new to-dos/projects &amp; edit items made in current chat</td></tr>
+            
+            <tr><td>Supported Clients (Beta)</td><td>Claude Code, Codex CLI, Claude Desktop, ChatGPT Desktop, generic local MCP apps</td><td>ChatGPT (incl. Dot), Claude (web/mobile/org), Grok &amp; Grok Bot</td></tr>
+            
+            <tr><td>Key Caveat</td><td>Shares read task text with AI provider; Mac-only</td><td>Requires Things 3.26+ on ALL devices; permanently breaks sync with older versions</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Developers using Claude Code or OpenAI Codex CLI on macOS can wire Things 3.26 into their terminal workflow in a single command—letting coding agents turn PR reviews, bug triage, or architecture notes directly into structured Things projects with checklists and tags. If you want mobile capture or background ChatGPT Dot automation without exposing your entire personal backlog, start with the write-only Cloud MCP server after updating every Apple device to Things 3.26+. And if you build consumer or SaaS MCP servers yourself, Cultured Code&#39;s local-read / cloud-write split is a strong reference architecture for minimizing prompt-injection and data-exfiltration blast radius.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Register Things 3.26 Local MCP in Claude Code or Codex CLI (macOS)</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># Prerequisite: Update Things for Mac to version 3.26+
+
+# Option A — Claude Code (also enables Things in Claude Desktop Code sessions):
+claude mcp add --scope user things -- /Applications/Things3.app/Contents/MacOS/thingscli mcp
+
+# Option B — OpenAI Codex CLI (also enables Things in ChatGPT Desktop):
+codex mcp add things -- /Applications/Things3.app/Contents/MacOS/thingscli mcp
+
+# Option C — Cloud MCP (Write-only, configure via ChatGPT / Claude / Grok web UI):
+# Server URL: https://api.culturedcode.com/mcp-beta
+# IMPORTANT: Update Things to 3.26+ on EVERY device before connecting Cloud MCP.</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>Can ChatGPT, Claude, or Grok read my existing Things to-dos over the Cloud MCP server?</h3>
+          <p>No. Cultured Code intentionally scoped the Things Cloud MCP server (https://api.culturedcode.com/mcp-beta) for data entry only. It cannot read your existing Inbox, projects, or notes, though the AI can continue modifying to-dos and projects that it creates during your active chat session. Full read access requires the Local Mac MCP server (thingscli mcp).</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What happens if I connect Things Cloud MCP before updating all my devices to 3.26?</h3>
+          <p>Cultured Code warns that once you connect to the Cloud MCP server, syncing with versions of Things older than 3.26 is permanently no longer supported. You should update Things to version 3.26 or later on every Mac, iPhone, iPad, Watch, and Vision device before enabling Cloud MCP.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Does registering Things in Claude Code also add it to Claude Desktop Chat mode?</h3>
+          <p>No. Running `claude mcp add --scope user things -- /Applications/Things3.app/Contents/MacOS/thingscli mcp` makes the local server available to Claude Code CLI and Claude Code sessions inside Claude Desktop, but not Claude Desktop&#39;s standard Chat mode. For Chat mode, Cultured Code provides a separate Things desktop extension.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Why does Cultured Code warn against third-party Things MCP servers?</h3>
+          <p>Cultured Code states that unofficial third-party MCP servers directly accessing or modifying Things&#39; local database have caused app crashes, database corruption, and data loss, forcing affected users to restore from backups.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#MCP Servers</span><span class="tag">#AI Agents</span><span class="tag">#Productivity</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://culturedcode.com/things/blog/2026/12/hi-there-mcp/" target="_blank" rel="noopener">Cultured Code (Things Blog &amp; MCP Docs)</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="meta-cmu-memor-6b-spatial-intelligence-model-frozen-scene-memory-five-tasks.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Meta &amp; CMU Release Memor (6B): One Frozen Scene Memory Decodes 3D Reconstruction, 4D Tracking, Language Grounding &amp; Robot Navigation</span>
+          <span class="related-meta">Dec 25, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="yetone-alma-mit-open-source-ai-agent-harness-herdr-gui-mobile.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">yetone Open-Sources Alma Under MIT: Go + Swift + Kotlin Agent Harness &amp; Mobile GUI for Claude Code, Codex, and Pi Hits 2,645 Stars</span>
+          <span class="related-meta">Dec 25, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="adalflow-pypi-supply-chain-attack-versions-1-1-5-to-1-1-13-credential-stealer.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">AdalFlow PyPI Supply Chain Attack: Nine Backdoored Releases (1.1.5–1.1.13) Steal AI API Keys &amp; Persist via .pth Startup Hooks</span>
+          <span class="related-meta">Dec 25, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://culturedcode.com/things/blog/2026/12/hi-there-mcp/" target="_blank" rel="noopener">Official Announcement: Hi There MCP — Cultured Code Things Blog ↗</a></li>
+          
+          <li><a href="https://culturedcode.com/things/help/mcp/" target="_blank" rel="noopener">Official Setup Guide: Using AI Apps with Things (Beta) ↗</a></li>
+          
+          <li><a href="https://culturedcode.com/status/" target="_blank" rel="noopener">Cultured Code Release Status Board (Things 3.26) ↗</a></li>
+          
+          <li><a href="https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/" target="_blank" rel="noopener">TechCrunch: Popular to-do app Things now works with ChatGPT and Claude ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/infisical-agent-vault-credential-proxy-ai-agents-mcp-databases.html" target="_blank" rel="noopener">Related TechPulse Wire: Infisical Agent Vault Keeps API Keys &amp; MCP Tokens Out of AI Agents ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/google-spannercg-open-source-code-graph-mcp-coding-agents.html" target="_blank" rel="noopener">Related TechPulse Wire: Google Open-Sources SpannerCG Code Graph MCP Server ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>

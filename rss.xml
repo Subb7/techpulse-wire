@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Things 3.26 Ships Dual MCP Servers (Public Beta): Full-Access Local thingscli for Claude Code &amp; Codex, Plus Write-Only Cloud MCP</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/cultured-code-things-3-26-dual-mcp-servers-local-thingscli-write-only-cloud.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/cultured-code-things-3-26-dual-mcp-servers-local-thingscli-write-only-cloud.html</guid>
+      <pubDate>2026-12-25T18:55:00Z</pubDate>
+      <description>Cultured Code has launched official Model Context Protocol (MCP) support in Things 3.26 (public beta), pairing a full read/write local Mac binary (thingscli mcp) for Claude Code, Codex CLI, Claude Desktop, and ChatGPT Desktop with a write-only Things Cloud MCP endpoint for mobile AI apps and background agents like ChatGPT&#x27;s Dot. By splitting full local database access from write-only cloud data entry—and warning against unsafe third-party database hacks—Things introduces a practical least-privilege MCP blueprint for personal productivity apps.</description>
+      <category>ai-agents</category>
+    </item>
+    <item>
       <title>Meta &amp; CMU Release Memor (6B): One Frozen Scene Memory Decodes 3D Reconstruction, 4D Tracking, Language Grounding &amp; Robot Navigation</title>
       <link>https://subb7.github.io/techpulse-wire/posts/meta-cmu-memor-6b-spatial-intelligence-model-frozen-scene-memory-five-tasks.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/meta-cmu-memor-6b-spatial-intelligence-model-frozen-scene-memory-five-tasks.html</guid>
@@ -234,14 +242,6 @@
       <guid>https://subb7.github.io/techpulse-wire/posts/mistral-5-flash-and-nano-nemochonk-open-weight-models-nvidia.html</guid>
       <pubDate>2026-12-18T01:05:00Z</pubDate>
       <description>Mistral AI and NVIDIA have released the open-weight previews of Mistral 5 Flash (422.1B total, 24.1B active) and Mistral 5 Nano (95.2B total, 6.7B active), the first multimodal 1M-context models jointly pretrained under the Nemotron Coalition. Scoring 40.4 and 35.7 on the Artificial Analysis Intelligence Index alongside 65.0 and 64.4 on the preliminary Cyber Index—with Nano running on a single H100 or H200 GPU and API pricing starting at $0.105/$0.30 per million tokens—both models ship under a modified MIT license that requires a separate agreement for hosted model services and companies above $1 billion in annual revenue.</description>
-      <category>ai-models</category>
-    </item>
-    <item>
-      <title>Google DeepMind Unveils Gemini Titanium: Specialized Cybersecurity AI Model Finds 100+ Zero-Days in 48 Hours on Fairwind Beacon</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/google-gemini-titanium-cybersecurity-ai-model-fairwind-beacon.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/google-gemini-titanium-cybersecurity-ai-model-fairwind-beacon.html</guid>
-      <pubDate>2026-12-17T19:30:00Z</pubDate>
-      <description>Google DeepMind has unveiled Gemini Titanium, a dedicated cybersecurity AI model that helped five external researchers uncover more than 100 previously unknown critical vulnerabilities across open-source software, Linux, web frameworks, and browsers in 48 hours. Scoring 92.2% first-attempt discovery on SEC-bench Pro, 76.9% patching on CWE-bench v2, and 99.2% on Vals Index SRE Bench while cutting tool calls 40% and tokens 16% versus Gemini 4 Neon, Titanium launches exclusively through Google&#x27;s restricted Fairwind Beacon tier and integrated security products like Wiz Red Agent and CodeMender.</description>
       <category>ai-models</category>
     </item>
   </channel>
