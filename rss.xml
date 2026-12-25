@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Meta &amp; CMU Release Memor (6B): One Frozen Scene Memory Decodes 3D Reconstruction, 4D Tracking, Language Grounding &amp; Robot Navigation</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/meta-cmu-memor-6b-spatial-intelligence-model-frozen-scene-memory-five-tasks.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/meta-cmu-memor-6b-spatial-intelligence-model-frozen-scene-memory-five-tasks.html</guid>
+      <pubDate>2026-12-25T13:15:00Z</pubDate>
+      <description>Meta and Carnegie Mellon University have released Memor v1.0 alpha—a 6B-parameter spatial foundation model trained purely on camera poses and 3D geometry across 365 million images—alongside 41.5 GB of weights on Hugging Face and inference code on GitHub. By encoding multi-view RGB frames once into shared SceneMemory tokens, lightweight task decoders can run 3D reconstruction, 4D point tracking, 3D language grounding, and robot navigation without re-encoding the scene or touching the frozen backbone.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>yetone Open-Sources Alma Under MIT: Go + Swift + Kotlin Agent Harness &amp; Mobile GUI for Claude Code, Codex, and Pi Hits 2,645 Stars</title>
       <link>https://subb7.github.io/techpulse-wire/posts/yetone-alma-mit-open-source-ai-agent-harness-herdr-gui-mobile.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/yetone-alma-mit-open-source-ai-agent-harness-herdr-gui-mobile.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-17T19:30:00Z</pubDate>
       <description>Google DeepMind has unveiled Gemini Titanium, a dedicated cybersecurity AI model that helped five external researchers uncover more than 100 previously unknown critical vulnerabilities across open-source software, Linux, web frameworks, and browsers in 48 hours. Scoring 92.2% first-attempt discovery on SEC-bench Pro, 76.9% patching on CWE-bench v2, and 99.2% on Vals Index SRE Bench while cutting tool calls 40% and tokens 16% versus Gemini 4 Neon, Titanium launches exclusively through Google&#x27;s restricted Fairwind Beacon tier and integrated security products like Wiz Red Agent and CodeMender.</description>
       <category>ai-models</category>
-    </item>
-    <item>
-      <title>Anthropic and Arm Expand the Model Hardware Standard (MHS) to Robot Fleets, Edge Chips &amp; AWS Strands Agents</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/anthropic-arm-model-hardware-standard-mhs-physical-ai-agents-aws-strands.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/anthropic-arm-model-hardware-standard-mhs-physical-ai-agents-aws-strands.html</guid>
-      <pubDate>2026-12-17T12:55:00Z</pubDate>
-      <description>Anthropic, Arm, and HHMI Janelia Research Campus expanded the Model Hardware Standard (MHS) from single scientific lab instruments to networked fleets of industrial robots and low-power edge chips via Arm&#x27;s Device Connect protocol. AWS, Oracle, Universal Robots, Infineon, and NXP Semiconductors are integrating or evaluating the model-agnostic specification ahead of an open-source release slated for more details in the first half of 2027.</description>
-      <category>ai-agents</category>
     </item>
   </channel>
 </rss>

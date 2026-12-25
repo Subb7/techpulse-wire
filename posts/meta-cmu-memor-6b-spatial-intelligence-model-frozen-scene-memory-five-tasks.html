@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Meta &amp; CMU Release Memor (6B): One Frozen Scene Memory Decodes 3D Reconstruction, 4D Tracking, Language Grounding &amp; Robot Navigation — TechPulse Wire</title>
+  <meta name="description" content="Meta and Carnegie Mellon University have released Memor v1.0 alpha—a 6B-parameter spatial foundation model trained purely on camera poses and 3D geometry across 365 million images—alongside 41.5 GB of weights on Hugging Face and inference code on GitHub. By encoding multi-view RGB frames once into shared SceneMemory tokens, lightweight task decoders can run 3D reconstruction, 4D point tracking, 3D language grounding, and robot navigation without re-encoding the scene or touching the frozen backbone." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/meta-cmu-memor-6b-spatial-intelligence-model-frozen-scene-memory-five-tasks.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Meta &amp; CMU Release Memor (6B): One Frozen Scene Memory Decodes 3D Reconstruction, 4D Tracking, Language Grounding &amp; Robot Navigation" />
+  <meta property="og:description" content="Meta and Carnegie Mellon University have released Memor v1.0 alpha—a 6B-parameter spatial foundation model trained purely on camera poses and 3D geometry across 365 million images—alongside 41.5 GB of weights on Hugging Face and inference code on GitHub. By encoding multi-view RGB frames once into shared SceneMemory tokens, lightweight task decoders can run 3D reconstruction, 4D point tracking, 3D language grounding, and robot navigation without re-encoding the scene or touching the frozen backbone." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/meta-cmu-memor-6b-spatial-intelligence-model-frozen-scene-memory-five-tasks.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Meta & CMU Release Memor (6B): One Frozen Scene Memory Decodes 3D Reconstruction, 4D Tracking, Language Grounding & Robot Navigation",
+  "description": "Meta and Carnegie Mellon University have released Memor v1.0 alpha—a 6B-parameter spatial foundation model trained purely on camera poses and 3D geometry across 365 million images—alongside 41.5 GB of weights on Hugging Face and inference code on GitHub. By encoding multi-view RGB frames once into shared SceneMemory tokens, lightweight task decoders can run 3D reconstruction, 4D point tracking, 3D language grounding, and robot navigation without re-encoding the scene or touching the frozen backbone.",
+  "datePublished": "2026-12-25T13:15:00Z",
+  "dateModified": "2026-12-25T13:15:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/meta-cmu-memor-6b-spatial-intelligence-model-frozen-scene-memory-five-tasks.html"
+  },
+  "articleSection": "AI & Models",
+  "keywords": "Spatial AI, Meta FAIR, 3D Vision",
+  "citation": "https://github.com/facebookresearch/memor"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I use Meta and CMU's Memor commercially right now?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Both the 41.5 GB checkpoint on Hugging Face (facebook/memor) and the v1.0 alpha codebase currently ship under the Meta FAIR Noncommercial Research License. The repository roadmap states that Meta plans to re-release the codebase under the MIT license in Q1 2027, though teams should also verify final weight license terms before commercial deployment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did Meta and CMU release Memor at 6B parameters instead of 12B?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "According to the paper, the authors tested a 12B variant and found it reduced trajectory error by only about 10% while requiring 2.1x as many GPU-hours. Standardizing on 6B made the frozen backbone far more practical for single-pass multi-view inference and lightweight decoder adaptation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Memor reduce VRAM for long image or video sequences locally?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Memor ships four execution backends—exact_eager, exact_optimized (chunked execution with dynamic KV caching), accelerated (default on GPUs with auto-folded weights and ASAP3R-style sparse readout), and accelerated_w8a16_kv8, which combines W8A16 weight quantization with KV-INT8 caches across CUDA, ROCm, XPU, and Apple Silicon MPS."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is still missing in the Memor v1.0 alpha release?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The initial GitHub release focuses on inference, four built-in decoders, COLMAP/GLB export, and a Gradio demo. Training scripts for the backbone and custom decoders, the TDX/Long-Context/SLAM benchmark evaluation suites, iterative LoopMap refinement, and smaller edge-sized checkpoints are listed on the upcoming roadmap."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-models">AI &amp; Models</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #3b82f6">AI &amp; Models</span>
+      
+      <span class="meta-dot">Dec 25, 2026 · 6 min read</span>
+    </div>
+
+    <h1>Meta &amp; CMU Release Memor (6B): One Frozen Scene Memory Decodes 3D Reconstruction, 4D Tracking, Language Grounding &amp; Robot Navigation</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/meta-cmu-memor-6b-spatial-intelligence-model-frozen-scene-memory-five-tasks.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Meta and Carnegie Mellon University have released Memor v1.0 alpha—a 6B-parameter spatial foundation model trained purely on camera poses and 3D geometry across 365 million images—alongside 41.5 GB of weights on Hugging Face and inference code on GitHub. By encoding multi-view RGB frames once into shared SceneMemory tokens, lightweight task decoders can run 3D reconstruction, 4D point tracking, 3D language grounding, and robot navigation without re-encoding the scene or touching the frozen backbone.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>The Release:</strong> Meta and Carnegie Mellon University published Memor (arXiv:2612.38632) with v1.0 alpha inference code on GitHub (facebookresearch/memor), interactive demos on facebookresearch.github.io/memor, and 41.5 GB of weights on Hugging Face (facebook/memor).</li>
+        
+        <li><strong>Shared SceneMemory Architecture:</strong> Pretrained purely on 3D geometry and camera poses over 2.4 trillion tokens and 365 million images (54,500 GB300 GPU-hours), Memor encodes up to 1,024 views (~1M tokens) once—supporting both offline bidirectional passes (build_memory) and online causal streaming (memory.extend).</li>
+        
+        <li><strong>Five Tasks on &lt;5% Extra Compute:</strong> Instead of fine-tuning the 6B backbone per task, small cross-attention decoders read the frozen memory using under 2% of pretraining compute for 4D tracking, under 3% for robot navigation, and ~5% for 3D language grounding and novel view synthesis.</li>
+        
+        <li><strong>Author-Reported Benchmarks:</strong> Without bundle adjustment, Memor reports 79.7 AUC on its 23-dataset pose suite (vs. 74.9 for GLOMAP and 72.5 for VGGT-Omega), 84.3% APD on WorldTrack 4D tracking (vs. 77.3% for OpenD4RT), 58.6% on ScanRefer 3D grounding, and 90.4% indoor / 77.3% outdoor on PointBench navigation.</li>
+        
+        <li><strong>Watch Out For:</strong> Both weights and alpha code currently ship under the Meta FAIR Noncommercial Research License (an MIT codebase re-release is planned for Q1 2027), training and benchmark evaluation scripts are not yet published, streaming memory scales with scene size, and navigation predictions are open-loop.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Meta and Carnegie Mellon University (CMU)—co-led by Nikhil Keetha and Yuchen Zhang alongside Johannes Schönberger, Duncan Zauss, Peter Kontschieder, and 19 co-authors—have released Memor: Scaling Flexible Memory Decoding for Spatial Intelligence (arXiv:2612.38632), pairing a 41.5 GB Hugging Face checkpoint (facebook/memor) with a v1.0 alpha Python inference package on GitHub (facebookresearch/memor).
+
+Most 3D vision models either optimize one scene slowly via Structure-from-Motion (SfM) and bundle adjustment, or train separate end-to-end networks for pose estimation, point tracking, and navigation. Memor splits the problem in two: a single 6B-parameter encoder maps multi-view RGB images into a shared set of latent SceneMemory tokens, and independent task decoders query that frozen memory without re-encoding the input frames. Remarkably, the 6B backbone was pretrained solely on camera poses and 3D geometry—2.4 trillion tokens across 365 million images over 54,500 NVIDIA GB300 GPU-hours—with zero text supervision or downstream task labels. The team also evaluated a 12B variant, which cut trajectory error by roughly 10% at 2.1x the GPU-hours, leading them to standardize on 6B for practical deployment.
+
+In the v1.0 alpha repository, builders get four ready-to-use decoders—GeometryDecoder (metric scale, SE(3) poses, dense 3D points, depth, pinhole intrinsics), TrackingDecoder (4D point trajectories), GroundingDecoder (open-vocabulary 3D text grounding), and NavigationDecoder (future SE(3) trajectories)—plus a clean interface for training custom decoders. One checkpoint handles both offline bidirectional reconstruction (build_memory) and online streaming (memory.extend) with arbitrary chunk sizes and permutation-invariant multi-camera chunks. For local deployment, Memor supports PyTorch &gt;= 2.4 across NVIDIA CUDA, AMD ROCm, Intel XPU, Apple Silicon MPS, and CPU, with four execution backends including accelerated_w8a16_kv8 (W8A16 weights + KV-INT8 caches) and four CLI utilities (memor-infer, memor-demo, memor-export-colmap, memor-benchmark-memory) alongside a Gradio web demo and GLB mesh export via trimesh.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Spatial AI and robotics pipelines have long suffered from fragmentation: teams stitch together COLMAP or GLOMAP for poses, a separate tracker for 4D motion, an open-vocabulary detector for language grounding, and another policy network for path planning—burning compute re-encoding the same camera stream four times. Memor demonstrates that a geometry-only foundation backbone can serve as a universal visual scratchpad, letting downstream teams attach specialized decoders for less than 2%–5% of the pretraining cost.
+
+Just as Meta&#39;s Apache-2.0 Muse Glimmer 1.5 pushed 1M-context multimodal reasoning onto local 32 GB machines, Memor brings 1M-token (1,024-view) spatial context and W8A16/KV-INT8 quantization to PyTorch workstations—complete with direct COLMAP binary ZIP and GLB export for existing 3D Gaussian Splatting and robotics stacks. The main commercial catch is licensing and maturity: until the planned Q1 2027 MIT codebase release, training scripts, and independent benchmark verifications arrive, Memor is best treated as a high-leverage research foundation rather than a drop-in commercial engine.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Memor (6B) Author-Reported Benchmarks vs. Baselines <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Spatial Task</th><th>Benchmark</th><th>Memor (6B)</th><th>Reported Baseline / Context</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>3D Pose &amp; Reconstruction</td><td>23-Dataset Pose Suite (AUC)</td><td>79.7 AUC</td><td>GLOMAP 74.9, VGGT-Omega 72.5 (no bundle adjustment; up to 2,048 views)</td></tr>
+            
+            <tr><td>4D Point Tracking</td><td>WorldTrack (APD, moving points)</td><td>84.3% APD</td><td>OpenD4RT 77.3% (frozen backbone; &lt;2% pretraining compute)</td></tr>
+            
+            <tr><td>3D Language Grounding</td><td>ScanRefer (IoU 0.25)</td><td>58.6%</td><td>Highest image-only score in authors&#39; table (~5% pretraining compute)</td></tr>
+            
+            <tr><td>Visual Robot Navigation</td><td>PointBench (Indoor / Outdoor)</td><td>90.4% / 77.3%</td><td>Beats all non-RL policies; open-loop (&lt;3% compute; RL ABot-N1 higher)</td></tr>
+            
+            <tr><td>Quantized Local Inference</td><td>Execution Backends (v1.0 alpha)</td><td>4 Backends</td><td>exact_eager, exact_optimized, accelerated, accelerated_w8a16_kv8 (W8A16 + KV-INT8)</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Robotics researchers, 3D Gaussian Splatting teams, and spatial-agent builders can start testing Memor&#39;s frozen SceneMemory pipeline immediately in non-commercial prototypes—especially using memor-export-colmap to feed reconstructed camera poses directly into existing 3DGS workflows or accelerated_w8a16_kv8 to cut VRAM on multi-view streams. Keep two guardrails in mind: verify the Meta FAIR Noncommercial Research License before shipping anything commercial (and track the Q1 2027 MIT roadmap milestone), and remember that the evaluation suites and training scripts are not yet in the repo, so validate pose accuracy, streaming memory growth, and open-loop navigation trajectories on your own camera rigs first.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Install Memor v1.0 Alpha &amp; Run Multi-Task SceneMemory Decoding</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Create environment &amp; install Memor with Gradio/GLB demo extras
+conda create -n memor python=3.12 -y &amp;&amp; conda activate memor
+git clone https://github.com/facebookresearch/memor.git &amp;&amp; cd memor
+python -m pip install -e &#34;.[demo]&#34;
+
+# 2. Launch the interactive Gradio web demo on GPU
+python demo/demo_gradio.py --backend accelerated --port 7860
+
+# 3. Or decode geometry, 4D tracks, grounding &amp; navigation from one SceneMemory in Python:
+python - &lt;&lt; &#39;EOF&#39;
+from pathlib import Path
+from memor import *
+
+opts = dict(device=&#34;cuda&#34;, backend=&#34;accelerated_w8a16_kv8&#34;)
+model = Memor.from_pretrained(**opts)
+geometry = GeometryDecoder.from_pretrained(**opts)
+tracker = TrackingDecoder.from_pretrained(**opts)
+grounder = GroundingDecoder.from_pretrained(**opts)
+nav = NavigationDecoder.from_pretrained(**opts)
+
+images = load_images(sorted(Path(&#34;frames&#34;).glob(&#34;*.jpg&#34;)))
+with model.build_memory(images[:16]) as memory:
+    geom = geometry.decode(memory)
+    tracks = track_points(memory, [[128, 96], [256, 144]], tracker=tracker, geometry=geometry)
+    mask = ground_scene(memory, &#34;the red chair&#34;, grounder=grounder, geometry=geometry, points=geom, camera_index=0)
+    path = navigate_scene(memory, goal=[0.0, 0.0, 3.0], navigator=nav, geometry=geometry)
+    memory.extend(images[16:32])  # Stream additional views into the same memory
+EOF</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>Can I use Meta and CMU&#39;s Memor commercially right now?</h3>
+          <p>No. Both the 41.5 GB checkpoint on Hugging Face (facebook/memor) and the v1.0 alpha codebase currently ship under the Meta FAIR Noncommercial Research License. The repository roadmap states that Meta plans to re-release the codebase under the MIT license in Q1 2027, though teams should also verify final weight license terms before commercial deployment.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Why did Meta and CMU release Memor at 6B parameters instead of 12B?</h3>
+          <p>According to the paper, the authors tested a 12B variant and found it reduced trajectory error by only about 10% while requiring 2.1x as many GPU-hours. Standardizing on 6B made the frozen backbone far more practical for single-pass multi-view inference and lightweight decoder adaptation.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How does Memor reduce VRAM for long image or video sequences locally?</h3>
+          <p>Memor ships four execution backends—exact_eager, exact_optimized (chunked execution with dynamic KV caching), accelerated (default on GPUs with auto-folded weights and ASAP3R-style sparse readout), and accelerated_w8a16_kv8, which combines W8A16 weight quantization with KV-INT8 caches across CUDA, ROCm, XPU, and Apple Silicon MPS.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What is still missing in the Memor v1.0 alpha release?</h3>
+          <p>The initial GitHub release focuses on inference, four built-in decoders, COLMAP/GLB export, and a Gradio demo. Training scripts for the backbone and custom decoders, the TDX/Long-Context/SLAM benchmark evaluation suites, iterative LoopMap refinement, and smaller edge-sized checkpoints are listed on the upcoming roadmap.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Spatial AI</span><span class="tag">#Meta FAIR</span><span class="tag">#3D Vision</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://github.com/facebookresearch/memor" target="_blank" rel="noopener">GitHub (facebookresearch/memor)</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="yetone-alma-mit-open-source-ai-agent-harness-herdr-gui-mobile.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">yetone Open-Sources Alma Under MIT: Go + Swift + Kotlin Agent Harness &amp; Mobile GUI for Claude Code, Codex, and Pi Hits 2,645 Stars</span>
+          <span class="related-meta">Dec 25, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="adalflow-pypi-supply-chain-attack-versions-1-1-5-to-1-1-13-credential-stealer.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">AdalFlow PyPI Supply Chain Attack: Nine Backdoored Releases (1.1.5–1.1.13) Steal AI API Keys &amp; Persist via .pth Startup Hooks</span>
+          <span class="related-meta">Dec 25, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="microsoft-agentic-attack-economics-30-dollars-1-6b-tokens-cyberstrikeai-artex.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">Microsoft Exposes $30 Agentic Cyberattack Economics: 1.6B Tokens, 17,000+ Calls &amp; 19.25M Stolen Records Left Open</span>
+          <span class="related-meta">Dec 24, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://github.com/facebookresearch/memor" target="_blank" rel="noopener">GitHub Repository: facebookresearch/memor (v1.0 Alpha Inference &amp; CLI) ↗</a></li>
+          
+          <li><a href="https://facebookresearch.github.io/memor/" target="_blank" rel="noopener">Official Project Page &amp; Interactive Spatial Demos (Meta + CMU) ↗</a></li>
+          
+          <li><a href="https://arxiv.org/abs/2612.38632" target="_blank" rel="noopener">arXiv Paper 2612.38632: Memor: Scaling Flexible Memory Decoding for Spatial Intelligence ↗</a></li>
+          
+          <li><a href="https://huggingface.co/facebook/memor" target="_blank" rel="noopener">Hugging Face Weights: facebook/memor (41.5 GB Checkpoint &amp; License) ↗</a></li>
+          
+          <li><a href="https://hol.org/blog/memor-one-scene-memory" target="_blank" rel="noopener">Independent Technical Breakdown: HOL Blog on Memor ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/meta-muse-glimmer-1-5-30b-open-weights-muse-inference-local-agents.html" target="_blank" rel="noopener">Related TechPulse Wire: Meta Releases Muse Glimmer 1.5 (30B) &amp; muse-inference Under Apache 2.0 ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/mistral-discovery-open-science-team-1-dollar-imo-cern-benchmarks.html" target="_blank" rel="noopener">Related TechPulse Wire: Mistral Launches Mistral Discovery Open-Science Team ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
