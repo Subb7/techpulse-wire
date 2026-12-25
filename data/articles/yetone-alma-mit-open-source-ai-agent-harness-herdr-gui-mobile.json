@@ -1,0 +1,120 @@
+{
+  "id": "yetone-alma-mit-open-source-ai-agent-harness-herdr-gui-mobile",
+  "slug": "yetone-alma-mit-open-source-ai-agent-harness-herdr-gui-mobile",
+  "category": "trending-repos",
+  "source_type": "official-release",
+  "title": "yetone Open-Sources Alma Under MIT: Go + Swift + Kotlin Agent Harness & Mobile GUI for Claude Code, Codex, and Pi Hits 2,645 Stars",
+  "summary": "Independent developer yetone (creator of avante.nvim) has open-sourced the entire full-stack Alma codebase under the MIT License, surging past 2,645 GitHub stars and 449 forks in under 19 hours on December 24–25, 2026. Rebuilt off Electron onto Go + MyGo for desktop alongside native SwiftUI iOS, Kotlin Android, and an end-to-end encrypted relay server, Alma turns local herdr coding agents—including Claude Code, Codex, pi, Antigravity, and OpenCode—into mobile-accessible chat threads with live remote screen control.",
+  "tags": [
+    "Trending Repos",
+    "Agent Harness",
+    "MIT Open Source"
+  ],
+  "source_name": "GitHub (yetone/alma)",
+  "source_url": "https://github.com/yetone/alma",
+  "published_at": "2026-12-25T06:55:00Z",
+  "display_date": "Dec 25, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "The Surge",
+      "text": "Created publicly on December 24, 2026 (12:09 UTC), yetone/alma crossed 2,645 GitHub stars and 449 forks within 19 hours—doubling from 1,306 stars in just 5.5 hours on December 25—after yetone open-sourced the full repository under the MIT License."
+    },
+    {
+      "label": "Full-Stack Native Codebase",
+      "text": "The release publishes desktop, mobile, backend, and relay code together: a Go + MyGo native desktop client (macOS, Windows, Linux—migrated off Electron), a Swift 6 / SwiftUI iOS & iPadOS app, a Kotlin / Jetpack Compose Android app, an E2E-encrypted relay server, and an entire postmortem/ engineering archive."
+    },
+    {
+      "label": "Mobile Mission Control for herdr",
+      "text": "Alma connects automatically to local herdr agent sessions and renders Claude Code, Codex, pi, omp, Antigravity (agy), OpenCode, and Grok Build as structured chat transcripts with tap-to-approve buttons, push notifications when an agent blocks, one-click terminal fallback, and live touch-controlled Remote Screen."
+    },
+    {
+      "label": "Local-First Agent Harness",
+      "text": "Even without herdr, Alma works as a free, local-first BYOK agent workspace supporting OpenAI, Anthropic, Gemini, DeepSeek, OpenRouter, and OpenAI-compatible endpoints—complete with mid-thread model switching, editable local memory, Skills, MCP servers, Artifacts, and a controllable built-in browser."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "The backend migration from Node.js to Go is still mid-transition—server-go owns the port but spawns the Node.js sidecar (bin/server.mjs) for unported routes—so building from source requires both Go and Node.js 22+ / pnpm 10. Mobile apps remain in public beta (TestFlight / APK), and local Ollama/LM Studio models require custom OpenAI-compatible endpoint setup."
+    }
+  ],
+  "what_happened": "Previously distributed only as closed-source release binaries via yetone/alma-releases, Alma went fully open source under the MIT License on December 24–25, 2026 at github.com/yetone/alma. Built by indie developer yetone (best known for the Neovim AI plugin avante.nvim), the repository immediately caught fire on GitHub—surpassing 2,645 stars, 449 forks, and 54 open issues in under 19 hours (jumping more than 1,330 stars in a single 5.5-hour window on December 25). According to BlockBeats reporting on the launch, yetone even recorded the announcement clip by commanding Claude Code inside Alma to flip the repository public, releasing its complete history since August 2025—nearly 15,000 commits and a dedicated postmortem/ directory of incident write-ups. Architecturally, Alma stands out from typical Electron-wrapped AI chat clients. Three weeks before going public, yetone replaced the React/Electron renderer with a native desktop UI built in Go and MyGo (desktop-native/, vendoring a patched third_party/mygo) targeting macOS (Apple Silicon and Intel), Windows, and Linux. Alongside it, the repo ships native mobile clients in Swift 6/SwiftUI (ios-native/) and Kotlin/Jetpack Compose (android-native/), a self-hostable end-to-end encrypted relay (relay-server/) for off-LAN phone-to-desktop pairing, a Dockerized server target (docker/), and a headless backend (server-go/ plus electron/ alma-server using SQLite + Drizzle). When paired with the local herdr terminal runtime, Alma turns background coding agents into prioritized chat threads—surfacing whichever agent needs human input at the top, formatting tool steps and subagents cleanly, and letting users tap to approve commands or remotely drive their full desktop screen from a phone.",
+  "why_it_matters": "As developers run multiple parallel coding agents—Claude Code, Codex, pi, OpenCode, and Antigravity—the main bottleneck has shifted from raw model speed to human attention and mobile supervision. Just three days after Google launched its native Antigravity mobile app for Android and iOS (with regional EEA/UK restrictions and Google ecosystem lock-in), yetone/alma gives builders a free, MIT-licensed, model-agnostic alternative that works across every major coding agent and desktop OS without vendor lock-in or cloud storage of chat transcripts. Equally notable for open-source engineers is the sheer transparency of the release: shipping native Go, Swift, Kotlin, and E2E relay code alongside hundreds of real engineering postmortems makes Alma both a daily-driver agent harness and a rare production reference architecture for building cross-platform local-first AI software.",
+  "comparison": {
+    "title": "How Alma Compares to Mobile & Multi-Agent Coding Workspaces (Dec 2026)",
+    "headers": [
+      "Platform",
+      "License & Cost",
+      "Supported Coding Agents & Models",
+      "Mobile & Remote Control"
+    ],
+    "rows": [
+      [
+        "Alma (yetone/alma)",
+        "MIT Open Source; Free (BYOK)",
+        "herdr GUI for Claude Code, Codex, pi, omp, Antigravity, OpenCode, Grok Build + OpenAI/Anthropic/Gemini/DeepSeek/OpenRouter",
+        "Native iOS (TestFlight) & Android (APK); E2E-encrypted relay or LAN + full Remote Screen touch control"
+      ],
+      [
+        "Google Antigravity Mobile",
+        "Proprietary; Free tier available (excludes EEA/UK/CH & Enterprise)",
+        "Google Antigravity cloud sandboxes & local desktop/CLI sessions",
+        "Native Android 14+ & iOS/iPadOS 26+ over encrypted WebRTC; one-handed diff approvals"
+      ],
+      [
+        "Earendil Pi Roam",
+        "Open-source public alpha (built on MIT Pi harness)",
+        "Multiplayer agentic OS built on Pi Durable + optional Radius cloud",
+        "Web/multiplayer team sharing for live reprogrammable agentic apps on own hardware"
+      ]
+    ]
+  },
+  "builder_takeaway": "If you already run Claude Code, Codex, or pi in terminal panes and want phone notifications, button-based permission approvals, and live desktop screen control without handing your transcripts or API keys to a proprietary cloud, Alma is immediately usable via prebuilt installers at alma.now or built from source. Teams that want strict network sovereignty can also self-host relay-server/ so phone-to-desktop pairing never touches third-party relay infrastructure, and developers building their own agent GUIs can study Alma's shared/ thread-ledger spec, E2E relay protocol, and postmortem/ directory to avoid common multi-platform pitfalls.",
+  "quick_start": {
+    "label": "Build & Run Alma Desktop + Headless Server From Source",
+    "code": "# Requirements: Go (version in desktop-native/go.mod), Node.js 22+, pnpm 10\ngit clone https://github.com/yetone/alma.git\ncd alma\n\n# 1) Install JS/TS dependencies and build the alma-server sidecar bundle (bin/server.mjs)\npnpm install\npnpm build:server\n\n# 2) Launch the native Go + MyGo desktop app (auto-starts alma-server on port 23001+)\ncd desktop-native && go run .\n\n# 3) Optional — build native mobile clients (public beta):\n# iOS:     cd ios-native && xcodegen generate && open Alma.xcodeproj\n# Android: cd android-native && ./gradlew :app:assembleDebug"
+  },
+  "resources": [
+    {
+      "label": "GitHub Repository: yetone/alma (MIT Full-Stack Source)",
+      "url": "https://github.com/yetone/alma"
+    },
+    {
+      "label": "Official Website, Downloads & Docs: alma.now",
+      "url": "https://alma.now/"
+    },
+    {
+      "label": "BlockBeats Launch Report: yetone Open-Sources Full-Stack Alma",
+      "url": "https://www.theblockbeats.info/flash/384678"
+    },
+    {
+      "label": "TechPulse Wire: Google Launches Antigravity Mobile App for Android and iOS",
+      "url": "https://subb7.github.io/techpulse-wire/posts/google-antigravity-mobile-app-android-ios-remote-agents-webrtc.html"
+    },
+    {
+      "label": "TechPulse Wire: Earendil Releases Pi Roam Open-Source Agentic OS",
+      "url": "https://subb7.github.io/techpulse-wire/posts/earendil-pi-roam-open-source-agentic-os-25m-seed.html"
+    },
+    {
+      "label": "TechPulse Wire: NVIDIA/NOCA Open Computer Agent With OpenShell Isolation",
+      "url": "https://subb7.github.io/techpulse-wire/posts/nvidia-noca-open-computer-agent-openshell-github-trending.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which coding agents work with Alma's chat transcript and mobile approval UI?",
+      "a": "Any terminal program running inside herdr shows up in Alma as a live terminal, while Claude Code, Codex, pi, omp, Antigravity (agy), OpenCode, and Grok Build get full structured chat transcripts with folded tool steps, formatted code, and button-based replies."
+    },
+    {
+      "q": "Does Alma still use Electron for its desktop application?",
+      "a": "No. The desktop UI was rewritten in Go using MyGo (desktop-native/) for native macOS, Windows, and Linux windows. The electron/ folder remains in the repository solely for alma-server, the headless Node.js sidecar that server-go still spawns for routes not yet ported to Go."
+    },
+    {
+      "q": "How does Alma connect my iPhone or Android phone to my computer securely?",
+      "a": "Alma pairs your phone via QR code and connects directly over the same local Wi-Fi network when available, or falls back to an end-to-end encrypted relay (relay-server/, also included in the MIT repo) for remote access and live Remote Screen control."
+    },
+    {
+      "q": "Can I use Alma without herdr, and does it require a paid subscription?",
+      "a": "Yes—Alma is free and MIT-licensed on a bring-your-own-API-key (BYOK) basis. Without herdr, it functions as a standalone local-first AI workspace with SQLite storage, OpenAI/Anthropic/Gemini/DeepSeek/OpenRouter support, MCP servers, Skills, Artifacts, editable memory, and a built-in controllable browser."
+    }
+  ]
+}
