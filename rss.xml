@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>AdalFlow PyPI Supply Chain Attack: Nine Backdoored Releases (1.1.5–1.1.13) Steal AI API Keys &amp; Persist via .pth Startup Hooks</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/adalflow-pypi-supply-chain-attack-versions-1-1-5-to-1-1-13-credential-stealer.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/adalflow-pypi-supply-chain-attack-versions-1-1-5-to-1-1-13-credential-stealer.html</guid>
+      <pubDate>2026-12-25T01:30:00Z</pubDate>
+      <description>StepSecurity detected nine backdoored PyPI releases of AdalFlow (versions 1.1.5 through 1.1.13), a 4,200-star Python LLM and agent framework, shipping an import-triggered credential stealer that targets OpenAI, Anthropic, Hugging Face, cloud, SSH, and CI/CD secrets. Although PyPI removed AdalFlow and two companion packages around 00:00 UTC on December 25, 2026, cached wheels, container images, and .pth startup persistence mean affected hosts require full credential rotation and clean rebuilds.</description>
+      <category>ai-tools</category>
+    </item>
+    <item>
       <title>Microsoft Exposes $30 Agentic Cyberattack Economics: 1.6B Tokens, 17,000+ Calls &amp; 19.25M Stolen Records Left Open</title>
       <link>https://subb7.github.io/techpulse-wire/posts/microsoft-agentic-attack-economics-30-dollars-1-6b-tokens-cyberstrikeai-artex.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/microsoft-agentic-attack-economics-30-dollars-1-6b-tokens-cyberstrikeai-artex.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-17T07:35:00Z</pubDate>
       <description>Meta launched Muse Video 2 (muse-video-2.0) and Muse Image 2 (muse-image-2.0) across the Meta Model API, Muse Code, fal, Higgsfield, and Runway, bringing 4-to-30-second 720p clips with synchronized dialogue and sound effects for $0.08 per second alongside $0.01 still images. Muse Video 2 debuts at #1 across three Arena video leaderboards—overtaking Google Gemini Omni 1.2 Flash by 56 points on text-to-video and 72 points on image-to-video—while shipping Markdown skill files that let coding agents orchestrate multi-shot storyboards and video edits directly from the terminal.</description>
       <category>ai-tools</category>
-    </item>
-    <item>
-      <title>Google DeepMind Launches Gemini Live 1 &amp; Gemini Live Duplex 1: Full-Duplex Audio-Video Streaming, #1 Speech-to-Speech Index &amp; 95% Cache Discount</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/google-gemini-live-1-and-gemini-live-duplex-1-full-duplex-audio-video.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/google-gemini-live-1-and-gemini-live-duplex-1-full-duplex-audio-video.html</guid>
-      <pubDate>2026-12-17T00:35:00Z</pubDate>
-      <description>Google DeepMind released Gemini Live 1 (Stable/GA) for global production voice agents across 70+ languages and Gemini Live Duplex 1 (v1beta), its first full-duplex model that sees live 1 FPS video, listens, and talks simultaneously without rigid turn-taking. Both models add implicit context caching at a 95% input discount, debut at #1 and #3 on the Artificial Analysis Speech-to-Speech Index, and are live today in Google AI Studio and the Gemini Live Interactions API.</description>
-      <category>ai-models</category>
     </item>
   </channel>
 </rss>
