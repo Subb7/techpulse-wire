@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>yetone Open-Sources Alma Under MIT: Go + Swift + Kotlin Agent Harness &amp; Mobile GUI for Claude Code, Codex, and Pi Hits 2,645 Stars</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/yetone-alma-mit-open-source-ai-agent-harness-herdr-gui-mobile.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/yetone-alma-mit-open-source-ai-agent-harness-herdr-gui-mobile.html</guid>
+      <pubDate>2026-12-25T06:55:00Z</pubDate>
+      <description>Independent developer yetone (creator of avante.nvim) has open-sourced the entire full-stack Alma codebase under the MIT License, surging past 2,645 GitHub stars and 449 forks in under 19 hours on December 24–25, 2026. Rebuilt off Electron onto Go + MyGo for desktop alongside native SwiftUI iOS, Kotlin Android, and an end-to-end encrypted relay server, Alma turns local herdr coding agents—including Claude Code, Codex, pi, Antigravity, and OpenCode—into mobile-accessible chat threads with live remote screen control.</description>
+      <category>trending-repos</category>
+    </item>
+    <item>
       <title>AdalFlow PyPI Supply Chain Attack: Nine Backdoored Releases (1.1.5–1.1.13) Steal AI API Keys &amp; Persist via .pth Startup Hooks</title>
       <link>https://subb7.github.io/techpulse-wire/posts/adalflow-pypi-supply-chain-attack-versions-1-1-5-to-1-1-13-credential-stealer.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/adalflow-pypi-supply-chain-attack-versions-1-1-5-to-1-1-13-credential-stealer.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-17T12:55:00Z</pubDate>
       <description>Anthropic, Arm, and HHMI Janelia Research Campus expanded the Model Hardware Standard (MHS) from single scientific lab instruments to networked fleets of industrial robots and low-power edge chips via Arm&#x27;s Device Connect protocol. AWS, Oracle, Universal Robots, Infineon, and NXP Semiconductors are integrating or evaluating the model-agnostic specification ahead of an open-source release slated for more details in the first half of 2027.</description>
       <category>ai-agents</category>
-    </item>
-    <item>
-      <title>Meta Releases Muse Video 2 &amp; Muse Image 2: #1 Arena Video Model, 30-Second Audio-Video Clips at $0.08/sec &amp; Coding-Agent Skills</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/meta-muse-video-2-and-muse-image-2-30-second-audio-video-api-coding-agents.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/meta-muse-video-2-and-muse-image-2-30-second-audio-video-api-coding-agents.html</guid>
-      <pubDate>2026-12-17T07:35:00Z</pubDate>
-      <description>Meta launched Muse Video 2 (muse-video-2.0) and Muse Image 2 (muse-image-2.0) across the Meta Model API, Muse Code, fal, Higgsfield, and Runway, bringing 4-to-30-second 720p clips with synchronized dialogue and sound effects for $0.08 per second alongside $0.01 still images. Muse Video 2 debuts at #1 across three Arena video leaderboards—overtaking Google Gemini Omni 1.2 Flash by 56 points on text-to-video and 72 points on image-to-video—while shipping Markdown skill files that let coding agents orchestrate multi-shot storyboards and video edits directly from the terminal.</description>
-      <category>ai-tools</category>
     </item>
   </channel>
 </rss>
