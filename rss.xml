@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Fermion Research Releases Neutrino-2: 26.4B Looped Reasoning Model Compressed 10.87x to 4.8 GB at 102 tok/s</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/fermion-research-neutrino-2-26b-reasoning-model-4-8gb-100-tok-s-fermion-kv.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/fermion-research-neutrino-2-26b-reasoning-model-4-8gb-100-tok-s-fermion-kv.html</guid>
+      <pubDate>2026-12-26T13:05:00Z</pubDate>
+      <description>Fermion Research has released Neutrino-2, compressing Thinking Machines Lab&#x27;s 26.4B looped reasoning model Inkling-2-Mini 10.87x down to 4.80 GB while retaining 98.8% average accuracy across nine benchmarks. Running at 102.1 tok/s on a fanless 16 GB Apple M5 MacBook Air and fitting a full 131K context in 6.3 GB RAM via Fermion-KV, it also ships with the Apache-2.0 Fermion Collider MCP agent.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>NVIDIA Open-Sources Nano Code2Video &amp; Nanolize: Code-Driven 3D Films and 68.7% Token Savings</title>
       <link>https://subb7.github.io/techpulse-wire/posts/nvidia-nano-code2video-nanolize-open-source-3d-video-agent-harness-nano-skill.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/nvidia-nano-code2video-nanolize-open-source-3d-video-agent-harness-nano-skill.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-19T06:55:00Z</pubDate>
       <description>Meta Superintelligence Labs has open-sourced Muse Glimmer 1.5, a 30B dense multimodal model under Apache 2.0, alongside muse-inference—a local HTTP server engine powered by PyTorch, ExecuTorch, and Helion. Debuting at #1 among open-weight models under 40B parameters on Artificial Analysis Intelligence Index v5.1 (31) and jumping from 4.4 to 74.1 on DeepSWE v1.1, it fits a 1M-token context window in 32 GB of RAM using 4-bit KV-cache quantization and DFlash-2 speculative decoding.</description>
       <category>ai-models</category>
-    </item>
-    <item>
-      <title>Perplexity Launches Perplexity for Engineering: Multi-Model Coding Agent Tops Coding Agent Index at 60.2 &amp; Cuts Claude Code API Cost 28%</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/perplexity-for-engineering-multi-model-coding-agent-code-mode-cli.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/perplexity-for-engineering-multi-model-coding-agent-code-mode-cli.html</guid>
-      <pubDate>2026-12-18T18:55:00Z</pubDate>
-      <description>Perplexity has launched Perplexity for Engineering in its Mac app and macOS/Linux CLI for Pro, Max, and Enterprise subscribers, decoupling coding context from individual frontier models through its Code Mode harness. Pairing Gemini 4 Carbon as writer with Claude Opus 5.5 as critic, Perplexity CLI debuts at #1 on the Artificial Analysis Coding Agent Index v2.1 (60.2) while adding SSH-connected remote GPU execution and persistent background Teammates.</description>
-      <category>ai-agents</category>
     </item>
   </channel>
 </rss>

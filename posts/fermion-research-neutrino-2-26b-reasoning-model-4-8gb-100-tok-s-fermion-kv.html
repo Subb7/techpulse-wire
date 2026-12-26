@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Fermion Research Releases Neutrino-2: 26.4B Looped Reasoning Model Compressed 10.87x to 4.8 GB at 102 tok/s — TechPulse Wire</title>
+  <meta name="description" content="Fermion Research has released Neutrino-2, compressing Thinking Machines Lab&#39;s 26.4B looped reasoning model Inkling-2-Mini 10.87x down to 4.80 GB while retaining 98.8% average accuracy across nine benchmarks. Running at 102.1 tok/s on a fanless 16 GB Apple M5 MacBook Air and fitting a full 131K context in 6.3 GB RAM via Fermion-KV, it also ships with the Apache-2.0 Fermion Collider MCP agent." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/fermion-research-neutrino-2-26b-reasoning-model-4-8gb-100-tok-s-fermion-kv.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Fermion Research Releases Neutrino-2: 26.4B Looped Reasoning Model Compressed 10.87x to 4.8 GB at 102 tok/s" />
+  <meta property="og:description" content="Fermion Research has released Neutrino-2, compressing Thinking Machines Lab&#39;s 26.4B looped reasoning model Inkling-2-Mini 10.87x down to 4.80 GB while retaining 98.8% average accuracy across nine benchmarks. Running at 102.1 tok/s on a fanless 16 GB Apple M5 MacBook Air and fitting a full 131K context in 6.3 GB RAM via Fermion-KV, it also ships with the Apache-2.0 Fermion Collider MCP agent." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/fermion-research-neutrino-2-26b-reasoning-model-4-8gb-100-tok-s-fermion-kv.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Fermion Research Releases Neutrino-2: 26.4B Looped Reasoning Model Compressed 10.87x to 4.8 GB at 102 tok/s",
+  "description": "Fermion Research has released Neutrino-2, compressing Thinking Machines Lab's 26.4B looped reasoning model Inkling-2-Mini 10.87x down to 4.80 GB while retaining 98.8% average accuracy across nine benchmarks. Running at 102.1 tok/s on a fanless 16 GB Apple M5 MacBook Air and fitting a full 131K context in 6.3 GB RAM via Fermion-KV, it also ships with the Apache-2.0 Fermion Collider MCP agent.",
+  "datePublished": "2026-12-26T13:05:00Z",
+  "dateModified": "2026-12-26T13:05:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/fermion-research-neutrino-2-26b-reasoning-model-4-8gb-100-tok-s-fermion-kv.html"
+  },
+  "articleSection": "AI & Models",
+  "keywords": "AI Models, Quantization, Local AI",
+  "citation": "https://huggingface.co/FermionResearch/Neutrino-2"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What hardware do I need to run Fermion Research's Neutrino-2 locally?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On Apple Silicon, you need macOS 26 or later—a fanless 16 GB M5 MacBook Air runs Neutrino-2 at 102.1 tok/s with the 131 MB draft head and fits a full 131K context window in 6.3 GB of total RAM using Fermion-KV Compact. On Linux (x86_64 or Arm64) and Windows 10/11, any Turing or newer NVIDIA GPU with 6 GB+ VRAM works (6 GB supports 16K context via expert offloading, 8 GB supports 32K, and 16 GB+ supports 131K), with no CUDA Toolkit required on Windows."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much accuracy does Neutrino-2 lose compared to the full 19.53 GB Inkling-2-Mini release?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Across nine benchmarks totaling 11,689 prompts, Neutrino-2 retains 98.8% average accuracy (86.97% vs. 88.01%), matching or edging the official release on MATH-500 (98.40%), HumanEval+ (93.29%), MGSM (89.78%), and BFCL (78.06%). The steepest drop is on graduate-level science reasoning in GPQA-Diamond, where it scores 78.79% versus 85.61% (92.0% retention)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Neutrino-2 completely open source for commercial products?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No—there is a license split. The fermion CLI and Fermion Collider agent are Apache-2.0, and the base model Inkling-2-Mini is Apache-2.0, but the compressed Neutrino-2 weights ship under Fermion Community License 1.1: free for personal, research, and educational use, and free with one-time registration for organizations under $1M revenue and under $1M funding raised. Larger organizations require a commercial license, and Fermion-KV currently ships as a compiled binary."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the 102.1 tok/s speculative decoding speedup work across the full 131K context?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not across the entire 131K window. According to the model card, Neutrino-2 verifies the 131 MB draft head token by token and reaches 98.9 tok/s with Fermion-KV at 32K context, but the speculative decoding head steps aside above 32,768 tokens (you can also disable it explicitly with --no-spec)."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-models">AI &amp; Models</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #3b82f6">AI &amp; Models</span>
+      
+      <span class="meta-dot">Dec 26, 2026 · 6 min read</span>
+    </div>
+
+    <h1>Fermion Research Releases Neutrino-2: 26.4B Looped Reasoning Model Compressed 10.87x to 4.8 GB at 102 tok/s</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/fermion-research-neutrino-2-26b-reasoning-model-4-8gb-100-tok-s-fermion-kv.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Fermion Research has released Neutrino-2, compressing Thinking Machines Lab&#39;s 26.4B looped reasoning model Inkling-2-Mini 10.87x down to 4.80 GB while retaining 98.8% average accuracy across nine benchmarks. Running at 102.1 tok/s on a fanless 16 GB Apple M5 MacBook Air and fitting a full 131K context in 6.3 GB RAM via Fermion-KV, it also ships with the Apache-2.0 Fermion Collider MCP agent.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>10.87x Sub-2-Bit Compression:</strong> Derived from Thinking Machines Lab&#39;s Apache-2.0 Inkling-2-Mini (26.4B looped reasoning model), Neutrino-2 shrinks 52.14 GB 16-bit weights to 4.80 GB (4.84 GB on Apple Silicon) while retaining 98.8% average accuracy across 9 benchmarks (86.97% vs. 88.01% on 11,689 prompts).</li>
+        
+        <li><strong>Laptop &amp; H100 Throughput:</strong> On a fanless 16 GB Apple M5 MacBook Air, Neutrino-2 hits 102.1 tok/s sustained with its 131 MB speculative decoding head (bursts to 150 tok/s, 44.4 tok/s without the head, 17.3 tok/s CPU-only)—and reaches 2,073 tok/s at batch 288 on a single NVIDIA H100.</li>
+        
+        <li><strong>131K Context in 6.3 GB RAM:</strong> With Fermion-KV Compact (0.85 GB KV cache), full 131,072-token context plus model weights fits inside 6.3 GB total RAM on a 16 GB MacBook Air (6/6 needles found), versus 24.0 GB out-of-memory for the official 19.53 GB release with FP16 cache.</li>
+        
+        <li><strong>Zero-Friction CLI &amp; Apache-2.0 Agent:</strong> One pip install -U fermion-research runs on Apple Silicon or 6 GB+ NVIDIA GPUs (Linux and Windows without CUDA Toolkit), exposes an OpenAI-compatible API with reasoning_effort controls, and pairs with the open-source Apache-2.0 Fermion Collider stdio MCP agent.</li>
+        
+        <li><strong>Watch Out For:</strong> Model weights use Fermion Community License 1.1 (free for personal/research use and orgs under $1M revenue and $1M funding raised; larger orgs need a commercial license), Fermion-KV ships as a compiled binary today, Apple Silicon requires macOS 26+, the draft head steps aside above 32K context, and GPQA-Diamond retention drops to 92.0% (78.79% vs. 85.61%).</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Fermion Research published Neutrino-2 on Hugging Face (FermionResearch/Neutrino-2) alongside a dedicated speculative decoding draft head (FermionResearch/Neutrino-2-Draft), the fermion-research Python runtime, and the Apache-2.0 Fermion Collider local agent interface. Built on Thinking Machines Lab&#39;s 26.4B-parameter looped reasoning model Inkling-2-Mini, Neutrino-2 compresses the 52.14 GB 16-bit weights 10.87x into a 4.80 GB server checkpoint (neutrino-2-server.weights) and 4.84 GB Apple Silicon checkpoint (neutrino-2-mac.weights), with SHA-256 verification handled automatically on first download. Across Fermion Research&#39;s nine-benchmark evaluation suite (11,689 prompts with a 30,000-token thinking budget, sandboxed execution for HumanEval+ and MBPP+, and prompt-strict IFEval), Neutrino-2 averaged 86.97% versus 88.01% for the official 19.53 GB release (98.8% retention), matching or slightly edging the larger checkpoint on MATH-500 (98.40%), HumanEval+ (93.29%), MGSM across 11 languages including Telugu (89.78%), and single-turn BFCL (78.06%), while taking its largest accuracy hit on GPQA-Diamond (78.79% vs. 85.61%, 92.0% retention). On a fanless 16 GB M5 MacBook Air, the model delivers 102.1 tok/s sustained (80.5 tok/s on math, bursts to 150 tok/s) with the 131 MB draft head, and fits a full 131,072-token context window in 6.3 GB of total RAM via Fermion-KV Compact.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>For local AI builders, two walls have kept 25B-to-30B reasoning models off everyday laptops: weight footprint and long-context KV-cache blowup. Neutrino-2 attacks both simultaneously—delivering 16.8 MMLU-Pro/GPQA points per GB (edging LookAtMyQuant v4 at 16.4 and Majorana-1 at 14.3, and outscoring 120.9 GB Mistral-Small-4 119B FP8 on both MMLU-Pro and GPQA-Diamond) while cutting 131K-context KV memory from 4.48 GB in FP16 down to 0.85 GB. Equally practical is the runtime ergonomics: on Windows 10/11 and Linux, 6 GB NVIDIA GPUs (Turing RTX 20 series through RTX 50 series, L4, A100, and H100) can run Neutrino-2 at 16K context by keeping selected experts in system memory, 8 GB GPUs hold 32K context, and 16 GB+ GPUs hold the full 131K window—with zero CUDA Toolkit installation on Windows. Combined with an OpenAI-compatible local server and Apache-2.0 Fermion Collider (built on Hermes agent with stdio MCP server support), teams can test long-context local coding and reasoning agents on thin-and-light hardware instead of renting dedicated GPU nodes.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Neutrino-2 (4.80 GB) vs. Official Release &amp; Local Peers (Fermion Research Model Card) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Model / Configuration</th><th>Disk / RAM Footprint</th><th>MMLU-Pro / GPQA-D</th><th>Fanless M5 Air (16 GB)</th><th>131K Context Status</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Neutrino-2 + Draft Head + Fermion-KV</td><td>4.8 GB + 131 MB (6.3 GB RAM @ 131K)</td><td>82.2% / 78.8% (16.8 pts/GB)</td><td>102.1 tok/s (98.9 @ 32K)</td><td>Fits in 6.3 GB (6/6 needles)</td></tr>
+            
+            <tr><td>Neutrino-2 (No Draft Head / CPU-Only)</td><td>4.8 GB</td><td>82.2% / 78.8% (98.8% avg retention)</td><td>44.4 tok/s GPU / 17.3 tok/s CPU</td><td>Fits (6.3–6.5 GB w/ Fermion-KV)</td></tr>
+            
+            <tr><td>Inkling-2-Mini Official (FP16 Cache)</td><td>19.53 GB (24.0 GB RAM @ 131K)</td><td>84.1% / 85.6% (4.3 pts/GB)</td><td>OOM on 16 GB at 131K</td><td>Out of memory on 16 GB Air</td></tr>
+            
+            <tr><td>Majorana-1 (Sub-2-bit Peer)</td><td>5.6 GB</td><td>82.0% / 77.8% (14.3 pts/GB)</td><td>98.3% 9-bench retention</td><td>Not benchmarked w/ Fermion-KV</td></tr>
+            
+            <tr><td>Bonsai 2.5 27B (PrismML Metal)</td><td>6.0 GB (14.7 GB RAM w/ FP16 KV)</td><td>97.4% (16-bench reported)</td><td>16.2 tok/s (&gt;6x slower)</td><td>Out of memory on 16 GB Air</td></tr>
+            
+            <tr><td>LookAtMyQuant v4 (MLX)</td><td>4.7 GB</td><td>79.2% / 75.0% (16.4 pts/GB)</td><td>19.0 tok/s</td><td>93.6% 9-bench retention</td></tr>
+            
+            <tr><td>Mistral-Small-4 119B FP8</td><td>120.9 GB</td><td>78.0% / 71.2% (0.6 pts/GB)</td><td>Server-class GPU required</td><td>Multi-GPU / high-VRAM only</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Install fermion-research and run fermion doctor first to verify your macOS 26+ Apple Silicon or 6 GB+ NVIDIA GPU setup, then start an OpenAI-compatible endpoint with fermion serve neutrino-2 (passing --ctx 131k and --kv compact if you are running long repositories on a 16 GB laptop). Tune reasoning_effort (none, low, medium, or high) and thinking_budget per request so routine tool calls do not burn reasoning tokens, and keep in mind that the speculative decoding head automatically steps aside above 32,768 tokens. If you are building an enterprise or funded commercial product above $1M revenue or $1M funding raised, review Fermion Community License 1.1 before deploying the weights in production—and verify whether a closed-binary KV cache meets your security policy until Fermion Research open-sources Fermion-KV.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Run Neutrino-2 Locally &amp; Connect Fermion Collider (MCP)</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Install runtime (macOS 26+ Apple Silicon, or Linux/Windows with 6 GB+ NVIDIA GPU)
+pip install -U fermion-research
+fermion doctor
+
+# 2. Launch interactive chat or OpenAI-compatible local API (http://127.0.0.1:8000/v1)
+fermion chat neutrino-2
+fermion serve neutrino-2 --ctx 131k --kv compact
+
+# 3. Optional: run the Apache-2.0 Fermion Collider agent with stdio MCP servers
+collider &#34;Inspect this repo and run the test suite&#34;
+collider --mcp-config ./examples/mcp_servers.example.json</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>What hardware do I need to run Fermion Research&#39;s Neutrino-2 locally?</h3>
+          <p>On Apple Silicon, you need macOS 26 or later—a fanless 16 GB M5 MacBook Air runs Neutrino-2 at 102.1 tok/s with the 131 MB draft head and fits a full 131K context window in 6.3 GB of total RAM using Fermion-KV Compact. On Linux (x86_64 or Arm64) and Windows 10/11, any Turing or newer NVIDIA GPU with 6 GB+ VRAM works (6 GB supports 16K context via expert offloading, 8 GB supports 32K, and 16 GB+ supports 131K), with no CUDA Toolkit required on Windows.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How much accuracy does Neutrino-2 lose compared to the full 19.53 GB Inkling-2-Mini release?</h3>
+          <p>Across nine benchmarks totaling 11,689 prompts, Neutrino-2 retains 98.8% average accuracy (86.97% vs. 88.01%), matching or edging the official release on MATH-500 (98.40%), HumanEval+ (93.29%), MGSM (89.78%), and BFCL (78.06%). The steepest drop is on graduate-level science reasoning in GPQA-Diamond, where it scores 78.79% versus 85.61% (92.0% retention).</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Is Neutrino-2 completely open source for commercial products?</h3>
+          <p>No—there is a license split. The fermion CLI and Fermion Collider agent are Apache-2.0, and the base model Inkling-2-Mini is Apache-2.0, but the compressed Neutrino-2 weights ship under Fermion Community License 1.1: free for personal, research, and educational use, and free with one-time registration for organizations under $1M revenue and under $1M funding raised. Larger organizations require a commercial license, and Fermion-KV currently ships as a compiled binary.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Does the 102.1 tok/s speculative decoding speedup work across the full 131K context?</h3>
+          <p>Not across the entire 131K window. According to the model card, Neutrino-2 verifies the 131 MB draft head token by token and reaches 98.9 tok/s with Fermion-KV at 32K context, but the speculative decoding head steps aside above 32,768 tokens (you can also disable it explicitly with --no-spec).</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#AI Models</span><span class="tag">#Quantization</span><span class="tag">#Local AI</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://huggingface.co/FermionResearch/Neutrino-2" target="_blank" rel="noopener">Fermion Research (Hugging Face)</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="nvidia-nano-code2video-nanolize-open-source-3d-video-agent-harness-nano-skill.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">NVIDIA Open-Sources Nano Code2Video &amp; Nanolize: Code-Driven 3D Films and 68.7% Token Savings</span>
+          <span class="related-meta">Dec 26, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="symbolia-hybrid-cls-v2-constant-memory-kv-cache-fast-weight-prefill-qwen4.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Hybrid CLS-v2 Surges Past 915 GitHub Stars: O(1) 27.19 MiB KV-Cache Register &amp; Fast-Weight Prefill for Qwen4-35B Under MITNC-1.0</span>
+          <span class="related-meta">Dec 26, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="cultured-code-things-3-26-dual-mcp-servers-local-thingscli-write-only-cloud.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">Things 3.26 Ships Dual MCP Servers (Public Beta): Full-Access Local thingscli for Claude Code &amp; Codex, Plus Write-Only Cloud MCP</span>
+          <span class="related-meta">Dec 25, 2026 · 5 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://huggingface.co/FermionResearch/Neutrino-2" target="_blank" rel="noopener">Hugging Face Model Card &amp; Benchmarks: FermionResearch/Neutrino-2 ↗</a></li>
+          
+          <li><a href="https://huggingface.co/FermionResearch/Neutrino-2-Draft" target="_blank" rel="noopener">Speculative Decoding Draft Head: FermionResearch/Neutrino-2-Draft ↗</a></li>
+          
+          <li><a href="https://www.fermionresearch.com/research/neutrino-2/" target="_blank" rel="noopener">Official Release Post: Fermion Research Neutrino-2 ↗</a></li>
+          
+          <li><a href="https://github.com/fermionresearch/collider" target="_blank" rel="noopener">Apache-2.0 Local Agent Interface: Fermion Collider on GitHub ↗</a></li>
+          
+          <li><a href="https://techgig.com/news/ai/thinking-machines-lab-releases-neutrino-2-reasoning-model-in-4-8-gb-checkpoint/137030588" target="_blank" rel="noopener">TechGig Coverage: Neutrino-2 4.8 GB Reasoning Model Release ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/symbolia-hybrid-cls-v2-constant-memory-kv-cache-fast-weight-prefill-qwen4.html" target="_blank" rel="noopener">Related TechPulse Wire: Hybrid CLS-v2 O(1) 27.19 MiB KV-Cache Register for Qwen4-35B ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/inferrax-rust-metal-4-1-llm-engine-mistral-5-95b-moe-23-gib-apple-silicon.html" target="_blank" rel="noopener">Related TechPulse Wire: Inferrax Rust &amp; Metal 4.1 Engine Runs Mistral 5 95B MoE on Apple Silicon ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/meta-muse-glimmer-1-5-30b-open-weights-muse-inference-local-agents.html" target="_blank" rel="noopener">Related TechPulse Wire: Meta Muse Glimmer 1.5 (30B) Fits 1M Context in 32 GB RAM ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
