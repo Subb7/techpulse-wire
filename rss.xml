@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Hybrid CLS-v2 Surges Past 915 GitHub Stars: O(1) 27.19 MiB KV-Cache Register &amp; Fast-Weight Prefill for Qwen4-35B Under MITNC-1.0</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/symbolia-hybrid-cls-v2-constant-memory-kv-cache-fast-weight-prefill-qwen4.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/symbolia-hybrid-cls-v2-constant-memory-kv-cache-fast-weight-prefill-qwen4.html</guid>
+      <pubDate>2026-12-26T01:28:00Z</pubDate>
+      <description>Symbolia-Assurance/hybrid-cls-v2 has crossed 916 GitHub stars and 87 forks in roughly 24 hours after publishing a PyTorch and pure-std Rust implementation that compresses long-context LLM state into a flat 27.19 MiB cold register from 4k to 128k tokens on Qwen4-35B-A3B. Pairing 1-step test-time training (TTT) fast weights with a bounded episodic token cache and a fail-closed SPILL boundary, the release has drawn both AlphaSignal coverage and sharp r/LocalLLaMA skepticism—while becoming one of the first trending AI repos to adopt the MIT + NO CLAUDE (MITNC-1.0) license.</description>
+      <category>trending-repos</category>
+    </item>
+    <item>
       <title>Things 3.26 Ships Dual MCP Servers (Public Beta): Full-Access Local thingscli for Claude Code &amp; Codex, Plus Write-Only Cloud MCP</title>
       <link>https://subb7.github.io/techpulse-wire/posts/cultured-code-things-3-26-dual-mcp-servers-local-thingscli-write-only-cloud.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/cultured-code-things-3-26-dual-mcp-servers-local-thingscli-write-only-cloud.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-18T07:05:00Z</pubDate>
       <description>Pleias has open-sourced Pleias-OCR (28.3M) and Pleias-OCR-Extended (59.9M) under the MIT license, delivering modular document parsing in pure FP32 ONNX Runtime with zero PyTorch dependency. The 28.3M core engine hits 74.2 on olmOCR-bench and scales past 50 pages per second on a single H100 while adding lazy-loaded handwriting, sheet music, and 22 historical script readers.</description>
       <category>ai-tools</category>
-    </item>
-    <item>
-      <title>Mistral AI and NVIDIA Release Mistral 5 Flash (422B) &amp; Nano (95B): 1M-Context Open-Weight Models Starting at $0.105/M &amp; 65.0 Cyber Index</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/mistral-5-flash-and-nano-nemochonk-open-weight-models-nvidia.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/mistral-5-flash-and-nano-nemochonk-open-weight-models-nvidia.html</guid>
-      <pubDate>2026-12-18T01:05:00Z</pubDate>
-      <description>Mistral AI and NVIDIA have released the open-weight previews of Mistral 5 Flash (422.1B total, 24.1B active) and Mistral 5 Nano (95.2B total, 6.7B active), the first multimodal 1M-context models jointly pretrained under the Nemotron Coalition. Scoring 40.4 and 35.7 on the Artificial Analysis Intelligence Index alongside 65.0 and 64.4 on the preliminary Cyber Index—with Nano running on a single H100 or H200 GPU and API pricing starting at $0.105/$0.30 per million tokens—both models ship under a modified MIT license that requires a separate agreement for hosted model services and companies above $1 billion in annual revenue.</description>
-      <category>ai-models</category>
     </item>
   </channel>
 </rss>

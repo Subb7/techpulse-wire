@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Hybrid CLS-v2 Surges Past 915 GitHub Stars: O(1) 27.19 MiB KV-Cache Register &amp; Fast-Weight Prefill for Qwen4-35B Under MITNC-1.0 — TechPulse Wire</title>
+  <meta name="description" content="Symbolia-Assurance/hybrid-cls-v2 has crossed 916 GitHub stars and 87 forks in roughly 24 hours after publishing a PyTorch and pure-std Rust implementation that compresses long-context LLM state into a flat 27.19 MiB cold register from 4k to 128k tokens on Qwen4-35B-A3B. Pairing 1-step test-time training (TTT) fast weights with a bounded episodic token cache and a fail-closed SPILL boundary, the release has drawn both AlphaSignal coverage and sharp r/LocalLLaMA skepticism—while becoming one of the first trending AI repos to adopt the MIT + NO CLAUDE (MITNC-1.0) license." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/symbolia-hybrid-cls-v2-constant-memory-kv-cache-fast-weight-prefill-qwen4.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Hybrid CLS-v2 Surges Past 915 GitHub Stars: O(1) 27.19 MiB KV-Cache Register &amp; Fast-Weight Prefill for Qwen4-35B Under MITNC-1.0" />
+  <meta property="og:description" content="Symbolia-Assurance/hybrid-cls-v2 has crossed 916 GitHub stars and 87 forks in roughly 24 hours after publishing a PyTorch and pure-std Rust implementation that compresses long-context LLM state into a flat 27.19 MiB cold register from 4k to 128k tokens on Qwen4-35B-A3B. Pairing 1-step test-time training (TTT) fast weights with a bounded episodic token cache and a fail-closed SPILL boundary, the release has drawn both AlphaSignal coverage and sharp r/LocalLLaMA skepticism—while becoming one of the first trending AI repos to adopt the MIT + NO CLAUDE (MITNC-1.0) license." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/symbolia-hybrid-cls-v2-constant-memory-kv-cache-fast-weight-prefill-qwen4.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Hybrid CLS-v2 Surges Past 915 GitHub Stars: O(1) 27.19 MiB KV-Cache Register & Fast-Weight Prefill for Qwen4-35B Under MITNC-1.0",
+  "description": "Symbolia-Assurance/hybrid-cls-v2 has crossed 916 GitHub stars and 87 forks in roughly 24 hours after publishing a PyTorch and pure-std Rust implementation that compresses long-context LLM state into a flat 27.19 MiB cold register from 4k to 128k tokens on Qwen4-35B-A3B. Pairing 1-step test-time training (TTT) fast weights with a bounded episodic token cache and a fail-closed SPILL boundary, the release has drawn both AlphaSignal coverage and sharp r/LocalLLaMA skepticism—while becoming one of the first trending AI repos to adopt the MIT + NO CLAUDE (MITNC-1.0) license.",
+  "datePublished": "2026-12-26T01:28:00Z",
+  "dateModified": "2026-12-26T01:28:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/symbolia-hybrid-cls-v2-constant-memory-kv-cache-fast-weight-prefill-qwen4.html"
+  },
+  "articleSection": "Trending Repos",
+  "keywords": "KV Cache, LLM Inference, GitHub Trending",
+  "citation": "https://github.com/Symbolia-Assurance/hybrid-cls-v2"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Hybrid CLS-v2 actually use only 27.19 MiB of GPU VRAM during serving?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. 27.19 MiB (28,515,492 bytes) is the cold persistent register size stored in RAM or on disk across sessions. When materialized into an active GPU session, it occupies 141.7–143.9 MiB on top of the 4-bit model weights, putting post-prefill steady-state VRAM at 20.766 GiB on Qwen4-35B-A3B—and initial 1-step TTT prefill transiently spikes to 34.46–35.53 GiB (or 23.424 GiB in v0.6.1 24 GB Consumer GPU Mode)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Hybrid CLS-v2 losslessly memorize arbitrary dense data at 128k context?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The authors explicitly acknowledge the Shannon/Fano capacity cliff: an O(1) register cannot losslessly store arbitrary incompressible dense secrets past its capacity limit. Instead, CLS-v2 is designed for sparse high-salience workloads (codebases, contracts, logs) and emits a fail-closed CAPACITY_EXCEEDED / SPILL signal when overloaded so callers escalate to exact O(L) retrieval."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did Hybrid CLS-v2 draw skepticism on r/LocalLLaMA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Commenters pushed back on the repository's heavy neuroscience branding ('Neurosymbolic Hippocampus' and 'Neocortex') and noted that all 35B generative parity claims are currently author-reported without independent third-party benchmarks yet. Builders should treat the repo as an inspectable research prototype and validate it via shadow-mode benchmarks on their own workloads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Hybrid CLS-v2 OSI-approved open source?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is released under the MIT + NO CLAUDE License (MITNC-1.0), a source-available license that grants MIT-style commercial and research rights to most users while explicitly excluding Anthropic and its training pipelines. Because MITNC-1.0 is not OSI-approved and remains legally untested, enterprise teams should check with legal before adopting it."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#trending-repos">Trending Repos</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #ef4444">Trending Repos</span>
+      
+      <span class="meta-dot">Dec 26, 2026 · 6 min read</span>
+    </div>
+
+    <h1>Hybrid CLS-v2 Surges Past 915 GitHub Stars: O(1) 27.19 MiB KV-Cache Register &amp; Fast-Weight Prefill for Qwen4-35B Under MITNC-1.0</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/symbolia-hybrid-cls-v2-constant-memory-kv-cache-fast-weight-prefill-qwen4.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Symbolia-Assurance/hybrid-cls-v2 has crossed 916 GitHub stars and 87 forks in roughly 24 hours after publishing a PyTorch and pure-std Rust implementation that compresses long-context LLM state into a flat 27.19 MiB cold register from 4k to 128k tokens on Qwen4-35B-A3B. Pairing 1-step test-time training (TTT) fast weights with a bounded episodic token cache and a fail-closed SPILL boundary, the release has drawn both AlphaSignal coverage and sharp r/LocalLLaMA skepticism—while becoming one of the first trending AI repos to adopt the MIT + NO CLAUDE (MITNC-1.0) license.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>The Repo:</strong> Created on December 25, 2026, Symbolia-Assurance/hybrid-cls-v2 surged past 916 stars and 87 forks within a day, shipping Python/PyTorch 2.2+ code, an optional pure-std Rust kernel (forbid(unsafe_code)), a compiled PDF paper, and 48 GB NVIDIA L40S reproduction scripts.</li>
+        
+        <li><strong>Four-Tier Memory Accounting:</strong> On a 4-bit Qwen4-35B-A3B-TableFree model, the cold persistent register stays flat at 27.19 MiB (28,515,492 bytes) from 4k to 128k tokens, while a hot materialized GPU session uses 141.7–143.9 MiB and post-prefill steady-state VRAM flatlines at 20.766 GiB ± 0.3 MiB (2.47 GiB below Full KV at 64k).</li>
+        
+        <li><strong>Speed vs. Amortization Trade-Off:</strong> Initial 1-step TTT prefill is 2.6x–3.7x slower than standard forward prefill (12.3 s vs. 3.3 s at 16k; 47.7 s vs. 18.2 s at 64k) and multi-token decode is ~5%–8% slower (341.3 ms vs. 324.5 ms p50), but incremental update_diff() runs in 870–892 ms—10.8x–16.5x faster than full re-prefill.</li>
+        
+        <li><strong>Fail-Closed Capacity Boundary:</strong> Rather than claiming to beat Shannon&#39;s capacity bound on dense incompressible recall, Hybrid CLS-v2 emits an explicit CAPACITY_EXCEEDED / SPILL signal when episodic slots overflow so callers can escalate to exact O(L) retrieval.</li>
+        
+        <li><strong>Watch Out For:</strong> All 35B benchmarks are currently author-reported with no independent third-party reproduction yet (drawing blunt skepticism on r/LocalLLaMA over its neuroscience terminology); transient prefill VRAM still spikes to 34.46–35.53 GiB by default (23.424 GiB in v0.6.1 24 GB mode); and the repo uses the MIT + NO CLAUDE (MITNC-1.0) source-available license, which is not OSI-approved open source.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Published on December 25, 2026 by Symbolia-Assurance, hybrid-cls-v2 climbed past 916 GitHub stars and 87 forks within 24 hours and was picked up by AlphaSignal / Hermes AI News alongside active debate on Reddit&#39;s r/LocalLLaMA. The repository implements Hybrid Complementary Learning Systems v2 (CLS-v2), a bounded O(1) serving-memory layer built in PyTorch 2.2+ with an optional pure-std Rust kernel (forbid(unsafe_code)) and zero proprietary dependencies.
+
+Instead of storing a linearly growing O(L) KV cache across 64k–128k contexts, CLS-v2 splits context memory into two bounded budgets: a trust-region-clamped 1-step test-time training (TTT) fast-weight LoRA adapter (&#39;Neocortex&#39;, taking at least 90% of the memory budget) and a small episodic token-span cache (&#39;Hippocampus&#39;, capped at 10% of budget) supporting either a pure-neural zero-regex intrinsic salience mode or a neurosymbolic hybrid mode with optional deterministic extractors. A 3-regime ambient noise gate drops high-entropy filler, while a whole-symbol Bloom filter and fail-closed SPILL boundary trigger explicit CAPACITY_EXCEEDED escalations once exact-recall capacity saturates.
+
+In author-reported benchmarks on a single 48 GB NVIDIA L40S running 4-bit gr0010/Qwen4-35B-A3B-TableFree, the cold persistent register stays fixed at 27.19 MiB (28,515,492 bytes) across 4k, 16k, 64k, and 128k contexts—47.07x smaller than Qwen4&#39;s native 1.25 GiB FP8 KV cache and 1,205x smaller than a 32 GiB reference 35B BF16 KV cache. Once materialized into an active GPU session (141.7–143.9 MiB), post-prefill steady-state VRAM flatlines at 20.766 GiB ± 0.3 MiB across 4k–64k, saving 2.47 GiB versus Full KV at 64k while serving warm single-step queries at ~176 ms p50.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>For teams running coding agents, multi-session document Q&amp;A, or local MoE servers, KV-cache memory—not model weights—often sets the concurrency ceiling at 64k–128k tokens. Hybrid CLS-v2 is worth inspecting less for its biological branding and more for its explicit engineering concessions: separating cold persistent state (27.19 MiB) from hot GPU session state (~144 MiB), measuring transient prefill spikes honestly, and exposing a fail-closed SPILL contract instead of quietly hallucinating past capacity.
+
+At the same time, the sharp pushback on r/LocalLLaMA highlights an important discipline for AI builders: self-reported 100% synthetic and semi-synthetic parity receipts are a starting point, not proof of drop-in production equivalence across messy real-world prompts. The repo is also a notable ecosystem signal on licensing—standing out as one of the first viral AI infrastructure projects to ship under the MIT + NO CLAUDE (MITNC-1.0) source-available license, which corporate legal teams must review before commercial adoption.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Hybrid CLS-v2 vs. Standard Full KV Cache on Qwen4-35B-A3B (Author-Reported L40S Measurements) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Metric</th><th>Hybrid CLS-v2 (O(1) Register)</th><th>Standard Full KV Cache (O(L))</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Cold Persistent State (128k)</td><td>27.19 MiB flat (28,515,492 B)</td><td>1.25 GiB (Qwen4 FP8 KV) / 32.0 GiB (Ref 35B BF16 KV)</td></tr>
+            
+            <tr><td>Hot GPU Session Overhead</td><td>141.7–143.9 MiB (unpacked LoRA + Hippocampus KV)</td><td>1.45 GB at 64k (Qwen4 hybrid KV), scales linearly</td></tr>
+            
+            <tr><td>Steady-State Serving VRAM (64k)</td><td>20.766 GiB ± 0.3 MiB (flat 4k–64k)</td><td>23.233 GiB (grows linearly with context)</td></tr>
+            
+            <tr><td>Initial Prefill Time (16k / 64k)</td><td>12.3 s / 47.7 s (2.6x–3.7x slower; 1-step TTT)</td><td>3.3 s / 18.2 s (standard forward pass)</td></tr>
+            
+            <tr><td>Incremental Update / Decode p50</td><td>870–892 ms update_diff() (10.8x–16.5x faster); 341.3 ms decode</td><td>Full re-prefill on invalidation; 324.5 ms decode (~5% faster)</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Skip Hybrid CLS-v2 for single-turn, throwaway long prompts—its 2.6x–3.7x slower initial TTT prefill and transient 34.46 GiB VRAM spike (23.424 GiB in v0.6.1 24 GB mode) only pay off when a codebase or document corpus is queried repeatedly across multi-turn sessions and updated incrementally via update_diff(). Before trusting any headline numbers, run the 5-second CPU dry-run and shadow-mode generative parity suite on your own target HuggingFace checkpoint—and verify with legal whether the MITNC-1.0 license fits your organization&#39;s compliance policy.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Run Hybrid CLS-v2 CPU Dry-Run &amp; Test Suite (&lt; 15 Seconds)</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Clone and install editable (CPU PyTorch + NumPy)
+git clone https://github.com/Symbolia-Assurance/hybrid-cls-v2.git
+cd hybrid-cls-v2
+pip install -e &#34;.[dev]&#34;
+
+# 2. Run the 60-line CPU demo (flat O(1) register, noise shedding, fail-closed SPILL)
+python examples/quickstart_o1_memory.py
+
+# 3. Run the standalone CPU dry-run benchmark &amp; 34-test suite
+python benchmarks/reproduce_o1_kvcache.py --mode dry-run --lengths 4096,16384
+pytest -v</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>Does Hybrid CLS-v2 actually use only 27.19 MiB of GPU VRAM during serving?</h3>
+          <p>No. 27.19 MiB (28,515,492 bytes) is the cold persistent register size stored in RAM or on disk across sessions. When materialized into an active GPU session, it occupies 141.7–143.9 MiB on top of the 4-bit model weights, putting post-prefill steady-state VRAM at 20.766 GiB on Qwen4-35B-A3B—and initial 1-step TTT prefill transiently spikes to 34.46–35.53 GiB (or 23.424 GiB in v0.6.1 24 GB Consumer GPU Mode).</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Can Hybrid CLS-v2 losslessly memorize arbitrary dense data at 128k context?</h3>
+          <p>No. The authors explicitly acknowledge the Shannon/Fano capacity cliff: an O(1) register cannot losslessly store arbitrary incompressible dense secrets past its capacity limit. Instead, CLS-v2 is designed for sparse high-salience workloads (codebases, contracts, logs) and emits a fail-closed CAPACITY_EXCEEDED / SPILL signal when overloaded so callers escalate to exact O(L) retrieval.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Why did Hybrid CLS-v2 draw skepticism on r/LocalLLaMA?</h3>
+          <p>Commenters pushed back on the repository&#39;s heavy neuroscience branding (&#39;Neurosymbolic Hippocampus&#39; and &#39;Neocortex&#39;) and noted that all 35B generative parity claims are currently author-reported without independent third-party benchmarks yet. Builders should treat the repo as an inspectable research prototype and validate it via shadow-mode benchmarks on their own workloads.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Is Hybrid CLS-v2 OSI-approved open source?</h3>
+          <p>No. It is released under the MIT + NO CLAUDE License (MITNC-1.0), a source-available license that grants MIT-style commercial and research rights to most users while explicitly excluding Anthropic and its training pipelines. Because MITNC-1.0 is not OSI-approved and remains legally untested, enterprise teams should check with legal before adopting it.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#KV Cache</span><span class="tag">#LLM Inference</span><span class="tag">#GitHub Trending</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://github.com/Symbolia-Assurance/hybrid-cls-v2" target="_blank" rel="noopener">GitHub (Symbolia-Assurance/hybrid-cls-v2) &amp; Hermes AI / AlphaSignal</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="cultured-code-things-3-26-dual-mcp-servers-local-thingscli-write-only-cloud.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">Things 3.26 Ships Dual MCP Servers (Public Beta): Full-Access Local thingscli for Claude Code &amp; Codex, Plus Write-Only Cloud MCP</span>
+          <span class="related-meta">Dec 25, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="meta-cmu-memor-6b-spatial-intelligence-model-frozen-scene-memory-five-tasks.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Meta &amp; CMU Release Memor (6B): One Frozen Scene Memory Decodes 3D Reconstruction, 4D Tracking, Language Grounding &amp; Robot Navigation</span>
+          <span class="related-meta">Dec 25, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="yetone-alma-mit-open-source-ai-agent-harness-herdr-gui-mobile.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">yetone Open-Sources Alma Under MIT: Go + Swift + Kotlin Agent Harness &amp; Mobile GUI for Claude Code, Codex, and Pi Hits 2,645 Stars</span>
+          <span class="related-meta">Dec 25, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://github.com/Symbolia-Assurance/hybrid-cls-v2" target="_blank" rel="noopener">GitHub Repository: Symbolia-Assurance/hybrid-cls-v2 ↗</a></li>
+          
+          <li><a href="https://hermes-ai.net/news/hybrid-cls-v2-serves-128k-tokens-using-just-27-mib-of-memory/" target="_blank" rel="noopener">Hermes AI / AlphaSignal Coverage: Hybrid CLS-v2 Serves 128k Tokens Using Just 27 MiB ↗</a></li>
+          
+          <li><a href="https://www.reddit.com/r/LocalLLaMA/comments/1ytd0by/o1_kv_cache_29mb_from_4k_to_128k_context_on_qwen/" target="_blank" rel="noopener">Reddit r/LocalLLaMA Discussion &amp; Skeptical Community Feedback ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/mit-no-claude-license-mitnc-1-0-github-trending-anthropic.html" target="_blank" rel="noopener">Related TechPulse Wire: MIT + NO CLAUDE (MITNC-1.0) License Surges Past 10,700 Stars ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html" target="_blank" rel="noopener">Related TechPulse Wire: Alibaba Qwen4-35B-A3B Open Multimodal MoE With 1M Context ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/inferrax-rust-metal-4-1-llm-engine-mistral-5-95b-moe-23-gib-apple-silicon.html" target="_blank" rel="noopener">Related TechPulse Wire: Inferrax Rust &amp; Metal 4.1 Engine Runs Mistral 5 95B MoE in 23.19 GiB ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
