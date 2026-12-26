@@ -1,0 +1,126 @@
+{
+  "id": "symbolia-hybrid-cls-v2-constant-memory-kv-cache-fast-weight-prefill-qwen4",
+  "slug": "symbolia-hybrid-cls-v2-constant-memory-kv-cache-fast-weight-prefill-qwen4",
+  "category": "trending-repos",
+  "source_type": "trending-repo",
+  "title": "Hybrid CLS-v2 Surges Past 915 GitHub Stars: O(1) 27.19 MiB KV-Cache Register & Fast-Weight Prefill for Qwen4-35B Under MITNC-1.0",
+  "summary": "Symbolia-Assurance/hybrid-cls-v2 has crossed 916 GitHub stars and 87 forks in roughly 24 hours after publishing a PyTorch and pure-std Rust implementation that compresses long-context LLM state into a flat 27.19 MiB cold register from 4k to 128k tokens on Qwen4-35B-A3B. Pairing 1-step test-time training (TTT) fast weights with a bounded episodic token cache and a fail-closed SPILL boundary, the release has drawn both AlphaSignal coverage and sharp r/LocalLLaMA skepticism—while becoming one of the first trending AI repos to adopt the MIT + NO CLAUDE (MITNC-1.0) license.",
+  "tags": [
+    "KV Cache",
+    "LLM Inference",
+    "GitHub Trending"
+  ],
+  "source_name": "GitHub (Symbolia-Assurance/hybrid-cls-v2) & Hermes AI / AlphaSignal",
+  "source_url": "https://github.com/Symbolia-Assurance/hybrid-cls-v2",
+  "published_at": "2026-12-26T01:28:00Z",
+  "display_date": "Dec 26, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "The Repo",
+      "text": "Created on December 25, 2026, Symbolia-Assurance/hybrid-cls-v2 surged past 916 stars and 87 forks within a day, shipping Python/PyTorch 2.2+ code, an optional pure-std Rust kernel (forbid(unsafe_code)), a compiled PDF paper, and 48 GB NVIDIA L40S reproduction scripts."
+    },
+    {
+      "label": "Four-Tier Memory Accounting",
+      "text": "On a 4-bit Qwen4-35B-A3B-TableFree model, the cold persistent register stays flat at 27.19 MiB (28,515,492 bytes) from 4k to 128k tokens, while a hot materialized GPU session uses 141.7–143.9 MiB and post-prefill steady-state VRAM flatlines at 20.766 GiB ± 0.3 MiB (2.47 GiB below Full KV at 64k)."
+    },
+    {
+      "label": "Speed vs. Amortization Trade-Off",
+      "text": "Initial 1-step TTT prefill is 2.6x–3.7x slower than standard forward prefill (12.3 s vs. 3.3 s at 16k; 47.7 s vs. 18.2 s at 64k) and multi-token decode is ~5%–8% slower (341.3 ms vs. 324.5 ms p50), but incremental update_diff() runs in 870–892 ms—10.8x–16.5x faster than full re-prefill."
+    },
+    {
+      "label": "Fail-Closed Capacity Boundary",
+      "text": "Rather than claiming to beat Shannon's capacity bound on dense incompressible recall, Hybrid CLS-v2 emits an explicit CAPACITY_EXCEEDED / SPILL signal when episodic slots overflow so callers can escalate to exact O(L) retrieval."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "All 35B benchmarks are currently author-reported with no independent third-party reproduction yet (drawing blunt skepticism on r/LocalLLaMA over its neuroscience terminology); transient prefill VRAM still spikes to 34.46–35.53 GiB by default (23.424 GiB in v0.6.1 24 GB mode); and the repo uses the MIT + NO CLAUDE (MITNC-1.0) source-available license, which is not OSI-approved open source."
+    }
+  ],
+  "what_happened": "Published on December 25, 2026 by Symbolia-Assurance, hybrid-cls-v2 climbed past 916 GitHub stars and 87 forks within 24 hours and was picked up by AlphaSignal / Hermes AI News alongside active debate on Reddit's r/LocalLLaMA. The repository implements Hybrid Complementary Learning Systems v2 (CLS-v2), a bounded O(1) serving-memory layer built in PyTorch 2.2+ with an optional pure-std Rust kernel (forbid(unsafe_code)) and zero proprietary dependencies.\n\nInstead of storing a linearly growing O(L) KV cache across 64k–128k contexts, CLS-v2 splits context memory into two bounded budgets: a trust-region-clamped 1-step test-time training (TTT) fast-weight LoRA adapter ('Neocortex', taking at least 90% of the memory budget) and a small episodic token-span cache ('Hippocampus', capped at 10% of budget) supporting either a pure-neural zero-regex intrinsic salience mode or a neurosymbolic hybrid mode with optional deterministic extractors. A 3-regime ambient noise gate drops high-entropy filler, while a whole-symbol Bloom filter and fail-closed SPILL boundary trigger explicit CAPACITY_EXCEEDED escalations once exact-recall capacity saturates.\n\nIn author-reported benchmarks on a single 48 GB NVIDIA L40S running 4-bit gr0010/Qwen4-35B-A3B-TableFree, the cold persistent register stays fixed at 27.19 MiB (28,515,492 bytes) across 4k, 16k, 64k, and 128k contexts—47.07x smaller than Qwen4's native 1.25 GiB FP8 KV cache and 1,205x smaller than a 32 GiB reference 35B BF16 KV cache. Once materialized into an active GPU session (141.7–143.9 MiB), post-prefill steady-state VRAM flatlines at 20.766 GiB ± 0.3 MiB across 4k–64k, saving 2.47 GiB versus Full KV at 64k while serving warm single-step queries at ~176 ms p50.",
+  "why_it_matters": "For teams running coding agents, multi-session document Q&A, or local MoE servers, KV-cache memory—not model weights—often sets the concurrency ceiling at 64k–128k tokens. Hybrid CLS-v2 is worth inspecting less for its biological branding and more for its explicit engineering concessions: separating cold persistent state (27.19 MiB) from hot GPU session state (~144 MiB), measuring transient prefill spikes honestly, and exposing a fail-closed SPILL contract instead of quietly hallucinating past capacity.\n\nAt the same time, the sharp pushback on r/LocalLLaMA highlights an important discipline for AI builders: self-reported 100% synthetic and semi-synthetic parity receipts are a starting point, not proof of drop-in production equivalence across messy real-world prompts. The repo is also a notable ecosystem signal on licensing—standing out as one of the first viral AI infrastructure projects to ship under the MIT + NO CLAUDE (MITNC-1.0) source-available license, which corporate legal teams must review before commercial adoption.",
+  "comparison": {
+    "title": "Hybrid CLS-v2 vs. Standard Full KV Cache on Qwen4-35B-A3B (Author-Reported L40S Measurements)",
+    "headers": [
+      "Metric",
+      "Hybrid CLS-v2 (O(1) Register)",
+      "Standard Full KV Cache (O(L))"
+    ],
+    "rows": [
+      [
+        "Cold Persistent State (128k)",
+        "27.19 MiB flat (28,515,492 B)",
+        "1.25 GiB (Qwen4 FP8 KV) / 32.0 GiB (Ref 35B BF16 KV)"
+      ],
+      [
+        "Hot GPU Session Overhead",
+        "141.7–143.9 MiB (unpacked LoRA + Hippocampus KV)",
+        "1.45 GB at 64k (Qwen4 hybrid KV), scales linearly"
+      ],
+      [
+        "Steady-State Serving VRAM (64k)",
+        "20.766 GiB ± 0.3 MiB (flat 4k–64k)",
+        "23.233 GiB (grows linearly with context)"
+      ],
+      [
+        "Initial Prefill Time (16k / 64k)",
+        "12.3 s / 47.7 s (2.6x–3.7x slower; 1-step TTT)",
+        "3.3 s / 18.2 s (standard forward pass)"
+      ],
+      [
+        "Incremental Update / Decode p50",
+        "870–892 ms update_diff() (10.8x–16.5x faster); 341.3 ms decode",
+        "Full re-prefill on invalidation; 324.5 ms decode (~5% faster)"
+      ]
+    ]
+  },
+  "builder_takeaway": "Skip Hybrid CLS-v2 for single-turn, throwaway long prompts—its 2.6x–3.7x slower initial TTT prefill and transient 34.46 GiB VRAM spike (23.424 GiB in v0.6.1 24 GB mode) only pay off when a codebase or document corpus is queried repeatedly across multi-turn sessions and updated incrementally via update_diff(). Before trusting any headline numbers, run the 5-second CPU dry-run and shadow-mode generative parity suite on your own target HuggingFace checkpoint—and verify with legal whether the MITNC-1.0 license fits your organization's compliance policy.",
+  "quick_start": {
+    "label": "Run Hybrid CLS-v2 CPU Dry-Run & Test Suite (< 15 Seconds)",
+    "code": "# 1. Clone and install editable (CPU PyTorch + NumPy)\ngit clone https://github.com/Symbolia-Assurance/hybrid-cls-v2.git\ncd hybrid-cls-v2\npip install -e \".[dev]\"\n\n# 2. Run the 60-line CPU demo (flat O(1) register, noise shedding, fail-closed SPILL)\npython examples/quickstart_o1_memory.py\n\n# 3. Run the standalone CPU dry-run benchmark & 34-test suite\npython benchmarks/reproduce_o1_kvcache.py --mode dry-run --lengths 4096,16384\npytest -v"
+  },
+  "resources": [
+    {
+      "label": "GitHub Repository: Symbolia-Assurance/hybrid-cls-v2",
+      "url": "https://github.com/Symbolia-Assurance/hybrid-cls-v2"
+    },
+    {
+      "label": "Hermes AI / AlphaSignal Coverage: Hybrid CLS-v2 Serves 128k Tokens Using Just 27 MiB",
+      "url": "https://hermes-ai.net/news/hybrid-cls-v2-serves-128k-tokens-using-just-27-mib-of-memory/"
+    },
+    {
+      "label": "Reddit r/LocalLLaMA Discussion & Skeptical Community Feedback",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ytd0by/o1_kv_cache_29mb_from_4k_to_128k_context_on_qwen/"
+    },
+    {
+      "label": "Related TechPulse Wire: MIT + NO CLAUDE (MITNC-1.0) License Surges Past 10,700 Stars",
+      "url": "https://subb7.github.io/techpulse-wire/posts/mit-no-claude-license-mitnc-1-0-github-trending-anthropic.html"
+    },
+    {
+      "label": "Related TechPulse Wire: Alibaba Qwen4-35B-A3B Open Multimodal MoE With 1M Context",
+      "url": "https://subb7.github.io/techpulse-wire/posts/alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html"
+    },
+    {
+      "label": "Related TechPulse Wire: Inferrax Rust & Metal 4.1 Engine Runs Mistral 5 95B MoE in 23.19 GiB",
+      "url": "https://subb7.github.io/techpulse-wire/posts/inferrax-rust-metal-4-1-llm-engine-mistral-5-95b-moe-23-gib-apple-silicon.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does Hybrid CLS-v2 actually use only 27.19 MiB of GPU VRAM during serving?",
+      "a": "No. 27.19 MiB (28,515,492 bytes) is the cold persistent register size stored in RAM or on disk across sessions. When materialized into an active GPU session, it occupies 141.7–143.9 MiB on top of the 4-bit model weights, putting post-prefill steady-state VRAM at 20.766 GiB on Qwen4-35B-A3B—and initial 1-step TTT prefill transiently spikes to 34.46–35.53 GiB (or 23.424 GiB in v0.6.1 24 GB Consumer GPU Mode)."
+    },
+    {
+      "q": "Can Hybrid CLS-v2 losslessly memorize arbitrary dense data at 128k context?",
+      "a": "No. The authors explicitly acknowledge the Shannon/Fano capacity cliff: an O(1) register cannot losslessly store arbitrary incompressible dense secrets past its capacity limit. Instead, CLS-v2 is designed for sparse high-salience workloads (codebases, contracts, logs) and emits a fail-closed CAPACITY_EXCEEDED / SPILL signal when overloaded so callers escalate to exact O(L) retrieval."
+    },
+    {
+      "q": "Why did Hybrid CLS-v2 draw skepticism on r/LocalLLaMA?",
+      "a": "Commenters pushed back on the repository's heavy neuroscience branding ('Neurosymbolic Hippocampus' and 'Neocortex') and noted that all 35B generative parity claims are currently author-reported without independent third-party benchmarks yet. Builders should treat the repo as an inspectable research prototype and validate it via shadow-mode benchmarks on their own workloads."
+    },
+    {
+      "q": "Is Hybrid CLS-v2 OSI-approved open source?",
+      "a": "No. It is released under the MIT + NO CLAUDE License (MITNC-1.0), a source-available license that grants MIT-style commercial and research rights to most users while explicitly excluding Anthropic and its training pipelines. Because MITNC-1.0 is not OSI-approved and remains legally untested, enterprise teams should check with legal before adopting it."
+    }
+  ]
+}
