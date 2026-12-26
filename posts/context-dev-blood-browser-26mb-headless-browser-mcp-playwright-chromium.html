@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Blood Browser Surges Past 1,700 GitHub Stars: 26 MB MIT Headless Browser Written From Scratch in Blood With Built-In MCP &amp; 99.77% Playwright CDP Conformance — TechPulse Wire</title>
+  <meta name="description" content="Context.dev has open-sourced Blood Browser under the MIT license, surging past 1,712 GitHub stars and 110 forks in under 20 hours with a 26 MB single-file headless browser written from scratch in Anomaly&#39;s Blood language—no Chromium bundled. Packing HTML, Markdown, screenshots, PDFs, Playwright/Puppeteer CDP, Selenium WebDriver/BiDi, and a built-in MCP server for Claude Code, Codex, and Cursor into one binary, it crawls 933 pages in 3.77 seconds using 29 MB of memory—but carries explicit pre-alpha, unaudited-TLS security warnings." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/context-dev-blood-browser-26mb-headless-browser-mcp-playwright-chromium.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Blood Browser Surges Past 1,700 GitHub Stars: 26 MB MIT Headless Browser Written From Scratch in Blood With Built-In MCP &amp; 99.77% Playwright CDP Conformance" />
+  <meta property="og:description" content="Context.dev has open-sourced Blood Browser under the MIT license, surging past 1,712 GitHub stars and 110 forks in under 20 hours with a 26 MB single-file headless browser written from scratch in Anomaly&#39;s Blood language—no Chromium bundled. Packing HTML, Markdown, screenshots, PDFs, Playwright/Puppeteer CDP, Selenium WebDriver/BiDi, and a built-in MCP server for Claude Code, Codex, and Cursor into one binary, it crawls 933 pages in 3.77 seconds using 29 MB of memory—but carries explicit pre-alpha, unaudited-TLS security warnings." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/context-dev-blood-browser-26mb-headless-browser-mcp-playwright-chromium.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Blood Browser Surges Past 1,700 GitHub Stars: 26 MB MIT Headless Browser Written From Scratch in Blood With Built-In MCP & 99.77% Playwright CDP Conformance",
+  "description": "Context.dev has open-sourced Blood Browser under the MIT license, surging past 1,712 GitHub stars and 110 forks in under 20 hours with a 26 MB single-file headless browser written from scratch in Anomaly's Blood language—no Chromium bundled. Packing HTML, Markdown, screenshots, PDFs, Playwright/Puppeteer CDP, Selenium WebDriver/BiDi, and a built-in MCP server for Claude Code, Codex, and Cursor into one binary, it crawls 933 pages in 3.77 seconds using 29 MB of memory—but carries explicit pre-alpha, unaudited-TLS security warnings.",
+  "datePublished": "2026-12-26T18:45:00Z",
+  "dateModified": "2026-12-26T18:45:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/context-dev-blood-browser-26mb-headless-browser-mcp-playwright-chromium.html"
+  },
+  "articleSection": "Trending Repos",
+  "keywords": "Trending Repos, MCP, Browser Automation",
+  "citation": "https://github.com/context-dot-dev/blood-browser"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I use Blood Browser with existing Playwright, Puppeteer, or Selenium scripts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Start Blood Browser with blood-browser serve --cdp (for Playwright or Puppeteer) or blood-browser serve --webdriver (for Selenium), then point your script at http://127.0.0.1:9222. In Context.dev's December 26 conformance runs against Chrome 151, it passed 99.77% of Playwright page CDP tests, 97.79% of Puppeteer CDP tests, and 97.45% of Selenium tests."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I connect Blood Browser's MCP server to Claude Code, Codex, or Cursor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The MCP server is built into the same 26 MB binary. Run claude mcp add blood-browser -- \"$(command -v blood-browser)\" mcp or codex mcp add blood-browser -- \"$(command -v blood-browser)\" mcp, use /plugin install blood-browser --marketplace context-dot-dev/blood-browser in Claude Code, or run it without installing via npx -y @context-dot-dev/blood-browser mcp."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Blood Browser safe to run against untrusted public websites in production?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not without external isolation. Both Blood Browser's SECURITY.md and blood-lang.org explicitly warn that the engine and Blood's cryptography/TLS stack have had no external security audit, and worker processes are not a multi-tenant security sandbox. Run it inside a locked-down Docker container without secrets, keep ports on 127.0.0.1, and set BLOOD_BROWSER_TOKEN."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Blood Browser work natively on Windows and Intel Macs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only partially. Windows x64 has an experimental native CLI build requiring AVX2 that processes URLs sequentially—servers, worker pools, and MCP still require Unix process support via WSL or Docker. Intel Macs also need Docker, while Linux (x64/Arm64, glibc 2.28+) and Apple Silicon Macs get the full native binary."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#trending-repos">Trending Repos</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #ef4444">Trending Repos</span>
+      
+      <span class="meta-dot">Dec 26, 2026 · 6 min read</span>
+    </div>
+
+    <h1>Blood Browser Surges Past 1,700 GitHub Stars: 26 MB MIT Headless Browser Written From Scratch in Blood With Built-In MCP &amp; 99.77% Playwright CDP Conformance</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/context-dev-blood-browser-26mb-headless-browser-mcp-playwright-chromium.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Context.dev has open-sourced Blood Browser under the MIT license, surging past 1,712 GitHub stars and 110 forks in under 20 hours with a 26 MB single-file headless browser written from scratch in Anomaly&#39;s Blood language—no Chromium bundled. Packing HTML, Markdown, screenshots, PDFs, Playwright/Puppeteer CDP, Selenium WebDriver/BiDi, and a built-in MCP server for Claude Code, Codex, and Cursor into one binary, it crawls 933 pages in 3.77 seconds using 29 MB of memory—but carries explicit pre-alpha, unaudited-TLS security warnings.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>26 MB Single-File Browser, Zero Chromium:</strong> Created by Context.dev and written from scratch in Anomaly&#39;s memory-safe, GC-free Blood programming language, Blood Browser packs HTML/Markdown extraction, screenshots, PDFs, CDP, WebDriver/BiDi, and an MCP server into a 26 MB MIT-licensed binary (10x smaller than 273 MB Headless Chromium).</li>
+        
+        <li><strong>34x Less Memory &amp; 3.8x Faster Crawls:</strong> In v0.1.1 benchmarks against chrome-headless-shell 151 on AMD EPYC, Blood Browser crawled 933 Lightpanda demo pages in 3.77 s using 27.9 MiB PSS (29 MB) versus 14.49 s and 964 MiB (1,011 MB) for Chromium, ran 100 Puppeteer runs in 0.58 s vs. 4.42 s (7.6x faster), and captured small-page screenshots from launch in 20 ms vs. 144 ms.</li>
+        
+        <li><strong>99.77% Playwright CDP &amp; 99.39% test262:</strong> Measured on December 26, 2026 against Google Chrome for Testing 151, Blood Browser passed 99.77% of Playwright page CDP tests (2,611/2,617), 99.39% of all test262 JavaScript variants (103,338/103,970), 97.79% of Puppeteer CDP tests, and 99.55% of WPT WebDriver BiDi tests—while WPT testharness.js (71.01%) and reftests (66.63%) remain work in progress.</li>
+        
+        <li><strong>Drop-In MCP for Coding Agents:</strong> Running blood-browser mcp or npx -y @context-dot-dev/blood-browser mcp wires browsing straight into Claude Code (including a native /plugin install), Codex, Cursor, and VS Code without downloading Chromium or browser drivers; Unbrowse already adopted it on Dec 26 for 44 ms cold-launch rendering.</li>
+        
+        <li><strong>Watch Out For:</strong> Both Blood Browser and the Blood language&#39;s cryptography/TLS stack are pre-alpha and have had zero external security audits. Worker processes isolate crashes, not tenants—do not open untrusted sites on machines holding secrets, bind control ports to 127.0.0.1 with BLOOD_BROWSER_TOKEN, and note that Windows x64 lacks servers/MCP (use WSL or Docker), audio/video playback is unsupported, and it does not bypass anti-bot walls.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Published on GitHub on December 25, 2026 by web-scraping API maker Context.dev, context-dot-dev/blood-browser has crossed 1,712 stars and 110 forks in under 20 hours, climbing Trendshift&#39;s December 26 tracker and drawing coverage on TLDR, r/mcp, and Hacker News. Written from scratch in Blood—the new pre-alpha, no-GC systems programming language from Anomaly (the team behind OpenCode)—Blood Browser replaces a 273 MB Chromium install with a single 26 MB MIT-licensed executable that exposes CLI commands (html, markdown, links, extract, eval, screenshot, pdf), an HTTP API, Chrome DevTools Protocol (CDP) for Playwright and Puppeteer, WebDriver/BiDi for Selenium, and a native stdio MCP server. In Context.dev&#39;s published v0.1.1 benchmarks against chrome-headless-shell 151.0.7922.108, the browser crawled 933 Lightpanda demo pages in 3.77 seconds using 27.9 MiB PSS and 1.27 s of CPU time (versus 14.49 s, 964 MiB PSS, and 21.18 s CPU for Chromium) and rendered 240 recorded live web pages to Markdown at 22.9 pages/s with JavaScript enabled (2.1x faster than Chromium&#39;s 10.7 pages/s). Fresh December 26 conformance results show 99.39% pass rates across all 103,970 test262 JavaScript variants, 99.77% on Playwright&#39;s page CDP suite (2,611/2,617), 97.79% on Puppeteer over CDP (1,590/1,626), and 97.45% on Selenium (727/746)—and AI browser connector Unbrowse has already benchmarked Blood Browser on Apple Silicon at 44 ms cold launches versus 824 ms for Chrome Headless.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Headless Chromium has long been the heaviest dependency in AI agent stacks, adding hundreds of megabytes to container images and gigabytes of RAM overhead whenever coding or research agents spawn parallel tabs. Blood Browser shows that a clean-room, non-Chromium engine can keep existing Playwright, Puppeteer, Selenium, and MCP workflows intact—often requiring a single line change to chromium.connectOverCDP(&#39;http://127.0.0.1:9222&#39;) or a one-command MCP registration—while slashing cold-start latency and per-crawl RAM by an order of magnitude. At the same time, it is one of the first high-profile real-world stress tests of Anomaly&#39;s Blood language, proving that a self-contained browser engine can pass 99%+ of test262 and Playwright CDP suites—while also underscoring the real trade-off of pre-alpha systems toolchains: until its HTML/CSS/JS/TLS parsers undergo an independent security audit and gain true process sandboxing, builders should treat it as a fast, disposable container engine for trusted or isolated scraping rather than a multi-tenant browser host.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Blood Browser v0.1.1 vs. Headless Chromium 151 (Published Benchmarks &amp; Conformance) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Metric / Capability</th><th>Blood Browser (v0.1.1)</th><th>Headless Chromium (151)</th><th>Verified Notes</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Binary / Disk Footprint</td><td>26 MB (single file)</td><td>273 MB</td><td>10x smaller; zero Chrome or driver download</td></tr>
+            
+            <tr><td>933-Page Crawl (Time / RAM / CPU)</td><td>3.77 s / 27.9 MiB / 1.27 s</td><td>14.49 s / 964 MiB / 21.18 s</td><td>3.8x faster, 34x less memory, 16x less CPU</td></tr>
+            
+            <tr><td>100 Puppeteer Runs (Time / RAM)</td><td>0.58 s / 31.5 MiB</td><td>4.42 s / 264 MiB</td><td>7.6x faster on Lightpanda demo script</td></tr>
+            
+            <tr><td>Launch to Screenshot (Small Page)</td><td>20 ms (16.5 MiB PSS)</td><td>144 ms (187 MiB PSS)</td><td>7x faster cold launch to PNG</td></tr>
+            
+            <tr><td>240 Live Pages (JS On: HTML / MD)</td><td>8.60 HTML/s · 22.9 MD/s</td><td>4.67 HTML/s · 10.7 MD/s</td><td>1.8x–2.1x faster; gap shrinks on heavy SPAs</td></tr>
+            
+            <tr><td>Protocol &amp; JS Conformance</td><td>99.77% PW CDP · 99.39% test262</td><td>100% baseline (reference)</td><td>WPT testharness 71.01%, reftests 66.63%</td></tr>
+            
+            <tr><td>Security &amp; Sandboxing</td><td>Pre-alpha, unaudited TLS, no sandbox</td><td>Mature multi-process sandbox</td><td>Run Blood Browser in isolated Docker; set token</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Use Blood Browser to replace bulky Headless Chromium containers in local dev, CI scraping pipelines, and MCP-powered coding agents where fast Markdown extraction, screenshots, or Playwright CDP runs matter most—starting with zero-install npx or the official Docker image. Always isolate it inside a disposable container with no host secrets mounted, keep CDP/HTTP/MCP bound to 127.0.0.1 with BLOOD_BROWSER_TOKEN set, and keep Headless Chromium as a fallback for heavy SPAs, media playback, anti-bot-protected targets, or untrusted multi-tenant workloads until Blood Browser completes a formal security audit.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Run Blood Browser via CLI, MCP (Claude Code/Codex), or Isolated Docker</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Zero-install try via npx (or install native binary on Linux / Apple Silicon)
+npx -y @context-dot-dev/blood-browser markdown https://example.com
+curl -fsSL https://raw.githubusercontent.com/context-dot-dev/blood-browser/main/install.sh | sh
+
+# 2. Wire built-in MCP server into Claude Code or Codex
+claude mcp add blood-browser -- &#34;$(command -v blood-browser)&#34; mcp
+codex mcp add blood-browser -- &#34;$(command -v blood-browser)&#34; mcp
+
+# 3. Safer isolated Docker server with auth token for Playwright/Puppeteer CDP
+docker run --rm -p 127.0.0.1:9222:9222 -e BLOOD_BROWSER_TOKEN=change-me \
+  ghcr.io/context-dot-dev/blood-browser</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>Can I use Blood Browser with existing Playwright, Puppeteer, or Selenium scripts?</h3>
+          <p>Yes. Start Blood Browser with blood-browser serve --cdp (for Playwright or Puppeteer) or blood-browser serve --webdriver (for Selenium), then point your script at http://127.0.0.1:9222. In Context.dev&#39;s December 26 conformance runs against Chrome 151, it passed 99.77% of Playwright page CDP tests, 97.79% of Puppeteer CDP tests, and 97.45% of Selenium tests.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How do I connect Blood Browser&#39;s MCP server to Claude Code, Codex, or Cursor?</h3>
+          <p>The MCP server is built into the same 26 MB binary. Run claude mcp add blood-browser -- &#34;$(command -v blood-browser)&#34; mcp or codex mcp add blood-browser -- &#34;$(command -v blood-browser)&#34; mcp, use /plugin install blood-browser --marketplace context-dot-dev/blood-browser in Claude Code, or run it without installing via npx -y @context-dot-dev/blood-browser mcp.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Is Blood Browser safe to run against untrusted public websites in production?</h3>
+          <p>Not without external isolation. Both Blood Browser&#39;s SECURITY.md and blood-lang.org explicitly warn that the engine and Blood&#39;s cryptography/TLS stack have had no external security audit, and worker processes are not a multi-tenant security sandbox. Run it inside a locked-down Docker container without secrets, keep ports on 127.0.0.1, and set BLOOD_BROWSER_TOKEN.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Does Blood Browser work natively on Windows and Intel Macs?</h3>
+          <p>Only partially. Windows x64 has an experimental native CLI build requiring AVX2 that processes URLs sequentially—servers, worker pools, and MCP still require Unix process support via WSL or Docker. Intel Macs also need Docker, while Linux (x64/Arm64, glibc 2.28+) and Apple Silicon Macs get the full native binary.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Trending Repos</span><span class="tag">#MCP</span><span class="tag">#Browser Automation</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://github.com/context-dot-dev/blood-browser" target="_blank" rel="noopener">GitHub (context-dot-dev/blood-browser)</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="fermion-research-neutrino-2-26b-reasoning-model-4-8gb-100-tok-s-fermion-kv.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Fermion Research Releases Neutrino-2: 26.4B Looped Reasoning Model Compressed 10.87x to 4.8 GB at 102 tok/s</span>
+          <span class="related-meta">Dec 26, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="nvidia-nano-code2video-nanolize-open-source-3d-video-agent-harness-nano-skill.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">NVIDIA Open-Sources Nano Code2Video &amp; Nanolize: Code-Driven 3D Films and 68.7% Token Savings</span>
+          <span class="related-meta">Dec 26, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="symbolia-hybrid-cls-v2-constant-memory-kv-cache-fast-weight-prefill-qwen4.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Hybrid CLS-v2 Surges Past 915 GitHub Stars: O(1) 27.19 MiB KV-Cache Register &amp; Fast-Weight Prefill for Qwen4-35B Under MITNC-1.0</span>
+          <span class="related-meta">Dec 26, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://github.com/context-dot-dev/blood-browser" target="_blank" rel="noopener">GitHub Repository: context-dot-dev/blood-browser (MIT) ↗</a></li>
+          
+          <li><a href="https://github.com/context-dot-dev/blood-browser/blob/main/docs/BENCHMARKS.md" target="_blank" rel="noopener">Published Benchmarks vs. Headless Chromium 151 (BENCHMARKS.md) ↗</a></li>
+          
+          <li><a href="https://github.com/context-dot-dev/blood-browser/blob/main/docs/CONFORMANCE.md" target="_blank" rel="noopener">Playwright, Puppeteer, Selenium &amp; WPT Conformance (CONFORMANCE.md) ↗</a></li>
+          
+          <li><a href="https://github.com/context-dot-dev/blood-browser/blob/main/SECURITY.md" target="_blank" rel="noopener">Security Caveats &amp; Threat Model (SECURITY.md) ↗</a></li>
+          
+          <li><a href="https://blood-lang.org/" target="_blank" rel="noopener">Blood Programming Language Official Site (blood-lang.org) ↗</a></li>
+          
+          <li><a href="https://trendshift.io/repositories/433629" target="_blank" rel="noopener">Trendshift Stats: context-dot-dev/blood-browser ↗</a></li>
+          
+          <li><a href="https://unbrowse.ai/" target="_blank" rel="noopener">Unbrowse Live Apple Silicon Benchmark Using Blood Browser ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/perplexity-agent-api-chromium-browser-accessibility-tree-code-mode.html" target="_blank" rel="noopener">Related TechPulse Wire: Perplexity Agent API Chromium Browser Accessibility Tree &amp; Code Mode ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/cultured-code-things-3-26-dual-mcp-servers-local-thingscli-write-only-cloud.html" target="_blank" rel="noopener">Related TechPulse Wire: Things 3.26 Ships Dual MCP Servers (Local CLI &amp; Cloud MCP) ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/openai-mcpfs-mount-mcp-servers-read-only-linux-filesystem.html" target="_blank" rel="noopener">Related TechPulse Wire: OpenAI mcpfs Mounts MCP Servers as a Read-Only Linux Filesystem ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
