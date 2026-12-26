@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>NVIDIA Open-Sources Nano Code2Video &amp; Nanolize: Code-Driven 3D Films and 68.7% Token Savings — TechPulse Wire</title>
+  <meta name="description" content="NVIDIA Research has open-sourced Nano Code2Video and nano-skill inside the Apache-2.0 NVlabs/nanolize repository, pairing single-agent coding skills with a multi-agent Blender Slurm harness for editable 3D video generation. Across 23 side-by-side procedural video tests, the lean-code skill cut session tokens by 68.7%, code size by 51.4%, and model spend by 53.2%." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/nvidia-nano-code2video-nanolize-open-source-3d-video-agent-harness-nano-skill.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="NVIDIA Open-Sources Nano Code2Video &amp; Nanolize: Code-Driven 3D Films and 68.7% Token Savings" />
+  <meta property="og:description" content="NVIDIA Research has open-sourced Nano Code2Video and nano-skill inside the Apache-2.0 NVlabs/nanolize repository, pairing single-agent coding skills with a multi-agent Blender Slurm harness for editable 3D video generation. Across 23 side-by-side procedural video tests, the lean-code skill cut session tokens by 68.7%, code size by 51.4%, and model spend by 53.2%." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/nvidia-nano-code2video-nanolize-open-source-3d-video-agent-harness-nano-skill.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "NVIDIA Open-Sources Nano Code2Video & Nanolize: Code-Driven 3D Films and 68.7% Token Savings",
+  "description": "NVIDIA Research has open-sourced Nano Code2Video and nano-skill inside the Apache-2.0 NVlabs/nanolize repository, pairing single-agent coding skills with a multi-agent Blender Slurm harness for editable 3D video generation. Across 23 side-by-side procedural video tests, the lean-code skill cut session tokens by 68.7%, code size by 51.4%, and model spend by 53.2%.",
+  "datePublished": "2026-12-26T07:15:00Z",
+  "dateModified": "2026-12-26T07:15:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/nvidia-nano-code2video-nanolize-open-source-3d-video-agent-harness-nano-skill.html"
+  },
+  "articleSection": "AI Tools",
+  "keywords": "NVIDIA, AI Tools, 3D Agents",
+  "citation": "https://github.com/NVlabs/nanolize"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I use NVIDIA's nano-code2video without a multi-GPU Slurm cluster?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The standalone nano-code2video skill and nano-coding skill require no daemon or cluster—you copy them directly into your Claude Code, Codex, Gemini/Antigravity, or Cursor skills folder so a single agent can write and render local Python 2D, Three.js, GLSL, Blender, or C++17 + FFmpeg scenes. Only the multi-agent film harness requires a Linux Slurm cluster with CUDA GPUs and Blender 4.5 LTS."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does nano-skill actually save in tokens and API spend?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Across 23 side-by-side procedural video comparisons published in the NVlabs/nanolize README, enabling nano-code2video averaged 51.4% smaller codebases, 68.7% fewer session tokens, and 53.2% lower model cost without degrading rendered output. On 23 general software repositories, nanolize reduced source tokens by 45.3% to 58.8% while passing all 1,318 frozen behavior checks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What license does NVlabs/nanolize and the nano-code2video harness use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both nanolize and the nano code2video harness are released under the permissive Apache License 2.0, making them safe for commercial evaluation and integration, while bundled third-party assets retain the terms documented in the repository NOTICE file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did NVIDIA's Rally in the Rain demo cost $4,518.60 in model fees?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That 40-second Blender showcase coordinated 515 autonomous agent sessions across 6.28 billion tokens (plus 731.30 allocated GPU hours) to iteratively model a vehicle chassis, tire physics, and windshield-wiper mud effects from scratch. Shorter single-agent procedural clips using nano-code2video typically land around 150 to 600 lines of code at a tiny fraction of that cost."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-tools">AI Tools</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #8b5cf6">AI Tools</span>
+      
+      <span class="meta-dot">Dec 26, 2026 · 6 min read</span>
+    </div>
+
+    <h1>NVIDIA Open-Sources Nano Code2Video &amp; Nanolize: Code-Driven 3D Films and 68.7% Token Savings</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/nvidia-nano-code2video-nanolize-open-source-3d-video-agent-harness-nano-skill.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">NVIDIA Research has open-sourced Nano Code2Video and nano-skill inside the Apache-2.0 NVlabs/nanolize repository, pairing single-agent coding skills with a multi-agent Blender Slurm harness for editable 3D video generation. Across 23 side-by-side procedural video tests, the lean-code skill cut session tokens by 68.7%, code size by 51.4%, and model spend by 53.2%.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>Code-First 3D Video Pipeline:</strong> NVIDIA Research open-sourced nano-code2video under Apache 2.0 inside NVlabs/nanolize (3.1k+ GitHub stars), enabling coding agents to write editable 3D scenes, camera animations, and synced audio across six stacks: Blender (bpy), Three.js/Canvas, moderngl/GLSL, Python 2D, C++17 + FFmpeg, and procedural NumPy/SciPy audio.</li>
+        
+        <li><strong>Two Deployment Modes:</strong> Builders can copy standalone nano-coding and nano-code2video skills directly into Claude Code, Codex, Gemini/Antigravity, or Cursor with zero daemon, or run the multi-agent nano code2video harness on a Linux Slurm cluster with Blender 4.5 LTS.</li>
+        
+        <li><strong>Verified Lean-Code Gains:</strong> Across 23 side-by-side procedural video runs, nano-code2video averaged 51.4% smaller code, 68.7% fewer session tokens, and 53.2% lower cost; across 23 general repositories rewritten with nanolize, source tokens dropped 45.3% to 58.8% while passing 1,318/1,318 frozen behavior checks.</li>
+        
+        <li><strong>Production Showcase Scale:</strong> Pairing the multi-agent Blender harness with GPT-6.3 Astra, NVIDIA generated a 40-second Rally in the Rain film (515 agent sessions, 6.28B tokens, $4,518.60 model cost) and a 232-second Apollo 11 film (14,271 agent sessions, $14,660.39 model cost).</li>
+        
+        <li><strong>Watch Out For:</strong> The full multi-agent harness is not a laptop tool—even its minimal 4-second marble example requires a Linux Slurm node with four CUDA GPUs, Blender 4.5 LTS, bubblewrap (bwrap), and paid model sessions, and published showcase model costs exclude GPU cluster charges.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>NVIDIA Research expanded its Apache-2.0 NVlabs/nanolize repository (surpassing 3,100 GitHub stars and 223 forks) with Nano Code2Video—combining a lightweight coding-agent skill (nano-code2video/skill/) and a multi-agent Blender film production harness (nano-code2video/harness/) alongside its always-on nano-skill (nano-coding) and repository-rewriting CLI. Unlike pixel-diffusion video models that output uneditable frames, Nano Code2Video instructs coding agents to generate deterministic scene scripts, procedural shaders, physics simulations, camera choreography, and synchronized procedural audio—leaving behind editable source code that technical artists and engineers can inspect, version-control, and re-render. In NVIDIA&#39;s published showcase table, researcher Yukang Chen&#39;s team demonstrated seven full Blender productions built via the multi-agent harness, including Rally in the Rain (40 seconds, chassis and tire physics with muddy windshield wipers, built across 515 agent sessions using GPT-6.3 Astra), Apollo 11 (232 seconds, 14,271 agent sessions), Space Elevator (28 seconds), and Nano Interstellar (30 seconds), alongside 15-second pieces such as Relay Station and The Watchmaker (172 to 181 agent sessions). To prevent coding agents from generating bloated scripts during multi-turn iteration, the repo pairs its Start-nano skill with nanolize product=video mode to rewrite existing repositories in isolated Git worktrees while verifying visual and bit-identical audio equivalence.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Procedural code-to-video solves the biggest production bottleneck of generative video: deterministic editability. When a team wants a camera pushed 15 centimeters closer or a tire-splash shader adjusted, modifying ten lines of Blender Python or GLSL beats re-rolling a stochastic video model fifty times. The deeper engineering lesson reaches well beyond 3D graphics. Because multi-turn agent harnesses burn billions of tokens re-reading and patching verbose files, forcing agents to write compact 1-to-4-file deliverables from pass one—backed by automated regression checks (1,318/1,318 passing across 23 rewritten repos)—cuts both context bloat and API spend by more than half. By shipping native skill folders and plugins for Claude Code, Codex, Gemini/Antigravity, Cursor, and any MCP client via nanolize serve, NVIDIA makes lean-code guardrails portable across every major coding-agent ecosystem rather than locking them to a single proprietary IDE.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>NVlabs/nanolize Showcase Productions &amp; Lean-Code Benchmarks (Official README Figures) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Production / Benchmark</th><th>Length / Scope</th><th>Agent Sessions</th><th>Tokens / Savings</th><th>Model Cost (Excl. GPU)</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Apollo 11 (Harness)</td><td>232s Blender film</td><td>14,271</td><td>23,381M tokens (500.43 GPU hrs)</td><td>$14,660.39</td></tr>
+            
+            <tr><td>Rally in the Rain (Harness)</td><td>40s Blender film</td><td>515</td><td>6,281M tokens (731.30 GPU hrs)</td><td>$4,518.60</td></tr>
+            
+            <tr><td>Space Elevator (Harness)</td><td>28s Blender film</td><td>1,103</td><td>1,833M tokens (39.44 GPU hrs)</td><td>$1,211.43</td></tr>
+            
+            <tr><td>Nano Interstellar (Harness)</td><td>30s Blender film</td><td>761</td><td>1,039M tokens (25.40 GPU hrs)</td><td>$703.72</td></tr>
+            
+            <tr><td>The Watchmaker (Harness)</td><td>15s Blender film</td><td>181</td><td>548M tokens (25.08 GPU hrs)</td><td>$358.44</td></tr>
+            
+            <tr><td>Code2Video w/ nano-skill (23 pairs)</td><td>Single-agent procedural video</td><td>Side-by-side eval</td><td>68.7% fewer tokens, 51.4% smaller code</td><td>53.2% lower cost</td></tr>
+            
+            <tr><td>Nanolize Repo Rewrites (23 repos)</td><td>Python, C/C++, Rust, Go, JS/TS</td><td>1,318/1,318 checks pass</td><td>45.3%–58.8% fewer source tokens</td><td>Verified in isolated worktree</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Start with the standalone skills on your laptop: you do not need a Slurm GPU cluster to get value from NVlabs/nanolize. Copying nano-skill/SKILL.md and nano-code2video/skill/ into ~/.claude/skills/, ~/.codex/skills/, ~/.gemini/skills/, or ~/.cursor/skills/ enforces compact deliverables and renderer guides with zero background daemons. For existing repositories, install the CLI via uv or pipx, run nanolize doctor path/to/repo, and invoke /nanolize:nanolize path/to/repo product=video (or scope=all) inside an isolated Git worktree so your active branch stays untouched (on Linux, install bubblewrap and FFmpeg first). If you test the multi-agent Blender harness on a Slurm cluster, run the CPU smoke test (python3 siteconf.py &amp;&amp; examples/smoke/start.sh) with stand-in agents before allocating four-GPU nodes, audit GPU caps in supply.opts, and always preview nanolize stop --dry-run because nanolize stop can cancel other active jobs on the same machine.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Install Standalone Skills &amp; Nanolize CLI</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Clone NVlabs/nanolize and install standalone skills for Claude Code
+git clone https://github.com/NVlabs/nanolize.git &amp;&amp; cd nanolize
+mkdir -p ~/.claude/skills/nano-coding ~/.claude/skills/nano-code2video
+cp nano-skill/SKILL.md ~/.claude/skills/nano-coding/
+cp -R nano-code2video/skill/. ~/.claude/skills/nano-code2video/
+
+# (For Codex use ~/.codex/skills/, Gemini use ~/.gemini/skills/, Cursor use ~/.cursor/skills/)
+
+# 2. Install the nanolize CLI (Python 3.11+, Git; bwrap on Linux) &amp; check setup
+uv tool install --python 3.12 git+https://github.com/NVlabs/nanolize.git
+nanolize doctor path/to/repo
+
+# 3. Optional: expose nanolize over MCP for any MCP-compatible client
+nanolize serve</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>Can I use NVIDIA&#39;s nano-code2video without a multi-GPU Slurm cluster?</h3>
+          <p>Yes. The standalone nano-code2video skill and nano-coding skill require no daemon or cluster—you copy them directly into your Claude Code, Codex, Gemini/Antigravity, or Cursor skills folder so a single agent can write and render local Python 2D, Three.js, GLSL, Blender, or C++17 + FFmpeg scenes. Only the multi-agent film harness requires a Linux Slurm cluster with CUDA GPUs and Blender 4.5 LTS.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How much does nano-skill actually save in tokens and API spend?</h3>
+          <p>Across 23 side-by-side procedural video comparisons published in the NVlabs/nanolize README, enabling nano-code2video averaged 51.4% smaller codebases, 68.7% fewer session tokens, and 53.2% lower model cost without degrading rendered output. On 23 general software repositories, nanolize reduced source tokens by 45.3% to 58.8% while passing all 1,318 frozen behavior checks.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What license does NVlabs/nanolize and the nano-code2video harness use?</h3>
+          <p>Both nanolize and the nano code2video harness are released under the permissive Apache License 2.0, making them safe for commercial evaluation and integration, while bundled third-party assets retain the terms documented in the repository NOTICE file.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Why did NVIDIA&#39;s Rally in the Rain demo cost $4,518.60 in model fees?</h3>
+          <p>That 40-second Blender showcase coordinated 515 autonomous agent sessions across 6.28 billion tokens (plus 731.30 allocated GPU hours) to iteratively model a vehicle chassis, tire physics, and windshield-wiper mud effects from scratch. Shorter single-agent procedural clips using nano-code2video typically land around 150 to 600 lines of code at a tiny fraction of that cost.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#NVIDIA</span><span class="tag">#AI Tools</span><span class="tag">#3D Agents</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://github.com/NVlabs/nanolize" target="_blank" rel="noopener">NVIDIA Research (NVlabs/nanolize)</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="symbolia-hybrid-cls-v2-constant-memory-kv-cache-fast-weight-prefill-qwen4.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Hybrid CLS-v2 Surges Past 915 GitHub Stars: O(1) 27.19 MiB KV-Cache Register &amp; Fast-Weight Prefill for Qwen4-35B Under MITNC-1.0</span>
+          <span class="related-meta">Dec 26, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="cultured-code-things-3-26-dual-mcp-servers-local-thingscli-write-only-cloud.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">Things 3.26 Ships Dual MCP Servers (Public Beta): Full-Access Local thingscli for Claude Code &amp; Codex, Plus Write-Only Cloud MCP</span>
+          <span class="related-meta">Dec 25, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="meta-cmu-memor-6b-spatial-intelligence-model-frozen-scene-memory-five-tasks.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Meta &amp; CMU Release Memor (6B): One Frozen Scene Memory Decodes 3D Reconstruction, 4D Tracking, Language Grounding &amp; Robot Navigation</span>
+          <span class="related-meta">Dec 25, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://github.com/NVlabs/nanolize" target="_blank" rel="noopener">GitHub Repository: NVlabs/nanolize (Apache 2.0) ↗</a></li>
+          
+          <li><a href="https://nvlabs.github.io/nanolize/" target="_blank" rel="noopener">Official Project Page &amp; Interactive Demos: nvlabs.github.io/nanolize ↗</a></li>
+          
+          <li><a href="https://arxiv.org/abs/2612.10354" target="_blank" rel="noopener">Technical Report on arXiv (2612.10354) ↗</a></li>
+          
+          <li><a href="https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes/" target="_blank" rel="noopener">The Decoder Coverage: NVIDIA&#39;s Open-Source nano-code2video Agent ↗</a></li>
+          
+          <li><a href="https://xerj.org/science/nvidia-nano-code2video" target="_blank" rel="noopener">XERJ Technical Breakdown: nano-code2video Film &amp; Stack Explorer ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/meta-cmu-memor-6b-spatial-intelligence-model-frozen-scene-memory-five-tasks.html" target="_blank" rel="noopener">Related TechPulse Wire: Meta &amp; CMU Release MeMoR 6B Spatial Intelligence Model ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/yetone-alma-mit-open-source-ai-agent-harness-herdr-gui-mobile.html" target="_blank" rel="noopener">Related TechPulse Wire: Yetone Alma Open-Source AI Agent Harness Hits 4,900+ Stars ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/cultured-code-things-3-26-dual-mcp-servers-local-thingscli-write-only-cloud.html" target="_blank" rel="noopener">Related TechPulse Wire: Cultured Code Ships Dual MCP Servers in Things 3.26 ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>

@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>NVIDIA Open-Sources Nano Code2Video &amp; Nanolize: Code-Driven 3D Films and 68.7% Token Savings</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/nvidia-nano-code2video-nanolize-open-source-3d-video-agent-harness-nano-skill.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/nvidia-nano-code2video-nanolize-open-source-3d-video-agent-harness-nano-skill.html</guid>
+      <pubDate>2026-12-26T07:15:00Z</pubDate>
+      <description>NVIDIA Research has open-sourced Nano Code2Video and nano-skill inside the Apache-2.0 NVlabs/nanolize repository, pairing single-agent coding skills with a multi-agent Blender Slurm harness for editable 3D video generation. Across 23 side-by-side procedural video tests, the lean-code skill cut session tokens by 68.7%, code size by 51.4%, and model spend by 53.2%.</description>
+      <category>ai-tools</category>
+    </item>
+    <item>
       <title>Hybrid CLS-v2 Surges Past 915 GitHub Stars: O(1) 27.19 MiB KV-Cache Register &amp; Fast-Weight Prefill for Qwen4-35B Under MITNC-1.0</title>
       <link>https://subb7.github.io/techpulse-wire/posts/symbolia-hybrid-cls-v2-constant-memory-kv-cache-fast-weight-prefill-qwen4.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/symbolia-hybrid-cls-v2-constant-memory-kv-cache-fast-weight-prefill-qwen4.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-18T18:55:00Z</pubDate>
       <description>Perplexity has launched Perplexity for Engineering in its Mac app and macOS/Linux CLI for Pro, Max, and Enterprise subscribers, decoupling coding context from individual frontier models through its Code Mode harness. Pairing Gemini 4 Carbon as writer with Claude Opus 5.5 as critic, Perplexity CLI debuts at #1 on the Artificial Analysis Coding Agent Index v2.1 (60.2) while adding SSH-connected remote GPU execution and persistent background Teammates.</description>
       <category>ai-agents</category>
-    </item>
-    <item>
-      <title>Pleias Releases Pleias-OCR (28.3M) &amp; Extended (59.9M): Pure-CPU ONNX Modular OCR Beats 540M VLMs on olmOCR-bench</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/pleias-ocr-28m-cpu-onnx-modular-document-ocr-extended.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/pleias-ocr-28m-cpu-onnx-modular-document-ocr-extended.html</guid>
-      <pubDate>2026-12-18T07:05:00Z</pubDate>
-      <description>Pleias has open-sourced Pleias-OCR (28.3M) and Pleias-OCR-Extended (59.9M) under the MIT license, delivering modular document parsing in pure FP32 ONNX Runtime with zero PyTorch dependency. The 28.3M core engine hits 74.2 on olmOCR-bench and scales past 50 pages per second on a single H100 while adding lazy-loaded handwriting, sheet music, and 22 historical script readers.</description>
-      <category>ai-tools</category>
     </item>
   </channel>
 </rss>
