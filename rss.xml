@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>t3os Hits 1,335 GitHub Stars &amp; Ships Alpha v0.0.7: Headless Ubuntu 26.04 Agent OS With Persistent Private Screens &amp; ~70% Fewer Machine Errors</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/pingdotgg-t3os-alpha-v0-0-7-headless-ubuntu-agent-os-claude-code-codex.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/pingdotgg-t3os-alpha-v0-0-7-headless-ubuntu-agent-os-claude-code-codex.html</guid>
+      <pubDate>2026-12-27T01:00:00Z</pubDate>
+      <description>Ping Labs&#x27; MIT-licensed t3os has surged to 1,335 GitHub stars and shipped Alpha Release v0.0.7 with 49 community-driven changes—adding 30-minute persistent Chrome screens across T3 Code restarts, hardware watchdog fixes, and broader Wi-Fi support. Built as an opinionated Ubuntu 26.04 Server layer for spare x86-64 PCs running Claude Code, Codex, and T3 Code unattended, t3os moves the security boundary around the entire machine while carrying blunt early-alpha warnings about unencrypted disks and passwordless sudo.</description>
+      <category>ai-agents</category>
+    </item>
+    <item>
       <title>Blood Browser Surges Past 1,700 GitHub Stars: 26 MB MIT Headless Browser Written From Scratch in Blood With Built-In MCP &amp; 99.77% Playwright CDP Conformance</title>
       <link>https://subb7.github.io/techpulse-wire/posts/context-dev-blood-browser-26mb-headless-browser-mcp-playwright-chromium.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/context-dev-blood-browser-26mb-headless-browser-mcp-playwright-chromium.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-19T19:15:00Z</pubDate>
       <description>Leonxlnx/cinetic has crossed 5,048 GitHub stars and 325 forks on December 19, 2026—adding more than 1,300 stars in 24 hours after its v3 release turned Cinetic Studio into a renderer-agnostic motion design skill for Claude Code and Codex CLI. Instead of generating flat, uneditable video clips, Cinetic directs coding agents to script, animate, score, pace-check, and export 1080p60 launch films alongside the editable source code.</description>
       <category>trending-repos</category>
-    </item>
-    <item>
-      <title>Google Releases Gemini Helium: Matches Claude Opus 5.5 at One-Third the Task Cost With 1M Context and Five Thinking Levels</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/google-gemini-helium-1m-context-high-volume-agents-api.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/google-gemini-helium-1m-context-high-volume-agents-api.html</guid>
-      <pubDate>2026-12-19T12:30:00Z</pubDate>
-      <description>Google DeepMind has released Gemini Helium (gemini-helium), a high-throughput successor to Gemini 4 Hydrogen priced at $1.50/$7.50 per million tokens with a 1M-token unified context window. Independent evaluations show Helium matching Claude Opus 5.5 on the Artificial Analysis Intelligence Index v5.1 at roughly one-third the cost per task while jumping nearly 30 points on long-context reasoning.</description>
-      <category>ai-models</category>
     </item>
   </channel>
 </rss>
