@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>InclusionAI Open-Sources Ling-3.3-flash Under MIT: 560B/25B Multimodal MoE Adds Compressed Sparse Attention, 1M Context &amp; 2.75x Long-Input Throughput — TechPulse Wire</title>
+  <meta name="description" content="Ant Group&#39;s InclusionAI has open-sourced Ling-3.3-flash under the MIT license—keeping the 560B total / 25B active MoE footprint of Ling-3.2-flash while swapping in Compressed Sparse Attention (CSA), native image and video inputs, and a 1M-token context window. Scoring 41 on the Artificial Analysis Intelligence Index v5.1.1 (+11 points) while cutting output tokens 27%, halving hallucinations by 40% relative, and boosting 128K–256K throughput 2.75x, it ships with day-zero SGLang, vLLM nightly, and DSpark speculative decoding support." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/inclusionai-ling-3-3-flash-mit-560b-multimodal-moe-1m-context-csa.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="InclusionAI Open-Sources Ling-3.3-flash Under MIT: 560B/25B Multimodal MoE Adds Compressed Sparse Attention, 1M Context &amp; 2.75x Long-Input Throughput" />
+  <meta property="og:description" content="Ant Group&#39;s InclusionAI has open-sourced Ling-3.3-flash under the MIT license—keeping the 560B total / 25B active MoE footprint of Ling-3.2-flash while swapping in Compressed Sparse Attention (CSA), native image and video inputs, and a 1M-token context window. Scoring 41 on the Artificial Analysis Intelligence Index v5.1.1 (+11 points) while cutting output tokens 27%, halving hallucinations by 40% relative, and boosting 128K–256K throughput 2.75x, it ships with day-zero SGLang, vLLM nightly, and DSpark speculative decoding support." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/inclusionai-ling-3-3-flash-mit-560b-multimodal-moe-1m-context-csa.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "InclusionAI Open-Sources Ling-3.3-flash Under MIT: 560B/25B Multimodal MoE Adds Compressed Sparse Attention, 1M Context & 2.75x Long-Input Throughput",
+  "description": "Ant Group's InclusionAI has open-sourced Ling-3.3-flash under the MIT license—keeping the 560B total / 25B active MoE footprint of Ling-3.2-flash while swapping in Compressed Sparse Attention (CSA), native image and video inputs, and a 1M-token context window. Scoring 41 on the Artificial Analysis Intelligence Index v5.1.1 (+11 points) while cutting output tokens 27%, halving hallucinations by 40% relative, and boosting 128K–256K throughput 2.75x, it ships with day-zero SGLang, vLLM nightly, and DSpark speculative decoding support.",
+  "datePublished": "2026-12-27T12:45:00Z",
+  "dateModified": "2026-12-27T12:45:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/inclusionai-ling-3-3-flash-mit-560b-multimodal-moe-1m-context-csa.html"
+  },
+  "articleSection": "AI & Models",
+  "keywords": "AI & Models, Open Weights, Multimodal MoE",
+  "citation": "https://developer.ant-ling.com/en/blogs/ling-3.3-flash"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the biggest architectural change in Ling-3.3-flash compared to Ling-3.2-flash?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "While keeping the same 560B total / 25B active MoE size, Ling-3.3-flash replaces standard MLA layers with Compressed Sparse Attention (CSA) in a 7:1 ratio (63 Kimi Delta Attention layers + 9 CSA layers), adds a 27-block Qwen3-MoE vision encoder for native image and video inputs, and ships a DSpark draft model—boosting 128K–256K throughput 2.75x and keeping BF16 KV cache down to 10.6875 KiB/token."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What GPUs are required to self-host inclusionAI/Ling-3.3-flash?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Its serialized block-FP8 E4M3 weights require roughly 680 GB of aggregate VRAM to load before KV cache and multimodal inputs. Official SGLang and vLLM recipes target either a single 4x NVIDIA B300/GB300 node (TP4) or an 8x H200/B200 node (TP8), and InclusionAI also benchmarked >250 tok/s single-request speed across 20K–1M tokens on 8x H20-3E GPUs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Ling-3.3-flash truly open source for commercial use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes—both inclusionAI/Ling-3.3-flash and its DSpark speculative draft model (inclusionAI/Ling-3.3-flash-dspark) are published on Hugging Face under the permissive MIT License. However, the total pretraining token count and post-training recipes are not publicly disclosed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much faster is DSpark speculative decoding on Ling-3.3-flash?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In vLLM's 4x B300 benchmark using inclusionAI/Ling-3.3-flash-dspark with K=5 draft tokens, DSpark achieved a 54.7% draft-token acceptance rate and an average acceptance length of roughly 3.74 tokens per verification step, making it especially useful for low-latency, small-batch agent requests."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-models">AI &amp; Models</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #3b82f6">AI &amp; Models</span>
+      
+      <span class="meta-dot">Dec 27, 2026 · 6 min read</span>
+    </div>
+
+    <h1>InclusionAI Open-Sources Ling-3.3-flash Under MIT: 560B/25B Multimodal MoE Adds Compressed Sparse Attention, 1M Context &amp; 2.75x Long-Input Throughput</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/inclusionai-ling-3-3-flash-mit-560b-multimodal-moe-1m-context-csa.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Ant Group&#39;s InclusionAI has open-sourced Ling-3.3-flash under the MIT license—keeping the 560B total / 25B active MoE footprint of Ling-3.2-flash while swapping in Compressed Sparse Attention (CSA), native image and video inputs, and a 1M-token context window. Scoring 41 on the Artificial Analysis Intelligence Index v5.1.1 (+11 points) while cutting output tokens 27%, halving hallucinations by 40% relative, and boosting 128K–256K throughput 2.75x, it ships with day-zero SGLang, vLLM nightly, and DSpark speculative decoding support.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>+11 Intelligence Index Points at the Same 560B/25B Size:</strong> Released under the MIT license on Hugging Face (inclusionAI/Ling-3.3-flash), Ling-3.3-flash jumps from 30 to 41 on the Artificial Analysis Intelligence Index v5.1.1 while reducing average output per task by 27% (from 267,000 to 195,000 tokens).</li>
+        
+        <li><strong>Hybrid 7:1 KDA + Compressed Sparse Attention (CSA) With 1M Context:</strong> Its 72-layer decoder pairs 63 Kimi Delta Attention (KDA) layers with 9 sparse MLA/CSA layers (4:1 indexer compression, top-2048 token selection, 10.6875 KiB/token BF16 KV cache) plus a 27-block Qwen3-MoE vision encoder for text, image, and video inputs.</li>
+        
+        <li><strong>2.75x Long-Context Throughput &amp; &gt;250 tok/s Up to 1M Tokens:</strong> On 128K–256K code generation inputs, peak request throughput hits 2.75x Ling-3.2-flash on identical hardware, and eight H20-3E GPUs sustain over 250 tok/s single-request decode from 20K all the way to 1M tokens—with optional DSpark speculative decoding (54.7% draft acceptance on 4x B300).</li>
+        
+        <li><strong>Major Agentic, Coding &amp; Hallucination Gains:</strong> Compared to Ling-3.2-flash, scores jump to 78.7% on AutomationBench-AA v1.5, 61.1% on Terminal-Bench 4.1 (up from 35.4%), 39.0% on Terminal-Bench-Science 0.1, 37.1% on HLE-Diamond, and 38.0% on GDP.pdf, while AA-Omniscience hallucinations drop 40% relative (34.7% to 20.8%).</li>
+        
+        <li><strong>Watch Out For:</strong> Self-hosting requires ~680 GB VRAM just to load block-FP8 weights (4x B300/GB300 or 8x H200/B200) plus --trust-remote-code on vLLM nightly or a custom SGLang image; total pretraining tokens and post-training methods are undisclosed; InclusionAI modified subsets of SkillsBench (32/87) and Toolathlon (28/108) tasks; and open-repo maintenance remains tough at 23.9% on FrontierCode-AA.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Ant Group&#39;s InclusionAI has open-sourced Ling-3.3-flash under the permissive MIT license on Hugging Face (inclusionAI/Ling-3.3-flash) and ModelScope alongside a companion speculative-decoding draft checkpoint (inclusionAI/Ling-3.3-flash-dspark), day-zero SGLang Docker images, and an official vLLM serving recipe. Rather than scaling parameter count upward, Ling-3.3-flash keeps the exact 560B total / 25B active (4.5% active per token) Mixture-of-Experts footprint of Ling-3.2-flash while redesigning its attention stack for long-context multimodal agents supporting text, images, and video across a native 1,048,576-token window.
+
+Across agentic and reasoning benchmarks, the architecture and reinforcement-learning upgrades produce sharp jumps without inflating verbosity. Ling-3.3-flash climbs 11 points on the Artificial Analysis Intelligence Index v5.1.1 (from 30 to 41) while cutting average output tokens per task by 27% (267,000 down to 195,000). On enterprise and coding evaluations, AutomationBench-AA v1.5 rises to 78.7% (up from 54.5% in the official blog&#39;s baseline), Terminal-Bench 4.1 jumps from 35.4% to 61.1%—matching DeepSeek-V4.1-Flash-1214—HLE-Diamond doubles from 18.5% to 37.1%, Terminal-Bench-Science 0.1 reaches 39.0%, and FrontierCode-AA improves from 17.4% to 23.9%. On document and factuality checks, GDP.pdf full-requirement pass rate climbs from 24.8% to 38.0%, and AA-Omniscience v1.1 hallucinations drop 40% relative (34.7% to 20.8%) as accuracy edges up from 31.8% to 34.0%.
+
+Independent architecture analysis by Sebastian Raschka (updated December 26–27, 2026) and the vLLM Recipes team confirms the underlying BailingMoeV3VLForConditionalGeneration design: 72 text layers combining 63 Kimi Delta Attention (KDA) linear-attention layers and 9 Compressed Sparse Attention (CSA) gated MLA layers in a 7:1 ratio, 4 dense layers followed by 68 MoE layers (512 routed experts, 8 active + 1 shared), a 157,184-token vocabulary, and a 27-block Qwen3-MoE vision encoder.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Long-horizon coding and document agents routinely choke on two hidden costs: quadratic prefill/decode slowdowns past 128K tokens, and bloated chain-of-thought outputs that burn API budgets even when per-token rates look cheap. Ling-3.3-flash attacks both bottlenecks simultaneously. By replacing standard MLA layers with Compressed Sparse Attention (CSA)—where 32 indexer heads pool keys 4-to-1 and select top-2048 tokens across up to 512 blocks—the model trims BF16 KV-cache overhead down to just 10.6875 KiB per token and hits 2.75x higher peak request throughput than Ling-3.2-flash on 128K–256K code generation workloads.
+
+Co-designing the model with W4A8 post-training, fused KDA kernels, and a dedicated DSpark draft model makes 1M-context open-weight serving far more practical on real clusters. InclusionAI reports that eight H20-3E GPUs sustain over 250 tokens per second for single-request generation at every tested length from 20K up to 1M tokens, while vLLM&#39;s 4x B300 recipe measures a 54.7% draft acceptance rate (~3.74 tokens per verification step) with DSpark K=5. Combined with native image and video frame-timestamp understanding, developers can run visual UI agents, 3D code-to-video pipelines, and multi-document compliance reviews inside one MIT-licensed model.
+
+Still, builders should read the fine print before swapping out frontier APIs. Loading the serialized block-FP8 E4M3 weights requires roughly 680 GB of aggregate VRAM before KV cache—putting self-hosting firmly in 4x B300/GB300 or 8x H200/B200 territory. InclusionAI also leaves total pretraining token counts and post-training methods undisclosed, notes that it revised scoring rubrics or instructions on 32/87 SkillsBench and 28/108 Toolathlon tasks, and still has room to grow on hard open-source maintenance (23.9% FrontierCode-AA) and factual recall (34.0% AA-Omniscience).</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Ling-3.3-flash vs. Ling-3.2-flash &amp; Peer 1M-Context Flash Models (Dec 2026) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Model</th><th>License &amp; Scale</th><th>Attention / Context</th><th>Key Verified Benchmarks</th><th>Self-Hosting / Serving Note</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>InclusionAI Ling-3.3-flash</td><td>MIT · 560B total / 25B active (Text, Image, Video)</td><td>63 KDA + 9 CSA (7:1) · 1M ctx (10.69 KiB/tok KV)</td><td>AA Index 41; Terminal-Bench 4.1: 61.1%; AutomationBench 78.7%; HLE-Diamond 37.1%</td><td>~680 GB block-FP8 (4x B300 or 8x H200); SGLang &amp; vLLM nightly + DSpark</td></tr>
+            
+            <tr><td>InclusionAI Ling-3.2-flash</td><td>MIT · 560B total / 25B active</td><td>KDA + standard MLA · long context</td><td>AA Index 30; Terminal-Bench 4.1: 35.4%; HLE-Diamond 18.5%; 267K avg out tok</td><td>2.75x lower peak throughput on 128K–256K inputs vs. Ling-3.3-flash</td></tr>
+            
+            <tr><td>DeepSeek-V4.1-Flash-1214</td><td>MIT · 552B total (8B prefill / 16B decode active)</td><td>Multimodal MoE · 1M ctx</td><td>Terminal-Bench 4.1: 61.1%; 83.3% OSWorld; parallel tool calling</td><td>Open weights on HF/ModelScope; day-zero Cloudflare Workers AI ($0.30/M in)</td></tr>
+            
+            <tr><td>Moonshot AI Kimi K3.2 Flash</td><td>Proprietary (open weights planned)</td><td>Multimodal (Image + Video) · 1M ctx</td><td>AA Intelligence Index v5.1: 43 (ties K3.1 Pro), but 3.4x more output tokens</td><td>Hosted Kimi apps; planned $0.30/$1.20 API; Ascend 950DT &amp; Zhenwu M890 tuned</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>If you already run multi-GPU H200/B200 or 4x B300/GB300 clusters for long-context coding or document agents, Ling-3.3-flash is a direct, MIT-licensed upgrade over Ling-3.2-flash that delivers 11 more Intelligence Index points, 27% fewer output tokens, and 2.75x higher throughput at 128K–256K context. Start with the official lmsysorg/sglang:ling-3.3-flash container (adding inclusionAI/Ling-3.3-flash-dspark for low-latency small-batch traffic) or vLLM nightly with --reasoning-parser ling3, and always validate against your own private repo/document evals rather than relying on modified public task suites.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Serve Ling-3.3-flash + DSpark Speculative Decoding via SGLang (8x H200 / B200; use --tp-size 4 on 4x GB300)</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Pull the official SGLang image with Ling-3.3-flash CSA + DSpark support
+docker pull lmsysorg/sglang:ling-3.3-flash
+
+# 2. Launch OpenAI-compatible server with native 1M context &amp; DSpark (K=5)
+docker run --rm --gpus all --ipc=host --shm-size 32g \
+  -p 30000:30000 \
+  -e HF_TOKEN=&lt;your-hf-token&gt; \
+  lmsysorg/sglang:ling-3.3-flash \
+  python3 -m sglang.launch_server \
+    --model-path inclusionAI/Ling-3.3-flash \
+    --tp-size 8 \
+    --trust-remote-code \
+    --reasoning-parser auto \
+    --tool-call-parser auto \
+    --speculative-algorithm DSPARK \
+    --speculative-draft-model-path inclusionAI/Ling-3.3-flash-dspark \
+    --speculative-draft-attention-backend flashinfer \
+    --speculative-dspark-block-size 4 \
+    --speculative-num-draft-tokens 5 \
+    --host 0.0.0.0 --port 30000</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>What is the biggest architectural change in Ling-3.3-flash compared to Ling-3.2-flash?</h3>
+          <p>While keeping the same 560B total / 25B active MoE size, Ling-3.3-flash replaces standard MLA layers with Compressed Sparse Attention (CSA) in a 7:1 ratio (63 Kimi Delta Attention layers + 9 CSA layers), adds a 27-block Qwen3-MoE vision encoder for native image and video inputs, and ships a DSpark draft model—boosting 128K–256K throughput 2.75x and keeping BF16 KV cache down to 10.6875 KiB/token.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What GPUs are required to self-host inclusionAI/Ling-3.3-flash?</h3>
+          <p>Its serialized block-FP8 E4M3 weights require roughly 680 GB of aggregate VRAM to load before KV cache and multimodal inputs. Official SGLang and vLLM recipes target either a single 4x NVIDIA B300/GB300 node (TP4) or an 8x H200/B200 node (TP8), and InclusionAI also benchmarked &gt;250 tok/s single-request speed across 20K–1M tokens on 8x H20-3E GPUs.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Is Ling-3.3-flash truly open source for commercial use?</h3>
+          <p>Yes—both inclusionAI/Ling-3.3-flash and its DSpark speculative draft model (inclusionAI/Ling-3.3-flash-dspark) are published on Hugging Face under the permissive MIT License. However, the total pretraining token count and post-training recipes are not publicly disclosed.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How much faster is DSpark speculative decoding on Ling-3.3-flash?</h3>
+          <p>In vLLM&#39;s 4x B300 benchmark using inclusionAI/Ling-3.3-flash-dspark with K=5 draft tokens, DSpark achieved a 54.7% draft-token acceptance rate and an average acceptance length of roughly 3.74 tokens per verification step, making it especially useful for low-latency, small-batch agent requests.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#AI &amp; Models</span><span class="tag">#Open Weights</span><span class="tag">#Multimodal MoE</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://developer.ant-ling.com/en/blogs/ling-3.3-flash" target="_blank" rel="noopener">InclusionAI (Ant Group) &amp; Hugging Face</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="cmu-flashcua-open-source-100ms-real-time-computer-use-vlms-skydive.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">CMU Releases FlashCUA: Open-Source Stack Runs Off-the-Shelf VLMs at ~100 ms Latency for Real-Time Computer Use—2.3x Faster Than Skydive</span>
+          <span class="related-meta">Dec 27, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="pingdotgg-t3os-alpha-v0-0-7-headless-ubuntu-agent-os-claude-code-codex.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">t3os Hits 1,335 GitHub Stars &amp; Ships Alpha v0.0.7: Headless Ubuntu 26.04 Agent OS With Persistent Private Screens &amp; ~70% Fewer Machine Errors</span>
+          <span class="related-meta">Dec 27, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="context-dev-blood-browser-26mb-headless-browser-mcp-playwright-chromium.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Blood Browser Surges Past 1,700 GitHub Stars: 26 MB MIT Headless Browser Written From Scratch in Blood With Built-In MCP &amp; 99.77% Playwright CDP Conformance</span>
+          <span class="related-meta">Dec 26, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://developer.ant-ling.com/en/blogs/ling-3.3-flash" target="_blank" rel="noopener">Official Release Blog: InclusionAI — Open-sourcing Ling-3.3-flash for more efficient AI agents ↗</a></li>
+          
+          <li><a href="https://huggingface.co/inclusionAI/Ling-3.3-flash" target="_blank" rel="noopener">Hugging Face Model Card: inclusionAI/Ling-3.3-flash (MIT License) ↗</a></li>
+          
+          <li><a href="https://huggingface.co/inclusionAI/Ling-3.3-flash-dspark" target="_blank" rel="noopener">Hugging Face Draft Model: inclusionAI/Ling-3.3-flash-dspark (DSpark Speculative Decoding) ↗</a></li>
+          
+          <li><a href="https://recipes.vllm.ai/inclusionAI/Ling-3.3-flash" target="_blank" rel="noopener">Official Serving Guide: vLLM Recipes — inclusionAI/Ling-3.3-flash ↗</a></li>
+          
+          <li><a href="https://sebastianraschka.com/llm-architecture-gallery/models/ling-3-3-flash/" target="_blank" rel="noopener">Independent Architecture Fact Sheet: Sebastian Raschka — Ling 3.3 Flash Architecture ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/ant-group-ling-3-2-flash-open-weights-mit-560b-moe-deepswe.html" target="_blank" rel="noopener">Related on TechPulse Wire: Ant Group Releases Ling-3.2-flash Open Weights (560B MoE) ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/deepseek-v4-1-flash-1214-mit-open-weights-parallel-tools-computer-use.html" target="_blank" rel="noopener">Related on TechPulse Wire: DeepSeek Releases DeepSeek-V4.1-Flash-1214 Under MIT ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/moonshot-ai-kimi-k3-2-flash-1m-context-pricing-benchmarks-ascend-chips.html" target="_blank" rel="noopener">Related on TechPulse Wire: Moonshot AI Launches Kimi K3.2 Flash With 1M Context ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>

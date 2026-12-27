@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>InclusionAI Open-Sources Ling-3.3-flash Under MIT: 560B/25B Multimodal MoE Adds Compressed Sparse Attention, 1M Context &amp; 2.75x Long-Input Throughput</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/inclusionai-ling-3-3-flash-mit-560b-multimodal-moe-1m-context-csa.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/inclusionai-ling-3-3-flash-mit-560b-multimodal-moe-1m-context-csa.html</guid>
+      <pubDate>2026-12-27T12:45:00Z</pubDate>
+      <description>Ant Group&#x27;s InclusionAI has open-sourced Ling-3.3-flash under the MIT license—keeping the 560B total / 25B active MoE footprint of Ling-3.2-flash while swapping in Compressed Sparse Attention (CSA), native image and video inputs, and a 1M-token context window. Scoring 41 on the Artificial Analysis Intelligence Index v5.1.1 (+11 points) while cutting output tokens 27%, halving hallucinations by 40% relative, and boosting 128K–256K throughput 2.75x, it ships with day-zero SGLang, vLLM nightly, and DSpark speculative decoding support.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>CMU Releases FlashCUA: Open-Source Stack Runs Off-the-Shelf VLMs at ~100 ms Latency for Real-Time Computer Use—2.3x Faster Than Skydive</title>
       <link>https://subb7.github.io/techpulse-wire/posts/cmu-flashcua-open-source-100ms-real-time-computer-use-vlms-skydive.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/cmu-flashcua-open-source-100ms-real-time-computer-use-vlms-skydive.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-20T07:30:00Z</pubDate>
       <description>OpenAI has released GPT-Live-1.2, its first live model with native full-duplex video and phone screen sharing across ChatGPT, Codex, Dots, and the OpenAI API. Priced at $0.05/min for audio and $0.07/min with active video, it pairs a dedicated frontend perception layer with backend model delegation and scores 94.0% on Full-Duplex-Bench 1.5 background speech handling.</description>
       <category>ai-tools</category>
-    </item>
-    <item>
-      <title>Google Open-Sources SpannerCG: Shared Code Graph MCP Server Cuts Coding Agent Token Use Up to 50%</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/google-spannercg-open-source-code-graph-mcp-coding-agents.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/google-spannercg-open-source-code-graph-mcp-coding-agents.html</guid>
-      <pubDate>2026-12-20T01:35:00Z</pubDate>
-      <description>Google Cloud has open-sourced SpannerCG (@google-cloud/spannercg v0.1.19, MIT), an MCP code-graph indexer backed by Cloud Spanner Enterprise or local Docker Spanner Omni that lets coding agents query symbol definitions, call paths, and blast radius instead of scanning raw files. In internal A/B tests across open-source repositories, Google reports up to 50% fewer tokens and up to 65% fewer tool calls across Claude Code, Google Antigravity, and OpenAI Codex.</description>
-      <category>ai-agents</category>
     </item>
   </channel>
 </rss>
