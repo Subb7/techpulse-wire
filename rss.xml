@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>CMU Releases FlashCUA: Open-Source Stack Runs Off-the-Shelf VLMs at ~100 ms Latency for Real-Time Computer Use—2.3x Faster Than Skydive</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/cmu-flashcua-open-source-100ms-real-time-computer-use-vlms-skydive.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/cmu-flashcua-open-source-100ms-real-time-computer-use-vlms-skydive.html</guid>
+      <pubDate>2026-12-27T07:30:00Z</pubDate>
+      <description>Carnegie Mellon University&#x27;s L3 Lab has open-sourced FlashCUA (Apache-2.0, 462 GitHub stars), a real-time serving and networking stack that turns unmodified open-weight VLMs into ~100 ms computer-use agents without any additional training. On CUA-Speedrun OSWorld-50 and Human Benchmark Aim Trainer, FlashCUA pushes Qwen4-35B-A3B to 219 ms per target (2.3x faster than OpenAI Skydive&#x27;s 504 ms) and DeepSeek-V4.1-Flash-1214 to 87.6% accuracy at 7.83 s median—while its authors warn the untrained stack is not production-ready.</description>
+      <category>ai-tools</category>
+    </item>
+    <item>
       <title>t3os Hits 1,335 GitHub Stars &amp; Ships Alpha v0.0.7: Headless Ubuntu 26.04 Agent OS With Persistent Private Screens &amp; ~70% Fewer Machine Errors</title>
       <link>https://subb7.github.io/techpulse-wire/posts/pingdotgg-t3os-alpha-v0-0-7-headless-ubuntu-agent-os-claude-code-codex.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/pingdotgg-t3os-alpha-v0-0-7-headless-ubuntu-agent-os-claude-code-codex.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-20T01:35:00Z</pubDate>
       <description>Google Cloud has open-sourced SpannerCG (@google-cloud/spannercg v0.1.19, MIT), an MCP code-graph indexer backed by Cloud Spanner Enterprise or local Docker Spanner Omni that lets coding agents query symbol definitions, call paths, and blast radius instead of scanning raw files. In internal A/B tests across open-source repositories, Google reports up to 50% fewer tokens and up to 65% fewer tool calls across Claude Code, Google Antigravity, and OpenAI Codex.</description>
       <category>ai-agents</category>
-    </item>
-    <item>
-      <title>Cinetic v3 Surges Past 5,000 GitHub Stars: MIT Motion Design Skill Lets Claude Code &amp; Codex Direct 1080p60 Launch Films From Code</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/cinetic-v3-open-source-motion-design-skill-coding-agents-github-trending.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/cinetic-v3-open-source-motion-design-skill-coding-agents-github-trending.html</guid>
-      <pubDate>2026-12-19T19:15:00Z</pubDate>
-      <description>Leonxlnx/cinetic has crossed 5,048 GitHub stars and 325 forks on December 19, 2026—adding more than 1,300 stars in 24 hours after its v3 release turned Cinetic Studio into a renderer-agnostic motion design skill for Claude Code and Codex CLI. Instead of generating flat, uneditable video clips, Cinetic directs coding agents to script, animate, score, pace-check, and export 1080p60 launch films alongside the editable source code.</description>
-      <category>trending-repos</category>
     </item>
   </channel>
 </rss>
