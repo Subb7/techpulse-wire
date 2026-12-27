@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Google DeepMind Rolls Out Dedicated Cryptanalysis Safeguards for Gemini Carbon &amp; Neon Alongside Prohibited Use Policy Update</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/google-deepmind-cryptanalysis-safeguards-gemini-carbon-neon-pqc.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/google-deepmind-cryptanalysis-safeguards-gemini-carbon-neon-pqc.html</guid>
+      <pubDate>2026-12-27T19:00:00Z</pubDate>
+      <description>Google DeepMind has started rolling out model-level cryptanalysis safeguards on Gemini Carbon and Neon while updating its Generative AI Prohibited Use Policy to explicitly ban using Gemini to weaken widely used cryptography. Following the December 2 NSA, CISA, and ONCD post-quantum advisory and similar December restrictions from Anthropic and OpenAI, the guardrails preserve defensive PQC migration, textbook study, and formal math verification while acknowledging dual-use false-positive risks.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>InclusionAI Open-Sources Ling-3.3-flash Under MIT: 560B/25B Multimodal MoE Adds Compressed Sparse Attention, 1M Context &amp; 2.75x Long-Input Throughput</title>
       <link>https://subb7.github.io/techpulse-wire/posts/inclusionai-ling-3-3-flash-mit-560b-multimodal-moe-1m-context-csa.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/inclusionai-ling-3-3-flash-mit-560b-multimodal-moe-1m-context-csa.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-20T13:05:00Z</pubDate>
       <description>NVIDIA Research has released Nemotron-Labs Cascade-3 (30B-A3B), an open-weight hybrid Mamba-MoE coding model under OpenMDW-1.1 that activates roughly 3B of its 31.6B parameters per token across a 1,048,576-token context window. Trained across nearly 1 million agentic coding environments with Cascade RL and multi-domain on-policy distillation, it scores 85.3 on Terminal-Bench 2.1, 75.7 on SWE-bench Verified, and leads its open peer group on NL2Repo (55.6) and CyberGym (74.5).</description>
       <category>ai-models</category>
-    </item>
-    <item>
-      <title>OpenAI Ships GPT-Live-1.2: Full-Duplex Live Video, 40 API Voices, and $0.07/Min Multimodal Sessions</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/openai-gpt-live-1-2-full-duplex-video-voice-api.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/openai-gpt-live-1-2-full-duplex-video-voice-api.html</guid>
-      <pubDate>2026-12-20T07:30:00Z</pubDate>
-      <description>OpenAI has released GPT-Live-1.2, its first live model with native full-duplex video and phone screen sharing across ChatGPT, Codex, Dots, and the OpenAI API. Priced at $0.05/min for audio and $0.07/min with active video, it pairs a dedicated frontend perception layer with backend model delegation and scores 94.0% on Full-Duplex-Bench 1.5 background speech handling.</description>
-      <category>ai-tools</category>
     </item>
   </channel>
 </rss>
