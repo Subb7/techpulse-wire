@@ -1,0 +1,150 @@
+{
+  "id": "sand-ai-magi-2-482b-open-weight-audio-video-model-sglang-day0",
+  "slug": "sand-ai-magi-2-482b-open-weight-audio-video-model-sglang-day0",
+  "category": "ai-models",
+  "source_type": "open-weights-release",
+  "title": "Sand AI Open-Sources MAGI-2 (482B/27B): Frontier Joint Audio-Video Model Weights Drop With Day-0 SGLang Diffusion & Miles Support",
+  "summary": "Sand AI has released the open weights and reference inference code for MAGI-2, a 482B-parameter (27B active) Multi-Head Latent MoE model that generates synchronized 720p video and 44.1 kHz stereo audio in 16 denoising steps. Simultaneously, LMSYS launched Day-0 support in SGLang Diffusion and Miles-Diffusion across NVIDIA B300/H200 and AMD MI355X GPUs, cutting self-hosted 720p generation costs to $0.031-$0.044 per video-second.",
+  "tags": [
+    "Audio-Video AI",
+    "Open Weights",
+    "SGLang Diffusion"
+  ],
+  "source_name": "Sand AI & LMSYS SGLang Diffusion",
+  "source_url": "https://github.com/SandAI-org/MAGI-2",
+  "published_at": "2026-12-28T19:20:00Z",
+  "display_date": "Dec 28, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "What Dropped",
+      "text": "Sand AI published the full 482B-parameter MAGI-2 checkpoints (sand-ai/MAGI-2 plus sand-ai/MAGI-2-TurboVAED) and reference inference repository (SandAI-org/MAGI-2) for single-pass Text-to-Video, Image-to-Video, and Reference-to-Video generation with synchronized 44.1 kHz stereo audio."
+    },
+    {
+      "label": "Architecture at Scale",
+      "text": "MAGI-2 packs 40 layers (hidden size 6144), with layers 2 through 37 structured as a Multi-Head Latent MoE containing 256 experts per head (4,096 routed experts per layer, 8 active per token). Video, audio, and text tokens share a single unified sequence on a common time axis and denoise in 16 steps without classifier-free guidance."
+    },
+    {
+      "label": "Day-0 SGLang Diffusion Economics",
+      "text": "LMSYS shipped Day-0 silicon-tuned serving recipes for NVIDIA B300/B200/H200 and AMD MI355X/MI350X. A warm 10-second 720p clip with stereo audio runs in 68.5 s (Balanced FP8) or 56.6 s (Fast MXFP4) on 8x MI355X, reaching $0.031-$0.044 per video-second—4.8x to 8.0x cheaper than Seedance 2.5/2.6 720p API pricing."
+    },
+    {
+      "label": "Day-0 Post-Training Stack",
+      "text": "Miles-Diffusion adds Day-0 joint video-and-audio RL rollouts (/rollout/generate), expert parallelism combined with FSDP so full 482B LoRA fine-tuning fits on a single 8-GPU node, and built-in DiffusionART and ART-Flash losses."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "Native BF16 inference requires roughly 1.02 TB of checkpoints across 8 GPUs with ~240 GB memory each (80 GB and 141 GB GPUs cannot hold native BF16 weights without SGLang Diffusion quantization/offload). Also note two key restrictions: open weights cap at 720p (unlike the hosted 1080p API), and MAGI-2 uses the MAGI Model Community License v1.0, which is free for non-commercial and academic work but requires a separate written license for any commercial or for-profit use—even internal evaluation."
+    }
+  ],
+  "what_happened": "On December 28, 2026, Sand AI open-sourced the full model weights and reference inference stack for MAGI-2, following its November 24 flagship announcement. The release spans the GitHub inference repository (SandAI-org/MAGI-2), the 965 GB diffusion transformer checkpoint on Hugging Face (sand-ai/MAGI-2, split across 41 safetensors shards plus audio latent statistics), and the 0.4 GB distilled Turbo-VAED video decoder (sand-ai/MAGI-2-TurboVAED). Paired with third-party weights for the Qwen3.5-27B text encoder (56 GB), Wan2.2 video VAE (2.8 GB), and EAR-VAE 44.1 kHz audio VAE (0.6 GB), the complete BF16 deployment totals roughly 1.02 TB.\n\nMAGI-2 generates synchronized video and stereo 44.1 kHz audio (dialogue, foley, and music) in a single pass across three modes: Text-to-Video (T2V), Image-to-Video (I2V), and Reference-to-Video (R2V). The open-weight pipeline outputs directly at 720p or 540p across six aspect ratios (16:9, 9:16, 4:3, 3:4, 1:1, and 21:9) at 25 or 12.5 fps in 16 denoising steps without classifier-free guidance. Reference-to-Video requests accept up to 50 still images, 10 reference videos (2 to 30 seconds each, up to 60 seconds total), and 10 standalone audio clips referenced inline as ref_1, ref_2, and so on.\n\nWithin hours of the weight drop, the LMSYS SGLang Diffusion team announced Day-0 inference and RL post-training support via SGLang Diffusion and Miles-Diffusion across both NVIDIA (B300, B200, H200) and AMD (MI355X, MI350X) clusters. On the Artificial Analysis Video Arena, LMSYS notes that MAGI-2 scores roughly 1,149 to 1,165 Elo and debuts at #1 in Image-to-Video with audio. SGLang Diffusion starts from a 2.34x byte-exact BF16 speedup over Sand AI's native reference implementation on 4x B300 and layers modality-split FP8/MXFP4 quantization, asymmetric step caching, and audio-protected Sol-Attn sparse attention on top.",
+  "why_it_matters": "Until today, frontier joint audio-video generation—where lip-synced dialogue, sound effects, and cinema-grade camera motion emerge from a single model rather than stitched pipelines—remained locked behind closed APIs like Seedance 2.5/2.6 and Meta's Muse Video 2. Dropping a 482B Multi-Head Latent MoE checkpoint with 4,096 routed experts per layer proves that sparse MoE scaling works for long-sequence multimodal diffusion (227,285 tokens per 10-second 720p clip), not just text LLMs.\n\nJust as important is what the Day-0 SGLang Diffusion engineering write-up reveals about serving frontier audio-video models in production. In MAGI-2, audio and text tokens account for less than 0.3% of the sequence yet exhibit roughly 35x higher activation outliers than video tokens. Naive quantization, step skipping, or sparse attention destroys speech clarity or introduces 300 to 400 ms lip-sync drift even when video PSNR looks normal. By keeping the 0.3% non-video tokens and opening denoising steps in BF16 while running 99.6% of video attention FLOPs in MXFP8 and asymmetric Cache-DiT, SGLang Diffusion restores speech envelope correlation from 0.489 to 0.981 and pushes 10-second 720p generation down to 56.6 to 68.5 seconds on 8x MI355X—and 8.5 to 9.2 seconds (faster than real time) at 540p 12.5 fps.\n\nFor research labs and studios exploring domain-specific video generation, Day-0 Miles-Diffusion support closes the second half of the gap. Combining expert parallelism with FSDP lets teams run full 482B per-expert LoRA fine-tuning and joint video-audio reinforcement learning (DiffusionART and ART-Flash) on a single 8-GPU node rather than multi-node superclusters.",
+  "comparison": {
+    "title": "MAGI-2 Deployment Profiles vs. Closed 720p Audio-Video APIs (10-Second 720p Stereo Clip)",
+    "headers": [
+      "Model & Serving Profile",
+      "10 s Latency",
+      "Est. Cost / Video-Sec",
+      "Peak VRAM / GPU",
+      "Best Fit & Caveats"
+    ],
+    "rows": [
+      [
+        "MAGI-2 Native Reference (8x 240 GB BF16)",
+        "Baseline (2.34x slower than SGLang 4x B300 BF16)",
+        "Cluster-dependent",
+        "~195-233 GB (30 s clip peak)",
+        "Reference correctness; 80 GB & 141 GB GPUs cannot hold native BF16 weights"
+      ],
+      [
+        "MAGI-2 on SGLang (4x NVIDIA B300, Fast Sol D3)",
+        "122.6 s",
+        "$0.082-$0.129",
+        "192.4 GiB",
+        "1.6x-3.0x below Seedance 720p API; ~42 s cold load via streaming direct-I/O"
+      ],
+      [
+        "MAGI-2 on SGLang (8x NVIDIA H200, Fast Sol D4)",
+        "115.5 s",
+        "$0.090-$0.116",
+        "114.5 GiB",
+        "Fits 141 GB H200 HBM cleanly; 4x H200 also supported at 217.2 s"
+      ],
+      [
+        "MAGI-2 on SGLang (8x AMD MI355X, Balanced FP8)",
+        "68.5 s",
+        "$0.038-$0.053",
+        "Dense FP8",
+        "Recommended for dialogue-heavy clips (PCM cosine 0.983); 4x MI355X runs in 137.0 s"
+      ],
+      [
+        "MAGI-2 on SGLang (8x AMD MI355X, Fast MXFP4)",
+        "56.6 s (47.7 s opt-in Sol-Attn)",
+        "$0.031-$0.044",
+        "89.0 GiB",
+        "Lowest cost & VRAM (4.8x-8.0x below Seedance API); best for ambient/non-speech clips"
+      ],
+      [
+        "Seedance 2.6 Official API (720p)",
+        "Managed API",
+        "$0.21-$0.25",
+        "N/A (Cloud API)",
+        "Zero infra overhead & commercial rights out of the box; 1080p API runs $0.47-$0.62/s"
+      ]
+    ]
+  },
+  "builder_takeaway": "Before provisioning GPUs, check the licensing boundary first: MAGI-2 ships under the MAGI Model Community License v1.0, which allows free non-commercial research, personal creative work, and non-profit open-source derivatives, but requires a written commercial license from Sand AI for any for-profit company use—including internal evaluation—and forbids using MAGI-2 outputs to train or distill competing models. For eligible research labs and academic teams running self-hosted inference, skip the naive BF16 reference script in favor of SGLang Diffusion: choose Balanced FP8 on MI355X or H200/B300 when lip-synced speech matters, use Fast MXFP4 for ambient B-roll or lowest VRAM footprint (89.0 GiB/GPU), and enable Qwen3.5-27B ViT plus hybrid KV/GatedDeltaNet prefix caching if your workflow iterates across multi-reference character or scene sheets. If you run the official Docker or bare-metal reference pipeline outside Sand AI's container, make sure to export PYTORCH_ALLOC_CONF=expandable_segments:True, NCCL_ALGO=^NVLS, and NCCL_NVLS_ENABLE=0 to prevent NVLink SHARP memory spikes.",
+  "quick_start": {
+    "label": "Download MAGI-2 Checkpoints & Run Reference Inference (8x 240 GB GPUs)",
+    "language": "bash",
+    "code": "# 1. Clone the official MAGI-2 repository\ngit clone https://github.com/SandAI-org/MAGI-2.git\ncd MAGI-2\n\n# 2. Download all 5 required checkpoints (~1.02 TB total in BF16)\npip install huggingface_hub\nhf download sand-ai/MAGI-2 --local-dir ckpt/base\nhf download sand-ai/MAGI-2-TurboVAED --local-dir ckpt/turbo_vae\nhf download Qwen/Qwen3.5-27B --local-dir ckpt/text_encoder\nhf download Wan-AI/Wan2.2-TI2V-5B Wan2.2_VAE.pth --local-dir ckpt/vae\nhf download earlab/EAR_VAE pretrained_weight/ear_vae_44k.pyt --local-dir ckpt/ear_vae\n\n# 3. Prevent NVLink SHARP memory reservation when running outside sandai/magi-2:latest\nexport PYTORCH_ALLOC_CONF=expandable_segments:True\nexport NCCL_ALGO=^NVLS\nexport NCCL_NVLS_ENABLE=0\n\n# 4. Generate a 10-second 720p (25 fps) I2V or T2V clip with 44.1 kHz stereo audio\ntorchrun --nproc_per_node=8 inference/pipeline/entry.py \\\n  --prompt \"a red fox in snow\" \\\n  --resolution 720p --fps 25 --seconds 10 --aspect-ratio 16:9 \\\n  --output output/"
+  },
+  "resources": [
+    {
+      "label": "Official GitHub Repository: SandAI-org/MAGI-2 (Inference Code & License)",
+      "url": "https://github.com/SandAI-org/MAGI-2"
+    },
+    {
+      "label": "Official Hugging Face Weights: sand-ai/MAGI-2 (482B Checkpoints)",
+      "url": "https://huggingface.co/sand-ai/MAGI-2"
+    },
+    {
+      "label": "LMSYS Technical Blog: SGLang Diffusion and Miles Add Day-0 Support for MAGI-2",
+      "url": "https://www.lmsys.org/blog/2026-12-29-magi-2-day0-support"
+    },
+    {
+      "label": "Official Sand AI Launch Post: Introducing MAGI-2",
+      "url": "https://sand.ai/blog/magi-2/"
+    },
+    {
+      "label": "Related on TechPulse Wire: Meta Releases Muse Video 2 & Muse Image 2 — 30-Second Audio-Video API at $0.08/sec",
+      "url": "https://subb7.github.io/techpulse-wire/posts/meta-muse-video-2-and-muse-image-2-30-second-audio-video-api-coding-agents.html"
+    },
+    {
+      "label": "Related on TechPulse Wire: InclusionAI Open-Sources Ling-3.3-flash Under MIT — 560B/25B Multimodal MoE",
+      "url": "https://subb7.github.io/techpulse-wire/posts/inclusionai-ling-3-3-flash-mit-560b-multimodal-moe-1m-context-csa.html"
+    },
+    {
+      "label": "Related on TechPulse Wire: Hugging Face Launches Diffusers.js — Local Browser Video & Music Generation on WebGPU",
+      "url": "https://subb7.github.io/techpulse-wire/posts/hugging-face-diffusers-js-webgpu-browser-image-video-music-generation.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What GPU hardware is required to run MAGI-2 locally?",
+      "a": "Sand AI's native BF16 reference pipeline requires 8 GPUs with roughly 240 GB of memory each, because every GPU holds about 146 GB of transformer weights and GPU 0 peaks near 195 GB during text encoding (up to ~233 GB for a 30-second 720p clip). With SGLang Diffusion's Day-0 quantized recipes, MAGI-2 fits on 8x H200 (114.5 GiB peak), 4x H200 (110.4 GiB peak), 4x B300 (192.4 GiB peak), or 8x MI355X (89.0 GiB peak in MXFP4)."
+    },
+    {
+      "q": "How much does self-hosted MAGI-2 cost compared to Seedance 2.5 and 2.6 APIs?",
+      "a": "According to LMSYS benchmarks on warm 10-second 720p clips with stereo audio, SGLang Diffusion brings MAGI-2 down to $0.031-$0.044 per video-second on 8x AMD MI355X (Fast MXFP4) and $0.038-$0.053 in Balanced FP8, or $0.082-$0.129 on NVIDIA 4x B300 and 8x H200. That is 4.8x to 8.0x cheaper than Seedance 2.5/2.6 720p API pricing ($0.21-$0.25 per video-second) on MI355X, and 1.6x to 3.0x cheaper on NVIDIA."
+    },
+    {
+      "q": "Can companies use the open-weight MAGI-2 model commercially?",
+      "a": "No—not without a separate written agreement. The MAGI Model Community License Agreement v1.0 permits free non-commercial, personal, academic, and non-profit open-source use, but explicitly requires a commercial license from Sand AI for any for-profit organization use (including internal evaluation) and prohibits using MAGI-2 outputs to train or distill other models."
+    },
+    {
+      "q": "What reference inputs does MAGI-2 Reference-to-Video (R2V) support?",
+      "a": "A single R2V request can combine up to 50 still images, 10 reference videos, and 10 standalone audio clips, referenced in the prompt as ref_1, ref_2, and so on. Each reference video or standalone audio clip must be 2 to 30 seconds long, with a combined maximum of 60 seconds for videos and 60 seconds for standalone audio."
+    }
+  ]
+}
