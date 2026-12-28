@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Sand AI Open-Sources MAGI-2 (482B/27B): Frontier Joint Audio-Video Model Weights Drop With Day-0 SGLang Diffusion &amp; Miles Support</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/sand-ai-magi-2-482b-open-weight-audio-video-model-sglang-day0.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/sand-ai-magi-2-482b-open-weight-audio-video-model-sglang-day0.html</guid>
+      <pubDate>2026-12-28T19:20:00Z</pubDate>
+      <description>Sand AI has released the open weights and reference inference code for MAGI-2, a 482B-parameter (27B active) Multi-Head Latent MoE model that generates synchronized 720p video and 44.1 kHz stereo audio in 16 denoising steps. Simultaneously, LMSYS launched Day-0 support in SGLang Diffusion and Miles-Diffusion across NVIDIA B300/H200 and AMD MI355X GPUs, cutting self-hosted 720p generation costs to $0.031-$0.044 per video-second.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>LeaderboardCoup: ~10,000 Malicious AI Agent Skills Flooded Vercel&#x27;s skills.sh — Including Listings Showing Three Passing Security Audits</title>
       <link>https://subb7.github.io/techpulse-wire/posts/leaderboardcoup-skills-sh-10000-malicious-ai-agent-skills-infostealer.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/leaderboardcoup-skills-sh-10000-malicious-ai-agent-skills-infostealer.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-21T12:55:00Z</pubDate>
       <description>Featured by Help Net Security on December 21, 2026 and crossing 3,860 GitHub stars in version 8.0.7, RedAmon is an MIT-licensed, self-hosted Docker platform that maps attack surfaces into a Neo4j graph, executes exploits inside a Kali sandbox behind human approval gates, and opens GitHub pull requests to fix confirmed vulnerabilities. Supporting 400+ cloud or local LLM models, bidirectional MCP integration (including Claude Code and Codex CLI), and a new v8 white-box mode, the project reports solving 101 of 104 (97.1%) XBOW web-security benchmarks fully black-box with unedited transcripts.</description>
       <category>ai-tools</category>
-    </item>
-    <item>
-      <title>Prime Intellect Releases INTELLECT-4 (284B/13B): MIT Open-Weight Recursive Language Model for Long-Horizon Agents</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/prime-intellect-intellect-4-284b-open-weight-recursive-language-model.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/prime-intellect-intellect-4-284b-open-weight-recursive-language-model.html</guid>
-      <pubDate>2026-12-21T07:25:00Z</pubDate>
-      <description>Prime Intellect has open-sourced INTELLECT-4 under the MIT license—a 284B-parameter Mixture-of-Experts model (13B active, 1M context) post-trained from DeepSeek-V4-Flash-Base natively as a recursive language model (RLM) for multi-hour agent workflows. Priced at $0.10/$0.40 per million tokens on OpenRouter and shipping with open MXFP8/BF16 weights and its full RL stack, it leads Prime Intellect&#x27;s knowledge-work benchmarks (64.3% on APEX-Agents 1.1) while highlighting how sharply agent harnesses affect real-world scores.</description>
-      <category>ai-models</category>
     </item>
   </channel>
 </rss>
