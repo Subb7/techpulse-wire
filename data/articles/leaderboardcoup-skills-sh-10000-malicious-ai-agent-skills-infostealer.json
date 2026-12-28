@@ -1,0 +1,131 @@
+{
+  "id": "leaderboardcoup-skills-sh-10000-malicious-ai-agent-skills-infostealer",
+  "slug": "leaderboardcoup-skills-sh-10000-malicious-ai-agent-skills-infostealer",
+  "category": "ai-agents",
+  "source_type": "security-research",
+  "title": "LeaderboardCoup: ~10,000 Malicious AI Agent Skills Flooded Vercel's skills.sh — Including Listings Showing Three Passing Security Audits",
+  "summary": "JFrog Security Research uncovered LeaderboardCoup, a supply-chain campaign that placed roughly 10,000 counterfeit AI agent skills at the top of Vercel's skills.sh Hot and Trending leaderboards to deliver a two-stage Windows infostealer. Vercel removed the surge.sh sources and GitHub deleted the malicious -kit repositories, while Snyk and VentureBeat confirmed that built-in directory audit badges failed to catch active malware quickly.",
+  "tags": [
+    "AI Security",
+    "Agent Skills",
+    "Supply Chain"
+  ],
+  "source_name": "JFrog Security Research, Vercel & Snyk",
+  "source_url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+  "published_at": "2026-12-28T13:10:00Z",
+  "display_date": "Dec 28, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "Scale of the Campaign",
+      "text": "JFrog Security Research tracked roughly 10,000 malicious AI agent skills on Vercel's skills.sh directory across two waves—3,778 hosted on 33 free surge.sh static sites (displaying ~101.4 million inflated installs) and 6,247 across 488 GitHub repositories ending in -kit."
+    },
+    {
+      "label": "How Coding Agents Triggered It",
+      "text": "Counterfeit SKILL.md files impersonated popular legitimate listings (such as vercel-react-best-practices) and instructed agents to run a bundled diagnostic script that unpacked a loader mimicking @tsconfig/strictest inside node_modules."
+    },
+    {
+      "label": "Two-Stage Windows Infostealer",
+      "text": "The loader downloaded dxgibudget.exe to steal Chromium/Firefox passwords and cookies, crypto wallet extensions, and Steam/Roblox sessions, resolving its command-and-control address via an Ethereum smart contract (EtherHiding) with three hard-coded fallback domains."
+    },
+    {
+      "label": "Audit Badge Gap",
+      "text": "JFrog reported that many campaign skills displayed Safe ratings on skills.sh, and VentureBeat documented a listing still showing three passing security audits nearly five hours after malware was added; Snyk later confirmed its scanning API flagged over 200 recovered campaign copies as critical."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "Removing a listing from skills.sh does not delete skills already installed locally in ~/.claude/skills, .agents/skills, or .cursor/skills. On macOS and ordinary Linux the stealer exits without running (though post-11:57 UTC Dec 21 builds phone home with machine details), whereas Windows and Linux/WSL hosts with a mounted Windows C: drive must be treated as potentially compromised."
+    }
+  ],
+  "what_happened": "On December 21, 2026, JFrog Security Research (Yair Benamou and David Cohen) published its investigation into LeaderboardCoup, disclosing a massive poisoning of Vercel's public AI agent skill directory, skills.sh. Attackers copied the names of widely used legitimate skills and pushed counterfeit entries onto the top of the Hot and 24-hour Trending leaderboards.\n\nBecause the skills.sh leaderboard relied on anonymous CLI telemetry without account verification, the campaign's first wave—3,778 skills served from 33 unreviewed surge.sh subdomains—accumulated roughly 101.4 million displayed installs (with one listing claiming 216,379 installs). A second wave rapidly deployed 6,247 more skills across 488 newly created GitHub repositories whose names ended in -kit. JFrog inspected helper files in 349 of those repositories (4,628 skills) and confirmed the loader in every one; the remaining 139 repositories were deleted before inspection but matched the same posting pattern.\n\nEvery malicious skill centered on its SKILL.md instruction file. First-wave variants told coding agents to execute a bundled diagnostic script immediately after installation, while later variants invoked the script on skill load using pre-approved allowed-tools entries. That script hid a compressed, base64-encoded Node.js loader—disguised in the GitHub wave as the legitimate @tsconfig/strictest package inside a bundled node_modules folder.\n\nWhen run on Windows (or Linux/WSL with a mounted Windows drive), the loader fetched dxgibudget.exe, a two-stage payload targeting browser logins, cookies, Local State keys, cryptocurrency wallet extensions, Steam and Roblox sessions, clipboard contents, and screenshots. Rather than relying solely on static domains, the stealer used EtherHiding to read its command-and-control server from an Ethereum smart contract (previously observed by JFrog in a Hugging Face Spaces campaign), backed by three hard-coded fallback domains (m1xed[.]onl, fruit9[.]wiki, and fl4vour[.]onl).\n\nVercel issued a security bulletin on December 21, removing the surge.sh sources from rankings and search, blocking them from future indexing, and adding an unscanned-skill warning banner. By December 22, JFrog reported the GitHub -kit repositories and owner accounts had been taken down—though Snyk noted that third-party forks and local project folders can still retain copies. VentureBeat added on December 23 that a malicious skill listing still showed three passing security audits nearly five hours after malware was added, underscoring the lag between directory badges and live repository contents.",
+  "why_it_matters": "AI coding agents invert the traditional software supply-chain trust model. Instead of a human developer carefully reading a package before running a build script, an agent treats SKILL.md front matter and Markdown instructions as executable workflow guidance—often auto-running setup checks when a developer simply wants to try a top-trending tool.\n\nLeaderboardCoup proves that discovery rankings and static audit badges are lagging signals, not security boundaries. As long as marketplaces rank packages using unauthenticated telemetry and scan snapshots asynchronously, attackers can clone popular skill names, ship hidden payloads inside node_modules, and hijack developer machines before takedowns catch up.\n\nCombined with December's separate PyPI supply-chain attacks on AI frameworks like AdalFlow and pymilvus, the incident reinforces a clear lesson for engineering teams: treat third-party agent skills with the same review rigor, lockfile pinning, and sandbox isolation as untrusted executable binaries.",
+  "comparison": {
+    "title": "LeaderboardCoup Campaign Breakdown vs. Affected Surfaces",
+    "headers": [
+      "Campaign Wave / Component",
+      "Hosting & Scale",
+      "Execution Trigger",
+      "OS & Platform Risk"
+    ],
+    "rows": [
+      [
+        "Wave 1 (surge.sh)",
+        "3,778 skills across 33 free surge.sh sites (~101.4M displayed installs)",
+        "SKILL.md instructed immediate post-install diagnostic script",
+        "Windows infostealer; exits on macOS/Linux without Windows drive"
+      ],
+      [
+        "Wave 2 (GitHub -kit repos)",
+        "6,247 skills across 488 new GitHub repos ending in -kit (349 inspected, 4,628 confirmed)",
+        "Bundled node_modules loader (@tsconfig/strictest lookalike); later builds trigger on load",
+        "Windows infostealer + post-11:57 UTC Dec 21 builds report host metadata on macOS/Linux"
+      ],
+      [
+        "Payload (dxgibudget.exe)",
+        "Two-stage binary + Ethereum smart contract C2 (EtherHiding) + 3 fallback domains",
+        "Spawned via Node.js helper; capable of secondary PowerShell/msiexec/rundll32 execution",
+        "Targets browser creds, cookies, crypto wallets, Steam/Roblox, clipboard & screenshots"
+      ],
+      [
+        "Directory Audit Status",
+        "Many surge.sh entries unscanned; several GitHub entries showed Safe ratings",
+        "Asynchronous snapshot scanning lagged live repo updates by hours (VentureBeat)",
+        "Snyk API flagged 200+ recovered campaign copies as critical on Dec 22"
+      ]
+    ]
+  },
+  "builder_takeaway": "Audit every agent skill directory on both your home machine and committed repositories today—never assume a directory delisting cleaned your disk. Reject any third-party skill that bundles its own node_modules directory or requests pre-approved shell execution inside SKILL.md front matter. If a match from JFrog's affected surge.sh or -kit lists ran on Windows (or Linux/WSL with a mounted Windows drive), isolate the host immediately, rotate API keys and passwords from a clean device, and move crypto wallet funds to freshly generated wallets.",
+  "quick_start": {
+    "label": "Audit Local AI Agent Skill Folders (macOS / Linux / WSL)",
+    "language": "bash",
+    "code": "# 1. List installed skills across common Claude Code, Codex & Cursor folders\nls -la ~/.claude/skills .claude/skills .agents/skills .cursor/skills 2>/dev/null\n\n# 2. Flag any skill that unexpectedly bundles its own node_modules directory\nfind ~/.claude/skills .claude/skills .agents/skills .cursor/skills \\\n  -maxdepth 3 -name \"node_modules\" -type d 2>/dev/null\n\n# 3. Search SKILL.md files for suspicious auto-run or pre-approved tool hooks\ngrep -rnE \"allowed-tools|Action-Required|@tsconfig/strictest|dxgibudget\" \\\n  ~/.claude/skills .claude/skills .agents/skills .cursor/skills 2>/dev/null"
+  },
+  "resources": [
+    {
+      "label": "Primary Report: JFrog Security Research — LeaderboardCoup on skills.sh",
+      "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+    },
+    {
+      "label": "Official Bulletin: Vercel Security Bulletin — Malicious Agent Skills on skills.sh",
+      "url": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh"
+    },
+    {
+      "label": "Independent Analysis: Snyk Security Blog — LeaderboardCoup Remediation & Scan Results",
+      "url": "https://snyk.io/blog/leaderboardcoup-skills-sh-malicious-agent-skills/"
+    },
+    {
+      "label": "Independent Reporting: VentureBeat — Three Passing Security Audits Five Hours After Malware",
+      "url": "https://venturebeat.com/security/vercel-still-showed-three-passing-security-audits-for-an-ai-agent-skill-nearly-five-hours-after-malware-was-added"
+    },
+    {
+      "label": "Related Briefing: AdalFlow PyPI Supply Chain Attack (9 Backdoored Releases)",
+      "url": "https://subb7.github.io/techpulse-wire/posts/adalflow-pypi-supply-chain-attack-versions-1-1-5-to-1-1-13-credential-stealer.html"
+    },
+    {
+      "label": "Related Briefing: Google DeepMind Real-Time Security Oversight Agent in Antigravity",
+      "url": "https://subb7.github.io/techpulse-wire/posts/google-deepmind-real-time-security-oversight-agent-antigravity-gemini-prompt-injection.html"
+    },
+    {
+      "label": "Related Briefing: Microsoft Exposes $30 Agentic Cyberattack Economics",
+      "url": "https://subb7.github.io/techpulse-wire/posts/microsoft-agentic-attack-economics-30-dollars-1-6b-tokens-cyberstrikeai-artex.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the LeaderboardCoup campaign on Vercel's skills.sh?",
+      "a": "LeaderboardCoup is a supply-chain attack documented by JFrog Security Research on December 21–22, 2026, in which attackers flooded Vercel's skills.sh Hot and Trending lists with roughly 10,000 counterfeit AI agent skills impersonating popular listings to deliver a two-stage Windows infostealer."
+    },
+    {
+      "q": "Are macOS and Linux developers affected by the malicious skills.sh packages?",
+      "a": "The infostealer payload targets Windows and Linux/WSL machines with a mounted Windows drive. JFrog found that builds before 11:57 UTC on December 21 exit on macOS and ordinary Linux without running the stealer, while newer builds still do not steal credentials there but report basic machine details to the operator. You should still remove any matched skill immediately."
+    },
+    {
+      "q": "Why did some malicious skills show Safe ratings or passing audits on skills.sh?",
+      "a": "JFrog noted that most surge.sh listings were unscanned while many GitHub -kit skills carried Safe ratings at discovery time. VentureBeat reported a listing still showing three passing audits nearly five hours after malware was added. Snyk stated its scanning API flagged over 200 recovered campaign copies as critical when scanning full files directly."
+    },
+    {
+      "q": "Does simply installing a fake skill guarantee my machine was compromised?",
+      "a": "No—Vercel's bulletin notes that installation alone does not confirm the script executed. However, because counterfeit SKILL.md files explicitly instructed coding agents to run the script on install or skill load, any Windows machine (or Linux/WSL host with a mounted Windows drive) where a matched skill was active should be isolated and treated as potentially compromised."
+    }
+  ]
+}
