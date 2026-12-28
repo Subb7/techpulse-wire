@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>HorizonKV v0.7.0 Ships MIT NVMe KV-Cache Offloading With 238x Lower KL Error, Zero-Byte MLA Residuals &amp; WHT-4/3 Compression — TechPulse Wire</title>
+  <meta name="description" content="Ash Hart&#39;s MIT-licensed HorizonKV (ashhart/HKV, 740 GitHub stars in two days) has released v0.7.0, wiring Zero-Drop Moment Residuals, streaming mean-centered Walsh-Hadamard 4-bit/3-bit cold KV quantization, and Theorem 2b output L2 error certificates across MLX MLA, MLX MHA/GQA, and PyTorch/CUDA/MPS DeepSeek-V3 MLA—with zero model retraining. Shrinking active GPU KV memory to 51.83 MiB at 1M tokens on Qwen4-35B-A3B (vs. 25.00 GiB stock) and cutting dense-code KL divergence up to 238.6x on Phi-3.5-mini, v0.7.0 also transparently documents CPU-bound GQA/MHA decode overhead, single-Mac M5 Max benchmark scope, and RoPE drift at coarse refresh intervals." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/ashhart-horizonkv-v0-7-0-mit-nvme-kv-cache-wht-moment-residuals.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="HorizonKV v0.7.0 Ships MIT NVMe KV-Cache Offloading With 238x Lower KL Error, Zero-Byte MLA Residuals &amp; WHT-4/3 Compression" />
+  <meta property="og:description" content="Ash Hart&#39;s MIT-licensed HorizonKV (ashhart/HKV, 740 GitHub stars in two days) has released v0.7.0, wiring Zero-Drop Moment Residuals, streaming mean-centered Walsh-Hadamard 4-bit/3-bit cold KV quantization, and Theorem 2b output L2 error certificates across MLX MLA, MLX MHA/GQA, and PyTorch/CUDA/MPS DeepSeek-V3 MLA—with zero model retraining. Shrinking active GPU KV memory to 51.83 MiB at 1M tokens on Qwen4-35B-A3B (vs. 25.00 GiB stock) and cutting dense-code KL divergence up to 238.6x on Phi-3.5-mini, v0.7.0 also transparently documents CPU-bound GQA/MHA decode overhead, single-Mac M5 Max benchmark scope, and RoPE drift at coarse refresh intervals." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/ashhart-horizonkv-v0-7-0-mit-nvme-kv-cache-wht-moment-residuals.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "HorizonKV v0.7.0 Ships MIT NVMe KV-Cache Offloading With 238x Lower KL Error, Zero-Byte MLA Residuals & WHT-4/3 Compression",
+  "description": "Ash Hart's MIT-licensed HorizonKV (ashhart/HKV, 740 GitHub stars in two days) has released v0.7.0, wiring Zero-Drop Moment Residuals, streaming mean-centered Walsh-Hadamard 4-bit/3-bit cold KV quantization, and Theorem 2b output L2 error certificates across MLX MLA, MLX MHA/GQA, and PyTorch/CUDA/MPS DeepSeek-V3 MLA—with zero model retraining. Shrinking active GPU KV memory to 51.83 MiB at 1M tokens on Qwen4-35B-A3B (vs. 25.00 GiB stock) and cutting dense-code KL divergence up to 238.6x on Phi-3.5-mini, v0.7.0 also transparently documents CPU-bound GQA/MHA decode overhead, single-Mac M5 Max benchmark scope, and RoPE drift at coarse refresh intervals.",
+  "datePublished": "2026-12-28T07:15:00Z",
+  "dateModified": "2026-12-28T07:15:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/ashhart-horizonkv-v0-7-0-mit-nvme-kv-cache-wht-moment-residuals.html"
+  },
+  "articleSection": "AI Tools",
+  "keywords": "AI Tools, KV Cache, Local LLMs",
+  "citation": "https://github.com/ashhart/HKV/releases/tag/v0.7.0"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What changed in HorizonKV v0.7.0 compared to the initial December 26 release?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "v0.7.0 wires Zero-Drop Moment Residuals, streaming mean-centered Walsh-Hadamard 4-bit/3-bit cold KV quantization (with zero-padding Zig SIMD chunking for head dimensions like 96), and Theorem 2b tightened output L2 error certificates across MLX MLA, MLX dense MHA/GQA, and PyTorch/CUDA/MPS DeepSeek-V3 MLA—alongside a formal Technical Report and 342 passing native tests."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much memory does HorizonKV actually use at 1M tokens on Qwen4-35B-A3B?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "HorizonKV keeps active full-attention GPU KV at 51.83 MiB (comprising the ~10 MiB cold-index layer plus ~41 MiB active decode working set, corrected from the original 10 MiB launch figure) compared to 25.00 GiB in stock Apple MLX, bringing peak GPU memory down from 57.60 GiB to ~30.97 GiB while storing 10.71 GiB of cold int8 blocks on NVMe."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does HorizonKV require model retraining or work with standard GQA models like Llama and Qwen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It requires zero weight retraining and attaches directly to frozen models via horizonkv.attach(). It supports Llama, Qwen2/3, Mistral, Phi-3.5, Gemma3, Qwen4-35B-A3B, and DeepSeek/Kimi MLA—just pass l4_frac=1.0 on standard GQA models so all KV groups are archived instead of the 50% default."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is HorizonKV v0.7.0 ready for production multi-GPU NVIDIA CUDA clusters?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet for turnkey cluster deployments. While v0.7.0 includes a PyTorch/CUDA/MPS DeepSeek-V3 MLA backend with validated handoff checksums and synthetic lookup receipts, pretrained multi-billion CUDA LLM runs and live multi-GPU vLLM cluster benchmarks remain unmeasured external-hardware work, and fused Metal/CUDA FlashDecode kernels for WHT residuals are targeted for v0.8.0."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-tools">AI Tools</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #8b5cf6">AI Tools</span>
+      
+      <span class="meta-dot">Dec 28, 2026 · 6 min read</span>
+    </div>
+
+    <h1>HorizonKV v0.7.0 Ships MIT NVMe KV-Cache Offloading With 238x Lower KL Error, Zero-Byte MLA Residuals &amp; WHT-4/3 Compression</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/ashhart-horizonkv-v0-7-0-mit-nvme-kv-cache-wht-moment-residuals.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Ash Hart&#39;s MIT-licensed HorizonKV (ashhart/HKV, 740 GitHub stars in two days) has released v0.7.0, wiring Zero-Drop Moment Residuals, streaming mean-centered Walsh-Hadamard 4-bit/3-bit cold KV quantization, and Theorem 2b output L2 error certificates across MLX MLA, MLX MHA/GQA, and PyTorch/CUDA/MPS DeepSeek-V3 MLA—with zero model retraining. Shrinking active GPU KV memory to 51.83 MiB at 1M tokens on Qwen4-35B-A3B (vs. 25.00 GiB stock) and cutting dense-code KL divergence up to 238.6x on Phi-3.5-mini, v0.7.0 also transparently documents CPU-bound GQA/MHA decode overhead, single-Mac M5 Max benchmark scope, and RoPE drift at coarse refresh intervals.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>740 GitHub Stars &amp; Rapid v0.7.0 Shipping:</strong> Launched under the MIT license on December 26 by Ash Hart (creator of TensorFold), HorizonKV (ashhart/HKV) hit 740 stars and 77 forks by December 28 while shipping v0.7.0 alongside a formal Technical Report (Theorems 1, 2, 2b and Proposition 1) and 342 passing native Zig SIMD tests.</li>
+        
+        <li><strong>O(1) Active GPU KV Memory With Zero Retraining:</strong> Attaching to frozen models via horizonkv.attach(), HorizonKV keeps active full-attention GPU KV flat at 51.83 MiB at 1,048,576 tokens on Qwen4-35B-A3B (vs. 25.00 GiB stock) and 16.16 MiB at 16K on DeepSeek-Coder-V2-Lite-4bit (271.5x smaller than stock&#39;s 4,387.50 MiB), while sustaining 82.98 tok/s at 1M decode with staggered async prefetch (ri=32).</li>
+        
+        <li><strong>Zero-Drop Moment Residuals &amp; WHT-4/3 Cold Compression:</strong> v0.7.0 replaces naive pruned-block zeroing with online log-sum-exp residual merges and Zig SIMD mean-centered Walsh-Hadamard 4-bit/3-bit cold KV—cutting dense-code KL divergence 238.6x on 32-head Phi-3.5-mini-4bit, 4.60x–6.84x on Qwen2.5-7B-1M-4bit, and 2.11x at 0 B extra disk and 0.00 MiB Host RAM on absorbed DeepSeek MLA, while shrinking 60L x 1M DeepSeek-V3 cold .blk files from 64.37 GiB fp16 to 16.54 GiB (wht4) or 12.52 GiB (wht3).</li>
+        
+        <li><strong>Adaptive RAM/NVMe Tiering, AEAD Encryption &amp; Instant Session Resume:</strong> HorizonKV supports strict 0 B Host-RAM nvme mode or ram_first auto-tiering, per-session AES-256-GCM AEAD encryption with crypto-shredding, model-fingerprint cross-engine handoff validation, and millisecond cold-session resumes without re-prefilling.</li>
+        
+        <li><strong>Watch Out For:</strong> Enabling value_residual=True and wht4/wht3 on MLX GQA/MHA currently runs moment-box scoring and WHT dequantization on CPU (bypassing Metal FlashDecode) and retains per-block moment boxes in Host RAM; all MLX receipts come from one 128 GiB Apple M5 Max (pretrained multi-billion CUDA LLM and live multi-GPU vLLM cluster benchmarks remain unmeasured externally); default l4_frac=0.50 on standard GQA archives only half of KV groups unless set to 1.0; and absorbed MLA trades 7.45x faster decode against RoPE drift at refresh_interval=16.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>On December 28, 2026—just over 48 hours after its initial December 26 open-source launch—Ash Hart released HorizonKV v0.7.0 (ashhart/HKV, MIT license), pushing the fast-rising KV-cache offloading engine to 740 GitHub stars and 77 forks. Designed to bolt onto frozen pretrained models without weight retraining or mandatory calibration, HorizonKV moves cold KV blocks off GPU VRAM into adaptive Host-RAM or NVMe SSD tiers (bypassing the OS page cache) while keeping the active GPU working set bounded at O(1) across 1M-token contexts.
+
+v0.7.0 marks a major cross-architecture jump backed by a full TECHNICAL_REPORT.md (proving Theorems 1, 2, 2b and Proposition 1) and 22 cell-by-cell verified benchmark tables. First, it wires Zero-Drop Moment Residuals and Streaming Mean-Centered Fast Walsh-Hadamard (WHT-4 and WHT-3) cold quantization live across MLX Multi-Head Latent Attention (DeepSeek-V2/V3/R1, Kimi-K2), MLX dense MHA and GQA (Llama, Qwen2/3, Mistral, Phi-3.5, Gemma3), and PyTorch/CUDA/MPS DeepSeek-V3 MLA. Because absorbed MLA uses the same compressed latent c_KV for keys and values, its .mla.box midpoints supply pruned-tail residuals at 0 B extra disk and 0.00 MiB Host RAM—cutting KL divergence 2.11x on DeepSeek-Coder-V2-Lite-4bit (16K unique code, 16.16 MiB GPU KV vs. 4,387.50 MiB stock) while mla_res_wht4 matches stock perplexity (1.0004) at 1.97x smaller .blk files.
+
+On non-power-of-2 MHA and GQA models, a new wht_dim_chunks() routine decomposes any multiple-of-8 head dimension into zero-padding Zig SIMD chunks (such as Phi-3.5&#39;s head_dim=96 into 64 and 32). On 32-head Phi-3.5-mini-instruct-4bit (8K unique code), value_residual=True cuts KL divergence 238.6x (0.581278 to 0.002436, perplexity 2.3460 to 1.2215 vs. 1.2559 stock), and chunked wht3 still beats int8 drop by 30.0x KL at 2.38x smaller disk files. On PyTorch DeepSeek-V3 MLA, wht4 (296 B/tok) projects 60L x 1M cold .blk storage down from 64.37 GiB fp16 to 16.54 GiB (12.52 GiB at wht3), while Theorem 2b tightens the deterministic output L2 error certificate from a 124.6 mean bound down to 12.91 with 0.0% violation across 24/24 holds.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Long-context local inference has hit a hard memory wall: even when a 4-bit model like Qwen4-35B-A3B fits inside unified memory, its 1M-token full-attention KV cache balloons to 25.00 GiB—pushing stock Apple MLX to 57.60 GiB peak GPU memory and locking out 48 GiB and 64 GiB laptops. HorizonKV tackles that bottleneck without retraining weights or throwing away pruned context: by folding pruned-tail blocks into exact online log-sum-exp moment residuals and compressing cold NVMe blocks with mean-centered WHT-4/3, it preserves dense-code accuracy while letting saved sessions cold-resume in milliseconds instead of re-prefilling for 31+ minutes.
+
+Just as notable is how quickly HorizonKV hardened under public engineering scrutiny. Within hours of its December 26 debut, independent reviewers flagged that its original 10 MiB headline omitted ~41 MiB of active decode working set on Qwen4 (promptly corrected to 51.83 MiB total active GPU KV), caught a causal-masking bug fixed in v0.2.1, and raised GQA group-archiving defaults (Issue #3) and multi-fact recall regressions (Issue #30). By v0.7.0, Hart had merged community PRs, added explicit dropped_kv_tokens telemetry, wired SHA-256 model_fingerprint validation for cross-engine CUDA/MLX handoffs, and published an unusually candid negative-results section.
+
+Builders still need to weigh real operational trade-offs before dropping v0.7.0 into production. On MLX GQA/MHA, enabling value_residual=True and wht4/wht3 currently falls back to CPU for moment-box scoring and WHT dequantization (bypassing Metal FlashDecode until v0.8.0&#39;s planned kernel fusion) and holds moment boxes in Host RAM. Every MLX hardware receipt was measured on a single 128 GiB Apple M5 Max—meaning pretrained multi-billion CUDA LLM runs and multi-GPU vLLM cluster numbers still need independent validation. And while staggered async prefetch sustains 82.98 tok/s at 1M decode (ri=32), exact every-step synchronous refresh (ri=1) drops to 12.7 tok/s, and standard GQA models default to l4_frac=0.50 unless you explicitly pass l4_frac=1.0.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>HorizonKV v0.7.0 vs. Recent Long-Context &amp; Local KV Engines (Dec 2026) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Project</th><th>License &amp; Targets</th><th>Memory Mechanism</th><th>Verified Key Metric</th><th>Primary Trade-Off</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>HorizonKV v0.7.0 (ashhart/HKV)</td><td>MIT · MLX (Qwen4, Qwen2/3, Llama, Phi-3.5, DeepSeek MLA) + PyTorch MLA</td><td>O(1) active GPU KV + NVMe/RAM L4 paging + Zero-Drop Moment Residuals + WHT-4/3</td><td>51.83 MiB active GPU KV at 1M Qwen4 (vs. 25 GiB stock); 238.6x lower KL on Phi-3.5; 82.98 tok/s at 1M (ri=32)</td><td>GQA/MHA WHT + residuals currently run on CPU (Metal/CUDA FlashDecode slated for v0.8.0); pretrained multi-GPU CUDA unbenchmarked</td></tr>
+            
+            <tr><td>Hybrid CLS-v2 (Symbolia-Assurance)</td><td>MITNC-1.0 (source-available) · PyTorch + pure-std Rust (Qwen4-35B-A3B)</td><td>1-step TTT fast-weight prefill + bounded episodic token cache + NVMe L4</td><td>27.19 MiB flat cold register from 4K to 128K on Qwen4-35B-A3B (109 MiB flat VRAM in hkv_cuda_l4 v1.1)</td><td>Non-OSI MITNC-1.0 license excludes Anthropic; drew community skepticism on long-context recall fidelity</td></tr>
+            
+            <tr><td>Inferrax (erfanzar/inferrax)</td><td>MIT · Rust + Metal 4.1 (Apple Silicon MLX SafeTensors)</td><td>Read-only mmap + bounded selective MoE expert residency + DFlash2 speculative decoding</td><td>Runs Mistral 5 95B MoE in 23.19 GiB unified memory with zero macOS swap (1.55x–3.37x over MLX)</td><td>Optimizes MoE weight residency rather than 1M-token NVMe KV-cache offloading or session resume</td></tr>
+            
+            <tr><td>Stock Apple MLX (Full KV)</td><td>MIT · Apple Silicon unified memory (baseline)</td><td>Exact uncompressed/quantized full KV cache resident in GPU unified memory</td><td>Exact every-token attention (554.3 tok/s prefill, 36.4 tok/s decode at 1M Qwen4 on 128 GiB M5 Max)</td><td>25.00 GiB KV alone (57.60 GiB peak GPU) at 1M Qwen4—exceeds default GPU limits on 48–64 GiB Macs; 31m 45s cold re-prefill</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>If you run long-context local coding agents or 1M-token document workflows on 48–128 GiB Apple Silicon Macs (or test DeepSeek-V3 MLA cold storage in PyTorch), HorizonKV v0.7.0 is ready to benchmark right now—especially with l4_frac=1.0, mode=&#34;auto&#34; layerwise prefill, and AES-256-GCM encrypted session save/resume. If you need peak Metal FlashDecode latency on GQA/MHA with WHT-4/3 residuals or production multi-GPU CUDA serving, wait for v0.8.0&#39;s fused kernels and independent CUDA cluster receipts.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Install HorizonKV v0.7.0 and attach Zero-Drop Moment Residuals + WHT-4 NVMe KV offloading in MLX</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Install directly from GitHub (Zig 0.17+ optional for native SIMD + AES-256-GCM)
+pip install git+https://github.com/ashhart/HKV.git
+
+# 2. Check native Zig core, Metal device, and adapters
+hkv info
+
+# 3. Run zero-drift layerwise prefill from the CLI (l4-frac 1.0 archives all KV groups)
+hkv run mlx-community/Qwen2.5-7B-Instruct-1M-4bit \
+  --nvme-dir /tmp/hkv_l4 --l4-frac 1.0 --prefill-mode auto \
+  -p &#34;Summarize the architecture and flag regressions&#34;
+
+# 4. Or attach v0.7.0 Zero-Drop Moment Residuals + WHT-4 in Python
+python3 - &lt;&lt; &#39;EOF&#39;
+import mlx.core as mx, horizonkv
+from mlx_lm import load, generate
+
+model, tok = load(&#34;mlx-community/Qwen2.5-7B-Instruct-1M-4bit&#34;)
+horizonkv.attach(
+    model,
+    nvme_dir=&#34;/tmp/hkv_l4&#34;,
+    l4_frac=1.0,
+    value_residual=True,   # Zero-Drop Moment Residual (0 B extra on absorbed MLA)
+    cold_quant=&#34;wht4&#34;,     # &#34;int8&#34; (default), &#34;wht4&#34; (~3.9x vs fp16), or &#34;wht3&#34; (~5.1x)
+    encrypt_l4=True,
+)
+cache = model.make_cache()
+print(horizonkv.cache_stats(cache))
+EOF</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>What changed in HorizonKV v0.7.0 compared to the initial December 26 release?</h3>
+          <p>v0.7.0 wires Zero-Drop Moment Residuals, streaming mean-centered Walsh-Hadamard 4-bit/3-bit cold KV quantization (with zero-padding Zig SIMD chunking for head dimensions like 96), and Theorem 2b tightened output L2 error certificates across MLX MLA, MLX dense MHA/GQA, and PyTorch/CUDA/MPS DeepSeek-V3 MLA—alongside a formal Technical Report and 342 passing native tests.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How much memory does HorizonKV actually use at 1M tokens on Qwen4-35B-A3B?</h3>
+          <p>HorizonKV keeps active full-attention GPU KV at 51.83 MiB (comprising the ~10 MiB cold-index layer plus ~41 MiB active decode working set, corrected from the original 10 MiB launch figure) compared to 25.00 GiB in stock Apple MLX, bringing peak GPU memory down from 57.60 GiB to ~30.97 GiB while storing 10.71 GiB of cold int8 blocks on NVMe.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Does HorizonKV require model retraining or work with standard GQA models like Llama and Qwen?</h3>
+          <p>It requires zero weight retraining and attaches directly to frozen models via horizonkv.attach(). It supports Llama, Qwen2/3, Mistral, Phi-3.5, Gemma3, Qwen4-35B-A3B, and DeepSeek/Kimi MLA—just pass l4_frac=1.0 on standard GQA models so all KV groups are archived instead of the 50% default.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Is HorizonKV v0.7.0 ready for production multi-GPU NVIDIA CUDA clusters?</h3>
+          <p>Not yet for turnkey cluster deployments. While v0.7.0 includes a PyTorch/CUDA/MPS DeepSeek-V3 MLA backend with validated handoff checksums and synthetic lookup receipts, pretrained multi-billion CUDA LLM runs and live multi-GPU vLLM cluster benchmarks remain unmeasured external-hardware work, and fused Metal/CUDA FlashDecode kernels for WHT residuals are targeted for v0.8.0.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#AI Tools</span><span class="tag">#KV Cache</span><span class="tag">#Local LLMs</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://github.com/ashhart/HKV/releases/tag/v0.7.0" target="_blank" rel="noopener">GitHub (ashhart/HKV v0.7.0)</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="anomalyco-bloodshot-mit-code-first-film-studio-blood-coding-agents.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Bloodshot Surges Past 4,600 GitHub Stars: Anomaly&#39;s MIT Code-First Film Studio Compiles 3D Path-Traced Films Into ~5 MB Binaries for Coding Agents</span>
+          <span class="related-meta">Dec 28, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="google-deepmind-cryptanalysis-safeguards-gemini-carbon-neon-pqc.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Google DeepMind Rolls Out Dedicated Cryptanalysis Safeguards for Gemini Carbon &amp; Neon Alongside Prohibited Use Policy Update</span>
+          <span class="related-meta">Dec 27, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="inclusionai-ling-3-3-flash-mit-560b-multimodal-moe-1m-context-csa.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">InclusionAI Open-Sources Ling-3.3-flash Under MIT: 560B/25B Multimodal MoE Adds Compressed Sparse Attention, 1M Context &amp; 2.75x Long-Input Throughput</span>
+          <span class="related-meta">Dec 27, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://github.com/ashhart/HKV" target="_blank" rel="noopener">Primary Source: GitHub Repository — ashhart/HKV (HorizonKV v0.7.0, MIT License) ↗</a></li>
+          
+          <li><a href="https://github.com/ashhart/HKV/releases/tag/v0.7.0" target="_blank" rel="noopener">Official Release Notes: HorizonKV v0.7.0 (Cross-Architecture Residuals, WHT-4/3 &amp; Theorem 2b) ↗</a></li>
+          
+          <li><a href="https://maccus.fr/en/horizonkv-qwen4-mac-cache/" target="_blank" rel="noopener">Independent Audit: Maccus — HorizonKV&#39;s 10 MB Cache for Qwen4 on a Mac Was Really 51 MB ↗</a></li>
+          
+          <li><a href="https://xerj.org/science/horizonkv-kv-cache-1m-context" target="_blank" rel="noopener">Technical Breakdown: XERJ — HorizonKV KV Cache: 25 GiB to 10 MiB at 1M Tokens ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/symbolia-hybrid-cls-v2-constant-memory-kv-cache-fast-weight-prefill-qwen4.html" target="_blank" rel="noopener">Related on TechPulse Wire: Hybrid CLS-v2 Surges Past 915 GitHub Stars: O(1) 27.19 MiB KV-Cache Register for Qwen4-35B ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/inferrax-rust-metal-4-1-llm-engine-mistral-5-95b-moe-23-gib-apple-silicon.html" target="_blank" rel="noopener">Related on TechPulse Wire: Inferrax: Open-Source Rust &amp; Metal 4.1 Engine Runs Mistral 5 95B MoE in 23.19 GiB on Apple Silicon ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html" target="_blank" rel="noopener">Related on TechPulse Wire: Alibaba Releases Qwen4-35B-A3B: Open Multimodal MoE With 1M Context &amp; On-Device Support ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
