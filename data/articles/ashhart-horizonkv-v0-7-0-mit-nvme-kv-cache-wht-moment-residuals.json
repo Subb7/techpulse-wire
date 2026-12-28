@@ -87,31 +87,31 @@
   },
   "resources": [
     {
-      "title": "Primary Source: GitHub Repository — ashhart/HKV (HorizonKV v0.7.0, MIT License)",
+      "label": "Primary Source: GitHub Repository — ashhart/HKV (HorizonKV v0.7.0, MIT License)",
       "url": "https://github.com/ashhart/HKV"
     },
     {
-      "title": "Official Release Notes: HorizonKV v0.7.0 (Cross-Architecture Residuals, WHT-4/3 & Theorem 2b)",
+      "label": "Official Release Notes: HorizonKV v0.7.0 (Cross-Architecture Residuals, WHT-4/3 & Theorem 2b)",
       "url": "https://github.com/ashhart/HKV/releases/tag/v0.7.0"
     },
     {
-      "title": "Independent Audit: Maccus — HorizonKV's 10 MB Cache for Qwen4 on a Mac Was Really 51 MB",
+      "label": "Independent Audit: Maccus — HorizonKV's 10 MB Cache for Qwen4 on a Mac Was Really 51 MB",
       "url": "https://maccus.fr/en/horizonkv-qwen4-mac-cache/"
     },
     {
-      "title": "Technical Breakdown: XERJ — HorizonKV KV Cache: 25 GiB to 10 MiB at 1M Tokens",
+      "label": "Technical Breakdown: XERJ — HorizonKV KV Cache: 25 GiB to 10 MiB at 1M Tokens",
       "url": "https://xerj.org/science/horizonkv-kv-cache-1m-context"
     },
     {
-      "title": "Related on TechPulse Wire: Hybrid CLS-v2 Surges Past 915 GitHub Stars: O(1) 27.19 MiB KV-Cache Register for Qwen4-35B",
+      "label": "Related on TechPulse Wire: Hybrid CLS-v2 Surges Past 915 GitHub Stars: O(1) 27.19 MiB KV-Cache Register for Qwen4-35B",
       "url": "https://subb7.github.io/techpulse-wire/posts/symbolia-hybrid-cls-v2-constant-memory-kv-cache-fast-weight-prefill-qwen4.html"
     },
     {
-      "title": "Related on TechPulse Wire: Inferrax: Open-Source Rust & Metal 4.1 Engine Runs Mistral 5 95B MoE in 23.19 GiB on Apple Silicon",
+      "label": "Related on TechPulse Wire: Inferrax: Open-Source Rust & Metal 4.1 Engine Runs Mistral 5 95B MoE in 23.19 GiB on Apple Silicon",
       "url": "https://subb7.github.io/techpulse-wire/posts/inferrax-rust-metal-4-1-llm-engine-mistral-5-95b-moe-23-gib-apple-silicon.html"
     },
     {
-      "title": "Related on TechPulse Wire: Alibaba Releases Qwen4-35B-A3B: Open Multimodal MoE With 1M Context & On-Device Support",
+      "label": "Related on TechPulse Wire: Alibaba Releases Qwen4-35B-A3B: Open Multimodal MoE With 1M Context & On-Device Support",
       "url": "https://subb7.github.io/techpulse-wire/posts/alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html"
     }
   ],
