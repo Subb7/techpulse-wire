@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Bloodshot Surges Past 4,600 GitHub Stars: Anomaly&#39;s MIT Code-First Film Studio Compiles 3D Path-Traced Films Into ~5 MB Binaries for Coding Agents — TechPulse Wire</title>
+  <meta name="description" content="Anomaly (the team behind OpenCode and the Blood language) has open-sourced Bloodshot under the MIT license, surging past 4,619 GitHub stars and 234 forks in just over two days with a code-first film studio built for filmmakers and AI coding agents. Compiling 3D modeling, MetalRT/WGSL path tracing, physics simulation, 2D compositing, and BS.1770-4 audio mastering into ~5 MB deterministic native binaries, it ships with live --set parameter overrides and an agent SKILL.md—while warning of zero backward compatibility before 1.0." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/anomalyco-bloodshot-mit-code-first-film-studio-blood-coding-agents.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Bloodshot Surges Past 4,600 GitHub Stars: Anomaly&#39;s MIT Code-First Film Studio Compiles 3D Path-Traced Films Into ~5 MB Binaries for Coding Agents" />
+  <meta property="og:description" content="Anomaly (the team behind OpenCode and the Blood language) has open-sourced Bloodshot under the MIT license, surging past 4,619 GitHub stars and 234 forks in just over two days with a code-first film studio built for filmmakers and AI coding agents. Compiling 3D modeling, MetalRT/WGSL path tracing, physics simulation, 2D compositing, and BS.1770-4 audio mastering into ~5 MB deterministic native binaries, it ships with live --set parameter overrides and an agent SKILL.md—while warning of zero backward compatibility before 1.0." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/anomalyco-bloodshot-mit-code-first-film-studio-blood-coding-agents.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Bloodshot Surges Past 4,600 GitHub Stars: Anomaly's MIT Code-First Film Studio Compiles 3D Path-Traced Films Into ~5 MB Binaries for Coding Agents",
+  "description": "Anomaly (the team behind OpenCode and the Blood language) has open-sourced Bloodshot under the MIT license, surging past 4,619 GitHub stars and 234 forks in just over two days with a code-first film studio built for filmmakers and AI coding agents. Compiling 3D modeling, MetalRT/WGSL path tracing, physics simulation, 2D compositing, and BS.1770-4 audio mastering into ~5 MB deterministic native binaries, it ships with live --set parameter overrides and an agent SKILL.md—while warning of zero backward compatibility before 1.0.",
+  "datePublished": "2026-12-28T01:15:00Z",
+  "dateModified": "2026-12-28T01:15:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/anomalyco-bloodshot-mit-code-first-film-studio-blood-coding-agents.html"
+  },
+  "articleSection": "Trending Repos",
+  "keywords": "Trending Repos, AI Video, Coding Agents",
+  "citation": "https://github.com/anomalyco/bloodshot"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Anomaly's Bloodshot and how is it different from Blender or AI video generators?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bloodshot (anomalyco/bloodshot) is an MIT-licensed, code-first film studio written in the Blood language. Instead of GUI timelines or non-deterministic diffusion video models, you define 3D meshes, OpenPBR materials, physics simulations, 2D motion graphics, and BeatGrid audio in code, compiling each film into a single ~5 MB deterministic native binary."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do AI coding agents like Claude Code, Codex, or OpenCode iterate on Bloodshot films?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bloodshot ships a dedicated skills/bloodshot/SKILL.md guide alongside millisecond CPU checks for clipping, overlaps, and pops, pixel inspection (--pick), API lookup (catalog), render measurement (measure/qa), and typed --set CLI overrides that let agents tweak lighting or material parameters without recompiling."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which operating systems and GPUs does Bloodshot v0.1.1 support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bloodshot v0.1.1 ships signed standalone CLI builds for macOS arm64 (Apple Silicon with hardware MetalRT path tracing) and Linux x86_64 (headless CPU/WGSL), available via curl, Homebrew, and Arch Linux AUR. Windows x64 support is currently experimental and requires building from source."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Bloodshot ready for production client pipelines?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet for long-term maintenance. Anomaly explicitly warns in the README that Bloodshot is early (0.1.0/0.1.1, targeting Blood 0.0.23) and will change heavily with no backward compatibility before 1.0, so it is best suited for prototypes, deterministic motion experiments, and agentic video R&D."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#trending-repos">Trending Repos</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #ef4444">Trending Repos</span>
+      
+      <span class="meta-dot">Dec 28, 2026 · 6 min read</span>
+    </div>
+
+    <h1>Bloodshot Surges Past 4,600 GitHub Stars: Anomaly&#39;s MIT Code-First Film Studio Compiles 3D Path-Traced Films Into ~5 MB Binaries for Coding Agents</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/anomalyco-bloodshot-mit-code-first-film-studio-blood-coding-agents.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Anomaly (the team behind OpenCode and the Blood language) has open-sourced Bloodshot under the MIT license, surging past 4,619 GitHub stars and 234 forks in just over two days with a code-first film studio built for filmmakers and AI coding agents. Compiling 3D modeling, MetalRT/WGSL path tracing, physics simulation, 2D compositing, and BS.1770-4 audio mastering into ~5 MB deterministic native binaries, it ships with live --set parameter overrides and an agent SKILL.md—while warning of zero backward compatibility before 1.0.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>4,619 GitHub Stars &amp; 234 Forks in ~51 Hours:</strong> Released under the MIT license by Anomaly (anomalyco/bloodshot) on December 25 with standalone v0.1.1 CLI builds, Bloodshot has crossed 4,619 stars and 234 forks as part of the first viral wave of projects written in the Blood language.</li>
+        
+        <li><strong>Full 3D, 2D &amp; Audio Studio in ~5 MB Deterministic Binaries:</strong> Each film compiles to a single ~5 MB native binary that renders every frame independently from its timestamp—unifying procedural 3D meshes, sparse SDF sculpting (up to 1024³), MetalRT and CPU/WGSL path tracing, physics simulations, 2D compositing, and BS.1770-4 audio mastering.</li>
+        
+        <li><strong>Engineered Specifically for AI Coding Agents:</strong> Bloodshot ships an agent filmmaking guide (skills/bloodshot/SKILL.md), millisecond CPU pre-render checks for clipping and overlaps, pixel inspection (--pick), API discovery (catalog), automated QA (measure/qa), and live --set parameter overrides without recompiling.</li>
+        
+        <li><strong>Signed Standalone CLIs for macOS &amp; Linux:</strong> v0.1.1 distributes notarized macOS arm64 (Apple Silicon MetalRT) and ed25519-signed Linux x86_64 binaries via curl installer, Homebrew (anomalyco/tap/bloodshot), and Arch AUR (bloodshot-bin), alongside flagship examples like the 160-line path-traced Celadon film.</li>
+        
+        <li><strong>Watch Out For:</strong> The README explicitly warns that Bloodshot is early (0.1.0/0.1.1, targeting Blood 0.0.23) with no backward compatibility before 1.0; Windows x64 is experimental source-only; Linux/Windows still require wgpu-native, FFmpeg, and system media/font libraries; and full 3D path-traced clips remain far slower to render than flat 2D motion graphics.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Anomaly—the developer studio behind OpenCode and the new Blood programming language—has open-sourced Bloodshot (anomalyco/bloodshot) under the MIT license, surging past 4,619 GitHub stars and 234 forks by December 28, 2026 (just over 51 hours after its December 25 initial launch and v0.1.1 CLI release). Arriving alongside Context.dev&#39;s 26 MB Blood Browser, Bloodshot represents the second breakout project in Blood&#39;s first wave, aiming to replace five separate GUI media tools with a single code-first film studio.
+
+Instead of exporting fragile project files across Blender, After Effects, Premiere, and a DAW, developers and AI coding agents write scenes, materials, animations, edits, and sound synthesis directly in Blood. Each film compiles into a single roughly 5 MB native executable (relying only on system frameworks on macOS, with optional Open Image Denoise, and wgpu-native, FFmpeg, and system media/font libraries on Linux and Windows). Every frame renders independently from its timestamp, guaranteeing deterministic pixel and audio output so frames can be previewed, verified, or split across machines in any order.
+
+Out of the box, Bloodshot v0.1.1 packs procedural 3D modeling (lathes, sweeps, lofts, splines, subdivision, and parallel sparse SDF sculpting/booleans up to 1024³), 16-bit procedural PBR textures, glTF/GLB I/O, hardware-accelerated MetalRT path tracing on Apple Silicon (plus headless Linux CPU/WGSL), OpenPBR shading with AgX/OCIO film-stock grading, physics simulations (fluids, fire/smoke, fracture, hair, foliage, and lip-sync viseme rigging), 2D kinetic typography and tracking, multi-track H.264/HEVC/ProRes/EXR delivery, and a shared BeatGrid clock that locks picture cues to synthesized foley and BS.1770-4 loudness mastering.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Most AI video workflows today sit at two awkward extremes: end-to-end diffusion video models that produce uneditable, flickering pixels, or heavy Python/Blender pipelines that require complex environment orchestration and slow trial-and-error loops. Bloodshot takes a third path that pairs naturally with frontier coding agents like Claude Code, Codex, and OpenCode—treating an entire film as a self-contained, testable software artifact.
+
+The project&#39;s agent-ergonomics design is where it stands out from traditional creative-coding libraries. Rather than forcing an agent to blindly render a full 60 fps movie to spot a broken layout, Bloodshot lets agents check every frame on the CPU in milliseconds for clipping, overlaps, and audio/visual pops, inspect individual pixels with --pick, search the API via catalog, run measure and qa passes, and iterate on lighting or material lookdev with live --set overrides (such as --set glaze=0.4 --set key_width=4.8) without recompiling. Shipping a dedicated skills/bloodshot/SKILL.md file means coding agents can immediately learn the studio&#39;s idioms.
+
+Even so, builders should treat Bloodshot as an exciting early-alpha experiment rather than a drop-in production studio. Its README prominently warns that 0.1.x will undergo breaking changes with zero backward compatibility before 1.0, and the underlying Blood 0.0.23 compiler itself is still young. Teams on Windows x64 face experimental source builds, Linux deployments still need wgpu-native and FFmpeg installed, and while 2D motion renders finish in seconds, full 3D path-traced sequences still demand serious GPU time and human visual review.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Bloodshot vs. Recent Code-Driven &amp; Agentic Video Tools (Dec 2026) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Project</th><th>License &amp; Stack</th><th>Core Capabilities</th><th>Agent Iteration Loop</th><th>Key Trade-Off</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Anomaly Bloodshot (v0.1.1)</td><td>MIT · Blood 0.0.23 (~5 MB compiled film binary)</td><td>3D modeling/SDFs, MetalRT/WGSL path tracing, physics sim, 2D motion, multi-track edit, BS.1770-4 audio</td><td>SKILL.md, CPU clipping/pop checks, --pick, catalog, measure/qa, live --set overrides without recompile</td><td>Early 0.1.x (no backward compatibility before 1.0); experimental Windows x64; Blood compiler is young</td></tr>
+            
+            <tr><td>Cinetic v3 (Leonxlnx/cinetic)</td><td>MIT · Renderer-agnostic motion design skill</td><td>1080p60 launch films, kinetic typography, motion graphics, scoring, and editable web/code source</td><td>Directs Claude Code &amp; Codex CLI to script, animate, pace-check, and export editable code</td><td>Focused on 2D/web motion design rather than native 3D path tracing or fluid/fracture simulation</td></tr>
+            
+            <tr><td>NVIDIA Nano Code2Video (NVlabs/nanolize)</td><td>Apache-2.0 · Python + Blender Slurm harness + nano-skill</td><td>Procedural 3D film generation via Blender scenes with multi-agent orchestration</td><td>Lean-code nano-skill cuts session tokens 68.7% and model spend 53.2% across 23 procedural tests</td><td>Requires full Blender runtime and Slurm/Python stack rather than a single 5 MB deterministic binary</td></tr>
+            
+            <tr><td>Meta Muse Video 2 (API)</td><td>Proprietary · Cloud diffusion video API ($0.08/sec)</td><td>4–30s 720p photoreal audio-video generation with synchronized dialogue &amp; SFX</td><td>Ships Markdown skill files for coding-agent storyboard orchestration</td><td>Pixel-level generation (not deterministic code); per-second cloud billing and closed weights</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>If you build product launch trailers, procedural 3D explainers, or agent-generated motion graphics on Apple Silicon or Linux x86_64, Bloodshot is worth testing today—start with the signed CLI or clone the repo to run the 160-line Celadon 3D cup and Copper Relay 2D/audio examples, and feed skills/bloodshot/SKILL.md to your coding agent. Just pin your Bloodshot/Blood versions inside a throwaway prototype branch and expect breaking API renames before 1.0.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Install Bloodshot CLI (macOS arm64 / Linux x86_64) and render a deterministic 1080p frame with live --set overrides</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># Option A: Install standalone signed CLI (macOS arm64 or Linux x86_64)
+curl -fsSL https://anoma.ly/release/bloodshot/cli/stable/install | sh
+# (Or on macOS/Linux via Homebrew: brew install anomalyco/tap/bloodshot)
+
+# Option B: Clone repo and build the 160-line path-traced Celadon flagship example
+git clone https://github.com/anomalyco/bloodshot.git &amp;&amp; cd bloodshot
+./scripts/bloodshot setup
+./scripts/bloodshot build celadon
+
+# Render frame 57 at 1080p, then tweak glaze and lighting without recompiling
+./target/celadon --still target/cup.png --at f57
+./target/celadon --still target/cup_warm.png --at f57 --set glaze=0.4 --set key_width=4.8
+
+# Render the full 2-second 1080p60 film (or try 2D + 120 BPM audio with copper_relay)
+./scripts/bloodshot render celadon</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>What is Anomaly&#39;s Bloodshot and how is it different from Blender or AI video generators?</h3>
+          <p>Bloodshot (anomalyco/bloodshot) is an MIT-licensed, code-first film studio written in the Blood language. Instead of GUI timelines or non-deterministic diffusion video models, you define 3D meshes, OpenPBR materials, physics simulations, 2D motion graphics, and BeatGrid audio in code, compiling each film into a single ~5 MB deterministic native binary.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How do AI coding agents like Claude Code, Codex, or OpenCode iterate on Bloodshot films?</h3>
+          <p>Bloodshot ships a dedicated skills/bloodshot/SKILL.md guide alongside millisecond CPU checks for clipping, overlaps, and pops, pixel inspection (--pick), API lookup (catalog), render measurement (measure/qa), and typed --set CLI overrides that let agents tweak lighting or material parameters without recompiling.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Which operating systems and GPUs does Bloodshot v0.1.1 support?</h3>
+          <p>Bloodshot v0.1.1 ships signed standalone CLI builds for macOS arm64 (Apple Silicon with hardware MetalRT path tracing) and Linux x86_64 (headless CPU/WGSL), available via curl, Homebrew, and Arch Linux AUR. Windows x64 support is currently experimental and requires building from source.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Is Bloodshot ready for production client pipelines?</h3>
+          <p>Not yet for long-term maintenance. Anomaly explicitly warns in the README that Bloodshot is early (0.1.0/0.1.1, targeting Blood 0.0.23) and will change heavily with no backward compatibility before 1.0, so it is best suited for prototypes, deterministic motion experiments, and agentic video R&amp;D.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Trending Repos</span><span class="tag">#AI Video</span><span class="tag">#Coding Agents</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://github.com/anomalyco/bloodshot" target="_blank" rel="noopener">GitHub (anomalyco/bloodshot)</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="google-deepmind-cryptanalysis-safeguards-gemini-carbon-neon-pqc.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Google DeepMind Rolls Out Dedicated Cryptanalysis Safeguards for Gemini Carbon &amp; Neon Alongside Prohibited Use Policy Update</span>
+          <span class="related-meta">Dec 27, 2026 · 5 min read</span>
+        </a>
+        
+        <a class="related-card" href="inclusionai-ling-3-3-flash-mit-560b-multimodal-moe-1m-context-csa.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">InclusionAI Open-Sources Ling-3.3-flash Under MIT: 560B/25B Multimodal MoE Adds Compressed Sparse Attention, 1M Context &amp; 2.75x Long-Input Throughput</span>
+          <span class="related-meta">Dec 27, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="cmu-flashcua-open-source-100ms-real-time-computer-use-vlms-skydive.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">CMU Releases FlashCUA: Open-Source Stack Runs Off-the-Shelf VLMs at ~100 ms Latency for Real-Time Computer Use—2.3x Faster Than Skydive</span>
+          <span class="related-meta">Dec 27, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://github.com/anomalyco/bloodshot" target="_blank" rel="noopener">Primary Source: GitHub Repository — anomalyco/bloodshot (MIT License, v0.1.1) ↗</a></li>
+          
+          <li><a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener">Official Language Repo: Anomaly — Blood Programming Language (anomalyco/blood) ↗</a></li>
+          
+          <li><a href="https://xerj.org/science/bloodshot-film-studio" target="_blank" rel="noopener">Technical Breakdown: XERJ — Bloodshot v0.1.0: 5 MB Binary Film Studio in Blood ↗</a></li>
+          
+          <li><a href="https://theproletimes.com/en/2026/12/26/bloods-first-wave-a-film-studio-a-browser-a-canvas" target="_blank" rel="noopener">Ecosystem Context: The Prole Times — Blood&#39;s First Wave: A Film Studio, a Browser, a Canvas ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/context-dev-blood-browser-26mb-headless-browser-mcp-playwright-chromium.html" target="_blank" rel="noopener">Related on TechPulse Wire: Blood Browser Surges Past 1,700 GitHub Stars (26 MB MIT Headless Browser in Blood) ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/cinetic-v3-open-source-motion-design-skill-coding-agents-github-trending.html" target="_blank" rel="noopener">Related on TechPulse Wire: Cinetic v3 Surges Past 5,000 GitHub Stars: MIT Motion Design Skill for Coding Agents ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/nvidia-nano-code2video-nanolize-open-source-3d-video-agent-harness-nano-skill.html" target="_blank" rel="noopener">Related on TechPulse Wire: NVIDIA Open-Sources Nano Code2Video &amp; Nanolize: Code-Driven 3D Films &amp; 68.7% Token Savings ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>

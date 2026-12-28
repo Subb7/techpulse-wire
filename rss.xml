@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Bloodshot Surges Past 4,600 GitHub Stars: Anomaly&#x27;s MIT Code-First Film Studio Compiles 3D Path-Traced Films Into ~5 MB Binaries for Coding Agents</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/anomalyco-bloodshot-mit-code-first-film-studio-blood-coding-agents.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/anomalyco-bloodshot-mit-code-first-film-studio-blood-coding-agents.html</guid>
+      <pubDate>2026-12-28T01:15:00Z</pubDate>
+      <description>Anomaly (the team behind OpenCode and the Blood language) has open-sourced Bloodshot under the MIT license, surging past 4,619 GitHub stars and 234 forks in just over two days with a code-first film studio built for filmmakers and AI coding agents. Compiling 3D modeling, MetalRT/WGSL path tracing, physics simulation, 2D compositing, and BS.1770-4 audio mastering into ~5 MB deterministic native binaries, it ships with live --set parameter overrides and an agent SKILL.md—while warning of zero backward compatibility before 1.0.</description>
+      <category>trending-repos</category>
+    </item>
+    <item>
       <title>Google DeepMind Rolls Out Dedicated Cryptanalysis Safeguards for Gemini Carbon &amp; Neon Alongside Prohibited Use Policy Update</title>
       <link>https://subb7.github.io/techpulse-wire/posts/google-deepmind-cryptanalysis-safeguards-gemini-carbon-neon-pqc.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/google-deepmind-cryptanalysis-safeguards-gemini-carbon-neon-pqc.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-20T18:35:00Z</pubDate>
       <description>Published on GitHub by the-shop/mitnc on December 19, 2026, the MIT + NO CLAUDE (MITNC-1.0) source-available license has crossed 10,783 stars and 288 forks in roughly 29 hours as backlash grows over Anthropic&#x27;s December 18 decision to block public LLM pretraining research on its next Opus model. Granting standard MIT rights to everyone except Anthropic, its crawlers, and its training pipelines—and citing Article 4(3) of EU Directive 2019/790—the license explicitly warns maintainers that it is not OSI-approved open source and remains legally untested.</description>
       <category>trending-repos</category>
-    </item>
-    <item>
-      <title>NVIDIA Releases Nemotron-Labs Cascade-3 (30B-A3B): Open Hybrid Mamba-MoE Coding Model With 1M Context &amp; 85.3 Terminal-Bench 2.1</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/nvidia-nemotron-labs-cascade-3-30b-a3b-open-agentic-coding-model.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/nvidia-nemotron-labs-cascade-3-30b-a3b-open-agentic-coding-model.html</guid>
-      <pubDate>2026-12-20T13:05:00Z</pubDate>
-      <description>NVIDIA Research has released Nemotron-Labs Cascade-3 (30B-A3B), an open-weight hybrid Mamba-MoE coding model under OpenMDW-1.1 that activates roughly 3B of its 31.6B parameters per token across a 1,048,576-token context window. Trained across nearly 1 million agentic coding environments with Cascade RL and multi-domain on-policy distillation, it scores 85.3 on Terminal-Bench 2.1, 75.7 on SWE-bench Verified, and leads its open peer group on NL2Repo (55.6) and CyberGym (74.5).</description>
-      <category>ai-models</category>
     </item>
   </channel>
 </rss>
