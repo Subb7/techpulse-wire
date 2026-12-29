@@ -1,0 +1,137 @@
+{
+  "id": "anthropic-removes-umber-finch-claude-desktop-device-scanner-audit-tool",
+  "slug": "anthropic-removes-umber-finch-claude-desktop-device-scanner-audit-tool",
+  "category": "ai-tools",
+  "source_type": "security-investigation",
+  "title": "Anthropic Removes Hidden 'Umber Finch' Device Scanner From Claude Desktop (v20.3155.2) After Backlash — Plus Open-Source Local Audit Tool",
+  "summary": "Anthropic has stripped its undisclosed server-activated device-scanning module, Umber Finch, from Claude Desktop v20.3155.2 and v19.39161.8 after reverse-engineering researchers revealed an encrypted 255 KB WebAssembly payload capable of running 153 Windows system queries across 136 fields. Alongside Anthropic's confirmation that the test targeted account farms and resellers without reading chats, a new zero-network open-source audit script (LayoutXML/Umber-Finch-check) now lets developers inspect local logs and state files to see if the scanner ever ran on their machine.",
+  "tags": [
+    "Claude Desktop",
+    "AI Security",
+    "Developer Privacy"
+  ],
+  "source_name": "LiteLoaderCC, LayoutXML, The Next Web & SC World",
+  "source_url": "https://github.com/LiteLoaderCC/claude-risk-control-report",
+  "published_at": "2026-12-29T01:20:00Z",
+  "display_date": "Dec 29, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "What Happened",
+      "text": "Between December 15 and December 28, 2026, Claude Desktop shipped an encrypted binary (resources/umber-finch.bin) that remained inert on disk until Anthropic's servers sent a 32-byte AES-256-GCM decryption key and checklist roughly 30 seconds after sign-in."
+    },
+    {
+      "label": "What the Scanner Could Query",
+      "text": "When LiteLoaderCC researchers decrypted and ran the 61,712-byte WebAssembly payload offline on Windows, it executed 153 native system queries producing a 136-field (8,291-byte) report covering TPM endorsement keys, Secure Boot, machine GUID, antivirus status, usernames, open network ports, proxy/DNS/hosts changes, debugging tools (Frida, MinHook, Sandboxie), and 5-second keyboard/mouse event counts—without logging actual keystrokes or reading chat text."
+    },
+    {
+      "label": "Anthropic's Response & Removal",
+      "text": "Anthropic engineer Addy Osmani confirmed the mechanism was a targeted anti-abuse test to catch account farms and unauthorized resellers, stated it did not read chats, and announced it had been disabled. On December 28, Anthropic shipped Claude Desktop v20.3155.2 and v19.39161.8, where LiteLoaderCC verified zero remaining references to umber-finch.bin, device_check_token, or remote gate 4002574122 across both macOS and Windows installers."
+    },
+    {
+      "label": "Check Your Own Machine Offline",
+      "text": "Hours after the removal, developer Rokas published LayoutXML/Umber-Finch-check (120+ GitHub stars in five hours), a read-only Python 3.9+ script with zero network calls that inspects local Claude Desktop folders and logs for umber-finch.json, worker-forked log lines, and attestation/report records."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "Finding no local trace is not absolute proof the scanner never ran, because logs rotate and Anthropic's server did not always request all three local record files; additionally, LayoutXML/Umber-Finch-check has not yet been live-tested on Windows or Linux. Never attach umber-finch*.json files to public GitHub issues—they can contain keys and an account ID hash—and note that LiteLoaderCC's audit also documents separate telemetry channels in Claude Code CLI (which still contacts api.anthropic.com even when ANTHROPIC_BASE_URL points to a proxy) and Claude for Android."
+    }
+  ],
+  "what_happened": "On December 28, 2026, Anthropic removed an undisclosed device-inspection module codenamed Umber Finch from Claude Desktop in stable releases 20.3155.2 and 19.39161.8, following a detailed reverse-engineering report by the open-source LiteLoaderCC project (researcher WildVariable) and widespread coverage from BleepingComputer, The Next Web, Cybernews, and SC World.\n\nAccording to LiteLoaderCC's technical teardown and installer audits, the encrypted module shipped between December 15 and December 28 across four Claude Desktop series: 19.28495.x, 19.39161.0 through 19.39161.7, 19.56994.x, and 20.3155.0 through 20.3155.1. On disk, resources/umber-finch.bin grew from 191,337 bytes in version 19.39161.4 to 255,597 bytes in version 20.3155.1 and stayed inert without server instructions. In a live Windows login capture on December 25, researchers observed Claude Desktop posting to /api/organizations/{org}/device_check_token roughly 30 seconds after sign-in. The server returned a 1,136-byte JSON payload containing a 64-character challenge, a 26-item checklist, and a 670-byte base64url-encoded grant whose first 32 bytes unlocked a block inside umber-finch.bin via AES-256-GCM, revealing an 814-byte descriptor and a 61,712-byte WebAssembly program.\n\nOffline execution of the full Windows payload triggered 153 native queries across 136 fields (8,291 bytes), including hardware identifiers, TPM endorsement public keys, Secure Boot status, antivirus products, usernames, listening ports, proxy/DNS/hosts settings, hooking or sandbox tools (such as Frida, MinHook, and Sandboxie), and a 5-second tally of keyboard and mouse events (counting activity rather than recording specific keystrokes). In the single live session researchers captured, Anthropic's server requested 26 checks and received 20 readable fields, hardware attestation proof, and an encrypted report; no query for chat content was found, though no user-facing opt-out existed.\n\nAfter public backlash, Anthropic engineer Addy Osmani stated on X that the feature was an anti-abuse test aimed at account farms and resellers, did not read chats, and had been turned off. LiteLoaderCC subsequently verified the official macOS arm64 DMG (279,048,383 bytes) and Windows x64 installer (283,837,600 bytes) for version 20.3155.2 byte-for-byte, confirming zero remaining occurrences of umber-finch.bin, umberFinch, sendUmberFinch, umberFinchAsk, device_check_token, or remote gate 4002574122. Within hours, developer Rokas released LayoutXML/Umber-Finch-check on GitHub so users can audit their own local Claude Desktop logs and state files offline.",
+  "why_it_matters": "For developers and security teams, the Umber Finch episode is a textbook case study in why anti-abuse telemetry inside desktop AI clients crosses an enterprise trust boundary when shipped as an opaque, remotely unlocked binary. Security engineers routinely tolerate standard crash reporting or basic fraud signals, but shipping a 255 KB encrypted WebAssembly payload that can inspect listening ports, hosts files, security software, and loaded instrumentation hooks—with no changelog entry, no documentation, and no toggle—looks structurally identical to spyware in corporate EDR and SOC 2 compliance reviews.\n\nThe broader LiteLoaderCC audit also highlights a deeper architectural reality across AI developer tools: desktop apps, CLIs, and mobile clients each collect different slices of device and environment telemetry that converge server-side around an account UUID and persistent device ID. Even after Claude Desktop 20.3155.2 removed Umber Finch, LiteLoaderCC notes that Claude Code CLI still sends device_id, account_uuid, session_id, working directory, Git state, and environment telemetry—and setting ANTHROPIC_BASE_URL to a third-party proxy does not automatically disable telemetry traffic to api.anthropic.com.\n\nAs coding agents and AI desktop apps gain deep local filesystem, terminal, and MCP permissions, enterprises will increasingly treat AI client binaries like privileged endpoint software—requiring reproducible build inspection, outbound egress monitoring, and explicit vendor disclosure before approving updates.",
+  "comparison": {
+    "title": "Claude Desktop Umber Finch Forensic Traces & Client Telemetry Surface (LiteLoaderCC & Umber-Finch-check)",
+    "headers": [
+      "Client / Local Artifact",
+      "Affected Versions / Scope",
+      "Trigger & Data Collected",
+      "Current Status (Dec 29, 2026)"
+    ],
+    "rows": [
+      [
+        "Claude Desktop: umber-finch.json",
+        "19.28495.x, 19.39161.0-7, 19.56994.x, 20.3155.0-1",
+        "Written right before first server request when remote gate 4002574122 is enabled for the account (Status: Started)",
+        "Removed in v20.3155.2 & v19.39161.8; check local data dir for historical file"
+      ],
+      [
+        "Claude Desktop: [umber-finch] worker forked & umber-finch-2.json",
+        "Same affected Dec 15-28 builds",
+        "Logged when server sends 32-byte AES-256-GCM key to decrypt 61.7 KB Wasm module; umber-finch-2.json written at macOS Apple attestation step (Status: Activated)",
+        "Module and worker call completely removed in v20.3155.2"
+      ],
+      [
+        "Claude Desktop: umber-finch-3.json",
+        "Same affected Dec 15-28 builds",
+        "Written only after Anthropic's server accepts the completed device-check report (Status: Ran)",
+        "Removed in v20.3155.2; never share this file publicly (contains keys/hash)"
+      ],
+      [
+        "Claude Code CLI (v2.1.308-2.1.358)",
+        "Cross-platform CLI (no Umber Finch module found)",
+        "Sends device_id, account_uuid, session_id, working dir, Git state, process/IDE profile, and tengu_init (68 fields); proxy ANTHROPIC_BASE_URL does not auto-disable api.anthropic.com telemetry",
+        "Active standard CLI telemetry; audit egress rules separately"
+      ],
+      [
+        "Claude for Android (v1.261218.19)",
+        "Android APK (separate mobile architecture)",
+        "Third-party Sift anti-fraud (raw Android ID), Anthropic device_check_token (AndroidKeyStore + Play Integrity), plus event/diagnostic SDKs",
+        "Active mobile anti-abuse stack; unaffected by Desktop v20.3155.2 removal"
+      ]
+    ]
+  },
+  "builder_takeaway": "Update Claude Desktop immediately to version 20.3155.2 (or 19.39161.8) across macOS and Windows workstations, then run LayoutXML/Umber-Finch-check offline—after reading its source code—to check whether your local Claude data folder or logs record any historical activation between December 15 and December 28. If your security team manages developer laptops under SOC 2 or strict endpoint policies, do not stop at the desktop update: verify outbound egress rules for Claude Code CLI if you route traffic through an internal gateway, and scrub usernames while never uploading raw umber-finch*.json files if you file any issue reports.",
+  "quick_start": {
+    "label": "Update Claude Desktop & Run Offline Local Audit (macOS / Linux / Windows)",
+    "language": "bash",
+    "code": "# 1. Clone the read-only, zero-network audit script and inspect it before running\ngit clone https://github.com/LayoutXML/Umber-Finch-check.git\ncd Umber-Finch-check\nless umber_finch_check.py\n\n# 2. Run the offline check (requires Python 3.9+, makes zero network calls)\npython3 umber_finch_check.py\n\n# 3. Optional: manually check Claude Desktop local state directories\n# macOS:\nls -la \"$HOME/Library/Application Support/Claude\" | grep -i umber\n# Linux:\nls -la \"$HOME/.config/Claude\" | grep -i umber\n# Note: Do NOT share umber-finch*.json files publicly (may contain keys/account hash)."
+  },
+  "resources": [
+    {
+      "label": "Primary Technical Investigation: LiteLoaderCC/claude-risk-control-report (GitHub)",
+      "url": "https://github.com/LiteLoaderCC/claude-risk-control-report"
+    },
+    {
+      "label": "Open-Source Offline Audit Script: LayoutXML/Umber-Finch-check (GitHub)",
+      "url": "https://github.com/LayoutXML/Umber-Finch-check"
+    },
+    {
+      "label": "The Next Web: Anthropic removes a hidden Claude check that scanned some computers",
+      "url": "https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic"
+    },
+    {
+      "label": "SC World: Anthropic removes hidden scanner from Claude Desktop app",
+      "url": "https://www.scworld.com/brief/anthropic-removes-hidden-scanner-from-claude-desktop-app"
+    },
+    {
+      "label": "Related on TechPulse Wire: LeaderboardCoup — ~10,000 Malicious AI Agent Skills Flooded Vercel's skills.sh",
+      "url": "https://subb7.github.io/techpulse-wire/posts/leaderboardcoup-skills-sh-10000-malicious-ai-agent-skills-infostealer.html"
+    },
+    {
+      "label": "Related on TechPulse Wire: Anthropic Launches Claude Opus 5.6 and Sonnet 5.6 With Multi-Agent Safeguards",
+      "url": "https://subb7.github.io/techpulse-wire/posts/anthropic-claude-opus-5-6-sonnet-5-6-benchmarks-pricing-safeguards.html"
+    },
+    {
+      "label": "Related on TechPulse Wire: METR Embedded Audit of Anthropic — Agent Control & Monitoring Findings",
+      "url": "https://subb7.github.io/techpulse-wire/posts/metr-anthropic-agent-control-alignment-assessment-rogue-deployments-monitoring.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which versions of Claude Desktop contained the Umber Finch scanner, and which versions removed it?",
+      "a": "Umber Finch shipped between December 15 and December 28, 2026 across four Claude Desktop release series: 19.28495.x, 19.39161.0 through 19.39161.7, 19.56994.x, and 20.3155.0 through 20.3155.1. Anthropic removed the encrypted binary and all code references in versions 20.3155.2 and 19.39161.8, verified byte-for-byte by LiteLoaderCC on both macOS and Windows."
+    },
+    {
+      "q": "Did Umber Finch read Claude chats or log typed keystrokes?",
+      "a": "No evidence of chat reading or keystroke logging was found. Both Anthropic's statement and LiteLoaderCC's reverse-engineering report indicate the module did not query chat content, and while the Windows WebAssembly payload counted total keyboard and mouse events over a five-second window, it did not record which specific keys were pressed."
+    },
+    {
+      "q": "How can I check if Umber Finch ever ran on my computer?",
+      "a": "You can inspect your local Claude Desktop data folder and logs offline using LayoutXML/Umber-Finch-check (python3 umber_finch_check.py), which checks for umber-finch.json (started), [umber-finch] worker forked in logs or umber-finch-2.json (activated), and umber-finch-3.json (report accepted by server). Keep in mind that rotated logs or missing files cannot provide 100% proof it never ran."
+    },
+    {
+      "q": "Why did Anthropic put Umber Finch in Claude Desktop in the first place?",
+      "a": "Anthropic engineer Addy Osmani stated publicly on X that the module was an anti-abuse test aimed at detecting automated account farms and unauthorized reselling of Claude access. Because the module was encrypted, remotely unlocked, undocumented, and lacked a user opt-out, developers and security researchers criticized it as spyware-like behavior, prompting Anthropic to disable and remove it."
+    }
+  ]
+}
