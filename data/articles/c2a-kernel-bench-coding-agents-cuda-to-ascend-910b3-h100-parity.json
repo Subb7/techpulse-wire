@@ -1,0 +1,165 @@
+{
+  "id": "c2a-kernel-bench-coding-agents-cuda-to-ascend-910b3-h100-parity",
+  "slug": "c2a-kernel-bench-coding-agents-cuda-to-ascend-910b3-h100-parity",
+  "category": "ai-tools",
+  "source_type": "release",
+  "title": "C2A-Kernel-Bench: Top 4 Coding Agents Pass 91–97% of Real CUDA-to-Ascend NPU Ports, With GPT-6.3 Astra Hitting 1.154x H100 Speed",
+  "summary": "Researchers from Zhejiang University and the University of Chinese Academy of Sciences have released C2A-Kernel-Bench, an open Harbor-compatible benchmark of 115 real-world CUDA and Triton operators ported to physical Huawei Ascend 910B3 NPUs across 1,150 agent trajectories. While four leading models clear 91.3% to 97.4% Pass@1, final hardware speed diverges sharply—and Claude models were excluded after hitting Anthropic's frontier_llm safety interceptor.",
+  "tags": [
+    "Kernel Migration",
+    "Coding Agents",
+    "Benchmarks"
+  ],
+  "source_name": "Zhejiang University & UCAS (arXiv:2612.44332 & GitHub)",
+  "source_url": "https://arxiv.org/html/2612.44332v1",
+  "published_at": "2026-12-29T19:25:00Z",
+  "display_date": "Dec 29, 2026",
+  "read_minutes": 7,
+  "tldr": [
+    {
+      "label": "The Benchmark",
+      "text": "C2A-Kernel-Bench packages 115 production CUDA and Triton operators from 65 open-source repositories (including vLLM, FlashInfer, DeepEP, Megatron-LM, gsplat, and OpenFold) across 5 tiers (L1–L4 single Ascend 910B3 NPU; L5 4x HCCS NPUs) with NVIDIA H100 SXM5 baselines, Harbor verification, and 1,150 replayable trajectories."
+    },
+    {
+      "label": "Correctness vs. Speed",
+      "text": "Four frontier agents cluster at 91–97% Pass@1—Gemini Neon leads pass rate at 97.4% (112/115), followed by GPT-6.3 Astra (93.9%), GPT-6.2 Sol (93.0%), and Gemini Helium (91.3%)—yet Normalized Speed Scores spread dramatically from 91.91 (Astra) down to 54.85 (Sol), while six other models score just 2.09 to 17.76."
+    },
+    {
+      "label": "Continuous Kernel Evolution",
+      "text": "An untuned correctness-first Ascend C reference runs at just 4.8% of H100 SXM5 speed. Top agents reach a first valid kernel in a median 10% to 23% of their 20-to-120-minute budget, then extract 2.41x to 4.05x geometric-mean speedups; GPT-6.3 Astra averages 1.154x H100 speed on its 108 passing tasks and 2.050x on 4-NPU L5 tasks."
+    },
+    {
+      "label": "Cost & Hardware Mastery",
+      "text": "Total API spend across all 115 tasks spans two orders of magnitude: $2,639 for GPT-6.3 Astra, $1,463 for Gemini Neon, $833 for Gemini Helium, $624 for GPT-6.2 Sol, $41 for DeepSeek V4.1 Flash, and $34 for Kimi K3.2 Flash. Top models actively adopt Da Vinci Cube+CrossCore sync (27–32%) and L5 HCCS IPC (93% for Astra vs. 13% for Sol)."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "Results are author-reported without independent reproduction yet, Claude models were omitted after triggering Anthropic's frontier_llm interceptor, models ran across three different CLI harnesses (Codex CLI, Antigravity CLI, Claude Code), Astra's 1.154x H100 ratio covers only its passing subset, local runs require physical Ascend 910B3 NPUs, and the GitHub repo currently has no SPDX license file."
+    }
+  ],
+  "what_happened": "Xianpan Zhou and Tao Wu of Zhejiang University, together with Yin Zhang of the University of Chinese Academy of Sciences (UCAS), have published C2A-Kernel-Bench (arXiv:2612.44332), accompanied by a Harbor-compatible GitHub suite (TinyTigerPan/C2A-Kernel-Bench) and an interactive Trajectory Studio hosting all 1,150 agent runs. The benchmark evaluates whether autonomous coding agents can migrate production GPU operators from NVIDIA CUDA and Triton to Huawei's Ascend 910B3 NPU—bridging NVIDIA's unified SIMT architecture to Huawei's Da Vinci architecture, which separates AI Cube (AIC) matrix cores from AI Vector (AIV) SIMD engines with explicit on-chip memory management and cross-pipeline synchronization.\n\nEach of the 115 audited tasks comes from 65 open-source repositories spanning five domains: LLM and distributed systems (46 tasks), vision and 3D multimodal (27), bio and genomics (16), physics and signal processing (16), and graph or irregular systems (10). Tasks are split into five progressive difficulty tiers with fixed wall-clock budgets: L1 (10 tasks, 20 minutes), L2 (10 tasks, 30 minutes), L3 (25 tasks, 45 minutes), and L4 (55 tasks, 90 minutes) on one physical Ascend 910B3 NPU, plus L5 (15 tasks, 120 minutes) across four HCCS-connected NPUs. Every workspace runs inside CANN 8.2 with PyTorch 2.7.1, torch_npu, a local profiler (dev_bench.py and c2a-profile), automatic best-kernel checkpointing, automatic continuation if an agent stops early, and a hardened blind verifier with hidden edge cases and AST plus runtime anti-cheat checks.\n\nAcross ten evaluated models running at xhigh reasoning effort, a sharp two-tier split emerged. Four models formed a clear leading group on Pass@1: Gemini Neon passed 112 of 115 tasks (97.4%), GPT-6.3 Astra passed 108 (93.9%), GPT-6.2 Sol passed 107 (93.0%), and Gemini Helium passed 105 (91.3%). Yet Normalized Speed Score (0–100 relative to the best verified kernel per task, with failures scored 0) separated them widely: GPT-6.3 Astra reached 91.91, Gemini Neon 72.09, Gemini Helium 60.09, and GPT-6.2 Sol 54.85. The remaining six models—DeepSeek V4.1 Flash (17.76), Kimi K3.2 Flash (13.75), Kimi K3.1 Pro (13.70), Qwen4 Max (6.64), GLM-5.4 (2.77), and MiniMax-M4 (2.09)—trailed far behind.\n\nCrucially, the authors' untuned correctness-first Ascend C reference runs at only 4.8% of upstream NVIDIA H100 SXM5 speed. The four leading agents reached their first valid kernel in just 10% to 23% median budget (Astra and Sol at 10%, Helium at 18%, Neon at 23%) and then used the remaining wall-clock time for Continuous Kernel Evolution—achieving 2.41x to 4.05x geometric-mean speedups over their initial passing kernel. Only GPT-6.3 Astra cleared H100 parity on average across its passing tasks (1.154x overall, beating H100 on 55 of 108 kernels, and reaching 2.050x on 4-NPU L5 tasks versus 4x H100 NVLink), while Gemini Neon averaged 0.828x (1.466x on L5), Gemini Helium 0.714x (1.351x on L5), and GPT-6.2 Sol 0.525x (0.843x on L5).",
+  "why_it_matters": "As AI infrastructure teams diversify beyond NVIDIA GPUs onto custom accelerators and non-CUDA silicon—including Huawei Ascend, AWS Trainium, and AMD Instinct—the hardest migration problem has never been getting a kernel to compile once. C2A-Kernel-Bench quantifies why: a naive, correctness-first port achieves less than 5% of H100 performance. Real migration value depends on sustained compile-profile-rewrite loops where an agent reads hardware profiler output, adopts microarchitectural primitives like Cube+CrossCore synchronization and custom HCCS IPC, and avoids overfitting to visible dev shapes.\n\nThe benchmark also surfaces two sobering operational realities for engineering leaders evaluating coding agents in late 2026. First, harness and safeguard friction directly impacts real systems workloads: the authors note that Claude models could not be sampled cleanly because kernel-migration requests triggered Anthropic's frontier_llm interceptor and fell back to downgraded responses, echoing developer complaints around strict pretraining and systems-research auto-downgrades. Second, pass rate alone is a misleading KPI—Gemini Neon passed four more tasks than GPT-6.3 Astra, yet Astra outscored Neon by nearly 20 Normalized Speed points (91.91 vs. 72.09) at roughly 1.8x the API spend ($2,639 vs. $1,463).\n\nAt the same time, buyers should keep the benchmark's methodological caveats front and center. The ten models were not driven by a single uniform CLI harness: GPT models ran via Codex CLI 0.177.3, Gemini models ran via Antigravity CLI 1.5.30, and the other six models ran via Claude Code 2.1.347 against compatible API endpoints. Moreover, all numbers are currently self-reported by the benchmark authors on a single NPU generation (Ascend 910B3 under CANN 8.2.RC1) and have not yet been independently replicated.",
+  "comparison": {
+    "title": "C2A-Kernel-Bench Leaderboard: Top Frontier Coding Agents vs. Open-Weight & Reference Baselines (115 Tasks on Ascend 910B3)",
+    "headers": [
+      "Model (Harness)",
+      "NormScore (0–100)",
+      "Pass@1 (of 115)",
+      "Speed vs. H100 SXM5 (L5 4xNPU)",
+      "Total API Cost (115 Tasks)"
+    ],
+    "rows": [
+      [
+        "GPT-6.3 Astra (Codex CLI 0.177.3)",
+        "91.91",
+        "93.9% (108/115)",
+        "1.154x (Beats H100: 55/108; L5: 2.050x)",
+        "$2,639"
+      ],
+      [
+        "Gemini Neon (Antigravity CLI 1.5.30)",
+        "72.09",
+        "97.4% (112/115)",
+        "0.828x (Beats H100: 44/112; L5: 1.466x)",
+        "$1,463"
+      ],
+      [
+        "Gemini Helium (Antigravity CLI 1.5.30)",
+        "60.09",
+        "91.3% (105/115)",
+        "0.714x (Beats H100: 37/105; L5: 1.351x)",
+        "$833"
+      ],
+      [
+        "GPT-6.2 Sol (Codex CLI 0.177.3)",
+        "54.85",
+        "93.0% (107/115)",
+        "0.525x (Beats H100: 31/107; L5: 0.843x)",
+        "$624"
+      ],
+      [
+        "DeepSeek V4.1 Flash (Claude Code 2.1.347)",
+        "17.76",
+        "53.9% (62/115)",
+        "0.272x (Beats H100: 11/62; L5: 0.602x)",
+        "$41"
+      ],
+      [
+        "Kimi K3.2 Flash (Claude Code 2.1.347)",
+        "13.75",
+        "40.0% (46/115)",
+        "0.204x (Beats H100: 3/46; L5: 0.554x)",
+        "$34"
+      ],
+      [
+        "Ascend C Oracle (Untuned Reference)",
+        "8.90",
+        "100.0% (115/115)",
+        "0.048x (Beats H100: 0/115)",
+        "N/A (Human ref.)"
+      ]
+    ]
+  },
+  "builder_takeaway": "If you are building an internal agentic kernel-optimization pipeline for GPUs, NPUs, or custom silicon, copy three concrete harness patterns from C2A-Kernel-Bench immediately. First, never stop an agent on first green test: wire an automated wall-clock budget tracker (like c2a_budget.py) that checkpoints every verified speedup and forces continuation until the budget expires. Second, expose real hardware profiling telemetry (msprof, Roofline hardware-attained percentage, and per-shape timings) directly inside the agent's workspace so edits are guided by measured bottlenecks rather than blind rewrites.\n\nThird, always separate visible development shapes from a blind final verifier with hidden boundary cases and AST anti-cheat checks. In C2A-Kernel-Bench, post-dev blind-verification failure rates stayed at 2.6% to 7.9% for the top four agents but spiked to 25.6% to 55.6% for lower-tier models—proving that weaker models frequently overfit or shortcut visible tests. Even without Ascend 910B3 hardware, you can inspect all 1,150 trajectories and kernel diffs in the public Trajectory Studio before spending thousands of dollars on frontier API tokens.",
+  "quick_start": {
+    "label": "Run C2A-Kernel-Bench Tasks with Harbor on an Ascend 910B3 Host",
+    "language": "bash",
+    "code": "# 1. Clone the repository and build the shared Ascend 910B3 CANN 8.2 base image\ngit clone https://github.com/TinyTigerPan/C2A-Kernel-Bench.git\ncd C2A-Kernel-Bench\ndocker build -t c2a-ascend-base:cann8.2 docker/base\n\n# 2. Install Harbor (>= 0.28.0)\npip install \"harbor>=0.28.0\"\n\n# 3. Sanity-check your Ascend 910B3 host with the built-in Ascend C Oracle\nharbor run -p tasks/l1-audio-log-mel-pcen -a oracle\n\n# 4. Run a single L1-L4 operator migration task with a coding agent\nharbor run -p tasks/l1-dit-adaln-modulate -a codex -m <your-model-id> -n 1\n\n# 5. Run a 4-NPU HCCS L5 task (requires 4 available Ascend 910B3 NPUs)\nharbor run -p tasks/l5-tp4-gemm-reducescatter-swiglu -a claude-code -m <your-model-id> -n 1"
+  },
+  "resources": [
+    {
+      "label": "Primary Paper: C2A-Kernel-Bench (arXiv:2612.44332v1)",
+      "url": "https://arxiv.org/html/2612.44332v1"
+    },
+    {
+      "label": "Official GitHub Repository: TinyTigerPan/C2A-Kernel-Bench (115 Harbor Tasks)",
+      "url": "https://github.com/TinyTigerPan/C2A-Kernel-Bench"
+    },
+    {
+      "label": "Interactive Leaderboard & 1,150-Trajectory Replay Studio",
+      "url": "https://tinytigerpan.github.io/c2a-kernel-bench-web/"
+    },
+    {
+      "label": "Hugging Face Daily Papers Page (arXiv:2612.44332)",
+      "url": "https://huggingface.co/papers/2612.44332"
+    },
+    {
+      "label": "AI Weekly Coverage: Top Four Coding Agents Hit 91-97% Pass Migrating CUDA Kernels",
+      "url": "https://aiweekly.co/alerts/c2a-kernel-bench-top-four-coding-agents-hit-91-97-pass-migrating-cuda-kernels"
+    },
+    {
+      "label": "Emergent News Desk: C2A-Kernel-Bench Top 4 Agents Pass 91-97% of Ascend Ports",
+      "url": "https://emergent.sh/news/c2a-kernel-bench-coding-agents-cuda-ascend-ports"
+    },
+    {
+      "label": "Related on TechPulse Wire: Moonshot AI Kimi K3.2 Flash & Huawei Ascend Optimization",
+      "url": "https://subb7.github.io/techpulse-wire/posts/moonshot-ai-kimi-k3-2-flash-1m-context-pricing-benchmarks-ascend-chips.html"
+    },
+    {
+      "label": "Related on TechPulse Wire: Covex-Neuron Open-Source vLLM NKI Engine for AWS Trainium",
+      "url": "https://subb7.github.io/techpulse-wire/posts/covex-neuron-open-source-vllm-nki-inference-engine-aws-trainium.html"
+    },
+    {
+      "label": "Related on TechPulse Wire: UC Berkeley HarnessTax Coding Agent Cost Analysis",
+      "url": "https://subb7.github.io/techpulse-wire/posts/uc-berkeley-harnesstax-coding-agent-cost-claude-code-codex-pi.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is C2A-Kernel-Bench and how does it evaluate coding agents?",
+      "a": "C2A-Kernel-Bench is a Harbor-compatible benchmark from Zhejiang University and UCAS containing 115 production CUDA and Triton operators from 65 open-source projects. Agents must port and continuously optimize each operator into native Ascend C on physical Huawei Ascend 910B3 NPUs within a 20-to-120-minute wall-clock budget, scored against NVIDIA H100 SXM5 baselines and hidden blind verification tests."
+    },
+    {
+      "q": "Which coding agents performed best on C2A-Kernel-Bench?",
+      "a": "Gemini Neon achieved the highest Pass@1 at 97.4% (112/115), while GPT-6.3 Astra achieved the highest Normalized Speed Score at 91.91 (93.9% Pass@1) and was the only model to surpass NVIDIA H100 SXM5 parity on average across its passing kernels (1.154x overall, 2.050x on 4-NPU L5 tasks). Gemini Helium (60.09) and GPT-6.2 Sol (54.85) rounded out the top four."
+    },
+    {
+      "q": "Why are Anthropic's Claude models missing from the C2A-Kernel-Bench leaderboard?",
+      "a": "According to the benchmark authors' official README, Claude models were excluded because evaluation requests triggered Anthropic's frontier_llm interceptor and fell back to fallback responses, preventing a clean native run under the standardized protocol."
+    },
+    {
+      "q": "What are the main caveats before relying on C2A-Kernel-Bench scores?",
+      "a": "All results are currently author-reported on one NPU model (Ascend 910B3 with CANN 8.2.RC1) without independent reproduction, models ran across three different CLI harnesses (Codex CLI, Antigravity CLI, and Claude Code), GPT-6.3 Astra's 1.154x H100 speed covers only its 108 passing tasks at $2,639 in API cost, and the GitHub repository currently does not specify an open-source license file."
+    }
+  ]
+}
