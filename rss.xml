@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Ant Digital / InclusionAI Releases DT-OCR-1.0 (0.8B, Apache-2.0): #1 on OmniDocBench v1.6 (97.83) &amp; 6.77 Pages/s on a Single A800</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/ant-digital-inclusionai-dt-ocr-1-0-0-8b-apache-2-omnidocbench.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/ant-digital-inclusionai-dt-ocr-1-0-0-8b-apache-2-omnidocbench.html</guid>
+      <pubDate>2026-12-29T12:45:00Z</pubDate>
+      <description>Ant Digital Technologies, under Ant Group&#x27;s inclusionAI umbrella, has open-sourced DT-OCR-1.0, a 0.8B-parameter vision-language document OCR model under a standard Apache-2.0 license. In the team&#x27;s reported benchmarks, it scores 97.83 overall on OmniDocBench v1.6 and reaches 6.77 pages per second on a single NVIDIA A800 GPU when paired with PP-DocLayoutV4 and PaddleX HPS serving.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>AWS Launches Amazon Bedrock Managed Agents for OpenAI (Preview): Managed Codex Harness, SigV4 IAM Auth &amp; Durable Multi-Day Sessions</title>
       <link>https://subb7.github.io/techpulse-wire/posts/aws-amazon-bedrock-managed-agents-openai-codex-harness-preview.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/aws-amazon-bedrock-managed-agents-openai-codex-harness-preview.html</guid>
@@ -234,14 +242,6 @@
       <guid>https://subb7.github.io/techpulse-wire/posts/anthropic-claude-opus-5-6-sonnet-5-6-benchmarks-pricing-safeguards.html</guid>
       <pubDate>2026-12-22T06:30:00Z</pubDate>
       <description>Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6 across the Claude apps, Claude Code, Claude Duet, the Claude API, AWS, Google Cloud, and Microsoft Foundry—keeping per-token pricing flat at $4/$20 and $2/$10 per million tokens while making Sonnet 5.6 the new default for Free plan users. Both models deliver sharp jumps in agentic coding, vision, and 3D spatial reasoning, but arrive alongside strict auto-downgrade safeguards on cryptography, cybersecurity, biology, and LLM pretraining research, an updated multi-agent Claude Constitution, and breaking API changes around structured outputs and thinking streams.</description>
-      <category>ai-models</category>
-    </item>
-    <item>
-      <title>OpenAI Unveils GPT-Ada in Invite-Only Voyager Program on Amazon Bedrock, Open-Sources Safe-Rust JS Engine jillclimb</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/openai-voyager-gpt-ada-amazon-bedrock-jillclimb-rust-js-engine.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/openai-voyager-gpt-ada-amazon-bedrock-jillclimb-rust-js-engine.html</guid>
-      <pubDate>2026-12-22T01:30:00Z</pubDate>
-      <description>OpenAI has introduced Voyager—an invitation-only enterprise and research partnership program also launching in gated preview on Amazon Bedrock—anchored by GPT-Ada, a multimodal reasoning model that designs Linux-booting RISC-V CPUs, cuts simulated GPU inference hardware bills by up to 72%, and solves 25 of 68 open FrontierMath Erdős problems in Lean. While GPT-Ada itself has no public API or published token pricing, OpenAI open-sourced jillclimb under Apache 2.0: an experimental, dependency-free, 100% safe-Rust JavaScript and WebAssembly engine built by roughly 70 concurrent GPT-Ada agents in two days.</description>
       <category>ai-models</category>
     </item>
   </channel>
