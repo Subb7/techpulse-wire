@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Anthropic Removes Hidden &#x27;Umber Finch&#x27; Device Scanner From Claude Desktop (v20.3155.2) After Backlash — Plus Open-Source Local Audit Tool</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/anthropic-removes-umber-finch-claude-desktop-device-scanner-audit-tool.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/anthropic-removes-umber-finch-claude-desktop-device-scanner-audit-tool.html</guid>
+      <pubDate>2026-12-29T01:20:00Z</pubDate>
+      <description>Anthropic has stripped its undisclosed server-activated device-scanning module, Umber Finch, from Claude Desktop v20.3155.2 and v19.39161.8 after reverse-engineering researchers revealed an encrypted 255 KB WebAssembly payload capable of running 153 Windows system queries across 136 fields. Alongside Anthropic&#x27;s confirmation that the test targeted account farms and resellers without reading chats, a new zero-network open-source audit script (LayoutXML/Umber-Finch-check) now lets developers inspect local logs and state files to see if the scanner ever ran on their machine.</description>
+      <category>ai-tools</category>
+    </item>
+    <item>
       <title>Sand AI Open-Sources MAGI-2 (482B/27B): Frontier Joint Audio-Video Model Weights Drop With Day-0 SGLang Diffusion &amp; Miles Support</title>
       <link>https://subb7.github.io/techpulse-wire/posts/sand-ai-magi-2-482b-open-weight-audio-video-model-sglang-day0.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/sand-ai-magi-2-482b-open-weight-audio-video-model-sglang-day0.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-21T19:15:00Z</pubDate>
       <description>Vienna-based Earendil, maker of the 128k-star MIT-licensed Pi agent harness, has released Pi Roam in public alpha—an open-source, multiplayer agentic operating system built on Pi Durable that lets teams spin up, reprogram, share, and wind down live agentic apps on their own hardware. Alongside the launch, the Public Benefit Corporation closed a $25 million seed round led by Union Square Ventures, Accel, and Balderton to pair open-source Pi with its optional Radius cloud service.</description>
       <category>ai-agents</category>
-    </item>
-    <item>
-      <title>RedAmon v8: MIT-Licensed Self-Hosted AI Pentesting Framework Hits 101/104 on XBOW, Adds White-Box Mode &amp; Bidirectional MCP</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/redamon-v8-open-source-ai-penetration-testing-mcp-xbow.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/redamon-v8-open-source-ai-penetration-testing-mcp-xbow.html</guid>
-      <pubDate>2026-12-21T12:55:00Z</pubDate>
-      <description>Featured by Help Net Security on December 21, 2026 and crossing 3,860 GitHub stars in version 8.0.7, RedAmon is an MIT-licensed, self-hosted Docker platform that maps attack surfaces into a Neo4j graph, executes exploits inside a Kali sandbox behind human approval gates, and opens GitHub pull requests to fix confirmed vulnerabilities. Supporting 400+ cloud or local LLM models, bidirectional MCP integration (including Claude Code and Codex CLI), and a new v8 white-box mode, the project reports solving 101 of 104 (97.1%) XBOW web-security benchmarks fully black-box with unedited transcripts.</description>
-      <category>ai-tools</category>
     </item>
   </channel>
 </rss>
