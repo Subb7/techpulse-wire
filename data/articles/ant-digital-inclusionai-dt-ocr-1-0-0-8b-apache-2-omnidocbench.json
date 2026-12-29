@@ -1,0 +1,140 @@
+{
+  "id": "ant-digital-inclusionai-dt-ocr-1-0-0-8b-apache-2-omnidocbench",
+  "slug": "ant-digital-inclusionai-dt-ocr-1-0-0-8b-apache-2-omnidocbench",
+  "category": "ai-models",
+  "source_type": "release",
+  "title": "Ant Digital / InclusionAI Releases DT-OCR-1.0 (0.8B, Apache-2.0): #1 on OmniDocBench v1.6 (97.83) & 6.77 Pages/s on a Single A800",
+  "summary": "Ant Digital Technologies, under Ant Group's inclusionAI umbrella, has open-sourced DT-OCR-1.0, a 0.8B-parameter vision-language document OCR model under a standard Apache-2.0 license. In the team's reported benchmarks, it scores 97.83 overall on OmniDocBench v1.6 and reaches 6.77 pages per second on a single NVIDIA A800 GPU when paired with PP-DocLayoutV4 and PaddleX HPS serving.",
+  "tags": [
+    "Document OCR",
+    "Open-Weight VLM",
+    "Apache-2.0"
+  ],
+  "source_name": "InclusionAI / Ant Digital Technologies (Hugging Face)",
+  "source_url": "https://huggingface.co/inclusionAI/DT-OCR-1.0",
+  "published_at": "2026-12-29T12:45:00Z",
+  "display_date": "Dec 29, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "The Release",
+      "text": "Ant Digital Technologies (inclusionAI) released DT-OCR-1.0 on Hugging Face and GitHub (ant-research/DT-OCR) under standard Apache-2.0, offering a compact 0.8B-parameter (~1.7 GiB Safetensors weights, 0.9B hub parameter count) English and Chinese document OCR model fine-tuned from Qwen3.5."
+    },
+    {
+      "label": "Benchmark Claims",
+      "text": "Self-reported results place DT-OCR-1.0 at #1 on OmniDocBench v1.6 (97.83 overall across 1,651 pages: 98.90 Formula CDM, 97.11 Table TEDS, 98.75 Table TEDS-S, and 0.0251 Text Edit distance) and #2 of 18 models on Real5-OmniDocBench at 94.07 overall."
+    },
+    {
+      "label": "Throughput & Pipeline",
+      "text": "For full-page PDFs and images, DT-OCR-1.0 pairs with PP-DocLayoutV4 in a two-stage pipeline outputting Markdown (HTML tables plus LaTeX formulas) and structured JSON with bounding boxes, sustaining 4.09 pages/s synchronously on one NVIDIA A800 and 6.77 pages/s with PaddleX HPS serving."
+    },
+    {
+      "label": "License Shift",
+      "text": "Unlike inclusionAI's earlier RefineICL-2 release that carried a controversial No Claude clause, DT-OCR-1.0 ships under a standard Apache-2.0 license, though external dependencies such as PP-DocLayoutV4 retain their own licenses."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "Scores are currently self-reported while the technical report remains marked Coming Soon, training data composition is undisclosed, language support is limited to English and Chinese, there is no cross-page table stitching or chart QA, and vLLM serving requires a two-step transformers==5.9.0 override plus retry handling for Rust tokenizer burst errors."
+    }
+  ],
+  "what_happened": "Ant Digital Technologies, publishing through Ant Group's inclusionAI organization on Hugging Face and ant-research/DT-OCR on GitHub, has released DT-OCR-1.0, a lightweight open-weight vision-language model dedicated to structured document parsing. Fine-tuned from Qwen3.5 with 24 language layers and 12 vision layers, the model weighs roughly 1.7 GiB in Safetensors format (described as 0.8B parameters by the authors and listed as 0.9B on the Hugging Face Hub) and ships under a standard Apache-2.0 license.\n\nArchitecturally, DT-OCR-1.0 supports two modes of operation. Developers can invoke it directly via transformers 5.9.0 or vLLM 0.17.0 for element-level recognition on cropped text blocks, tables (which the model emits in OTSL table markup before conversion to HTML via dtocr.postprocess.otsl.convert_otsl_to_html), and mathematical formulas (LaTeX). For end-to-end document ingestion across multi-page PDF, PNG, JPEG, WebP, BMP, and TIFF inputs, the official dtocr CLI, Python SDK, and HTTP API combine DT-OCR-1.0 with PP-DocLayoutV4 for layout detection, returning reading-order Markdown and coordinate-annotated structured JSON.\n\nOn the authors' model card, DT-OCR-1.0 claims the #1 overall score on OmniDocBench v1.6 at 97.83 across 1,651 pages, breaking down to a Text Edit distance of 0.0251 (equivalent to a 97.49 text score), 98.90 on Formula CDM, 97.11 on Table TEDS, and 98.75 on Table TEDS-S. In the accompanying developer comparison chart cited by MLQ.ai, much larger frontier multimodal models trail behind on OmniDocBench v1.6: Claude Opus 5.5 at 94.64, Gemini 4 Argon at 94.49, and GPT-6.1 Sol at 94.04. On Real5-OmniDocBench, DT-OCR-1.0 reports 94.07 overall (#2 out of 18 compared systems), with 96.18 text, 91.20 Formula CDM, 94.81 Table TEDS, and 97.14 Table TEDS-S.\n\nThroughput testing on a single NVIDIA A800 GPU shows 4.09 pages per second in synchronous inference at concurrency 160 (95.95 two-benchmark mean), rising to 6.77 pages per second (95.94 mean) when deployed through PaddleX's High Stability Serving (HPS) stack.",
+  "why_it_matters": "Enterprise RAG pipelines, financial filings ingestion, and legal document processing still burn significant API budgets calling general-purpose frontier vision models just to convert dense PDFs into clean Markdown and HTML tables. A sub-1B Apache-2.0 specialist that fits inside a 2 GB memory footprint and sustains nearly 7 pages per second on a single data-center GPU fundamentally changes unit economics for high-volume document extraction.\n\nThe release also highlights two broader trends in late-2026 document AI. First, specialized two-stage pipelines—pairing a dedicated layout detector like PP-DocLayoutV4 with a compact vision-language recognizer—continue to outperform monolithic general chatbots on structured layout, dense tables, and scientific formulas while keeping latency predictable. Second, Ant Digital's decision to ship DT-OCR-1.0 under standard Apache-2.0 avoids the commercial adoption friction that followed inclusionAI's earlier restricted licenses, making the weights straightforward to evaluate inside enterprise VPCs.\n\nStill, engineering teams should treat the headline numbers with disciplined skepticism until independent evaluations land. The official technical report is still marked Coming Soon, training datasets and hyperparameters have not been disclosed, and on Real5-OmniDocBench only DT-OCR-1.0 and PaddleOCR-VL-1.8 were run under Ant's harness while the other 16 comparator scores were copied from the PaddleOCR-VL-1.8 model card. Community reviewers have already opened an evaluation discussion PR on Hugging Face to scrutinize the Real5-OmniDocBench methodology.",
+  "comparison": {
+    "title": "DT-OCR-1.0 vs. Frontier Multimodal Models on OmniDocBench v1.6 (Self-Reported by Ant Digital)",
+    "headers": [
+      "Model",
+      "OmniDocBench v1.6 Overall",
+      "Scale & Footprint",
+      "License / Access",
+      "Primary Trade-Off"
+    ],
+    "rows": [
+      [
+        "DT-OCR-1.0 (Ant Digital / InclusionAI)",
+        "97.83 (#1 self-reported)",
+        "0.8B params (~1.7 GiB weights); 6.77 pages/s on 1x A800 (HPS)",
+        "Apache-2.0 (open weights)",
+        "English and Chinese only; page-by-page only (no cross-page table stitching or chart QA)"
+      ],
+      [
+        "Claude Opus 5.5",
+        "94.64 (per Ant Digital chart)",
+        "Frontier proprietary multimodal API",
+        "Proprietary API",
+        "General reasoning and chart QA across languages, but higher per-page cost and latency"
+      ],
+      [
+        "Gemini 4 Argon",
+        "94.49 (per Ant Digital chart)",
+        "Frontier proprietary multimodal API",
+        "Proprietary API",
+        "Broad multimodal and multi-page context, but closed weights and external API dependency"
+      ],
+      [
+        "GPT-6.1 Sol",
+        "94.04 (per Ant Digital chart)",
+        "Frontier proprietary multimodal API",
+        "Proprietary API",
+        "Strong general comprehension, but lower self-reported dense OCR accuracy than specialist VLMs"
+      ]
+    ]
+  },
+  "builder_takeaway": "If your document pipeline processes English or Chinese PDFs with heavy tables and LaTeX formulas, DT-OCR-1.0 is immediately worth benchmarking against your own ground-truth corpus before renewing expensive vision-API contracts. Run a side-by-side accuracy audit on your worst-case scans—skewed tables, multi-column financial filings, and dense equations—rather than relying solely on the self-reported OmniDocBench numbers.\n\nPlan for two documented engineering quirks during deployment. First, vllm 0.17.0 pins transformers below version 5, so you must install vLLM first and then explicitly upgrade to transformers 5.9.0 and mistral_common 1.10.0 in a separate step. Second, high-concurrency vLLM request bursts can trigger transient HTTP 400 errors (RuntimeError: Already borrowed) in the Rust tokenizer; use the built-in retry logic in the dtocr client or wrap your own caller with short exponential backoff.\n\nFinally, keep pipeline boundaries clear: DT-OCR-1.0 parses pages independently without cross-page table stitching and does not perform chart question answering. If your downstream workflow needs multi-page table merging, non-English/non-Chinese scripts, or chart interpretation, pair DT-OCR-1.0 with a post-processing stitcher or route chart crops to a separate vision model.",
+  "quick_start": {
+    "label": "Install DT-OCR-1.0 with vLLM Serving & Run Full-Page Parsing",
+    "language": "bash",
+    "code": "# 1. Clone the official repo and install dependencies\ngit clone https://github.com/ant-research/DT-OCR.git\ncd DT-OCR\n\n# 2. Two-step install required because vllm==0.17.0 pins transformers<5\npip install vllm==0.17.0\npip install --upgrade transformers==5.9.0 mistral_common==1.10.0\npip install -e .\n\n# 3. Download PP-DocLayoutV4 layout detector weights\nbash scripts/download_layout.sh assets/layout\n\n# 4. Serve DT-OCR-1.0 with vLLM (open-weight Apache-2.0)\nvllm serve inclusionAI/DT-OCR-1.0 --port 8000\n\n# 5. Parse a multi-page PDF into Markdown and structured JSON\ndtocr parse ./sample.pdf --output-dir ./parsed_out --vllm-url http://localhost:8000/v1"
+  },
+  "resources": [
+    {
+      "label": "Official Hugging Face Model Card: inclusionAI/DT-OCR-1.0",
+      "url": "https://huggingface.co/inclusionAI/DT-OCR-1.0"
+    },
+    {
+      "label": "Official GitHub Repository: ant-research/DT-OCR (CLI, SDK & Pipeline)",
+      "url": "https://github.com/ant-research/DT-OCR"
+    },
+    {
+      "label": "MLQ.ai Coverage: Ant Digital's 0.8B DT-OCR Model Tops OmniDocBench in Its Own Tests",
+      "url": "https://mlq.ai/news/ant-digitals-08b-dt-ocr-model-tops-omnidocbench-in-its-own-tests/"
+    },
+    {
+      "label": "Emergent News Desk: InclusionAI DT-OCR-1.0 Tops OmniDocBench",
+      "url": "https://emergent.sh/news/inclusionai-dt-ocr-1-0-tops-omnidocbench"
+    },
+    {
+      "label": "Hugging Face Discussion PR: Real5-OmniDocBench Evaluation Review",
+      "url": "https://huggingface.co/inclusionAI/DT-OCR-1.0/discussions/2"
+    },
+    {
+      "label": "Related on TechPulse Wire: Pleias-OCR 28.3M & 59.9M CPU ONNX Modular Document OCR",
+      "url": "https://subb7.github.io/techpulse-wire/posts/pleias-ocr-28m-cpu-onnx-modular-document-ocr-extended.html"
+    },
+    {
+      "label": "Related on TechPulse Wire: InclusionAI Ling-3.3-flash MIT 560B Multimodal MoE",
+      "url": "https://subb7.github.io/techpulse-wire/posts/inclusionai-ling-3-3-flash-mit-560b-multimodal-moe-1m-context-csa.html"
+    },
+    {
+      "label": "Related on TechPulse Wire: IBM Granite Docling v2 Open Document AI",
+      "url": "https://subb7.github.io/techpulse-wire/posts/ibm-granite-docling-v2-open-2b-500m-doclang-document-ai.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is Ant Digital's DT-OCR-1.0 and what license does it use?",
+      "a": "DT-OCR-1.0 is an open-weight 0.8B-parameter vision-language document OCR model built by Ant Digital Technologies under Ant Group's inclusionAI organization and fine-tuned from Qwen3.5. The model weights and repository are released under a standard Apache-2.0 license, though optional third-party pipeline dependencies such as PP-DocLayoutV4 carry their own separate licenses."
+    },
+    {
+      "q": "How does DT-OCR-1.0 perform on OmniDocBench v1.6 and Real5-OmniDocBench?",
+      "a": "In Ant Digital's self-reported benchmarks, DT-OCR-1.0 scores 97.83 overall on OmniDocBench v1.6 across 1,651 pages (including 98.90 Formula CDM, 97.11 Table TEDS, and 98.75 Table TEDS-S) and 94.07 overall on Real5-OmniDocBench (#2 of 18 models). Because the technical report is still marked Coming Soon, teams should verify accuracy on their own documents."
+    },
+    {
+      "q": "Does DT-OCR-1.0 handle full multi-page PDFs by itself?",
+      "a": "By itself, DT-OCR-1.0 recognizes cropped text, table (OTSL), and LaTeX formula elements. For full-page PDFs and images, the official dtocr toolkit pairs DT-OCR-1.0 with PP-DocLayoutV4 to detect regions and output reading-order Markdown and structured JSON, reaching up to 6.77 pages per second on a single NVIDIA A800 GPU with PaddleX HPS serving."
+    },
+    {
+      "q": "What are the main limitations of DT-OCR-1.0 in production?",
+      "a": "DT-OCR-1.0 currently supports only English and Chinese, processes documents page by page without cross-page table stitching, and does not perform chart question answering. When serving via vLLM 0.17.0, operators must install transformers 5.9.0 and mistral_common 1.10.0 in a second pip step and keep retry backoff enabled for occasional Rust tokenizer burst errors."
+    }
+  ]
+}
