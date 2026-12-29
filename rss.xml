@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>C2A-Kernel-Bench: Top 4 Coding Agents Pass 91–97% of Real CUDA-to-Ascend NPU Ports, With GPT-6.3 Astra Hitting 1.154x H100 Speed</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/c2a-kernel-bench-coding-agents-cuda-to-ascend-910b3-h100-parity.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/c2a-kernel-bench-coding-agents-cuda-to-ascend-910b3-h100-parity.html</guid>
+      <pubDate>2026-12-29T19:25:00Z</pubDate>
+      <description>Researchers from Zhejiang University and the University of Chinese Academy of Sciences have released C2A-Kernel-Bench, an open Harbor-compatible benchmark of 115 real-world CUDA and Triton operators ported to physical Huawei Ascend 910B3 NPUs across 1,150 agent trajectories. While four leading models clear 91.3% to 97.4% Pass@1, final hardware speed diverges sharply—and Claude models were excluded after hitting Anthropic&#x27;s frontier_llm safety interceptor.</description>
+      <category>ai-tools</category>
+    </item>
+    <item>
       <title>Ant Digital / InclusionAI Releases DT-OCR-1.0 (0.8B, Apache-2.0): #1 on OmniDocBench v1.6 (97.83) &amp; 6.77 Pages/s on a Single A800</title>
       <link>https://subb7.github.io/techpulse-wire/posts/ant-digital-inclusionai-dt-ocr-1-0-0-8b-apache-2-omnidocbench.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/ant-digital-inclusionai-dt-ocr-1-0-0-8b-apache-2-omnidocbench.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-22T12:55:00Z</pubDate>
       <description>Google has launched the native Google Antigravity mobile app on Android 14+ and iOS/iPadOS 26+, arriving a day after opening Antigravity Remote Agents to all users including the Free tier. The app turns smartphones, foldables, and iPads into a unified mission control for both Google-managed cloud sandboxes and local desktop/CLI/Googlebook sessions over encrypted WebRTC—though it launches without EEA, UK, or Switzerland availability and excludes Gemini Enterprise accounts.</description>
       <category>ai-tools</category>
-    </item>
-    <item>
-      <title>Anthropic Launches Claude Opus 5.6 and Sonnet 5.6 at Unchanged API Prices With FrontierCode Gains, Multi-Agent Safeguards &amp; Breaking API Changes</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/anthropic-claude-opus-5-6-sonnet-5-6-benchmarks-pricing-safeguards.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/anthropic-claude-opus-5-6-sonnet-5-6-benchmarks-pricing-safeguards.html</guid>
-      <pubDate>2026-12-22T06:30:00Z</pubDate>
-      <description>Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6 across the Claude apps, Claude Code, Claude Duet, the Claude API, AWS, Google Cloud, and Microsoft Foundry—keeping per-token pricing flat at $4/$20 and $2/$10 per million tokens while making Sonnet 5.6 the new default for Free plan users. Both models deliver sharp jumps in agentic coding, vision, and 3D spatial reasoning, but arrive alongside strict auto-downgrade safeguards on cryptography, cybersecurity, biology, and LLM pretraining research, an updated multi-agent Claude Constitution, and breaking API changes around structured outputs and thinking streams.</description>
-      <category>ai-models</category>
     </item>
   </channel>
 </rss>
