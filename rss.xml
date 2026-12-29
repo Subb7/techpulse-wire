@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>AWS Launches Amazon Bedrock Managed Agents for OpenAI (Preview): Managed Codex Harness, SigV4 IAM Auth &amp; Durable Multi-Day Sessions</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/aws-amazon-bedrock-managed-agents-openai-codex-harness-preview.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/aws-amazon-bedrock-managed-agents-openai-codex-harness-preview.html</guid>
+      <pubDate>2026-12-29T07:25:00Z</pubDate>
+      <description>AWS has launched Amazon Bedrock Managed Agents for OpenAI (BMA) in preview across four regions—including US East, US West, and Mumbai—running OpenAI&#x27;s Codex agent loop natively inside Bedrock with zero OpenAI API keys. Inference and multi-day session state stay inside Amazon Bedrock under AWS IAM, SigV4 signing, and optional KMS encryption, while shell commands and local MCP tools execute on customer-controlled AgentCore Runtime containers or self-hosted hosts via an outbound-only codex exec-server.</description>
+      <category>ai-agents</category>
+    </item>
+    <item>
       <title>Anthropic Removes Hidden &#x27;Umber Finch&#x27; Device Scanner From Claude Desktop (v20.3155.2) After Backlash — Plus Open-Source Local Audit Tool</title>
       <link>https://subb7.github.io/techpulse-wire/posts/anthropic-removes-umber-finch-claude-desktop-device-scanner-audit-tool.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/anthropic-removes-umber-finch-claude-desktop-device-scanner-audit-tool.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-22T01:30:00Z</pubDate>
       <description>OpenAI has introduced Voyager—an invitation-only enterprise and research partnership program also launching in gated preview on Amazon Bedrock—anchored by GPT-Ada, a multimodal reasoning model that designs Linux-booting RISC-V CPUs, cuts simulated GPU inference hardware bills by up to 72%, and solves 25 of 68 open FrontierMath Erdős problems in Lean. While GPT-Ada itself has no public API or published token pricing, OpenAI open-sourced jillclimb under Apache 2.0: an experimental, dependency-free, 100% safe-Rust JavaScript and WebAssembly engine built by roughly 70 concurrent GPT-Ada agents in two days.</description>
       <category>ai-models</category>
-    </item>
-    <item>
-      <title>Earendil Releases Pi Roam: Open-Source Multiplayer Agentic OS Built on Pi Durable, Raises $25M Seed</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/earendil-pi-roam-open-source-agentic-os-25m-seed.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/earendil-pi-roam-open-source-agentic-os-25m-seed.html</guid>
-      <pubDate>2026-12-21T19:15:00Z</pubDate>
-      <description>Vienna-based Earendil, maker of the 128k-star MIT-licensed Pi agent harness, has released Pi Roam in public alpha—an open-source, multiplayer agentic operating system built on Pi Durable that lets teams spin up, reprogram, share, and wind down live agentic apps on their own hardware. Alongside the launch, the Public Benefit Corporation closed a $25 million seed round led by Union Square Ventures, Accel, and Balderton to pair open-source Pi with its optional Radius cloud service.</description>
-      <category>ai-agents</category>
     </item>
   </channel>
 </rss>

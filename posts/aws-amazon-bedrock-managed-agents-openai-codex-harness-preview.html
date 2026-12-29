@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>AWS Launches Amazon Bedrock Managed Agents for OpenAI (Preview): Managed Codex Harness, SigV4 IAM Auth &amp; Durable Multi-Day Sessions — TechPulse Wire</title>
+  <meta name="description" content="AWS has launched Amazon Bedrock Managed Agents for OpenAI (BMA) in preview across four regions—including US East, US West, and Mumbai—running OpenAI&#39;s Codex agent loop natively inside Bedrock with zero OpenAI API keys. Inference and multi-day session state stay inside Amazon Bedrock under AWS IAM, SigV4 signing, and optional KMS encryption, while shell commands and local MCP tools execute on customer-controlled AgentCore Runtime containers or self-hosted hosts via an outbound-only codex exec-server." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/aws-amazon-bedrock-managed-agents-openai-codex-harness-preview.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="AWS Launches Amazon Bedrock Managed Agents for OpenAI (Preview): Managed Codex Harness, SigV4 IAM Auth &amp; Durable Multi-Day Sessions" />
+  <meta property="og:description" content="AWS has launched Amazon Bedrock Managed Agents for OpenAI (BMA) in preview across four regions—including US East, US West, and Mumbai—running OpenAI&#39;s Codex agent loop natively inside Bedrock with zero OpenAI API keys. Inference and multi-day session state stay inside Amazon Bedrock under AWS IAM, SigV4 signing, and optional KMS encryption, while shell commands and local MCP tools execute on customer-controlled AgentCore Runtime containers or self-hosted hosts via an outbound-only codex exec-server." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/aws-amazon-bedrock-managed-agents-openai-codex-harness-preview.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "AWS Launches Amazon Bedrock Managed Agents for OpenAI (Preview): Managed Codex Harness, SigV4 IAM Auth & Durable Multi-Day Sessions",
+  "description": "AWS has launched Amazon Bedrock Managed Agents for OpenAI (BMA) in preview across four regions—including US East, US West, and Mumbai—running OpenAI's Codex agent loop natively inside Bedrock with zero OpenAI API keys. Inference and multi-day session state stay inside Amazon Bedrock under AWS IAM, SigV4 signing, and optional KMS encryption, while shell commands and local MCP tools execute on customer-controlled AgentCore Runtime containers or self-hosted hosts via an outbound-only codex exec-server.",
+  "datePublished": "2026-12-29T07:25:00Z",
+  "dateModified": "2026-12-29T07:25:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/aws-amazon-bedrock-managed-agents-openai-codex-harness-preview.html"
+  },
+  "articleSection": "Agents & Automation",
+  "keywords": "Amazon Bedrock, OpenAI Codex, MCP Agents",
+  "citation": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need an OpenAI API key to use Amazon Bedrock Managed Agents for OpenAI (BMA)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. BMA authenticates exclusively through AWS IAM role sessions signed with AWS Signature Version 4 (SigV4) using the openai[bedrock] provider. Standard OpenAI API keys, AWS IAM users, and AWS root credentials are not accepted."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Amazon Bedrock Managed Agents for OpenAI cost during preview?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AWS charges no separate service fee for BMA during the preview period, though pricing is subject to change at general availability. You still pay standard Amazon Bedrock rates for OpenAI model inference plus any AWS resources your setup uses, such as AgentCore Runtime, Amazon ECR, S3, CloudWatch Logs, CloudTrail data events, or NAT gateways."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which AWS Regions support BMA in preview?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BMA preview is available in four AWS Regions: US East (N. Virginia, us-east-1), US East (Ohio, us-east-2), US West (Oregon, us-west-2), and Asia Pacific (Mumbai, ap-south-1)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does BMA require opening inbound firewall ports to run local tools or shell commands?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. In both AgentCore Runtime and self-hosted modes, the codex exec-server process running inside your execution environment initiates an outbound SigV4-signed TLS connection to the regional Bedrock endpoint and accepts no inbound connections."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-agents">Agents &amp; Automation</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #14b8a6">Agents &amp; Automation</span>
+      
+      <span class="meta-dot">Dec 29, 2026 · 6 min read</span>
+    </div>
+
+    <h1>AWS Launches Amazon Bedrock Managed Agents for OpenAI (Preview): Managed Codex Harness, SigV4 IAM Auth &amp; Durable Multi-Day Sessions</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/aws-amazon-bedrock-managed-agents-openai-codex-harness-preview.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">AWS has launched Amazon Bedrock Managed Agents for OpenAI (BMA) in preview across four regions—including US East, US West, and Mumbai—running OpenAI&#39;s Codex agent loop natively inside Bedrock with zero OpenAI API keys. Inference and multi-day session state stay inside Amazon Bedrock under AWS IAM, SigV4 signing, and optional KMS encryption, while shell commands and local MCP tools execute on customer-controlled AgentCore Runtime containers or self-hosted hosts via an outbound-only codex exec-server.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>What Shipped:</strong> Amazon Bedrock Managed Agents for OpenAI (BMA) entered public preview on December 28, 2026 in us-east-1, us-east-2, us-west-2, and ap-south-1 (Mumbai), operating OpenAI&#39;s Codex harness as a managed Bedrock loop behind OpenAI&#39;s /openai/v1/agents API contract.</li>
+        
+        <li><strong>Managed Harness Features:</strong> BMA handles the multi-step agent loop, durable multi-day session storage, automatic context compaction, optional parallel subagents (multi_agent), SKILL.md discovery, local STDIO and remote AgentCore Gateway MCP routing, and mid-turn steering or cancellation.</li>
+        
+        <li><strong>Zero-Inbound Execution Split:</strong> Teams pick among three environment modes—none (remote Gateway MCP or chat only), aws_bedrock_agentcore (isolated managed container per session), or self_hosted (customer machine or fleet)—where codex exec-server opens an outbound SigV4-signed TLS connection with no inbound ports.</li>
+        
+        <li><strong>Preview Pricing &amp; Auth:</strong> AWS charges no separate BMA service fee during preview; teams pay standard Bedrock OpenAI inference rates and underlying AWS compute/storage costs, authenticating strictly via IAM role sessions (SigV4) rather than OpenAI API keys.</li>
+        
+        <li><strong>Watch Out For:</strong> IAM users and root credentials are refused, preview access is limited to four regions with GA pricing subject to change, agents and sessions are never auto-deleted (creating potential S3, storage, or hourly NAT charges if left running), and SKILL.md files guide behavior without enforcing security boundaries.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Amazon Web Services introduced Amazon Bedrock Managed Agents for OpenAI (BMA) in preview on December 28, 2026, bringing OpenAI&#39;s Codex agent harness into Amazon Bedrock as a fully managed orchestration layer. Rather than forcing engineering teams to build and maintain custom agent loops, session stores, context compaction logic, and crash recovery around OpenAI models, BMA executes the orchestration loop directly on Bedrock while exposing endpoints modeled after OpenAI&#39;s Agents API under https://bedrock.&lt;region&gt;.amazonaws.com/openai/v1.
+
+Architecturally, BMA splits reasoning and state from tool execution. Model inference and durable session history—stored as structured items (messages, reasoning summaries, command executions with exit codes, and MCP tool calls) alongside live streaming events—remain inside Amazon Bedrock in the session&#39;s region, encrypted at rest with an AWS-owned key or an optional customer-managed AWS KMS key. When an agent needs to run shell commands, inspect files, or call local STDIO MCP servers, BMA dispatches instructions to a lightweight codex exec-server process running inside either an AWS-managed Amazon Bedrock AgentCore Runtime container or a self-hosted machine in the customer&#39;s fleet. Because codex exec-server initiates an outbound TLS connection signed with AWS Signature Version 4 (SigV4), no inbound firewall ports need to be opened.
+
+The preview launches in four AWS Regions—US East (N. Virginia, us-east-1), US East (Ohio, us-east-2), US West (Oregon, us-west-2), and Asia Pacific (Mumbai, ap-south-1)—with no additional BMA platform fee during preview. Customers pay standard Amazon Bedrock rates for OpenAI model inference (referenced via inference profile IDs such as global.openai.gpt-5.6-luna) plus any underlying AWS services such as AgentCore Runtime, Amazon ECR, S3, CloudWatch Logs, or CloudTrail data events for AWS::Bedrock::OpenAISession.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>For enterprise engineering teams, the hardest part of shipping production AI agents in 2026 has rarely been calling an LLM—it has been maintaining durable multi-hour state, handling context window overflow, enforcing least-privilege IAM without scattering third-party API keys, and auditing every command an agent ran after the fact. By running OpenAI&#39;s own Codex harness natively on Bedrock alongside Anthropic&#39;s Claude Managed Agents, AWS turns the agent runtime into a standardized cloud primitive with CloudTrail auditability and three-tier IAM separation.
+
+That three-identity security model is especially practical for regulated workflows such as invoice reconciliation, contract review, or codebase investigations. Your caller application signs API requests with an IAM role session (IAM users and root credentials are explicitly blocked), BMA assumes a separate session role tagged ManagedAgentsExecutionRole=enabled to invoke models and AgentCore resources, and shell commands execute strictly under the execution environment&#39;s own identity. Combined with AgentCore Gateway—where sensitive API credentials stay inside AWS Secrets Manager behind Lambda targets rather than inside the agent&#39;s container—teams can separate reasoning from privileged writes cleanly.
+
+At the same time, AWS&#39;s own documentation highlights real operational discipline still required before production. Because BMA sessions and agents are never deleted automatically, uncleaned sessions and example stacks (such as S3 file demos that provision a NAT gateway) can accumulate ongoing AWS charges. And while SKILL.md folders let teams encode domain rules in plain language, AWS explicitly cautions that skills only guide the model—real enforcement against prompt injection must still live in IAM policies, MCP allowed_tools filters, and deterministic backend APIs.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>BMA Execution Environments Compared (AWS Bedrock Docs) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Environment Mode</th><th>Where Tools Run</th><th>What You Operate</th><th>Best Fit</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>none</td><td>No local commands; remote AgentCore Gateway MCP tools only</td><td>Nothing (no container or host required)</td><td>Conversation, structured JSON output, image analysis, or remote-only MCP workflows</td></tr>
+            
+            <tr><td>aws_bedrock_agentcore</td><td>Isolated container per session on AgentCore Runtime in your AWS account</td><td>AgentCore Runtime, ECR container image with codex exec-server, and runtime execution role</td><td>Multi-step code, file, and STDIO MCP tasks needing per-session isolation without managing servers</td></tr>
+            
+            <tr><td>self_hosted</td><td>Customer-run machine, VM, or container running codex exec-server</td><td>Host OS hardening, networking, and starting/stopping codex exec-server per session</td><td>Workloads tied to on-prem files, local developer machines, or existing compute fleets</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>If your team already builds on OpenAI&#39;s Agents API or Codex workflows inside AWS, start with environment type none using openai[bedrock]&gt;=3.29.0 to verify IAM role-session auth, inference profile IDs (such as global.openai.gpt-5.6-luna), durable items playback, and mid-turn steering before building an ECR container for AgentCore Runtime. Keep deployment credentials out of the execution environment, lock local STDIO MCP servers to an explicit allowed_tools list, put write-capable financial or production actions behind AgentCore Gateway Lambda functions, and wire an explicit DELETE /openai/v1/agents/sessions/{id} cleanup step into your workflow once a task finishes.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Install OpenAI Bedrock Provider &amp; Run a Stateful BMA Session (Python 3.12+)</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># pip install &#39;openai[bedrock]&gt;=3.29.0&#39; boto3
+import os
+from openai import OpenAI
+from openai.providers import bedrock
+
+region = os.environ.get(&#34;AWS_REGION&#34;, &#34;us-east-1&#34;)
+role_arn = os.environ[&#34;BMA_ROLE_ARN&#34;]  # IAM role tagged ManagedAgentsExecutionRole=enabled
+
+client = OpenAI(
+    provider=bedrock(
+        region=region,
+        endpoint=&#34;runtime&#34;,
+        base_url=f&#34;https://bedrock.{region}.amazonaws.com/openai/v1&#34;,
+    )
+)
+
+agent = client.beta.agents.create(
+    name=&#34;hello-bma&#34;,
+    model=&#34;global.openai.gpt-5.6-luna&#34;,
+    instructions=&#34;You are a concise assistant.&#34;,
+    extra_body={&#34;role_arn&#34;: role_arn},
+)
+
+session = client.beta.agents.sessions.create(
+    agent_id=agent.id,
+    environment={&#34;type&#34;: &#34;none&#34;},
+    input=&#34;Remember the number 7. Reply with only OK.&#34;,
+    stream=False,
+)
+
+with client.beta.agents.sessions.events.stream(session.id, extra_query={&#34;stream&#34;: &#34;true&#34;}) as events:
+    for event in events:
+        if event.type == &#34;agent.session.turn.completed&#34;:
+            break
+
+# Cleanup (agents and sessions are never auto-deleted)
+client.beta.agents.sessions.delete(session.id)
+client.beta.agents.delete(agent.id)</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>Do I need an OpenAI API key to use Amazon Bedrock Managed Agents for OpenAI (BMA)?</h3>
+          <p>No. BMA authenticates exclusively through AWS IAM role sessions signed with AWS Signature Version 4 (SigV4) using the openai[bedrock] provider. Standard OpenAI API keys, AWS IAM users, and AWS root credentials are not accepted.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How much does Amazon Bedrock Managed Agents for OpenAI cost during preview?</h3>
+          <p>AWS charges no separate service fee for BMA during the preview period, though pricing is subject to change at general availability. You still pay standard Amazon Bedrock rates for OpenAI model inference plus any AWS resources your setup uses, such as AgentCore Runtime, Amazon ECR, S3, CloudWatch Logs, CloudTrail data events, or NAT gateways.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Which AWS Regions support BMA in preview?</h3>
+          <p>BMA preview is available in four AWS Regions: US East (N. Virginia, us-east-1), US East (Ohio, us-east-2), US West (Oregon, us-west-2), and Asia Pacific (Mumbai, ap-south-1).</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Does BMA require opening inbound firewall ports to run local tools or shell commands?</h3>
+          <p>No. In both AgentCore Runtime and self-hosted modes, the codex exec-server process running inside your execution environment initiates an outbound SigV4-signed TLS connection to the regional Bedrock endpoint and accepts no inbound connections.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Amazon Bedrock</span><span class="tag">#OpenAI Codex</span><span class="tag">#MCP Agents</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/" target="_blank" rel="noopener">AWS Machine Learning Blog, AWS Bedrock Docs &amp; PYMNTS</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="anthropic-removes-umber-finch-claude-desktop-device-scanner-audit-tool.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">Anthropic Removes Hidden &#39;Umber Finch&#39; Device Scanner From Claude Desktop (v20.3155.2) After Backlash — Plus Open-Source Local Audit Tool</span>
+          <span class="related-meta">Dec 29, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="sand-ai-magi-2-482b-open-weight-audio-video-model-sglang-day0.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Sand AI Open-Sources MAGI-2 (482B/27B): Frontier Joint Audio-Video Model Weights Drop With Day-0 SGLang Diffusion &amp; Miles Support</span>
+          <span class="related-meta">Dec 28, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="leaderboardcoup-skills-sh-10000-malicious-ai-agent-skills-infostealer.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">LeaderboardCoup: ~10,000 Malicious AI Agent Skills Flooded Vercel&#39;s skills.sh — Including Listings Showing Three Passing Security Audits</span>
+          <span class="related-meta">Dec 28, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/" target="_blank" rel="noopener">AWS Machine Learning Blog: Introducing Amazon Bedrock Managed Agents for OpenAI (Preview) ↗</a></li>
+          
+          <li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html" target="_blank" rel="noopener">AWS Documentation: Amazon Bedrock Managed Agents for OpenAI (BMA) User Guide ↗</a></li>
+          
+          <li><a href="https://www.pymnts.com/news/artificial-intelligence/2026/aws-and-openai-launch-managed-agents-service/" target="_blank" rel="noopener">PYMNTS: AWS and OpenAI Launch Managed Agents Service ↗</a></li>
+          
+          <li><a href="https://www.remio.ai/articles/amazon-bedrock-managed-agents-for-openai-in-preview" target="_blank" rel="noopener">Remio.ai: Amazon Bedrock Managed Agents for OpenAI in Preview ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/openai-voyager-gpt-ada-amazon-bedrock-jillclimb-rust-js-engine.html" target="_blank" rel="noopener">Related on TechPulse Wire: OpenAI Unveils GPT-Ada in Invite-Only Voyager Program on Amazon Bedrock ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/anthropic-resumable-messages-beta-claude-api-continuation-tokens-zdr.html" target="_blank" rel="noopener">Related on TechPulse Wire: Anthropic Launches Resumable Messages Beta on the Claude API ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/cultured-code-things-3-26-dual-mcp-servers-local-thingscli-write-only-cloud.html" target="_blank" rel="noopener">Related on TechPulse Wire: Things 3.26 Ships Dual MCP Servers (Public Beta) ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
