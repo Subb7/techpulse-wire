@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>SimeronAI Open-Sources Marlin-4B (2.6 GB, Apache-2.0): Silent-Reasoning Looped Model Hits 114.9 tok/s on M4 Max &amp; 66.0% Six-Exam Average — TechPulse Wire</title>
+  <meta name="description" content="Simeron Technologies (SimeronAI) has open-sourced Marlin-4B under the Apache-2.0 license, a 2.6 GB Q4_K_M silent-reasoning model built on Qwen3.5-4B with zero extra parameters and a bounded 512-slot recurrent KV memory loop. In the authors&#39; six-exam suite, BF16 Marlin-4B averages 66.0%—edging out 14B and 24B baselines while running at 114.9 tok/s on an Apple M4 Max—though 4-bit quantization introduces a notable GPQA factual-recall drop." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/simeronai-marlin-4b-apache-2-silent-reasoning-looped-llm-115-tok-s.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="SimeronAI Open-Sources Marlin-4B (2.6 GB, Apache-2.0): Silent-Reasoning Looped Model Hits 114.9 tok/s on M4 Max &amp; 66.0% Six-Exam Average" />
+  <meta property="og:description" content="Simeron Technologies (SimeronAI) has open-sourced Marlin-4B under the Apache-2.0 license, a 2.6 GB Q4_K_M silent-reasoning model built on Qwen3.5-4B with zero extra parameters and a bounded 512-slot recurrent KV memory loop. In the authors&#39; six-exam suite, BF16 Marlin-4B averages 66.0%—edging out 14B and 24B baselines while running at 114.9 tok/s on an Apple M4 Max—though 4-bit quantization introduces a notable GPQA factual-recall drop." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/simeronai-marlin-4b-apache-2-silent-reasoning-looped-llm-115-tok-s.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "SimeronAI Open-Sources Marlin-4B (2.6 GB, Apache-2.0): Silent-Reasoning Looped Model Hits 114.9 tok/s on M4 Max & 66.0% Six-Exam Average",
+  "description": "Simeron Technologies (SimeronAI) has open-sourced Marlin-4B under the Apache-2.0 license, a 2.6 GB Q4_K_M silent-reasoning model built on Qwen3.5-4B with zero extra parameters and a bounded 512-slot recurrent KV memory loop. In the authors' six-exam suite, BF16 Marlin-4B averages 66.0%—edging out 14B and 24B baselines while running at 114.9 tok/s on an Apple M4 Max—though 4-bit quantization introduces a notable GPQA factual-recall drop.",
+  "datePublished": "2026-12-30T01:05:00Z",
+  "dateModified": "2026-12-30T01:05:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/simeronai-marlin-4b-apache-2-silent-reasoning-looped-llm-115-tok-s.html"
+  },
+  "articleSection": "AI & Models",
+  "keywords": "Local LLMs, Looped Models, Apache-2.0",
+  "citation": "https://huggingface.co/SimeronAI/Marlin-4B"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Marlin-4B and how does its silent-reasoning loop work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Marlin-4B is an Apache-2.0 fine-tune of Qwen/Qwen3.5-4B from Simeron Technologies that adds zero extra parameters. It uses parameter-free recurrent KV memory—projecting intermediate hidden states back onto input embeddings via top-k soft decoding with RMS matching and committing them into bounded KV memory slots (up to 512 slots)—so the model reasons internally and outputs concise final answers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How fast is Marlin-4B locally and what hardware does it need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In 4-bit Q4_K_M quantization (2.6 GB on disk), Marlin-4B runs at 114.9 tokens per second on an Apple M4 Max using llama.cpp 1.2.0 (build 13368 or newer) with Metal. A smaller 2.0 GB IQ3_M variant reaches 106.2 tokens per second on M4 Max and fits comfortably on 4 GB to 6 GB mobile devices via PocketPal AI."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the 2.6 GB 4-bit GGUF match the headline 54.0% GPQA Diamond score?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The 54.0% GPQA Diamond score and 66.0% six-exam average are measured in BF16 (with k=8 soft projection; 64.8% with standard k=1 decoding). On 30-problem Apple M4 Max Q4_K_M slices, the authors report that HumanEval (93.3%) and MATH-500 (70.0%) hold up well, while factual recall on GPQA Diamond drops from 54.0% to 43.3%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should developers pick Marlin-4B versus Marlin-9B or Gemma 4 12B?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose Marlin-4B when you need sub-3 GB memory footprints, Apache-2.0 licensing, and fast concise responses for coding, CLI helpers, or mobile apps. If you have 5.3 GB to 7.5 GB of RAM and can accept slower decode times for higher overall accuracy, SimeronAI/Marlin-9B (62.1% GPQA, 90.8% HumanEval), Qwen3.5-9B (68.8% six-exam average), or Gemma 4 12B (78.0% average) remain stronger options."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-models">AI &amp; Models</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #3b82f6">AI &amp; Models</span>
+      
+      <span class="meta-dot">Dec 30, 2026 · 7 min read</span>
+    </div>
+
+    <h1>SimeronAI Open-Sources Marlin-4B (2.6 GB, Apache-2.0): Silent-Reasoning Looped Model Hits 114.9 tok/s on M4 Max &amp; 66.0% Six-Exam Average</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/simeronai-marlin-4b-apache-2-silent-reasoning-looped-llm-115-tok-s.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Simeron Technologies (SimeronAI) has open-sourced Marlin-4B under the Apache-2.0 license, a 2.6 GB Q4_K_M silent-reasoning model built on Qwen3.5-4B with zero extra parameters and a bounded 512-slot recurrent KV memory loop. In the authors&#39; six-exam suite, BF16 Marlin-4B averages 66.0%—edging out 14B and 24B baselines while running at 114.9 tok/s on an Apple M4 Max—though 4-bit quantization introduces a notable GPQA factual-recall drop.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>The Release:</strong> SimeronAI (Konstantinos and Gregory Sarantinos) released Marlin-4B, Marlin-9B, and zero-teacher Marlin-4B-Dory under Apache-2.0 alongside PyTorch code, raw eval logs, GGUF weights, and arXiv:2612.39723. Marlin-4B keeps Qwen3.5-4B&#39;s exact 32-layer hybrid architecture, 256K context, and 248K vocabulary with zero extra parameters.</li>
+        
+        <li><strong>Silent-Reasoning Loop:</strong> Instead of emitting thousands of visible chain-of-thought tokens, Marlin projects intermediate hidden states back onto input embeddings via top-k soft decoding with RMS matching and writes them into bounded recurrent KV memory slots (up to 512 slots), cutting mean visible replies to 5.0 tokens on GPQA Diamond and 8.4 on MATH-500.</li>
+        
+        <li><strong>Accuracy &amp; Speed:</strong> In BF16 with k=8 soft projection, Marlin-4B posts a 66.0% six-exam average (54.0% GPQA Diamond, 71.8% MATH-500, 86.6% HumanEval, 77.8% MBPP, 78.4% IFEval, 27.4% LiveCodeBench v6), edging past Devstral Small 2 24B (65.1%), Qwen3-8B (64.4%), and Ministral 3 14B (62.7%). In 4-bit Q4_K_M (2.6 GB), it runs at 114.9 tok/s on an Apple M4 Max.</li>
+        
+        <li><strong>Sibling Models:</strong> SimeronAI also shipped Marlin-9B (5.3 GB Q4_K_M, 62.1% GPQA Diamond, 90.8% HumanEval) and Marlin-4B-Dory (100% pure self-distilled on NVIDIA Dory 2.0-4B with no external teacher, lifting its six-exam average from 51.8% to 61.1%).</li>
+        
+        <li><strong>Watch Out For:</strong> All benchmarks are author-reported with no independent reproduction yet, the 54.0% GPQA Diamond score is BF16 while local 4-bit Q4_K_M drops to 43.3% on 30-problem M4 Max slices, larger models like Gemma 4 12B (78.0%) and Qwen3.5-9B (68.8%) still lead overall accuracy, the 11.2 s vs. 40.8 s decode comparison is a modeled 100 GB/s estimate, and GGUF runs require llama.cpp 1.2.0 (build 13368) or newer.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Simeron Technologies researchers Konstantinos Sarantinos and Gregory Sarantinos have open-sourced Marlin-4B on Hugging Face and GitHub (simeronAI/marlin) under the Apache-2.0 license, backed by a technical paper on arXiv (2612.39723), a live Gradio demo Space, and a T4 Google Colab notebook. Built on top of Qwen/Qwen3.5-4B, Marlin-4B retains the base model&#39;s exact 32-layer hybrid linear-attention and grouped-query attention architecture (2,560 hidden size, 16 query heads, 4 KV heads, 248,320 vocabulary, and 262,144-token context) while adding zero new architectural parameters.
+
+The core mechanism, described as parameter-free recurrent KV memory, changes how a small model spends test-time compute. During Phase 1, intermediate states are projected back onto the input embedding matrix via top-k soft decoding with RMS matching; during Phase 2, those decoded slots are committed into dedicated KV memory placed after the beginning-of-sequence token inside a bounded internal budget of up to 512 slots. Marlin-4B is post-trained in two stages: bounded-scratchpad distillation with soft-projection regularization, followed by outcome-verified reinforcement learning on math, code execution, and instruction-following constraints.
+
+Across a zero-shot greedy six-exam harness (temperature 0.0, max_tokens 2,048, enable_thinking disabled for baselines, and B=512 bounded slots for Marlin), BF16 Marlin-4B with k=8 soft projection achieves a 66.0% average: 54.0% on GPQA Diamond, 71.8% on MATH-500 (rising to 82.8% under the matched math_verify grader), 86.6% on HumanEval, 77.8% on MBPP, 78.4% on IFEval prompt-strict, and 27.4% on LiveCodeBench v6. Standard drop-in k=1 decoding—which works in any inference engine without custom projection—reaches a 64.8% six-exam average and 79.7% on IFEval. On an extended ten-exam held-out suite, k=8 Marlin-4B averages 70.0% (including 82.5% MMLU-Redux, 65.7% MMLU-Pro, 89.4% GSM8K, and 66.0% CRUXEval).
+
+Because internal reasoning stays capped inside 512 silent slots, Marlin-4B emits an average of just 149.5 visible tokens across the six benchmarks—including 5.0 visible tokens on GPQA Diamond and 8.4 on MATH-500—compared to 770.5 mean visible tokens for stock Qwen3.5-9B (1,656.5 on GPQA and 979.9 on MATH-500). In quantized GGUF form, the 2.6 GB Q4_K_M checkpoint reaches 114.9 tokens per second (1,197 prompt tok/s) on an Apple M4 Max via llama.cpp Metal, while the 2.0 GB IQ3_M mobile variant reaches 106.2 tokens per second. Alongside Marlin-4B, SimeronAI also released Marlin-9B (5.3 GB Q4_K_M, 62.1% GPQA Diamond, 90.8% HumanEval) and Marlin-4B-Dory, a pure self-distilled model trained on NVIDIA Dory 2.0-4B with zero external teacher that boosts fast K=2 MATH-500 accuracy from 21.4% to 70.0%.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>For local AI builders, laptop coding assistants, and on-device mobile apps, standard reasoning models have a frustrating latency tax: even a compact 4B or 9B model can burn 1,500 to 2,500 visible chain-of-thought tokens before answering a simple git or math question. Marlin-4B attacks that bottleneck directly by bounding internal reasoning to 512 slots while keeping model weights at 2.6 GB (Q4_K_M) or 2.0 GB (IQ3_M). On solo wall-clock runs measured on an Apple M4 Max, Marlin-4B answered a git-undo prompt in 1.02 seconds versus 7.65 seconds for Qwen3.5-9B and 32.90 seconds for Gemma 3 12B, and wrote a thread-safe Python TokenBucket rate limiter in 3.90 seconds versus 20.15 seconds for Qwen3.5-9B.
+
+Just as important is what the release reveals about the real trade-offs of ultra-compact looped models in late 2026. The release drew 390 points and 105 comments on Hacker News alongside coverage from Emergent News Desk, MLQ.ai, and AI Weekly, where developers immediately scrutinized quantization drift and baseline parity. In the Hacker News thread and the model card&#39;s own limitations section, the authors acknowledged that while coding (HumanEval 93.3%) and math (MATH-500 70.0%) hold up on 30-problem 4-bit Q4_K_M M4 Max slices, factual recall on GPQA Diamond drops from 54.0% in BF16 to 43.3% in 4-bit.
+
+Similarly, Marlin-4B does not replace larger local models when memory and latency allow: Gemma 4 12B (78.0% six-exam average, 7.5 GB), Gemma 4 E4B (69.2%, 5.3 GB), and stock Qwen3.5-9B (68.8%, 5.3 GB) all outscore Marlin-4B overall, especially on MATH-500 and LiveCodeBench v6. Where Marlin-4B stands out is the sub-3 GB Pareto frontier—giving developers a commercially permissive Apache-2.0 drop-in model for Ollama, llama.cpp, LM Studio, PocketPal AI, Pi, and vLLM that behaves like a fast, terse assistant rather than a runaway monologue generator.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Marlin-4B vs. Sub-25B Open-Weight Baselines (Author-Reported Six-Exam Zero-Shot Greedy Suite) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Model</th><th>4-Bit GGUF Size</th><th>6-Exam Avg</th><th>GPQA / MATH-500 / HumanEval</th><th>Est. Decode (100 GB/s) &amp; Mean Reply</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Marlin-4B (BF16 k=8 scores; Q4_K_M size)</td><td>2.6 GB (2.0 GB IQ3_M)</td><td>66.0% (64.8% k=1)</td><td>54.0% / 71.8% / 86.6%</td><td>11.2 s (149.5 visible tok)</td></tr>
+            
+            <tr><td>Gemma 4 12B</td><td>7.5 GB</td><td>78.0%</td><td>63.6% / 87.4% / 98.2%</td><td>45.8 s (610.4 visible tok)</td></tr>
+            
+            <tr><td>Gemma 4 E4B (8B total)</td><td>5.3 GB</td><td>69.2%</td><td>44.4% / 78.0% / 91.5%</td><td>43.1 s (813.4 visible tok)</td></tr>
+            
+            <tr><td>Qwen3.5-9B (Stock)</td><td>5.3 GB</td><td>68.8%</td><td>49.5% / 78.4% / 88.4%</td><td>40.8 s (770.5 visible tok)</td></tr>
+            
+            <tr><td>Devstral Small 2 24B</td><td>14.3 GB</td><td>65.1%</td><td>52.5% / 71.0% / 84.8%</td><td>85.4 s (597.1 visible tok)</td></tr>
+            
+            <tr><td>Qwen3.5-4B (Base)</td><td>2.6 GB</td><td>63.4%</td><td>56.1% (uncapped) / — / —</td><td>Base (2,528.7 GPQA tok)</td></tr>
+            
+            <tr><td>Ministral 3 14B</td><td>8.7 GB</td><td>62.7%</td><td>52.5% / 69.4% / 82.3%</td><td>58.2 s (668.5 visible tok)</td></tr>
+            
+            <tr><td>Gemma 4 E2B (5B total)</td><td>3.1 GB</td><td>61.7%</td><td>33.3% / 72.2% / 80.5%</td><td>27.1 s (873.9 visible tok)</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>If you are deploying local inference on laptops, 4 GB to 6 GB mobile devices, or low-cost CPU/GPU sidecars for coding and structured-instruction tasks, Marlin-4B is one of the easiest Apache-2.0 models to benchmark today. Use Q4_K_M (2.55 GiB) as your laptop default and IQ3_M (2.05 GiB) on phones via PocketPal AI. Always pass the authors&#39; concise system prompt alongside --reasoning-format deepseek --reasoning-budget 512 in llama.cpp (or --reasoning-parser deepseek_r1 in vLLM) so internal thinking slots stay bounded and hidden from end-user output.
+
+Before shipping it into production, test two things against your own prompt suite. First, verify whether 4-bit quantization degrades domain-specific factual recall on your workload—if you need stronger knowledge recall and have 5.3 GB of headroom, step up to SimeronAI/Marlin-9B or pair Marlin-4B with retrieval (RAG) rather than relying on parametric memory. Second, check your local runtime version: Qwen3.5 GGUFs require llama.cpp 1.2.0 (build 13368) or newer for fused ssm_beta_alpha tensors, and enabling early-stop repetition detection can shave another 6% to 10% off latency with minimal quality loss.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Run Marlin-4B Locally with Ollama, llama.cpp, or vLLM</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. One-line Ollama chat (auto-loads 2.6 GB Q4_K_M with hidden thinking)
+ollama run hf.co/SimeronAI/Marlin-4B --hidethinking
+
+# 2. Compact 2.0 GB IQ3_M variant for 4-6 GB devices
+ollama run hf.co/SimeronAI/Marlin-4B:IQ3_M --hidethinking
+
+# 3. Full-speed llama.cpp stack (requires llama.cpp &gt;= 1.2.0 / build 13368+)
+llama-cli -hf SimeronAI/Marlin-4B:Q4_K_M \
+  -ngl 99 -c 16384 -fa on -ctk q8_0 -ctv q8_0 \
+  --reasoning-format deepseek --reasoning-budget 512 \
+  --spec-type ngram-simple --temp 0 \
+  -sys &#34;Think concisely and directly inside &lt;think&gt;. Give a clear final answer.&#34; \
+  -p &#34;Write a thread-safe Python TokenBucket rate limiter with refill_rate and capacity.&#34;
+
+# 4. Serve BF16 on GPU with vLLM
+vllm serve SimeronAI/Marlin-4B \
+  --dtype bfloat16 \
+  --max-model-len 32768 \
+  --reasoning-parser deepseek_r1</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>What is Marlin-4B and how does its silent-reasoning loop work?</h3>
+          <p>Marlin-4B is an Apache-2.0 fine-tune of Qwen/Qwen3.5-4B from Simeron Technologies that adds zero extra parameters. It uses parameter-free recurrent KV memory—projecting intermediate hidden states back onto input embeddings via top-k soft decoding with RMS matching and committing them into bounded KV memory slots (up to 512 slots)—so the model reasons internally and outputs concise final answers.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How fast is Marlin-4B locally and what hardware does it need?</h3>
+          <p>In 4-bit Q4_K_M quantization (2.6 GB on disk), Marlin-4B runs at 114.9 tokens per second on an Apple M4 Max using llama.cpp 1.2.0 (build 13368 or newer) with Metal. A smaller 2.0 GB IQ3_M variant reaches 106.2 tokens per second on M4 Max and fits comfortably on 4 GB to 6 GB mobile devices via PocketPal AI.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Does the 2.6 GB 4-bit GGUF match the headline 54.0% GPQA Diamond score?</h3>
+          <p>No. The 54.0% GPQA Diamond score and 66.0% six-exam average are measured in BF16 (with k=8 soft projection; 64.8% with standard k=1 decoding). On 30-problem Apple M4 Max Q4_K_M slices, the authors report that HumanEval (93.3%) and MATH-500 (70.0%) hold up well, while factual recall on GPQA Diamond drops from 54.0% to 43.3%.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>When should developers pick Marlin-4B versus Marlin-9B or Gemma 4 12B?</h3>
+          <p>Choose Marlin-4B when you need sub-3 GB memory footprints, Apache-2.0 licensing, and fast concise responses for coding, CLI helpers, or mobile apps. If you have 5.3 GB to 7.5 GB of RAM and can accept slower decode times for higher overall accuracy, SimeronAI/Marlin-9B (62.1% GPQA, 90.8% HumanEval), Qwen3.5-9B (68.8% six-exam average), or Gemma 4 12B (78.0% average) remain stronger options.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Local LLMs</span><span class="tag">#Looped Models</span><span class="tag">#Apache-2.0</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://huggingface.co/SimeronAI/Marlin-4B" target="_blank" rel="noopener">SimeronAI (Hugging Face, GitHub &amp; arXiv:2612.39723)</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="c2a-kernel-bench-coding-agents-cuda-to-ascend-910b3-h100-parity.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">C2A-Kernel-Bench: Top 4 Coding Agents Pass 91–97% of Real CUDA-to-Ascend NPU Ports, With GPT-6.3 Astra Hitting 1.154x H100 Speed</span>
+          <span class="related-meta">Dec 29, 2026 · 7 min read</span>
+        </a>
+        
+        <a class="related-card" href="ant-digital-inclusionai-dt-ocr-1-0-0-8b-apache-2-omnidocbench.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Ant Digital / InclusionAI Releases DT-OCR-1.0 (0.8B, Apache-2.0): #1 on OmniDocBench v1.6 (97.83) &amp; 6.77 Pages/s on a Single A800</span>
+          <span class="related-meta">Dec 29, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="aws-amazon-bedrock-managed-agents-openai-codex-harness-preview.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">AWS Launches Amazon Bedrock Managed Agents for OpenAI (Preview): Managed Codex Harness, SigV4 IAM Auth &amp; Durable Multi-Day Sessions</span>
+          <span class="related-meta">Dec 29, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://huggingface.co/SimeronAI/Marlin-4B" target="_blank" rel="noopener">Primary Model Card &amp; Weights: SimeronAI/Marlin-4B (Hugging Face, Apache-2.0) ↗</a></li>
+          
+          <li><a href="https://github.com/simeronAI/marlin" target="_blank" rel="noopener">Official GitHub Repository: simeronAI/marlin (PyTorch Library &amp; Eval Suite) ↗</a></li>
+          
+          <li><a href="https://arxiv.org/abs/2612.39723" target="_blank" rel="noopener">Technical Paper: Marlin: Recurrent KV Memory for Looped Language Models (arXiv:2612.39723) ↗</a></li>
+          
+          <li><a href="https://huggingface.co/spaces/SimeronAI/Marlin-4B-Demo" target="_blank" rel="noopener">Interactive Browser Demo: SimeronAI/Marlin-4B-Demo (Hugging Face Space) ↗</a></li>
+          
+          <li><a href="https://emergent.sh/news/simeronai-open-sources-marlin-4b-looped-model" target="_blank" rel="noopener">Emergent News Desk Coverage: SimeronAI Open-Sources 2.6GB Marlin-4B Looped Model ↗</a></li>
+          
+          <li><a href="https://mlq.ai/news/marlin-4b-26-gb-model-beats-gemma-3-12b-at-1149-toks-on-m4-max/" target="_blank" rel="noopener">MLQ.ai Analysis: Marlin-4B 2.6 GB Model Beats Gemma 3 12B at 114.9 tok/s on M4 Max ↗</a></li>
+          
+          <li><a href="https://aiweekly.co/alerts/marlin-4b-open-sources-26gb-recurrent-kv-llm-beats-24b-open-models-at-115" target="_blank" rel="noopener">AI Weekly Alert: Marlin-4B Open-Sources 2.6GB Recurrent-KV LLM ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/fermion-research-neutrino-2-26b-reasoning-model-4-8gb-100-tok-s-fermion-kv.html" target="_blank" rel="noopener">Related on TechPulse Wire: Fermion Research Neutrino-2 (26.4B Looped Model Compressed to 4.8 GB) ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/inferrax-rust-metal-4-1-llm-engine-mistral-5-95b-moe-23-gib-apple-silicon.html" target="_blank" rel="noopener">Related on TechPulse Wire: Inferrax Open-Source Rust &amp; Metal 4.1 Engine on Apple Silicon ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/meta-muse-glimmer-1-5-30b-open-weights-muse-inference-local-agents.html" target="_blank" rel="noopener">Related on TechPulse Wire: Meta Muse Glimmer 1.5 (30B) &amp; muse-inference Under Apache 2.0 ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>

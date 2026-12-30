@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>SimeronAI Open-Sources Marlin-4B (2.6 GB, Apache-2.0): Silent-Reasoning Looped Model Hits 114.9 tok/s on M4 Max &amp; 66.0% Six-Exam Average</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/simeronai-marlin-4b-apache-2-silent-reasoning-looped-llm-115-tok-s.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/simeronai-marlin-4b-apache-2-silent-reasoning-looped-llm-115-tok-s.html</guid>
+      <pubDate>2026-12-30T01:05:00Z</pubDate>
+      <description>Simeron Technologies (SimeronAI) has open-sourced Marlin-4B under the Apache-2.0 license, a 2.6 GB Q4_K_M silent-reasoning model built on Qwen3.5-4B with zero extra parameters and a bounded 512-slot recurrent KV memory loop. In the authors&#x27; six-exam suite, BF16 Marlin-4B averages 66.0%—edging out 14B and 24B baselines while running at 114.9 tok/s on an Apple M4 Max—though 4-bit quantization introduces a notable GPQA factual-recall drop.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>C2A-Kernel-Bench: Top 4 Coding Agents Pass 91–97% of Real CUDA-to-Ascend NPU Ports, With GPT-6.3 Astra Hitting 1.154x H100 Speed</title>
       <link>https://subb7.github.io/techpulse-wire/posts/c2a-kernel-bench-coding-agents-cuda-to-ascend-910b3-h100-parity.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/c2a-kernel-bench-coding-agents-cuda-to-ascend-910b3-h100-parity.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-22T18:40:00Z</pubDate>
       <description>NVIDIA&#x27;s Apache 2.0 Open Computer Agent (NVIDIA/NOCA) has climbed to #1 on GitHub Trending on December 22, 2026—crossing 8,115 stars and 738 forks after adding roughly 2,494 stars in 24 hours. Built around NVIDIA OpenShell sandboxing, host-held credentials, and three authenticated HTTPS controllers, NOCA puts deterministic security controls outside the model while hitting 88.1% full success on OSWorld 1.0 (90.8% partial credit) with Claude Opus 5.5.</description>
       <category>trending-repos</category>
-    </item>
-    <item>
-      <title>Google Launches Antigravity Mobile App for Android and iOS: Cloud Remote Agents, Encrypted WebRTC Control &amp; One-Handed Diff Approvals</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/google-antigravity-mobile-app-android-ios-remote-agents-webrtc.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/google-antigravity-mobile-app-android-ios-remote-agents-webrtc.html</guid>
-      <pubDate>2026-12-22T12:55:00Z</pubDate>
-      <description>Google has launched the native Google Antigravity mobile app on Android 14+ and iOS/iPadOS 26+, arriving a day after opening Antigravity Remote Agents to all users including the Free tier. The app turns smartphones, foldables, and iPads into a unified mission control for both Google-managed cloud sandboxes and local desktop/CLI/Googlebook sessions over encrypted WebRTC—though it launches without EEA, UK, or Switzerland availability and excludes Gemini Enterprise accounts.</description>
-      <category>ai-tools</category>
     </item>
   </channel>
 </rss>
