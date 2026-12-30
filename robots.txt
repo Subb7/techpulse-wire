@@ -20,4 +20,4 @@ User-agent: ClaudeBot
 Allow: /
 
 Sitemap: https://subb7.github.io/techpulse-wire/sitemap.xml
-# last-deploy: 2026-12-29T19:29:30Z
+# last-deploy: 2026-12-30T01:05:30Z
