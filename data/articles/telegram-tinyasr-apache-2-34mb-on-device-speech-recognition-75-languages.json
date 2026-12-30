@@ -1,0 +1,180 @@
+{
+  "id": "telegram-tinyasr-apache-2-34mb-on-device-speech-recognition-75-languages",
+  "slug": "telegram-tinyasr-apache-2-34mb-on-device-speech-recognition-75-languages",
+  "category": "trending-repos",
+  "source_type": "github",
+  "title": "Telegram Relicenses TinyASR to Apache 2.0: 30-38 MiB On-Device Speech Recognition Across 75 Languages Hits #1 on Hugging Face",
+  "summary": "Telegram has moved its production on-device speech engine TinyASR (dkaraush/tinyasr, 7,900 GitHub stars) from GPL-3.0 to Apache 2.0, shipping 38 INT4 quantized language packs (30-38 MiB each) across 75 languages with CPU-only Rust, C API, and WebAssembly inference running at 39x-155x realtime.",
+  "tags": [
+    "On-Device ASR",
+    "Apache-2.0",
+    "Trending Repo"
+  ],
+  "source_name": "TelegramMessenger/TinyASR (Hugging Face & GitHub)",
+  "source_url": "https://huggingface.co/TelegramMessenger/TinyASR",
+  "published_at": "2026-12-30T06:35:00Z",
+  "display_date": "Dec 30, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "The Release",
+      "text": "Telegram relicensed its production on-device speech recognition engine TinyASR (TelegramMessenger/TinyASR on Hugging Face and dkaraush/tinyasr on GitHub, now at 7,900 stars and 684 forks) from GPL-3.0 to Apache 2.0, opening commercial mobile, desktop, and browser apps to offline transcription without copyleft source-disclosure requirements."
+    },
+    {
+      "label": "Footprint & Speed",
+      "text": "The release bundles 38 INT4 quantized language packs (around 30 to 38 MiB gzipped, roughly 60M parameters each) covering 75 languages and script variants, plus 40 float32 safetensors checkpoints, tinylid (a ~4 MiB 78-language spoken ID model), tinypar (700 KB paragraph splitter), and Silero VAD in a zero-dependency Rust engine with C API and WebAssembly bindings."
+    },
+    {
+      "label": "Benchmark Signal",
+      "text": "Across 209 FLEURS and Common Voice 17 test sets (73 languages), Telegram reports TinyASR outperforms Whisper Small on 193 of 197 shared sets, Google ML Kit on 74 of 80, and Apple Speech on 35 of 70, with massive gains in South Asian and Slavic languages—including 10.4% vs. 26.1% Hindi WER and 21.2% vs. 61.1% Telugu WER against Apple Speech on FLEURS."
+    },
+    {
+      "label": "Independent Audit",
+      "text": "A third-party 4-vCPU benchmark by ComputingForGeeks (cited by MarkTechPost and Emergent) confirmed TinyASR beat faster-whisper Base on 200 FLEURS English clips (9.01% vs. 10.93% WER) and German (9.11% vs. 18.95%), while Whisper Base narrowly won on clean LibriSpeech (5.10% vs. 5.55%)."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "Four practical caveats stand out: (1) each recognition session supports only one language at a time, so mid-sentence code-switching requires starting a new session; (2) Apple Speech still beats TinyASR on FLEURS in English, Spanish, French, German, and Japanese; (3) the crates.io package remains GPL-3.0, so commercial teams must build from GitHub; and (4) Hugging Face and GitHub READMEs report slightly different RAM and speed figures (~100 vs. ~120 MiB RAM; ~120x vs. ~155x realtime on M5 Pro)."
+    }
+  ],
+  "what_happened": "Telegram has relicensed TinyASR—the offline speech-to-text engine built by Telegram engineer Daniil Karaush (dkaraush/tinyasr) and deployed inside Telegram-Android—from GPL-3.0 to Apache 2.0 across both its Hugging Face model repository (TelegramMessenger/TinyASR) and its GitHub source tree. Within 24 hours of the permissive license shift, the model climbed to the number-one trending spot on Hugging Face while the GitHub repository crossed 7,900 stars and 684 forks.\n\nUnlike Whisper-family models that rely on heavy encoder-decoder transformers and hundreds of megabytes of weights, TinyASR ships 38 compact INT4 quantized language packs (*.tzf.gz, roughly 30 to 38 MiB gzipped, ~60M parameters each) spanning 75 languages and script variants—including English, Russian, Ukrainian, Hindi, Telugu, Tamil, Spanish, French, German, Arabic, Chinese, and Japanese. Earlier packs use a Zipformer encoder while newer packs upgrade to Zapformer, and all outputs include automatic punctuation, capitalization, and word-level timestamps. Alongside the quantized packs, Telegram published 40 float32 safetensors checkpoints (30 master training models and 10 dequantized checkpoints) plus fine-tuning and quantization-aware training (QAT) recipes under train/.\n\nThe runtime itself is a zero-dependency, multi-threaded Rust library (libtinyasr.a) exposing a plain C API (include/tinyasr.h) and WebAssembly target with hand-tuned SIMD kernels for ARM (i8mm, dotprod, NEON), x86_64 (AVX-512 VNNI, AVX-VNNI, AVX2, AVX), and WebAssembly (SIMD128 and Relaxed SIMD). The repository also bundles three companion components required for real production voice pipelines: silero_vad.onnx.gz for voice activity and end-of-turn detection, tinylid (~4 MiB 4-bit Whisper-tiny encoder covering 78 spoken languages), and tinypar (a 700 KB automatic paragraph splitter for transcripts longer than 300 characters).\n\nNotably, comparing Telegram's two primary pages reveals minor telemetry differences worth keeping in mind during capacity planning. The Hugging Face model card reports ~100 MiB runtime RAM, ~39x realtime on a Samsung Galaxy Z Fold7, ~120x realtime on an Apple M5 Pro (4 threads), and ~60x realtime in Chrome (4 threads). The newer GitHub README reports ~120 MiB RAM, ~48x realtime on Galaxy Z Fold7, ~155x realtime on Apple M5 Pro (4 threads), ~65x realtime in single-threaded WebAssembly (90x+ with 4 threads in Chrome), and constant 2 to 3 MiB audio RAM in chunked second-pass mode (beam=4). Both figures comfortably exceed realtime on consumer CPUs with zero GPU requirement.",
+  "why_it_matters": "For mobile, desktop, and browser developers, on-device speech recognition has long forced an uncomfortable trade-off. OS-native APIs like Apple Speech and Google ML Kit are free and fast on English, Spanish, and French, but they lock you into platform-specific behavior, vary wildly across Android OEMs, and collapse on major non-Western languages—Apple Speech posts 26.1% WER on Hindi, 61.1% on Telugu, and 85.9% on Tamil on FLEURS. Conversely, open-weight Whisper Small and Medium checkpoints require 250 MB to 1.5 GB of storage, burn mobile battery, and often need cloud GPUs for low-latency streaming.\n\nTinyASR's move from GPL-3.0 to Apache 2.0 removes the final legal blocker preventing commercial iOS, Android, Electron, and WebAssembly apps from embedding a single ~35 MiB cross-platform engine. Because it runs strictly on CPU using ARM and x86 SIMD with built-in VAD, language detection, punctuation, and paragraphing, teams building privacy-first voice notes, offline field apps, local AI coding agents, or browser-based meeting recorders can cut cloud transcription bills to zero without shipping multi-hundred-megabyte weights.\n\nJust as importantly, an independent 4-vCPU cloud audit by ComputingForGeeks (reported by MarkTechPost and Emergent) provides a realistic sanity check alongside Telegram's 209-test-set table. On 200 FLEURS English clips, TinyASR scored 9.01% WER (higher than Telegram's 7.8% self-reported score on 400 clips, but still ahead of faster-whisper Base at 10.93%) and crushed Whisper Base on German (9.11% vs. 18.95%), while Whisper Base narrowly edged TinyASR on clean LibriSpeech (5.10% vs. 5.55%). That independent check confirms TinyASR is genuinely production-grade for real-world multilingual audio rather than benchmark-cherry-picked—while reminding teams to test their own domain audio before ripping out Whisper on clean English studio speech.",
+  "comparison": {
+    "title": "TinyASR vs. On-Device Baselines (Telegram Published FLEURS WER/CER — Lower Is Better)",
+    "headers": [
+      "Language (Pack Size)",
+      "TinyASR (Apache-2.0)",
+      "Apple Speech",
+      "Google ML Kit",
+      "Apple Dictation"
+    ],
+    "rows": [
+      [
+        "English (31.9 MiB)",
+        "7.8 / 3.4",
+        "7.4 / 3.2",
+        "11.6 / 5.6",
+        "12.1 / 5.6"
+      ],
+      [
+        "Hindi (30.4 MiB)",
+        "10.4 / 3.9",
+        "26.1 / 10.0",
+        "26.5 / 10.3",
+        "30.9 / 16.9"
+      ],
+      [
+        "Telugu (37.0 MiB)",
+        "21.2 / 5.9",
+        "61.1 / 15.3",
+        "Not listed",
+        "Not listed"
+      ],
+      [
+        "Tamil (37.0 MiB)",
+        "25.0 / 8.2",
+        "85.9 / 28.6",
+        "Not listed",
+        "Not listed"
+      ],
+      [
+        "Spanish (30.7 MiB)",
+        "5.7 / 2.0",
+        "4.9 / 1.9",
+        "7.4 / 2.9",
+        "7.6 / 2.7"
+      ],
+      [
+        "German (30.8 MiB)",
+        "7.7 / 2.1",
+        "6.8 / 2.2",
+        "13.6 / 4.5",
+        "13.7 / 4.1"
+      ],
+      [
+        "Russian (31.9 MiB)",
+        "5.1 / 1.4",
+        "Not listed",
+        "11.6 / 3.4",
+        "10.8 / 3.0"
+      ],
+      [
+        "Arabic (29.8 MiB)",
+        "5.0 / 2.0",
+        "Not listed",
+        "Not listed",
+        "19.1 / 6.9"
+      ]
+    ]
+  },
+  "builder_takeaway": "If you are shipping offline voice transcription on Android, iOS, desktop, or browser WebAssembly—especially for Indian, Slavic, Arabic, or multi-region audiences where OS speech APIs underperform—TinyASR is now the strongest Apache 2.0 starting point under 40 MiB. Build directly from the GitHub repository rather than crates.io (which still carries GPL-3.0), pair Silero VAD with tinylid to auto-select the right language pack before opening a recognition session, and keep in mind that single-session mid-sentence code-switching is not supported. If your app only targets clean English, Spanish, French, German, or Japanese on Apple hardware, Apple Speech still holds a slight edge on FLEURS and Common Voice 17.",
+  "quick_start": {
+    "label": "Build TinyASR from GitHub (Apache 2.0) and Run Offline Transcription",
+    "language": "bash",
+    "code": "# 1. Clone the Apache-2.0 GitHub source (avoid crates.io, which remains GPL-3.0)\ngit clone https://github.com/dkaraush/tinyasr.git\ncd tinyasr\n\n# 2. Build the Rust static library and C API (include/tinyasr.h)\ncargo build --release --features c-api\n\n# 3. Download a 30-38 MiB INT4 language pack from Hugging Face (example: en-ru-uk)\nhuggingface-cli download TelegramMessenger/TinyASR \\\n  --include \"*.tzf.gz\" --local-dir ./models\n\n# 4. Or test zero-install WebAssembly SIMD inference directly in your browser:\n# https://dkaraush.github.io/tinyasr/web/"
+  },
+  "resources": [
+    {
+      "label": "Primary Model Card & INT4/FP32 Weights: TelegramMessenger/TinyASR (Hugging Face, Apache 2.0)",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR"
+    },
+    {
+      "label": "Official GitHub Repository: dkaraush/tinyasr (Rust Engine, C API & WebAssembly)",
+      "url": "https://github.com/dkaraush/tinyasr"
+    },
+    {
+      "label": "Live In-Browser WebAssembly Demo: TinyASR Web",
+      "url": "https://dkaraush.github.io/tinyasr/web/"
+    },
+    {
+      "label": "Interactive 209-Test-Set Benchmark Table: TinyASR Benchmarks",
+      "url": "https://dkaraush.github.io/tinyasr/benchmark.html"
+    },
+    {
+      "label": "Production Integration Reference: Telegram-Android (GitHub)",
+      "url": "https://github.com/TelegramMessenger/Telegram-Android"
+    },
+    {
+      "label": "Independent Coverage & ComputingForGeeks Audit: MarkTechPost",
+      "url": "https://www.marktechpost.com/2026/12/29/telegram-tinyasr-apache-2-on-device-speech-recognition/"
+    },
+    {
+      "label": "Independent Coverage: Emergent News Desk",
+      "url": "https://emergent.sh/news/telegram-tinyasr-device-speech-model"
+    },
+    {
+      "label": "Independent Coverage: TestingCatalog",
+      "url": "https://www.testingcatalog.com/telegrams-tinyasr-is-now-trending-on-hugging-face/"
+    },
+    {
+      "label": "Related on TechPulse Wire: Cohere Transcribe 2 Nano Open-Weight ASR with Timestamps & vLLM",
+      "url": "https://subb7.github.io/techpulse-wire/posts/cohere-transcribe-2-nano-open-weight-asr-timestamps-vllm.html"
+    },
+    {
+      "label": "Related on TechPulse Wire: Google Gemini Transcribe 1 Live Speech-to-Text API",
+      "url": "https://subb7.github.io/techpulse-wire/posts/google-gemini-transcribe-1-live-speech-to-text-api.html"
+    },
+    {
+      "label": "Related on TechPulse Wire: SimeronAI Marlin-4B Apache-2.0 Silent-Reasoning Local LLM",
+      "url": "https://subb7.github.io/techpulse-wire/posts/simeronai-marlin-4b-apache-2-silent-reasoning-looped-llm-115-tok-s.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is Telegram TinyASR truly free to embed in closed-source commercial apps?",
+      "a": "Yes, provided you pull the source code and weights from GitHub (dkaraush/tinyasr) and Hugging Face (TelegramMessenger/TinyASR), which are now licensed under Apache 2.0. Avoid pulling the older crates.io package, which MarkTechPost noted still carries the previous GPL-3.0 license."
+    },
+    {
+      "q": "How big are TinyASR models and does it require a GPU?",
+      "a": "Each INT4 quantized language pack is roughly 30 to 38 MiB gzipped (~60M parameters) and runs entirely on CPU with about 100 to 120 MiB of runtime RAM (plus ~4 MiB if you load tinylid for 78-language detection). No GPU or NPU is required."
+    },
+    {
+      "q": "Can TinyASR transcribe mixed-language speech (code-switching) in a single pass?",
+      "a": "No. Each TinyASR recognition session is bound to one language at a time. To switch languages, your app must run tinylid on VAD-segmented speech and open a new recognition session for the detected language."
+    },
+    {
+      "q": "How does TinyASR compare to Apple Speech and Whisper Base?",
+      "a": "On FLEURS, TinyASR outperforms Apple Speech heavily on Indian and Slavic languages (for example, 10.4% vs. 26.1% WER on Hindi and 21.2% vs. 61.1% on Telugu), while Apple Speech still edges out TinyASR on English, Spanish, French, German, and Japanese. In an independent 4-vCPU ComputingForGeeks test, TinyASR beat faster-whisper Base on 200 FLEURS English clips (9.01% vs. 10.93%) and German (9.11% vs. 18.95%), while Whisper Base narrowly won on clean LibriSpeech (5.10% vs. 5.55%)."
+    }
+  ]
+}
