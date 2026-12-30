@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Telegram Relicenses TinyASR to Apache 2.0: 30-38 MiB On-Device Speech Recognition Across 75 Languages Hits #1 on Hugging Face</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/telegram-tinyasr-apache-2-34mb-on-device-speech-recognition-75-languages.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/telegram-tinyasr-apache-2-34mb-on-device-speech-recognition-75-languages.html</guid>
+      <pubDate>2026-12-30T06:35:00Z</pubDate>
+      <description>Telegram has moved its production on-device speech engine TinyASR (dkaraush/tinyasr, 7,900 GitHub stars) from GPL-3.0 to Apache 2.0, shipping 38 INT4 quantized language packs (30-38 MiB each) across 75 languages with CPU-only Rust, C API, and WebAssembly inference running at 39x-155x realtime.</description>
+      <category>trending-repos</category>
+    </item>
+    <item>
       <title>SimeronAI Open-Sources Marlin-4B (2.6 GB, Apache-2.0): Silent-Reasoning Looped Model Hits 114.9 tok/s on M4 Max &amp; 66.0% Six-Exam Average</title>
       <link>https://subb7.github.io/techpulse-wire/posts/simeronai-marlin-4b-apache-2-silent-reasoning-looped-llm-115-tok-s.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/simeronai-marlin-4b-apache-2-silent-reasoning-looped-llm-115-tok-s.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-23T01:20:00Z</pubDate>
       <description>Anthropic has launched Resumable Messages in beta on the Claude Messages API (header resumption-2026-10-08), allowing a single long assistant turn to span multiple requests when interrupted by max_tokens, a 15-to-60-minute server timeout, or a server-side tool pause. Available across the Claude API, AWS, Google Cloud, and Microsoft Foundry with Zero Data Retention (ZDR) eligibility and SDK auto-resume middleware, the feature prevents wasted long-horizon agent work—but bills every resumed request and counts prior output as input tokens.</description>
       <category>ai-agents</category>
-    </item>
-    <item>
-      <title>NVIDIA/NOCA Surges Past 8,100 GitHub Stars as #1 Trending Repo: Apache 2.0 Computer-Use Agent With OpenShell Isolation &amp; Five Security Controls</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/nvidia-noca-open-computer-agent-openshell-github-trending.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/nvidia-noca-open-computer-agent-openshell-github-trending.html</guid>
-      <pubDate>2026-12-22T18:40:00Z</pubDate>
-      <description>NVIDIA&#x27;s Apache 2.0 Open Computer Agent (NVIDIA/NOCA) has climbed to #1 on GitHub Trending on December 22, 2026—crossing 8,115 stars and 738 forks after adding roughly 2,494 stars in 24 hours. Built around NVIDIA OpenShell sandboxing, host-held credentials, and three authenticated HTTPS controllers, NOCA puts deterministic security controls outside the model while hitting 88.1% full success on OSWorld 1.0 (90.8% partial credit) with Claude Opus 5.5.</description>
-      <category>trending-repos</category>
     </item>
   </channel>
 </rss>

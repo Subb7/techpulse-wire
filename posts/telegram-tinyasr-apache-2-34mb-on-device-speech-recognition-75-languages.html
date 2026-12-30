@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Telegram Relicenses TinyASR to Apache 2.0: 30-38 MiB On-Device Speech Recognition Across 75 Languages Hits #1 on Hugging Face — TechPulse Wire</title>
+  <meta name="description" content="Telegram has moved its production on-device speech engine TinyASR (dkaraush/tinyasr, 7,900 GitHub stars) from GPL-3.0 to Apache 2.0, shipping 38 INT4 quantized language packs (30-38 MiB each) across 75 languages with CPU-only Rust, C API, and WebAssembly inference running at 39x-155x realtime." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/telegram-tinyasr-apache-2-34mb-on-device-speech-recognition-75-languages.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Telegram Relicenses TinyASR to Apache 2.0: 30-38 MiB On-Device Speech Recognition Across 75 Languages Hits #1 on Hugging Face" />
+  <meta property="og:description" content="Telegram has moved its production on-device speech engine TinyASR (dkaraush/tinyasr, 7,900 GitHub stars) from GPL-3.0 to Apache 2.0, shipping 38 INT4 quantized language packs (30-38 MiB each) across 75 languages with CPU-only Rust, C API, and WebAssembly inference running at 39x-155x realtime." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/telegram-tinyasr-apache-2-34mb-on-device-speech-recognition-75-languages.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Telegram Relicenses TinyASR to Apache 2.0: 30-38 MiB On-Device Speech Recognition Across 75 Languages Hits #1 on Hugging Face",
+  "description": "Telegram has moved its production on-device speech engine TinyASR (dkaraush/tinyasr, 7,900 GitHub stars) from GPL-3.0 to Apache 2.0, shipping 38 INT4 quantized language packs (30-38 MiB each) across 75 languages with CPU-only Rust, C API, and WebAssembly inference running at 39x-155x realtime.",
+  "datePublished": "2026-12-30T06:35:00Z",
+  "dateModified": "2026-12-30T06:35:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/telegram-tinyasr-apache-2-34mb-on-device-speech-recognition-75-languages.html"
+  },
+  "articleSection": "Trending Repos",
+  "keywords": "On-Device ASR, Apache-2.0, Trending Repo",
+  "citation": "https://huggingface.co/TelegramMessenger/TinyASR"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Telegram TinyASR truly free to embed in closed-source commercial apps?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, provided you pull the source code and weights from GitHub (dkaraush/tinyasr) and Hugging Face (TelegramMessenger/TinyASR), which are now licensed under Apache 2.0. Avoid pulling the older crates.io package, which MarkTechPost noted still carries the previous GPL-3.0 license."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How big are TinyASR models and does it require a GPU?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each INT4 quantized language pack is roughly 30 to 38 MiB gzipped (~60M parameters) and runs entirely on CPU with about 100 to 120 MiB of runtime RAM (plus ~4 MiB if you load tinylid for 78-language detection). No GPU or NPU is required."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can TinyASR transcribe mixed-language speech (code-switching) in a single pass?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Each TinyASR recognition session is bound to one language at a time. To switch languages, your app must run tinylid on VAD-segmented speech and open a new recognition session for the detected language."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does TinyASR compare to Apple Speech and Whisper Base?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On FLEURS, TinyASR outperforms Apple Speech heavily on Indian and Slavic languages (for example, 10.4% vs. 26.1% WER on Hindi and 21.2% vs. 61.1% on Telugu), while Apple Speech still edges out TinyASR on English, Spanish, French, German, and Japanese. In an independent 4-vCPU ComputingForGeeks test, TinyASR beat faster-whisper Base on 200 FLEURS English clips (9.01% vs. 10.93%) and German (9.11% vs. 18.95%), while Whisper Base narrowly won on clean LibriSpeech (5.10% vs. 5.55%)."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#trending-repos">Trending Repos</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #ef4444">Trending Repos</span>
+      <span class="badge video-badge">★ Open Source</span>
+      <span class="meta-dot">Dec 30, 2026 · 6 min read</span>
+    </div>
+
+    <h1>Telegram Relicenses TinyASR to Apache 2.0: 30-38 MiB On-Device Speech Recognition Across 75 Languages Hits #1 on Hugging Face</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/telegram-tinyasr-apache-2-34mb-on-device-speech-recognition-75-languages.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Telegram has moved its production on-device speech engine TinyASR (dkaraush/tinyasr, 7,900 GitHub stars) from GPL-3.0 to Apache 2.0, shipping 38 INT4 quantized language packs (30-38 MiB each) across 75 languages with CPU-only Rust, C API, and WebAssembly inference running at 39x-155x realtime.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>The Release:</strong> Telegram relicensed its production on-device speech recognition engine TinyASR (TelegramMessenger/TinyASR on Hugging Face and dkaraush/tinyasr on GitHub, now at 7,900 stars and 684 forks) from GPL-3.0 to Apache 2.0, opening commercial mobile, desktop, and browser apps to offline transcription without copyleft source-disclosure requirements.</li>
+        
+        <li><strong>Footprint &amp; Speed:</strong> The release bundles 38 INT4 quantized language packs (around 30 to 38 MiB gzipped, roughly 60M parameters each) covering 75 languages and script variants, plus 40 float32 safetensors checkpoints, tinylid (a ~4 MiB 78-language spoken ID model), tinypar (700 KB paragraph splitter), and Silero VAD in a zero-dependency Rust engine with C API and WebAssembly bindings.</li>
+        
+        <li><strong>Benchmark Signal:</strong> Across 209 FLEURS and Common Voice 17 test sets (73 languages), Telegram reports TinyASR outperforms Whisper Small on 193 of 197 shared sets, Google ML Kit on 74 of 80, and Apple Speech on 35 of 70, with massive gains in South Asian and Slavic languages—including 10.4% vs. 26.1% Hindi WER and 21.2% vs. 61.1% Telugu WER against Apple Speech on FLEURS.</li>
+        
+        <li><strong>Independent Audit:</strong> A third-party 4-vCPU benchmark by ComputingForGeeks (cited by MarkTechPost and Emergent) confirmed TinyASR beat faster-whisper Base on 200 FLEURS English clips (9.01% vs. 10.93% WER) and German (9.11% vs. 18.95%), while Whisper Base narrowly won on clean LibriSpeech (5.10% vs. 5.55%).</li>
+        
+        <li><strong>Watch Out For:</strong> Four practical caveats stand out: (1) each recognition session supports only one language at a time, so mid-sentence code-switching requires starting a new session; (2) Apple Speech still beats TinyASR on FLEURS in English, Spanish, French, German, and Japanese; (3) the crates.io package remains GPL-3.0, so commercial teams must build from GitHub; and (4) Hugging Face and GitHub READMEs report slightly different RAM and speed figures (~100 vs. ~120 MiB RAM; ~120x vs. ~155x realtime on M5 Pro).</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Telegram has relicensed TinyASR—the offline speech-to-text engine built by Telegram engineer Daniil Karaush (dkaraush/tinyasr) and deployed inside Telegram-Android—from GPL-3.0 to Apache 2.0 across both its Hugging Face model repository (TelegramMessenger/TinyASR) and its GitHub source tree. Within 24 hours of the permissive license shift, the model climbed to the number-one trending spot on Hugging Face while the GitHub repository crossed 7,900 stars and 684 forks.
+
+Unlike Whisper-family models that rely on heavy encoder-decoder transformers and hundreds of megabytes of weights, TinyASR ships 38 compact INT4 quantized language packs (*.tzf.gz, roughly 30 to 38 MiB gzipped, ~60M parameters each) spanning 75 languages and script variants—including English, Russian, Ukrainian, Hindi, Telugu, Tamil, Spanish, French, German, Arabic, Chinese, and Japanese. Earlier packs use a Zipformer encoder while newer packs upgrade to Zapformer, and all outputs include automatic punctuation, capitalization, and word-level timestamps. Alongside the quantized packs, Telegram published 40 float32 safetensors checkpoints (30 master training models and 10 dequantized checkpoints) plus fine-tuning and quantization-aware training (QAT) recipes under train/.
+
+The runtime itself is a zero-dependency, multi-threaded Rust library (libtinyasr.a) exposing a plain C API (include/tinyasr.h) and WebAssembly target with hand-tuned SIMD kernels for ARM (i8mm, dotprod, NEON), x86_64 (AVX-512 VNNI, AVX-VNNI, AVX2, AVX), and WebAssembly (SIMD128 and Relaxed SIMD). The repository also bundles three companion components required for real production voice pipelines: silero_vad.onnx.gz for voice activity and end-of-turn detection, tinylid (~4 MiB 4-bit Whisper-tiny encoder covering 78 spoken languages), and tinypar (a 700 KB automatic paragraph splitter for transcripts longer than 300 characters).
+
+Notably, comparing Telegram&#39;s two primary pages reveals minor telemetry differences worth keeping in mind during capacity planning. The Hugging Face model card reports ~100 MiB runtime RAM, ~39x realtime on a Samsung Galaxy Z Fold7, ~120x realtime on an Apple M5 Pro (4 threads), and ~60x realtime in Chrome (4 threads). The newer GitHub README reports ~120 MiB RAM, ~48x realtime on Galaxy Z Fold7, ~155x realtime on Apple M5 Pro (4 threads), ~65x realtime in single-threaded WebAssembly (90x+ with 4 threads in Chrome), and constant 2 to 3 MiB audio RAM in chunked second-pass mode (beam=4). Both figures comfortably exceed realtime on consumer CPUs with zero GPU requirement.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>For mobile, desktop, and browser developers, on-device speech recognition has long forced an uncomfortable trade-off. OS-native APIs like Apple Speech and Google ML Kit are free and fast on English, Spanish, and French, but they lock you into platform-specific behavior, vary wildly across Android OEMs, and collapse on major non-Western languages—Apple Speech posts 26.1% WER on Hindi, 61.1% on Telugu, and 85.9% on Tamil on FLEURS. Conversely, open-weight Whisper Small and Medium checkpoints require 250 MB to 1.5 GB of storage, burn mobile battery, and often need cloud GPUs for low-latency streaming.
+
+TinyASR&#39;s move from GPL-3.0 to Apache 2.0 removes the final legal blocker preventing commercial iOS, Android, Electron, and WebAssembly apps from embedding a single ~35 MiB cross-platform engine. Because it runs strictly on CPU using ARM and x86 SIMD with built-in VAD, language detection, punctuation, and paragraphing, teams building privacy-first voice notes, offline field apps, local AI coding agents, or browser-based meeting recorders can cut cloud transcription bills to zero without shipping multi-hundred-megabyte weights.
+
+Just as importantly, an independent 4-vCPU cloud audit by ComputingForGeeks (reported by MarkTechPost and Emergent) provides a realistic sanity check alongside Telegram&#39;s 209-test-set table. On 200 FLEURS English clips, TinyASR scored 9.01% WER (higher than Telegram&#39;s 7.8% self-reported score on 400 clips, but still ahead of faster-whisper Base at 10.93%) and crushed Whisper Base on German (9.11% vs. 18.95%), while Whisper Base narrowly edged TinyASR on clean LibriSpeech (5.10% vs. 5.55%). That independent check confirms TinyASR is genuinely production-grade for real-world multilingual audio rather than benchmark-cherry-picked—while reminding teams to test their own domain audio before ripping out Whisper on clean English studio speech.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>TinyASR vs. On-Device Baselines (Telegram Published FLEURS WER/CER — Lower Is Better) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Language (Pack Size)</th><th>TinyASR (Apache-2.0)</th><th>Apple Speech</th><th>Google ML Kit</th><th>Apple Dictation</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>English (31.9 MiB)</td><td>7.8 / 3.4</td><td>7.4 / 3.2</td><td>11.6 / 5.6</td><td>12.1 / 5.6</td></tr>
+            
+            <tr><td>Hindi (30.4 MiB)</td><td>10.4 / 3.9</td><td>26.1 / 10.0</td><td>26.5 / 10.3</td><td>30.9 / 16.9</td></tr>
+            
+            <tr><td>Telugu (37.0 MiB)</td><td>21.2 / 5.9</td><td>61.1 / 15.3</td><td>Not listed</td><td>Not listed</td></tr>
+            
+            <tr><td>Tamil (37.0 MiB)</td><td>25.0 / 8.2</td><td>85.9 / 28.6</td><td>Not listed</td><td>Not listed</td></tr>
+            
+            <tr><td>Spanish (30.7 MiB)</td><td>5.7 / 2.0</td><td>4.9 / 1.9</td><td>7.4 / 2.9</td><td>7.6 / 2.7</td></tr>
+            
+            <tr><td>German (30.8 MiB)</td><td>7.7 / 2.1</td><td>6.8 / 2.2</td><td>13.6 / 4.5</td><td>13.7 / 4.1</td></tr>
+            
+            <tr><td>Russian (31.9 MiB)</td><td>5.1 / 1.4</td><td>Not listed</td><td>11.6 / 3.4</td><td>10.8 / 3.0</td></tr>
+            
+            <tr><td>Arabic (29.8 MiB)</td><td>5.0 / 2.0</td><td>Not listed</td><td>Not listed</td><td>19.1 / 6.9</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>If you are shipping offline voice transcription on Android, iOS, desktop, or browser WebAssembly—especially for Indian, Slavic, Arabic, or multi-region audiences where OS speech APIs underperform—TinyASR is now the strongest Apache 2.0 starting point under 40 MiB. Build directly from the GitHub repository rather than crates.io (which still carries GPL-3.0), pair Silero VAD with tinylid to auto-select the right language pack before opening a recognition session, and keep in mind that single-session mid-sentence code-switching is not supported. If your app only targets clean English, Spanish, French, German, or Japanese on Apple hardware, Apple Speech still holds a slight edge on FLEURS and Common Voice 17.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Build TinyASR from GitHub (Apache 2.0) and Run Offline Transcription</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Clone the Apache-2.0 GitHub source (avoid crates.io, which remains GPL-3.0)
+git clone https://github.com/dkaraush/tinyasr.git
+cd tinyasr
+
+# 2. Build the Rust static library and C API (include/tinyasr.h)
+cargo build --release --features c-api
+
+# 3. Download a 30-38 MiB INT4 language pack from Hugging Face (example: en-ru-uk)
+huggingface-cli download TelegramMessenger/TinyASR \
+  --include &#34;*.tzf.gz&#34; --local-dir ./models
+
+# 4. Or test zero-install WebAssembly SIMD inference directly in your browser:
+# https://dkaraush.github.io/tinyasr/web/</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>Is Telegram TinyASR truly free to embed in closed-source commercial apps?</h3>
+          <p>Yes, provided you pull the source code and weights from GitHub (dkaraush/tinyasr) and Hugging Face (TelegramMessenger/TinyASR), which are now licensed under Apache 2.0. Avoid pulling the older crates.io package, which MarkTechPost noted still carries the previous GPL-3.0 license.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How big are TinyASR models and does it require a GPU?</h3>
+          <p>Each INT4 quantized language pack is roughly 30 to 38 MiB gzipped (~60M parameters) and runs entirely on CPU with about 100 to 120 MiB of runtime RAM (plus ~4 MiB if you load tinylid for 78-language detection). No GPU or NPU is required.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Can TinyASR transcribe mixed-language speech (code-switching) in a single pass?</h3>
+          <p>No. Each TinyASR recognition session is bound to one language at a time. To switch languages, your app must run tinylid on VAD-segmented speech and open a new recognition session for the detected language.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How does TinyASR compare to Apple Speech and Whisper Base?</h3>
+          <p>On FLEURS, TinyASR outperforms Apple Speech heavily on Indian and Slavic languages (for example, 10.4% vs. 26.1% WER on Hindi and 21.2% vs. 61.1% on Telugu), while Apple Speech still edges out TinyASR on English, Spanish, French, German, and Japanese. In an independent 4-vCPU ComputingForGeeks test, TinyASR beat faster-whisper Base on 200 FLEURS English clips (9.01% vs. 10.93%) and German (9.11% vs. 18.95%), while Whisper Base narrowly won on clean LibriSpeech (5.10% vs. 5.55%).</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#On-Device ASR</span><span class="tag">#Apache-2.0</span><span class="tag">#Trending Repo</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://huggingface.co/TelegramMessenger/TinyASR" target="_blank" rel="noopener">TelegramMessenger/TinyASR (Hugging Face &amp; GitHub)</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="simeronai-marlin-4b-apache-2-silent-reasoning-looped-llm-115-tok-s.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">SimeronAI Open-Sources Marlin-4B (2.6 GB, Apache-2.0): Silent-Reasoning Looped Model Hits 114.9 tok/s on M4 Max &amp; 66.0% Six-Exam Average</span>
+          <span class="related-meta">Dec 30, 2026 · 7 min read</span>
+        </a>
+        
+        <a class="related-card" href="c2a-kernel-bench-coding-agents-cuda-to-ascend-910b3-h100-parity.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">C2A-Kernel-Bench: Top 4 Coding Agents Pass 91–97% of Real CUDA-to-Ascend NPU Ports, With GPT-6.3 Astra Hitting 1.154x H100 Speed</span>
+          <span class="related-meta">Dec 29, 2026 · 7 min read</span>
+        </a>
+        
+        <a class="related-card" href="ant-digital-inclusionai-dt-ocr-1-0-0-8b-apache-2-omnidocbench.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Ant Digital / InclusionAI Releases DT-OCR-1.0 (0.8B, Apache-2.0): #1 on OmniDocBench v1.6 (97.83) &amp; 6.77 Pages/s on a Single A800</span>
+          <span class="related-meta">Dec 29, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://huggingface.co/TelegramMessenger/TinyASR" target="_blank" rel="noopener">Primary Model Card &amp; INT4/FP32 Weights: TelegramMessenger/TinyASR (Hugging Face, Apache 2.0) ↗</a></li>
+          
+          <li><a href="https://github.com/dkaraush/tinyasr" target="_blank" rel="noopener">Official GitHub Repository: dkaraush/tinyasr (Rust Engine, C API &amp; WebAssembly) ↗</a></li>
+          
+          <li><a href="https://dkaraush.github.io/tinyasr/web/" target="_blank" rel="noopener">Live In-Browser WebAssembly Demo: TinyASR Web ↗</a></li>
+          
+          <li><a href="https://dkaraush.github.io/tinyasr/benchmark.html" target="_blank" rel="noopener">Interactive 209-Test-Set Benchmark Table: TinyASR Benchmarks ↗</a></li>
+          
+          <li><a href="https://github.com/TelegramMessenger/Telegram-Android" target="_blank" rel="noopener">Production Integration Reference: Telegram-Android (GitHub) ↗</a></li>
+          
+          <li><a href="https://www.marktechpost.com/2026/12/29/telegram-tinyasr-apache-2-on-device-speech-recognition/" target="_blank" rel="noopener">Independent Coverage &amp; ComputingForGeeks Audit: MarkTechPost ↗</a></li>
+          
+          <li><a href="https://emergent.sh/news/telegram-tinyasr-device-speech-model" target="_blank" rel="noopener">Independent Coverage: Emergent News Desk ↗</a></li>
+          
+          <li><a href="https://www.testingcatalog.com/telegrams-tinyasr-is-now-trending-on-hugging-face/" target="_blank" rel="noopener">Independent Coverage: TestingCatalog ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/cohere-transcribe-2-nano-open-weight-asr-timestamps-vllm.html" target="_blank" rel="noopener">Related on TechPulse Wire: Cohere Transcribe 2 Nano Open-Weight ASR with Timestamps &amp; vLLM ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/google-gemini-transcribe-1-live-speech-to-text-api.html" target="_blank" rel="noopener">Related on TechPulse Wire: Google Gemini Transcribe 1 Live Speech-to-Text API ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/simeronai-marlin-4b-apache-2-silent-reasoning-looped-llm-115-tok-s.html" target="_blank" rel="noopener">Related on TechPulse Wire: SimeronAI Marlin-4B Apache-2.0 Silent-Reasoning Local LLM ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
