@@ -1,0 +1,154 @@
+{
+  "id": "tundra-v0-2-2-mit-ampere-llm-inference-engine-rtx-3090-421-tok-s",
+  "slug": "tundra-v0-2-2-mit-ampere-llm-inference-engine-rtx-3090-421-tok-s",
+  "category": "ai-tools",
+  "source_type": "github",
+  "title": "Tundra v0.2.2 Ships MIT Ampere-First LLM Inference Engine: Up to 421 tok/s on a Single RTX 3090, Zero-NVLink TP4 & PASTree-16 Speculation",
+  "summary": "Developer Alexey Fateev (alesha-pro) has released Tundra v0.2.2 under the MIT license—an Ampere-first (sm_86/sm_80) CUDA 12.8 local LLM inference engine for Linux and Windows with OpenAI- and Anthropic-compatible APIs, 3-tier MoE offloading, and selectable FP16/FP8/INT8/INT4 KV cache across seven open-weight model families.",
+  "tags": [
+    "Local Inference",
+    "NVIDIA Ampere",
+    "MIT Open Source"
+  ],
+  "source_name": "GitHub (alesha-pro/Tundra v0.2.2)",
+  "source_url": "https://github.com/alesha-pro/Tundra",
+  "published_at": "2026-12-30T13:00:00Z",
+  "display_date": "Dec 30, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "The Release",
+      "text": "Alexey Fateev (alesha-pro) released Tundra v0.2.2 (MIT license, 432 GitHub stars, 55 forks, 41 open issues), an Ampere-first local LLM inference engine adding +44K lines of custom C++/CUDA 12.8 kernels over Strata with prebuilt Linux and Windows x86_64 binaries."
+    },
+    {
+      "label": "Ampere Speed & v0.2.2 Upgrades",
+      "text": "Tuned natively for sm_86 and sm_80 with zero register spills across 353 profiled RTX 3090 kernels, Tundra reports 420.9 tok/s median code decode on Muse-Glimmer-1.5-30B and 358.8 tok/s on Qwen4-35B-A3B on a single 24 GB RTX 3090, while v0.2.2 adds training-free PASTree-16 drafting (+27.5% at T=0) and native Hy4.1-Flash GSQ-RCO kernels."
+    },
+    {
+      "label": "Multi-GPU & Tight-VRAM Architecture",
+      "text": "Supports native tensor parallelism (--tp 2 / --tp 4) over plain PCIe without NVLink, 3-tier MoE offloading across VRAM, system RAM (--offload ram), and NVMe (--offload nvme), plus global KV-cache quantization (fp16, bf16, fp8, q8, q4) that fits 248K-250K contexts of Qwen4-35B-A3B and Muse-Glimmer-1.5-30B inside 12 GiB VRAM."
+    },
+    {
+      "label": "Drop-In Agent & App Compatibility",
+      "text": "Ships a built-in WebUI alongside OpenAI- and Anthropic-compatible /v1 endpoints with vision, prompt caching, tool calling, and thinking enabled by default across seven families: Qwen4-35B-A3B, Muse-Glimmer-1.5-30B, Qwen3.8-Flash-Next, Hy4.1-Flash, Inkling-2-Mini, Mistral-5-Nano, and DeepSeek-V4.1-Flash."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "Three caveats apply: (1) headline speeds are self-reported by the author on aggressive 1-bit to 3-bit quants (IQ2_S, IQ3_XXS) with speculative drafting—the author explicitly notes the 421 tok/s Glimmer code test used an unusually predictable prompt; (2) prebuilt binaries target sm_86 (A100 sm_80 requires building from source, and the Windows ZIP omits the SM86 Glimmer runner); and (3) optional --cvec control vectors disable safety refusals and should not be deployed in safety-sensitive environments."
+    }
+  ],
+  "what_happened": "Local LLM developer Alexey Fateev (alesha-pro) has released Tundra v0.2.2 under the MIT license—an Ampere-first CUDA 12.8 inference engine built specifically to squeeze datacenter-class throughput out of GeForce RTX 30-series, RTX A6000, and NVIDIA A100 GPUs. Rising to 432 GitHub stars, 55 forks, and 41 open issues within four days of its initial public drop, Tundra extends Strata's foundation with over 44,000 lines of custom C++ and CUDA code and ships prebuilt x86_64 binaries for both Linux (Ubuntu 22.04+ / glibc 2.34+) and Windows 10/11 (with the CUDA 12.8 runtime bundled in the Windows ZIP).\n\nWhile newer engines like Basalt focus on NVIDIA Blackwell (sm_120), Tundra targets Ampere's sm_86 and sm_80 architectures directly, reporting zero register spills across 353 profiled RTX 3090 kernels. Out of the box, it supports seven major open-weight families—Qwen4-35B-A3B, Meta Muse-Glimmer-1.5-30B, Qwen3.8-Flash-Next, Hy4.1-Flash, Inkling-2-Mini, Mistral-5-Nano (95B), and DeepSeek-V4.1-Flash—exposing both a local WebUI and OpenAI- and Anthropic-compatible /v1 APIs with vision, tool calling, prompt caching, and thinking turned on by default.\n\nThe v0.2.0 through v0.2.2 release sprint packed three major technical upgrades in 48 hours. Version 0.2.0 introduced global selectable KV-cache quantization (auto, fp16, bf16, fp8, q8, q4) across all seven model families. Version 0.2.1 added full Unsloth Dynamic v3.5 support (UD-IQ1_S through UD-IQ2_XS) and packed Q4_K token embeddings—fitting a 248K Qwen4-35B-A3B prompt inside 11,846 MiB VRAM (164.8 tok/s decode, 5,092 tok/s prefill) and a 250K Muse-Glimmer-1.5-30B prompt inside 11,672 MiB VRAM on an RTX 3090. Today's v0.2.2 release adds native Hy4.1-Flash GSQ-RCO support (Q1_0, 48 asymmetric expert pools, zero-spill BF16 MLA CUDA graphs, and BF16 Tensor Core prefill) alongside training-free PASTree-16 speculative drafting (--draft-tree pastree) for Muse-Glimmer-1.5-30B, lifting RTX 3090 decode speed by +27.5% at T=0 and +23.9% at T=1.0 with exact token parity.",
+  "why_it_matters": "Used 24 GB RTX 3090 and RTX A6000 workstations remain the backbone of independent local AI labs, homelabs, and bootstrapped engineering teams, yet most 2026 inference optimizations prioritize Hopper FP8 or Blackwell NVFP4 hardware that Ampere GPUs lack natively. Generic engines also leave substantial performance on the table when running modern sparse Mixture-of-Experts models like Qwen4-35B-A3B, Hy4.1-Flash, or Mistral-5-Nano across multiple PCIe cards without NVLink.\n\nTundra solves two practical bottlenecks for Ampere builders at once. First, its 3-tier MoE offloading keeps hot experts in VRAM while streaming cold experts from system RAM (--offload ram) or NVMe (--offload nvme) alongside native tensor parallelism (--tp 2 / --tp 4) over plain PCIe—allowing a 2-card RTX 3090 rig to hit 158.8 tok/s on Qwen3.8-Flash-Next (96% of a 4-card rig's 165.2 tok/s) and a single RTX 3090 to run 248K-token coding sessions under a strict 12 GiB VRAM cap. Second, exposing both OpenAI and Anthropic /v1 endpoints with tool calling and prompt caching means developers can point Claude Code, Codex, OpenCode, or local agent harnesses directly at an existing RTX 3090 box with zero monthly API bills.\n\nEqually important is reading the benchmarks with clear eyes. All published numbers come from the author's own 1x to 4x RTX 3090 testbench using aggressive low-bit quants (IQ2_S, IQ3_XXS) paired with speculative drafters (DFlash-2, DFly2.1, DSpark). To the author's credit, BENCHMARKS.md transparently notes where prompts were unusually predictable—such as the 420.9 tok/s Muse-Glimmer-1.5-30B code run—and documents exact SHA-256 build hashes, power limits (300 W vs. 350 W), and prompt lengths so builders can reproduce results on their own workloads.",
+  "comparison": {
+    "title": "Tundra Author-Reported RTX 3090 (24 GB, 300 W) Throughput Across Supported Model Families",
+    "headers": [
+      "Model Family",
+      "Quant & Drafter",
+      "RTX 3090s",
+      "Prefill (tok/s)",
+      "Decode (tok/s)"
+    ],
+    "rows": [
+      [
+        "Muse-Glimmer-1.5-30B",
+        "IQ3_XXS + DFlash-2",
+        "1",
+        "1,726",
+        "420.9 code (450-455 @ 350W)"
+      ],
+      [
+        "Qwen4-35B-A3B",
+        "IQ3_XXS + DFlash-2",
+        "1",
+        "3,098 (3,713 no draft)",
+        "239.7 prose / 358.8 code"
+      ],
+      [
+        "Hy4.1-Flash (v0.2.2)",
+        "IQ2_S / Maya-S + DFly2.1",
+        "4 (PCIe TP4)",
+        "2,151 (2,023 Maya-S 32K)",
+        "188.4 code (200.9 Maya-S)"
+      ],
+      [
+        "Qwen3.8-Flash-Next",
+        "UD-IQ4_XS + DFlash-2",
+        "2 / 4",
+        "2,945 / 3,841 (16K code)",
+        "158.8 / 165.2 code"
+      ],
+      [
+        "Inkling-2-Mini",
+        "IQ2_S + DSpark (FP8 KV)",
+        "1",
+        "2,075 / 2,028",
+        "136.3 report / 151.9 Python"
+      ],
+      [
+        "Mistral-5-Nano (95B)",
+        "MXFP4 + MTP (27.9 GiB RAM)",
+        "1",
+        "189 / 181",
+        "52.7 / 39.0"
+      ]
+    ]
+  },
+  "builder_takeaway": "If you run a single or multi-GPU RTX 3090 / RTX A6000 rig and want maximum local coding-agent speed on Qwen4-35B-A3B, Muse-Glimmer-1.5-30B, or Hy4.1-Flash, Tundra v0.2.2 is worth benchmarking immediately against llama.cpp and vLLM. Start with the prebuilt Linux or Windows CUDA 12.8 archive on sm_86 cards, use --kv q4 or --kv q8 when stretching past 128K context inside 12-24 GB VRAM, and leave --cvec off unless you are explicitly running offline refusal-direction research. If you are on an A100 (sm_80), compile from source using downstream/docs/BUILDING.md.",
+  "quick_start": {
+    "label": "Install Tundra v0.2.2 on Linux (CUDA 12.8) and Serve Qwen4-35B-A3B Locally",
+    "language": "bash",
+    "code": "# 1. Download and unpack Tundra v0.2.2 prebuilt Linux x86_64 binary (sm_86)\ncurl -fLO https://github.com/alesha-pro/Tundra/releases/download/v0.2.2/tundra-0.2.2-linux-x86_64-cuda12.8.tar.gz\nmkdir tundra && tar -xzf tundra-0.2.2-linux-x86_64-cuda12.8.tar.gz -C tundra && cd tundra\npython3 -m venv .venv && . .venv/bin/activate && python -m pip install -r requirements.txt huggingface_hub\nbin/tundra --version\n\n# 2. Download Qwen4-35B-A3B GSQ-RCO pack + DFlash-2 drafter and prepare config\nhf download alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF \\\n  --include \"Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf\" \\\n  --include \"ngram/Qwen4-35B-A3B-ngram-IQ4_NL.gguf\" \\\n  --include \"dflash2-q4_0-sel4.pack\" \\\n  --include \"expert-profile-40x256.bin\" \\\n  --local-dir models/qwen4\npython configs/prepare.py qwen4\n\n# 3. Start OpenAI- and Anthropic-compatible API on http://127.0.0.1:8080/v1\nbin/tundra serve --config qwen4.json --kv q8"
+  },
+  "resources": [
+    {
+      "label": "Primary Repository: alesha-pro/Tundra (GitHub, MIT License)",
+      "url": "https://github.com/alesha-pro/Tundra"
+    },
+    {
+      "label": "Release Notes: Tundra v0.2.2 (PASTree-16 & Hy4.1-Flash Ampere Kernels)",
+      "url": "https://github.com/alesha-pro/Tundra/releases/tag/v0.2.2"
+    },
+    {
+      "label": "Full Reproducible Benchmark Log: Tundra BENCHMARKS.md",
+      "url": "https://github.com/alesha-pro/Tundra/blob/main/downstream/docs/BENCHMARKS.md"
+    },
+    {
+      "label": "Companion Hugging Face Model Pack: alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF",
+      "url": "https://huggingface.co/alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF"
+    },
+    {
+      "label": "Independent Release Tracker Mention: OutYet.ai",
+      "url": "https://outyet.ai/"
+    },
+    {
+      "label": "Related on TechPulse Wire: Basalt v0.7.1 Blackwell Local Inference Engine for Qwen4-35B-A3B",
+      "url": "https://subb7.github.io/techpulse-wire/posts/basalt-v0-7-1-blackwell-local-inference-engine-qwen4-35b-a3b.html"
+    },
+    {
+      "label": "Related on TechPulse Wire: Meta Muse Glimmer 1.5 (30B) Open Weights & muse-inference",
+      "url": "https://subb7.github.io/techpulse-wire/posts/meta-muse-glimmer-1-5-30b-open-weights-muse-inference-local-agents.html"
+    },
+    {
+      "label": "Related on TechPulse Wire: Alibaba Qwen4-35B-A3B Open Multimodal MoE (1M Context)",
+      "url": "https://subb7.github.io/techpulse-wire/posts/alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which GPUs does Tundra v0.2.2 support out of the box?",
+      "a": "Prebuilt Linux and Windows CUDA 12.8 binaries target NVIDIA Ampere sm_86 GPUs such as the GeForce RTX 3090, RTX 30-series, and RTX A6000. NVIDIA A100 (sm_80) is also supported by compiling from source using the repository's BUILDING.md instructions."
+    },
+    {
+      "q": "Does Tundra work with Claude Code, Codex, and OpenAI-compatible clients?",
+      "a": "Yes. Tundra's built-in server exposes both OpenAI-compatible and Anthropic-compatible /v1 API endpoints at http://127.0.0.1:8080/v1 with tool calling, prompt caching, vision, and thinking enabled by default for supported models."
+    },
+    {
+      "q": "How does Tundra fit 248K to 250K context windows inside 12 GB of VRAM?",
+      "a": "Tundra combines selectable low-bit KV-cache quantization (q4, q8, fp8), packed Q4_K token embeddings (saving 1.80 GiB on Muse-Glimmer-1.5-30B), tight-VRAM micro-batching (--ubatch 128), and 3-tier MoE expert offloading across VRAM, system RAM, and NVMe."
+    },
+    {
+      "q": "Are Tundra's 359 to 421 tok/s RTX 3090 speeds achieved on standard Q4/Q8 models?",
+      "a": "No. Those headline figures use aggressive low-bit quantizations (IQ2_S, IQ3_XXS) paired with speculative drafting (DFlash-2, DFly2.1, or PASTree-16), and the author explicitly notes the 421 tok/s Muse-Glimmer code prompt was unusually predictable. Expect lower throughput on higher-bit quants or open-ended prose."
+    }
+  ]
+}
