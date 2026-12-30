@@ -1,0 +1,151 @@
+{
+  "id": "alibaba-qwen-image-3-5-100-round-edit-chains-rgba-pricing-benchmarks",
+  "slug": "alibaba-qwen-image-3-5-100-round-edit-chains-rgba-pricing-benchmarks",
+  "category": "ai-models",
+  "source_type": "Official Model Release",
+  "title": "Alibaba Launches Qwen-Image-3.5: Top-5 Image Editor at $0.012/1K, 100+ Edit Chain Claims & Native RGBA",
+  "summary": "Alibaba's Qwen team has launched Qwen-Image-3.5 on Alibaba Cloud Model Studio and QwenCloud—a unified proprietary image generation and editing model built for 100+ round iterative edit chains, up to 10 reference images, and native four-channel RGBA transparency. Debuting at #5 on Artificial Analysis AA-Image-Editing v2.1 (Elo 1,197) and tied for #3 on Image Edit Arena (1,481 pts) at $0.012 per 1K output image, it undercuts frontier rivals by roughly two-thirds—though closed weights, separate $0.008 input-image billing, and a default-off consistent_edit flag require careful workflow math.",
+  "tags": [
+    "Qwen-Image-3.5",
+    "Image Editing",
+    "Alibaba Cloud"
+  ],
+  "source_name": "Alibaba Cloud Model Studio & Qwen Team",
+  "source_url": "https://www.alibabacloud.com/help/en/model-studio/qwen-image-3-5",
+  "published_at": "2026-12-30T18:35:00Z",
+  "display_date": "Dec 30, 2026",
+  "read_minutes": 7,
+  "tldr": [
+    {
+      "label": "Unified Generation & Multi-Turn Editing",
+      "text": "Qwen-Image-3.5 merges text-to-image, image-to-image, and multi-turn editing into one hosted endpoint (qwen-image-3.5), accepting up to 10 reference images per request with region selection, masking, brush annotations, and native RGBA transparent PNG output."
+    },
+    {
+      "label": "Top-5 Blind Editing Benchmarks",
+      "text": "On launch day, Qwen-Image-3.5 debuted at #5 on Artificial Analysis AA-Image-Editing v2.1 (Elo 1,197 across 6,016 votes; #1 in Object-Level Edit at 1,231) and tied for #3 on Image Edit Arena (1,481 pts across 4,537 blind votes, +118 pts over Qwen-Image-2.1), while landing #8 on text-to-image (Elo 1,190)."
+    },
+    {
+      "label": "Two-Part Pricing That Rewards Bulk Edits",
+      "text": "Alibaba Cloud Model Studio International bills $0.008 per input image plus $0.012 per 1K output or $0.024 per 2K output (Global scope: $0.007067 input, $0.011307 1K output, $0.022613 2K output)—putting a single 1K edit at $0.020 and a 100-round 1K chain at roughly $2.00."
+    },
+    {
+      "label": "Agentic Prompt Rewriting by Default",
+      "text": "Unlike Qwen-Image-3.0 and 2.1, which restricted agent-mode rewriting to text-to-image, Qwen-Image-3.5 defaults to agentic prompt rewriting for both generation and editing, with multilingual text rendering across dozens of languages including English, Chinese, Hindi, Arabic, Japanese, and Korean."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "No open weights were released (API-only via Alibaba Cloud Model Studio, QwenCloud, and third-party UIs like Picsart), output caps at 2K (no 4K/8K), negative prompts are unsupported, result URLs expire after 24 hours, and Alibaba's 100-round consistency claim rests on curated vendor demos with no published drift metric—while the consistent_edit API flag ships off by default and cannot be combined with force_rgba."
+    }
+  ],
+  "what_happened": "On December 30, 2026, Alibaba's Qwen team launched Qwen-Image-3.5 ('From Generation to the 100th Edit') across Alibaba Cloud Model Studio and QwenCloud under the model ID qwen-image-3.5. Rather than splitting dense text-layout generation and multi-reference transparent editing across separate checkpoints—as Alibaba previously did with hosted Qwen-Image-3.0 and research-licensed Qwen-Image-2.1—Qwen-Image-3.5 consolidates text-to-image, image-to-image, and iterative multi-turn editing into a single unified endpoint. According to Alibaba Cloud's official Model Studio documentation updated on December 30, Qwen-Image-3.5 supports up to 10 reference images in a single call to fuse people, products, backgrounds, and styles while aligning scale, perspective, and lighting. It adds direct four-channel RGBA PNG output for transparent product cutouts, logos, icons, and sprite sheets, renders text across dozens of languages (including Chinese, English, Japanese, Korean, Spanish, Portuguese, German, French, Arabic, and Hindi), and defaults to an agentic prompt-rewriting mode across both generation and editing. While Alibaba's announcement omitted a benchmark table, parameter count, and technical report, independent blind-vote leaderboards quickly placed the model in the top tier for image editing. On Artificial Analysis AA-Image-Editing v2.1 (read December 30 across 6,016 votes), Qwen-Image-3.5 ranked #5 overall at Elo 1,197 (95% confidence interval 1,185–1,209)—a 106-point leap over Qwen-Image-3.0-Pro (#32 at Elo 1,091)—and took #1 in Object-Level Edit (Elo 1,231 across 862 votes). On Arena's Image Edit Arena (4,537 blind votes, margin +/-12), it tied for #3 by model at 1,481 points (+118 points over Qwen-Image-2.1), took #4 in Multi-Image Edit (1,476), and scored 1,544 in Text Rendering (#3), making Alibaba Qwen the #2 lab overall on that board.",
+  "why_it_matters": "Iterative drift is where production image pipelines silently fail. In e-commerce catalogs, ad localization, and game asset production, teams rarely accept a single-shot generation—they swap a jacket color, adjust lighting, tweak label typography, and localize copy across five languages. Until now, each sequential edit compounded subtle face, geometry, or texture degradation, forcing teams either to re-composite manually in Photoshop or pay premium per-image API rates. Qwen-Image-3.5 attacks that workflow on unit economics first. At $12.00 per 1,000 1K output images ($0.020 per single-reference 1K edit including the $0.008 input fee), it sits within 23 Elo points of #1 editing leader MAI-Image-2.7 ($34.82 per 1,000 images) and 17 Elo points of #2 GPT Image 2.6 Sunburst max ($210.72 per 1,000 images), while statistically overlapping #7 Nano Banana 3 (Elo 1,189 at $33.60 per 1,000 1K images). For high-volume catalog pipelines generating 40 colorways or localized ad sets at 1K–2K resolution, that pricing gap reshapes the Pareto frontier. At the same time, the launch highlights a clear strategic boundary: Alibaba kept Qwen-Image-3.5 strictly closed and cloud-hosted, with no weights on Hugging Face or ModelScope at launch. Builders who need self-hosted inference, 4K/8K deliverables, or negative prompts still have to look elsewhere—and because Alibaba's headline 100-round (and 500-round Mona Lisa) sequences are vendor-selected demos with no published per-round drift metric, teams must benchmark their own real product photos before committing.",
+  "comparison": {
+    "title": "Qwen-Image-3.5 vs. Frontier Image Editing & Generation Models (Dec 30, 2026)",
+    "headers": [
+      "Model",
+      "AA Editing Elo (Rank)",
+      "AA Text-to-Image Elo (Rank)",
+      "1K Output Price / 1,000",
+      "Max Res / RGBA / Access"
+    ],
+    "rows": [
+      [
+        "Qwen-Image-3.5 (Alibaba)",
+        "1,197 (#5; #1 Object-Level Edit)",
+        "1,190 (#8)",
+        "$12.00 (+$0.008/input img)",
+        "2K max · Native RGBA · Hosted API only"
+      ],
+      [
+        "MAI-Image-2.7 (Microsoft)",
+        "1,220 (#1)",
+        "1,206 (#6)",
+        "$34.82",
+        "Microsoft Foundry / MAI Labs · Hosted"
+      ],
+      [
+        "GPT Image 2.6 Sunburst (OpenAI)",
+        "1,214 (#2)",
+        "1,265 (#1)",
+        "$210.72",
+        "ChatGPT & OpenAI API · Hosted"
+      ],
+      [
+        "Nano Banana 3 (Google)",
+        "1,189 (#7)",
+        "1,214 (#5)",
+        "$33.60 ($0.0504 at 2K)",
+        "Up to 4K/8K · Gemini API & App · Hosted"
+      ],
+      [
+        "Qwen-Image-3.0-Pro (Alibaba)",
+        "1,091 (#32)",
+        "Prior flagship",
+        "$40.00",
+        "Up to 3 refs · No RGBA flag · Hosted"
+      ]
+    ]
+  },
+  "builder_takeaway": "Model your true two-part cost before scaling multi-round chains: Alibaba Cloud International charges $0.008 for every input image plus $0.012 (1K) or $0.024 (2K, triggered above 2.25 million output pixels). A single 1K edit costs $0.020, a 10-reference 2K composite costs $0.104 ($0.080 inputs + $0.024 output), and a 100-round 1K edit chain costs roughly $2.00 ($3.20 at 2K)—not $1.20—because the stateless API requires resending the prior output as a billed input on every turn. Explicitly toggle consistent_edit and respect its mutual exclusion with force_rgba: In Alibaba's API reference, pixel-preserving consistent_edit ships off by default, applies only when an input image is provided, and cannot be passed alongside force_rgba=true. If your pipeline needs transparent assets plus multi-step edits, run iterative opaque edits on an RGB reference first, then perform a final background-removal / RGBA pass—and always download every round's PNG immediately since returned URLs expire after 24 hours. Run a 10-round drift pilot on your free quota before migrating: Alibaba's Singapore region grants 10 free images (valid 90 days), and input images count toward that cap (leaving roughly 4 sequential edits after 1 initial generation). Test 4 to 10 real edits on a product photo with small typography, compare the final image directly against Round 0 rather than Round N-1, and keep a fallback like Nano Banana 3 if you require 4K/8K output or stronger pure text-to-image aesthetics.",
+  "quick_start": {
+    "label": "Multi-Round Stateful Edit Loop (Alibaba Cloud Model Studio / DashScope API Pattern)",
+    "language": "python",
+    "code": "import os\nimport requests\n\n# Stateless API: persist every round locally before 24-hour result URLs expire.\n# Note: consistent_edit (off by default) and force_rgba are mutually exclusive.\nAPI_KEY = os.environ[\"DASHSCOPE_API_KEY\"]\nENDPOINT = \"https://dashscope-intl.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation\"\n\ndef run_edit_round(image_url: str, instruction: str, consistent: bool = True):\n    payload = {\n        \"model\": \"qwen-image-3.5\",\n        \"input\": {\n            \"messages\": [\n                {\n                    \"role\": \"user\",\n                    \"content\": [\n                        {\"image\": image_url},\n                        {\"text\": instruction},\n                    ],\n                }\n            ]\n        },\n        \"parameters\": {\n            \"size\": \"1024*1024\",          # 1K tier ($0.012 output + $0.008 input)\n            \"consistent_edit\": consistent, # Do NOT pair with force_rgba=True\n            \"prompt_extend\": True,         # Agentic prompt rewriting (default)\n        },\n    }\n    resp = requests.post(\n        ENDPOINT,\n        headers={\"Authorization\": f\"Bearer {API_KEY}\", \"Content-Type\": \"application/json\"},\n        json=payload,\n        timeout=120,\n    )\n    resp.raise_for_status()\n    return resp.json()\n\n# Example: chain edits while saving each round's PNG to object storage\n# r1 = run_edit_round(\"https://example.com/product-round0.png\",\n#                     \"Change only the jacket color to deep navy. Keep face, lighting, and label text untouched.\")"
+  },
+  "resources": [
+    {
+      "label": "Alibaba Cloud Model Studio: qwen-image-3.5 Official Documentation & Pricing",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-image-3-5"
+    },
+    {
+      "label": "Qwen Team Launch Post: Qwen-Image-3.5 — From Generation to the 100th Edit",
+      "url": "https://qwen.ai/blog?id=qwen-image-3.5"
+    },
+    {
+      "label": "OrcaRouter: Qwen-Image-3.5 Artificial Analysis Elo & Price Breakdown",
+      "url": "https://www.orcarouter.ai/blog/qwen-image-3-5-launch-image-editing-rank"
+    },
+    {
+      "label": "Fello AI: Qwen-Image-3.5 Arena Scores, API Flags & 100-Edit Claim Review",
+      "url": "https://felloai.com/qwen-image-3-5/"
+    },
+    {
+      "label": "Emergent News Desk: Alibaba Releases Qwen-Image-3.5 for Long Image Edit Chains",
+      "url": "https://emergent.sh/news/qwen-image-3-5-long-edit-chains"
+    },
+    {
+      "label": "Picsart AI Playground: Live Qwen-Image-3.5 Interface & Resolution Presets",
+      "url": "https://picsart.com/ai-models/qwen-image-3-5/"
+    },
+    {
+      "label": "Related on TechPulse Wire: Ant Digital / InclusionAI Releases DT-OCR-1.0 (0.8B, Apache-2.0)",
+      "url": "https://subb7.github.io/techpulse-wire/posts/ant-digital-inclusionai-dt-ocr-1-0-0-8b-apache-2-omnidocbench.html"
+    },
+    {
+      "label": "Related on TechPulse Wire: Sand AI Open-Sources MAGI-2 (482B/27B) Joint Audio-Video Model",
+      "url": "https://subb7.github.io/techpulse-wire/posts/sand-ai-magi-2-482b-open-weight-audio-video-model-sglang-day0.html"
+    },
+    {
+      "label": "Related on TechPulse Wire: InclusionAI Open-Sources Ling-3.3-flash Under MIT (560B Multimodal MoE)",
+      "url": "https://subb7.github.io/techpulse-wire/posts/inclusionai-ling-3-3-flash-mit-560b-multimodal-moe-1m-context-csa.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is Qwen-Image-3.5 open-source or available to download on Hugging Face?",
+      "a": "No. At launch on December 30, 2026, Alibaba released Qwen-Image-3.5 exclusively as a closed, hosted API through Alibaba Cloud Model Studio and QwenCloud (with third-party UI access via platforms like Picsart). No weights were posted to Hugging Face or ModelScope; the newest downloadable Qwen image model remains Qwen-Image-2.1 under a research-only license."
+    },
+    {
+      "q": "How much does a 100-round edit chain actually cost on Qwen-Image-3.5?",
+      "a": "On Alibaba Cloud Model Studio International, each input image costs $0.008 and each output costs $0.012 at 1K or $0.024 at 2K (above 2.25 million pixels). Because the API is stateless and requires sending the previous output back as an input on every turn, a 100-round single-reference edit chain costs roughly $2.00 at 1K ($0.020 per edit) or $3.20 at 2K ($0.032 per edit). Global-scope endpoints are slightly lower at $0.007067 input and $0.011307 (1K) / $0.022613 (2K) output."
+    },
+    {
+      "q": "Can you use consistent_edit and transparent RGBA output in the same API call?",
+      "a": "No. According to Alibaba's API reference, consistent_edit (which ships off by default and instructs the model to preserve untouched regions) and force_rgba (which guarantees a four-channel transparent PNG) are mutually exclusive parameters. Developers who need both should run iterative edits on an opaque RGB reference first and handle transparent extraction in a separate pass."
+    },
+    {
+      "q": "How does Qwen-Image-3.5 compare to Google Nano Banana 3 and OpenAI GPT Image 2.6?",
+      "a": "On Artificial Analysis AA-Image-Editing v2.1 (Dec 30, 2026), Qwen-Image-3.5 scores Elo 1,197 (#5)—statistically tied with Nano Banana 3 (1,189, #7) and within 17–23 points of GPT Image 2.6 Sunburst max (1,214, #2) and MAI-Image-2.7 (1,220, #1)—while listing 1K outputs at $12 per 1,000 images versus $33.60 for Nano Banana 3 and $210.72 for GPT Image 2.6 Sunburst max. However, Nano Banana 3 and GPT Image 2.6 lead in pure text-to-image generation, and Nano Banana 3 supports 4K/8K outputs that Qwen-Image-3.5 does not."
+    }
+  ]
+}
