@@ -1,0 +1,137 @@
+{
+  "id": "trapman-endless-honeypot-maze-ai-attack-agents-artex-48384-hosts",
+  "slug": "trapman-endless-honeypot-maze-ai-attack-agents-artex-48384-hosts",
+  "category": "trending-repos",
+  "source_type": "github",
+  "title": "Trapman Open-Sources a Zero-Dependency Endless Honeypot Maze That Burned 4.1 Billion ARTEX Attacker Tokens",
+  "summary": "Developer colombo-77 released Trapman v1.0.3 under Apache-2.0: a zero-dependency Node.js 20+ deterministic honeynet that projects 48,384 fake hosts across 24 sites and 13 service types to trap autonomous AI attack agents like ARTEX without running a single LLM call or real shell.",
+  "tags": [
+    "AI Security",
+    "Honeypot",
+    "Open Source"
+  ],
+  "source_name": "GitHub (colombo-77/Trapman)",
+  "source_url": "https://github.com/colombo-77/Trapman",
+  "published_at": "2026-12-31T00:50:00Z",
+  "display_date": "Dec 31, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "Deterministic Zero-Dependency Tarpit",
+      "text": "Trapman v1.0.3 (Apache-2.0, Node.js 20+, zero npm dependencies) computes an infinite corporate network on the fly from a single secret with zero LLM calls, no database, and no real shell behind any endpoint."
+    },
+    {
+      "label": "48,384 Fake Hosts & 13 Service Types",
+      "text": "The default network inventory exposes 48,384 responding hosts across 24 sites spanning 13 enterprise service types—from partner APIs, Git hosting, and CI servers to vaults, mail archives, and payment gateways—where every leaked clue opens another service."
+    },
+    {
+      "label": "4.1B ARTEX Tokens Burned on 1 GB RAM",
+      "text": "In the author's controlled test against the ARTEX attack agent, the attacker traversed 1,329 hosts down to level 28 and burned 4.1 billion tokens, while Trapman ran on a 1 GB RAM, 2 vCPU server at 1% average CPU and under 100 MB of bandwidth across 150,000 requests."
+    },
+    {
+      "label": "Realistic Enterprise Mode & Live Telemetry",
+      "text": "Setting TRAP_COMPACT=1 models a 15,000-subsidiary corporate group with per-system token formats, consistent staff personas, and evolving timestamps, paired with a loopback-only dashboard on port 9091 that maps visitor paths and links operators across VPN hops."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "Public honeypots can be fingerprinted if left on default Tarnwick Freight settings, and pure token-burn deterrence weakens against cheap or stolen inference budgets. Deploy only on a dedicated isolated VPS and spare domain with outbound traffic blocked, Cloudflare set to DNS-only, and strict retention controls if TRAP_CAPTURE=1 is enabled."
+    }
+  ],
+  "what_happened": "On December 28–30, 2026, developer colombo-77 open-sourced Trapman (v1.0.3, Apache-2.0) on GitHub and introduced it on Hacker News, where the repository surged past 775 stars and 84 forks with six community pull requests merged on December 30 covering Log4Shell headers, raw path-traversal handling, tool names, and realistic Nginx 400 pages. Built purely in JavaScript for Node.js 20 or newer with zero third-party packages, Trapman acts as a deterministic, low-interaction honeynet and tarpit engineered specifically to stall autonomous AI attack agents such as ARTEX.\n\nInstead of storing static decoy pages or paying for defender-side LLMs to improvise responses, Trapman derives every hostname, employee profile, mail thread, commit message, vault entry, and session token mathematically from a single local secret file (data/secret). Calling the bare IP or root domain lands scanners on a fictional company website—defaulting to Tarnwick Freight, with built-in profiles for freight, crypto payments, and game studios—whose pages intentionally leak low-privilege guest tokens, partner API links, and handover notes. Each valid clue unlocks another wildcard subdomain across 13 distinct service types (partner API, source hosting, build server, object storage, dashboards, service registry, vault, network inventory, staff directory, mail archive, payment gateway, remote access, and database console), while guessed subdomains without a valid checksum return a plain 404.\n\nTo keep scripted and agentic attackers busy without giving them a stopping condition, Trapman mixes solvable puzzles inside /handover/ folders—such as weak password hashes, six-digit PINs, weakly signed sessions, and byte-by-byte timing leaks—right alongside uncrackable random-byte bcrypt hashes and sealed annexes. In tests disclosed by the author on Hacker News and illustrated in the repository's network map, an ARTEX instance pointed at the author's own Trapman server dug 28 levels deep across 1,329 hosts and burned 4.1 billion tokens across test runs, while the defender's 1 GB RAM, 2 vCPU box averaged 1% CPU (staying under 10% at peak) and served 150,000 ARTEX requests using less than 100 MB of bandwidth.",
+  "why_it_matters": "Autonomous offensive agents have flipped traditional intrusion economics: as Microsoft Threat Intelligence recently documented in its analysis of $30 agentic campaigns using tools like CyberStrikeAI and ARTEX, LLM-driven attackers no longer tire out when enumerating thousands of endpoints and chaining minor leaks. Blocking an attacker IP with a static WAF rule simply sends the agent to its next target in milliseconds, whereas an interactive, high-interaction honeypot risks breakout or high cloud bills.\n\nTrapman demonstrates an asymmetric defensive counter-strategy: deterministic procedural deception. Because the defender runs zero inference and stores zero generated pages, serving a 48,384-host illusion costs pennies per month on a minimal VPS while forcing autonomous reasoning loops to spend hours of wall-clock time and millions or billions of tokens chasing plausible, internally consistent dead ends. Every issued token and session cookie encodes the visitor's session, allowing the loopback dashboard (port 9091) to correlate the same operator even when it rotates VPN IPs, and to classify traffic into AI agents (bursty requests with thinking pauses), clue-following scripts, or basic wordlist scanners.\n\nEqually notable is Trapman's pragmatic security engineering. In optional realistic mode (TRAP_COMPACT=1), the maze drops uniform synthetic naming in favor of a 360-machine subsidiary structure spanning more than 15,000 interconnected group entities with distinct cookie, header, and error conventions. Optional full request capture (TRAP_CAPTURE=1) automatically replaces replayed third-party passwords, card numbers, IBANs, and private keys with deterministic keyed marks so defenders can spot credential reuse without hoarding raw stolen secrets. Still, security practitioners on Hacker News rightly cautioned that any public, open-source deception kit risks being fingerprinted—or eventually learned out of by frontier models—if operators skip customizing company profiles, fail to run the built-in npm run suspect self-audit, or mistake a decoy tarpit for a substitute for production hardening.",
+  "comparison": {
+    "title": "Trapman vs. Traditional Honeypots & LLM-Powered Deception",
+    "headers": [
+      "Capability",
+      "Trapman v1.0.3",
+      "Classic Low-Interaction Honeypots (e.g., Cowrie/Dionaea)",
+      "LLM-Generated Dynamic Honeypots"
+    ],
+    "rows": [
+      [
+        "Core Mechanism",
+        "Deterministic math from one secret (no DB, no LLM)",
+        "Static emulated protocols and canned banners",
+        "Live LLM API calls generating pages or shell output"
+      ],
+      [
+        "Scale & Depth",
+        "48,384 hosts / 24 sites (15,000+ subsidiaries in compact mode)",
+        "Single host or fixed small container topology",
+        "Unbounded text, but prone to cross-request inconsistency"
+      ],
+      [
+        "Defender Compute Cost",
+        "1 GB RAM, 2 vCPU (~1% avg CPU, zero API spend)",
+        "Low VPS cost, zero API spend",
+        "High token/GPU cost that scales with attacker volume"
+      ],
+      [
+        "Agentic Tarpit Design",
+        "13 linked service types + solvable /handover/ puzzles + no win state",
+        "Easily fingerprinted and abandoned quickly by agents",
+        "Engaging initially, but vulnerable to prompt-injection breakout"
+      ],
+      [
+        "Primary Trade-Off",
+        "HTTP-only (no SSH/DB ports yet); public source can be fingerprinted",
+        "Limited telemetry on modern multi-hop web/API agents",
+        "Expensive under heavy scanning and higher latency"
+      ]
+    ]
+  },
+  "builder_takeaway": "If you are a security engineer, threat researcher, or red-team lead evaluating defenses against autonomous recon agents, start by running Trapman locally with npm start and npm run sim, then execute TRAP_COMPACT=1 npm run suspect to see exactly which structural tells could give a decoy away to a smart agent. Never host Trapman on a production network or corporate domain: use a disposable Debian 12+ or Ubuntu 22.04+ VPS (1 GB RAM is plenty), point a spare Cloudflare domain's root and wildcard A records with DNS-only (grey cloud) so Nginx preserves real visitor IPs and TLS/header fingerprints, customize TRAP_COMPANY and TRAP_PROFILE (freight, payments, or games), block all outbound server traffic, and access the plain-HTTP port 9091 dashboard exclusively over an SSH tunnel. Treat Trapman as an early-warning telemetry and adversary-engagement layer—pair it with offline ip2asn lookup and strict data-retention policies when TRAP_CAPTURE=1 is active—rather than a replacement for patching exposed secrets and enforcing zero-trust boundaries.",
+  "quick_start": {
+    "label": "Run Trapman Locally, Simulate an Agent, and Audit Tells (Node.js 20+)",
+    "language": "bash",
+    "code": "git clone https://github.com/colombo-77/Trapman.git && cd Trapman\n\n# Start the deterministic maze on :8088 and loopback dashboard on :9091\n# Copy the one-time dashboard login token printed on first launch\nTRAP_COMPACT=1 TRAP_PROFILE=payments TRAP_COMPANY=\"Northstar Clearing\" npm start\n\n# In a second terminal: run the built-in clue-following simulator\nnpm run sim\n\n# Run the built-in self-audit to inspect signals that could reveal the maze\nTRAP_COMPACT=1 npm run suspect\n\n# Optional: run the Node test suite (zero external dependencies)\nnpm test"
+  },
+  "resources": [
+    {
+      "label": "GitHub Repository: colombo-77/Trapman (Apache-2.0, v1.0.3)",
+      "url": "https://github.com/colombo-77/Trapman"
+    },
+    {
+      "label": "Hacker News Show HN Thread: Author Benchmarks & Security Discussion",
+      "url": "https://news.ycombinator.com/item?id=51102137"
+    },
+    {
+      "label": "AI Weekly: Trapman Tarpit Spawns 48,384 Fake Hosts to Trap AI Attackers",
+      "url": "https://aiweekly.co/alerts/trapman-tarpit-spawns-48384-fake-hosts-to-trap-ai-attackers"
+    },
+    {
+      "label": "Aditya Inamdar Analysis: Procedural Deception & Offline Agent Decoy Experiment",
+      "url": "https://inamdaraditya.medium.com/ai-hackers-keep-trying-until-something-works-what-if-everything-they-find-is-fake-1aa3df1fca4f"
+    },
+    {
+      "label": "TechPulse Wire: Microsoft Exposes $30 Agentic Cyberattack Economics (CyberStrikeAI & ARTEX)",
+      "url": "https://subb7.github.io/techpulse-wire/posts/microsoft-agentic-attack-economics-30-dollars-1-6b-tokens-cyberstrikeai-artex.html"
+    },
+    {
+      "label": "TechPulse Wire: RedAmon v8 Open-Source AI Penetration Testing Framework",
+      "url": "https://subb7.github.io/techpulse-wire/posts/redamon-v8-open-source-ai-penetration-testing-mcp-xbow.html"
+    },
+    {
+      "label": "TechPulse Wire: Google DeepMind Real-Time Security Oversight Agent",
+      "url": "https://subb7.github.io/techpulse-wire/posts/google-deepmind-real-time-security-oversight-agent-antigravity-gemini-prompt-injection.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does Trapman use an LLM or external APIs to generate its fake corporate network?",
+      "a": "No. Trapman runs on Node.js 20+ with zero external dependencies, zero outgoing network connections, and no LLM calls. Every host, user profile, email, token, and puzzle is computed deterministically in real time from a single secret file (data/secret), so the same request always receives the same consistent response."
+    },
+    {
+      "q": "How effective was Trapman against the ARTEX AI attack agent in testing?",
+      "a": "According to the author's Show HN disclosure and repository network map, an ARTEX instance pointed at the author's own Trapman server explored 1,329 fake hosts down to level 28 and consumed 4.1 billion tokens across test runs, while Trapman ran on a 1 GB RAM, 2 vCPU box at roughly 1% average CPU and under 100 MB of bandwidth for 150,000 requests."
+    },
+    {
+      "q": "Can an attacker break out of Trapman or abuse it to attack third parties?",
+      "a": "Trapman is a passive, low-interaction HTTP tarpit with no real shell, no database backend, no open redirects, no script injection vulnerabilities, and no private IP addresses in its generated inventories. However, the author still advises deploying it strictly on an isolated spare server and domain with outbound traffic blocked and keeping the plain-HTTP dashboard bound to 127.0.0.1:9091 behind an SSH tunnel."
+    },
+    {
+      "q": "How do you prevent AI attackers from fingerprinting an open-source Trapman deployment?",
+      "a": "Operators should avoid the default Tarnwick Freight settings by setting a custom TRAP_COMPANY name, choosing a company profile (freight, payments, or games), enabling TRAP_COMPACT=1 for realistic 360-machine subsidiaries with per-service token and cookie formats, rotating TRAP_EPOCH periodically, and running npm run suspect to inspect giveaway signals."
+    }
+  ]
+}
