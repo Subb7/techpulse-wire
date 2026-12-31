@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Tencent Cloud Previews Cube Sandbox 1.0: Persistent MicroVM Workspaces, 60ms Cold Starts &amp; Cluster-Scale AI Agent Ops</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/tencent-cloud-cube-sandbox-1-0-preview-open-source-ai-agent-microvm-platform.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/tencent-cloud-cube-sandbox-1-0-preview-open-source-ai-agent-microvm-platform.html</guid>
+      <pubDate>2026-12-31T07:05:00Z</pubDate>
+      <description>Tencent Cloud has previewed Cube Sandbox 1.0 (tagging v1.0.0-rc1 on GitHub under Apache-2.0), pairing sub-60ms RustVMM/KVM microVM sandboxes with persistent workspaces, Cubestor cross-node recovery, and batched Kubernetes upgrades. Already at ~13,800 GitHub stars and E2B SDK-compatible, the release brings production cluster operations to long-running AI agents—with clear caveats around cold-rebuild memory loss and XFS/kernel prerequisites.</description>
+      <category>ai-agents</category>
+    </item>
+    <item>
       <title>Trapman Open-Sources a Zero-Dependency Endless Honeypot Maze That Burned 4.1 Billion ARTEX Attacker Tokens</title>
       <link>https://subb7.github.io/techpulse-wire/posts/trapman-endless-honeypot-maze-ai-attack-agents-artex-48384-hosts.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/trapman-endless-honeypot-maze-ai-attack-agents-artex-48384-hosts.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-24T01:25:00Z</pubDate>
       <description>Anthropic&#x27;s Frontier Red Team published two-month production results for OSS Scanner, showing 594 enrolled open-source projects patched 21,337 of 85,077 AI-reported vulnerabilities with a 4.7-day median fix time for high and critical flaws. The report also reveals real unit economics ($8.7 million in API spend, or $550 per high/critical find), lower revert rates for Claude-written patches than human fixes, and new GitHub Security Advisory integration.</description>
       <category>ai-tools</category>
-    </item>
-    <item>
-      <title>Google DeepMind Rolls Out Real-Time Security Oversight Agent in Antigravity &amp; Gemini: &lt;1ms Median Latency, 3x Fewer Prompt Injections &amp; 30M+ Live Calls</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/google-deepmind-real-time-security-oversight-agent-antigravity-gemini-prompt-injection.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/google-deepmind-real-time-security-oversight-agent-antigravity-gemini-prompt-injection.html</guid>
-      <pubDate>2026-12-23T19:25:00Z</pubDate>
-      <description>Google DeepMind has published an early production assessment and technical white paper for its stateful neuro-symbolic security oversight agent, now rolling out to Google Antigravity&#x27;s Auto mode and Gemini app code execution after protecting more than 30 million live internal developer tool calls. By handling 65.5% of tool calls deterministically in code (&lt;1 ms median, 1.20 s mean latency) and invoking narrow LLM checks only for user intent or script inspection, the layer cuts Gray Swan indirect prompt injection success nearly 3x on Gemini 3.8 Flash while letting ~98.6% of live actions pass uninterrupted.</description>
-      <category>ai-agents</category>
     </item>
   </channel>
 </rss>
