@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Wet Pixels Hits 3,583 GitHub Stars in 25 Hours: MIT AI Agent Skill Turns 2D Pixel Art Into Real-Time Lit Godot 4.8 Objects</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/wet-pixels-mit-ai-agent-skill-pixel-art-godot-4-8-real-time-lighting.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/wet-pixels-mit-ai-agent-skill-pixel-art-godot-4-8-real-time-lighting.html</guid>
+      <pubDate>2026-12-31T18:45:00Z</pubDate>
+      <description>Dead Internet Studios released Wet Pixels (v0.2.0-alpha.1), an MIT-licensed Python CLI and Claude Code or Codex agent skill that converts hand-painted 2D pixel art into reusable sprite layers, socketed props, and experimental real-time 3D lit stages in Godot 4.8.</description>
+      <category>ai-tools</category>
+    </item>
+    <item>
       <title>Alibaba Releases Qwen-Audio-4 Live, ASR &amp; TTS: $0.039/Min Full-Duplex Voice, #1 Cloning Elo &amp; Zhenwu 810 Post-Training</title>
       <link>https://subb7.github.io/techpulse-wire/posts/alibaba-qwen-audio-4-live-asr-tts-pricing-benchmarks-zhenwu-810.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/alibaba-qwen-audio-4-live-asr-tts-pricing-benchmarks-zhenwu-810.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-24T13:20:00Z</pubDate>
       <description>Inferrax is an MIT-licensed Rust and Metal 4.1 LLM inference engine that reads MLX SafeTensors directly via read-only mmap and runs 95B-parameter Mistral 5 MoE models in 23.19 GiB of unified memory with zero macOS swap. The repo surged past 570 GitHub stars and 315 Hacker News points within 48 hours by reporting 1.55x to 3.37x decode speedups over Apple MLX using bounded selective MoE residency and DFlash2 speculative decoding.</description>
       <category>trending-repos</category>
-    </item>
-    <item>
-      <title>Mistral Launches Mistral Discovery Open-Science Team: Sub-$1 Perfect IMO Run, CERN &amp; ASML Partnerships, and Open-Weight Physics Benchmarks</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/mistral-discovery-open-science-team-1-dollar-imo-cern-benchmarks.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/mistral-discovery-open-science-team-1-dollar-imo-cern-benchmarks.html</guid>
-      <pubDate>2026-12-24T06:45:00Z</pubDate>
-      <description>Mistral AI has unveiled Mistral Discovery, a dedicated Bell Labs-style open-science team partnering with CERN, CNRS, INRIA, ASML, and Samsung to build physics-aware simulation models and open mathematical datasets. Alongside the launch, Mistral reported that its open-weight Mistral 5 Flash (422B) matched Claude Fable 5&#x27;s perfect 42/42 score on the 2026 IMO for under $1 versus $51, while leading open-weight models on CritPt v2 (53.5%) and Riemann-bench v1.1 (73.3%).</description>
-      <category>ai-models</category>
     </item>
   </channel>
 </rss>
