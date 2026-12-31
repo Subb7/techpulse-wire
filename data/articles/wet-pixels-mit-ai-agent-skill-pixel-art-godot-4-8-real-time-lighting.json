@@ -1,0 +1,141 @@
+{
+  "id": "wet-pixels-mit-ai-agent-skill-pixel-art-godot-4-8-real-time-lighting",
+  "slug": "wet-pixels-mit-ai-agent-skill-pixel-art-godot-4-8-real-time-lighting",
+  "category": "ai-tools",
+  "source_type": "Open Source Release",
+  "title": "Wet Pixels Hits 3,583 GitHub Stars in 25 Hours: MIT AI Agent Skill Turns 2D Pixel Art Into Real-Time Lit Godot 4.8 Objects",
+  "summary": "Dead Internet Studios released Wet Pixels (v0.2.0-alpha.1), an MIT-licensed Python CLI and Claude Code or Codex agent skill that converts hand-painted 2D pixel art into reusable sprite layers, socketed props, and experimental real-time 3D lit stages in Godot 4.8.",
+  "tags": [
+    "Pixel Art AI",
+    "Godot 4.8",
+    "Agent Skills"
+  ],
+  "source_name": "GitHub — DeadInternetStudios/wet-pixels",
+  "source_url": "https://github.com/DeadInternetStudios/wet-pixels",
+  "published_at": "2026-12-31T18:45:00Z",
+  "display_date": "Dec 31, 2026",
+  "read_minutes": 7,
+  "tldr": [
+    {
+      "label": "The Release",
+      "text": "Dead Internet Studios published Wet Pixels v0.2.0-alpha.1 under the MIT license on December 30, 2026, surging past 3,583 GitHub stars and 221 forks within 25 hours."
+    },
+    {
+      "label": "Two-Tier Workflow",
+      "text": "Tier 1 runs on Python 3.10+ and Pillow 10+ with zero game-engine dependency, exporting engine-agnostic PNG sheets, actor.json metadata, and WebP files via --no-godot; Tier 2 adds experimental real-time 3D lighting, moving shadows, and weather in Godot 4.8 Stable."
+    },
+    {
+      "label": "Agent Skill Interface",
+      "text": "Installs as a /pixel skill in Claude Code or $pixel skill in Codex via skills/pixel/SKILL.md, letting coding agents drive deterministic CLI commands for importing, socket-pinning, layer inspection, and staging."
+    },
+    {
+      "label": "Layer Reuse Compression",
+      "text": "In the project's documented first-room maple tree example, 84 original 84x64 cels totaling 451,584 texels collapse into 5 cropped painted layers occupying 7,575 texels per map across 39 distinct arrangements."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "Still an early alpha (v0.2.0-alpha.1) with no published roadmap; real-time lighting, weather, and depth ranks are experimental, the 32-second Moon Gate demo camera differs from pixel-grid-locked in-game cameras, and pointing an agent at a remote repo to auto-install warrants auditing NOTICE.md and running inside an isolated venv first."
+    }
+  ],
+  "what_happened": "On December 30, 2026, indie studio Dead Internet Studios (led by creator numbers) open-sourced Wet Pixels (DeadInternetStudios/wet-pixels) under the MIT license, with release tag v0.2.0-alpha.1 adding explicit MIT notices across its four downloadable skill ZIP archives alongside contributor, security, and accessibility policies. Within roughly 25 hours of creation, the repository crossed 3,583 GitHub stars and 221 forks, drawing rapid tracking on Trendshift (+711 stars on December 30 and +1,754 stars on December 31 before surging further) and independent technical coverage on ExplainX.\n\nWet Pixels packages a deterministic Python command-line tool (pixel) together with an AI coding-agent skill (skills/pixel/SKILL.md) invoked as /pixel in Claude Code and $pixel in Codex. Its tagline summarizes the architecture: Real 2D pixel art on your canvas, where the same pixels act as smart objects inside your game engine. Rather than generating blurry AI sprites from scratch, the pipeline ingests existing artist-drawn sprite sheets, ZIP packs, or Aseprite and JSON exports while preserving original frame timing.\n\nThe toolkit splits cleanly into two operational tiers. Tier 1 requires only Python 3.10+ and Pillow 10+ with no Godot installation: builders import art packs, tag hands, feet, pivots, and hand sockets so props like lanterns, swords, or fishing rods stay locked through walk cycles, trace any rendered pixel back to its source painted layer with undoable overlap-only edits, and export standard PNG sprite sheets, actor.json frame definitions, and WebP previews using --no-godot. Tier 2 unlocks an experimental Godot 4.8 Stable real-time stage supporting 3D lighting, moving shadows, rain and snow weather, wet-ground lamp reflections, time-of-day shortcuts (D for noon, N for midnight, S for snow, C for clear, R for rain), offline Chrome HTML export, GDScript stage synchronization, and a state-true save and replay API that preserves footprints and ground water across saves.",
+  "why_it_matters": "For 2D indie studios and solo developers, Wet Pixels addresses one of the most tedious bottlenecks in pixel-art game production: turning hand-painted sprite sheets into engine-ready, socket-aware, dynamically lit assets without sacrificing pixel crispness or bloating texture memory. In the repository's alpha technical notes (docs/alpha.md), Dead Internet Studios documents how a single first-room maple tree originally spanning 84 cels at 84 by 64 pixels (451,584 texels total) decomposes into just 5 cropped painted layers occupying 7,575 texels per map across 39 distinct arrangements, excluding padding, identity maps, and runtime pages.\n\nEqually notable is the distribution pattern. Wet Pixels joins a fast-growing wave of open-source creative toolkits—alongside code-first 3D film and motion-design repositories—that ship a deterministic local CLI wrapped in a SKILL.md agent specification for Claude Code and Codex. Instead of asking a language model to hallucinate pixel coordinates or shader code directly, the agent orchestrates verifiable, repeatable CLI subcommands (pixel catalog, pixel plan, pixel proof, pixel export, pixel live) while keeping the human artist's original pixels untouched.\n\nAt the same time, the alpha notes and independent reviewers highlight clear boundaries teams should respect before adopting Wet Pixels in production. Lighting, weather, and depth ranks remain experimental with breaking changes expected and no published roadmap. The viral 32-second Moon Gate studio showcase moves the camera freely around the flat cutout stage, whereas actual in-game stages lock the camera to the pixel grid. Performance on a 120-actor depth-rank scene has not yet been profiled on a 2020-class integrated-GPU laptop, ramp light can make isolated pixels flicker more under moving lamps than ordinary light, and travelling wind and timed drops still require native-scale visual review while rainfall and wind do not drive accumulated water volume.",
+  "comparison": {
+    "title": "Wet Pixels Two-Tier Pipeline vs. Traditional 2D Pixel-Art Asset Workflow",
+    "headers": [
+      "Capability",
+      "Wet Pixels Tier 1 (No-Godot CLI)",
+      "Wet Pixels Tier 2 (Godot 4.8 Stage)",
+      "Traditional Sprite Sheet Pipeline"
+    ],
+    "rows": [
+      [
+        "Core Dependencies",
+        "Python 3.10+ and Pillow 10+ only",
+        "Python 3.10+, Pillow 10+, Godot 4.8 Stable",
+        "Aseprite / Photoshop + manual engine import"
+      ],
+      [
+        "Agent Skill Automation",
+        "/pixel (Claude Code) and $pixel (Codex) via SKILL.md",
+        "Same agent skill plus live stage and HTML export",
+        "Manual scripting or custom editor plugins"
+      ],
+      [
+        "Prop Sockets & Pivots",
+        "Marks hands, feet, pivots, and sockets locked through walk cycles",
+        "Full socket sync with GDScript stage and save/replay state",
+        "Per-frame manual anchor placement in engine"
+      ],
+      [
+        "Lighting & Weather",
+        "Static 2D exports (PNG sheets, actor.json, WebP)",
+        "Experimental 3D lights, moving shadows, rain, snow, reflections",
+        "Custom normal maps and hand-tuned 2D shaders"
+      ],
+      [
+        "Production Readiness",
+        "Deterministic CLI, MIT licensed, early v0.2.0-alpha.1",
+        "Explicitly experimental; 120-actor iGPU profiling pending",
+        "Battle-tested across commercial 2D engines"
+      ]
+    ]
+  },
+  "builder_takeaway": "Treat Wet Pixels as a high-leverage prototyping and asset-pipeline accelerator rather than a drop-in production renderer today. Start with Tier 1 inside a clean Python virtual environment using the bundled sample ghost sprite or a disposable copy of your own art pack so you can verify frame timing, hand-socket tracking, and actor.json output without installing Godot 4.8.\n\nBefore letting Claude Code or Codex follow the README's point-your-agent-at-the-repo install flow, review skills/pixel/SKILL.md, NOTICE.md, and docs/alpha.md manually. Following recent agent-skill supply-chain incidents, inspecting remote skill files and running local CLI installs inside an isolated virtual environment is essential operational hygiene. Also note that while the author recommends Astra 6.3, Opus 5.6, or Sonnet 5.6 for agentic runs, no formal model benchmark or token-cost comparison has been published yet, so benchmark your own model tier on a small sprite sheet before batch-processing a full game archive.",
+  "quick_start": {
+    "label": "Install Wet Pixels in an isolated venv and run the engine-agnostic Tier 1 sample export",
+    "language": "bash",
+    "code": "git clone https://github.com/DeadInternetStudios/wet-pixels.git\ncd wet-pixels\npython3 -m venv .venv && . .venv/bin/activate\npython -m pip install .\npixel doctor\n\n# Tier 1 sample workflow (no Godot required)\npixel import skills/pixel/scripts/wet_pixels/screen/ghost.png --clip ghost -o build/ghost\npixel proof build/ghost --scale 3 -o build/proof.png\npixel export build/ghost --no-godot -o build/sheets\n\n# Optional Tier 2 (requires Godot 4.8 Stable)\npixel plan build/ghost --cycle --interaction --size 160 96 -o build/lights.json\npixel live build/lights.json --at 5600 --view lit"
+  },
+  "resources": [
+    {
+      "label": "GitHub — DeadInternetStudios/wet-pixels (Primary Repository)",
+      "url": "https://github.com/DeadInternetStudios/wet-pixels"
+    },
+    {
+      "label": "Wet Pixels v0.2.0-alpha.1 Release Notes",
+      "url": "https://github.com/DeadInternetStudios/wet-pixels/releases/tag/v0.2.0-alpha.1"
+    },
+    {
+      "label": "Wet Pixels Alpha Technical Notes & Known Limits (docs/alpha.md)",
+      "url": "https://github.com/DeadInternetStudios/wet-pixels/blob/main/docs/alpha.md"
+    },
+    {
+      "label": "ExplainX — Independent Deep Dive on Wet Pixels & Agent Skill Workflow",
+      "url": "https://explainx.ai/blog/wet-pixels-pixel-art-agent-skill-godot-lighting-claude-code-codex-github-trending-december-2026"
+    },
+    {
+      "label": "Trendshift — Wet Pixels GitHub Star Velocity Tracker",
+      "url": "https://trendshift.io/repositories/439780"
+    },
+    {
+      "label": "TechPulse Wire — Bloodshot MIT Code-First Film Studio for Coding Agents",
+      "url": "https://subb7.github.io/techpulse-wire/posts/anomalyco-bloodshot-mit-code-first-film-studio-blood-coding-agents.html"
+    },
+    {
+      "label": "TechPulse Wire — Cinetic v3 Open-Source Motion Design Skill for Coding Agents",
+      "url": "https://subb7.github.io/techpulse-wire/posts/cinetic-v3-open-source-motion-design-skill-coding-agents-github-trending.html"
+    },
+    {
+      "label": "TechPulse Wire — Agent Skill Supply-Chain Risks After the skills.sh Campaign",
+      "url": "https://subb7.github.io/techpulse-wire/posts/leaderboardcoup-skills-sh-10000-malicious-ai-agent-skills-infostealer.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Do I need Godot 4.8 to use Wet Pixels?",
+      "a": "No. Tier 1 runs with only Python 3.10+ and Pillow 10+. Using the --no-godot flag, you can import sprite sheets or Aseprite/JSON assets, mark pivots and prop sockets, inspect layers, and export PNG sprite sheets, actor.json metadata, and WebP files for Unity, GameMaker, Love2D, or any custom 2D engine. Godot 4.8 Stable is only needed for Tier 2 real-time 3D lighting, weather, and HTML stage exports."
+    },
+    {
+      "q": "Does Wet Pixels generate AI pixel art from text prompts?",
+      "a": "No. Wet Pixels is designed to preserve existing hand-painted 2D pixel art rather than generate new sprites from diffusion models. Its Claude Code (/pixel) and Codex ($pixel) skill drives deterministic Python CLI commands that catalog, layer-decompose, socket-pin, inspect, and stage your own sprite sheets."
+    },
+    {
+      "q": "Is Wet Pixels ready for commercial game production?",
+      "a": "Not yet for its real-time lighting and weather stage. The current release is v0.2.0-alpha.1 with breaking changes expected and no published roadmap. The alpha notes flag unprofiled 120-actor integrated-GPU performance, ramp-light flicker on isolated pixels, and unreviewed native-scale wind and rain effects. Tier 1 asset export is far safer to trial on non-critical prototypes."
+    },
+    {
+      "q": "Is it safe to point Claude Code or Codex directly at the Wet Pixels repo to install the skill?",
+      "a": "You should always inspect skills/pixel/SKILL.md and NOTICE.md before allowing a coding agent to execute remote instructions and install local packages. Independent reviewers recommend cloning the repo manually, running pip install inside an isolated Python virtual environment, and testing on disposable art folders first."
+    }
+  ]
+}
