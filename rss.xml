@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Alibaba Releases Qwen-Audio-4 Live, ASR &amp; TTS: $0.039/Min Full-Duplex Voice, #1 Cloning Elo &amp; Zhenwu 810 Post-Training</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/alibaba-qwen-audio-4-live-asr-tts-pricing-benchmarks-zhenwu-810.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/alibaba-qwen-audio-4-live-asr-tts-pricing-benchmarks-zhenwu-810.html</guid>
+      <pubDate>2026-12-31T13:30:00Z</pubDate>
+      <description>Alibaba&#x27;s Qwen team has launched Qwen-Audio-4 across Alibaba Cloud Model Studio—a three-model hosted speech family spanning full-duplex conversation (qwen-audio-4-live), 153-language transcription (qwen-audio-4-asr), and 138-language synthesis (qwen-audio-4-tts). Priced at $0.039 per active minute for Live and taking #1 on Artificial Analysis Controlled Voice cloning (1,274 Elo), the release undercuts OpenAI GPT-Live-1.2 and ElevenLabs while remaining strictly closed-weight and audio-only on Live.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>Tencent Cloud Previews Cube Sandbox 1.0: Persistent MicroVM Workspaces, 60ms Cold Starts &amp; Cluster-Scale AI Agent Ops</title>
       <link>https://subb7.github.io/techpulse-wire/posts/tencent-cloud-cube-sandbox-1-0-preview-open-source-ai-agent-microvm-platform.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/tencent-cloud-cube-sandbox-1-0-preview-open-source-ai-agent-microvm-platform.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-24T06:45:00Z</pubDate>
       <description>Mistral AI has unveiled Mistral Discovery, a dedicated Bell Labs-style open-science team partnering with CERN, CNRS, INRIA, ASML, and Samsung to build physics-aware simulation models and open mathematical datasets. Alongside the launch, Mistral reported that its open-weight Mistral 5 Flash (422B) matched Claude Fable 5&#x27;s perfect 42/42 score on the 2026 IMO for under $1 versus $51, while leading open-weight models on CritPt v2 (53.5%) and Riemann-bench v1.1 (73.3%).</description>
       <category>ai-models</category>
-    </item>
-    <item>
-      <title>Anthropic OSS Scanner Results: 21,337 Open-Source Bugs Patched in 11 Weeks at $79/Report</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/anthropic-oss-scanner-21337-open-source-bugs-patched-cost-benchmarks.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/anthropic-oss-scanner-21337-open-source-bugs-patched-cost-benchmarks.html</guid>
-      <pubDate>2026-12-24T01:25:00Z</pubDate>
-      <description>Anthropic&#x27;s Frontier Red Team published two-month production results for OSS Scanner, showing 594 enrolled open-source projects patched 21,337 of 85,077 AI-reported vulnerabilities with a 4.7-day median fix time for high and critical flaws. The report also reveals real unit economics ($8.7 million in API spend, or $550 per high/critical find), lower revert rates for Claude-written patches than human fixes, and new GitHub Security Advisory integration.</description>
-      <category>ai-tools</category>
     </item>
   </channel>
 </rss>
