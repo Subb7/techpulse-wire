@@ -1,0 +1,161 @@
+{
+  "id": "alibaba-qwen-audio-4-live-asr-tts-pricing-benchmarks-zhenwu-810",
+  "slug": "alibaba-qwen-audio-4-live-asr-tts-pricing-benchmarks-zhenwu-810",
+  "category": "ai-models",
+  "source_type": "official-release",
+  "title": "Alibaba Releases Qwen-Audio-4 Live, ASR & TTS: $0.039/Min Full-Duplex Voice, #1 Cloning Elo & Zhenwu 810 Post-Training",
+  "summary": "Alibaba's Qwen team has launched Qwen-Audio-4 across Alibaba Cloud Model Studio—a three-model hosted speech family spanning full-duplex conversation (qwen-audio-4-live), 153-language transcription (qwen-audio-4-asr), and 138-language synthesis (qwen-audio-4-tts). Priced at $0.039 per active minute for Live and taking #1 on Artificial Analysis Controlled Voice cloning (1,274 Elo), the release undercuts OpenAI GPT-Live-1.2 and ElevenLabs while remaining strictly closed-weight and audio-only on Live.",
+  "tags": [
+    "Qwen-Audio-4",
+    "Voice AI",
+    "Alibaba Cloud"
+  ],
+  "source_name": "Alibaba Cloud Model Studio, MarkTechPost & TechNode",
+  "source_url": "https://help.aliyun.com/en/model-studio/qwen-audio-4-live",
+  "published_at": "2026-12-31T13:30:00Z",
+  "display_date": "Dec 31, 2026",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "Three Hosted Speech Models",
+      "text": "Alibaba Cloud Model Studio now serves qwen-audio-4-live (full-duplex voice, 64K max input, 60 RPM), qwen-audio-4-asr (153 languages, 600 RPM), and qwen-audio-4-tts (138 languages and 24 dialects, 180 RPM) across Beijing and Singapore regions."
+    },
+    {
+      "label": "Aggressive Voice API Pricing",
+      "text": "International pricing lands at $0.039/min active ($0.0195/min standby) for Live, $0.02 per 1K characters for TTS, and $0.108/hour for ASR—undercutting OpenAI GPT-Live-1.2 ($0.05/min) and ElevenLabs Eleven v4 / Scribe v3 ($0.08/1K chars and $0.20/hr)."
+    },
+    {
+      "label": "Independent TTS Cloning Lead",
+      "text": "On Artificial Analysis blind listener evaluations, qwen-audio-4-tts ranks #1 on Controlled Voice cloning at 1,274 Elo (ahead of MOSS-TTS-2.0-Pro-Preview at 1,245 and Eleven v4 at 1,159) and #1 on Provider Voice at 1,370 Elo (+/- 18)."
+    },
+    {
+      "label": "Foreground-Background Delegation & Custom Silicon",
+      "text": "Qwen-Audio-4-Live pairs a low-latency foreground speech model with a background reasoning model (such as qwen4-max or your own client executor) so users can interrupt or cancel tasks mid-conversation; part of post-training ran on Alibaba T-Head's proprietary Zhenwu 810 chip at 4.65 million tokens per card per hour."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "There are no downloadable open weights for local hosting. Live accepts text and audio only (no live video like GPT-Live-1.2), its 5-of-6 Full-Duplex-Bench lead is self-reported without per-metric scores, TTS Provider Voice (1,370 vs. 1,366 predecessor) is a statistical near-tie, ASR caps files at 5 minutes and bills silence, and background reasoning calls are billed separately."
+    }
+  ],
+  "what_happened": "Alibaba's Qwen team rolled out the Qwen-Audio-4 family on December 30–31, 2026 across Alibaba Cloud Model Studio and QwenCloud international endpoints in China (Beijing) and Singapore. Rather than shipping a single monolithic voice endpoint, the release splits speech workloads into three dedicated hosted APIs: qwen-audio-4-live for native full-duplex conversation over WebSocket, WebRTC, or AOQ; qwen-audio-4-asr for offline and streaming transcription across 153 languages; and qwen-audio-4-tts for multilingual speech synthesis and voice cloning across 138 languages and 24 dialects.\n\nArchitecturally, qwen-audio-4-live introduces a two-tier collaborative loop. A fast foreground speech model handles turn-taking, tone, hesitation, and bidirectional interruptions directly, while heavier reasoning or tool-calling jobs are routed asynchronously to a background model. Developers configure routing via three delegation modes—none (foreground only), responses (Alibaba invokes a backend model such as qwen4-max), or client (your own application executes the task and returns results)—allowing users to refine or cancel an active coding or workflow request by voice without stalling the call. A new Standby mode halves the session rate to $0.0195/min during idle periods while keeping the audio stream open.\n\nOn the synthesis and transcription side, qwen-audio-4-tts adds independent timbre and prosody mixing for cloned voices (via speaker_timbre and speaker_prosody), target duration control up to 60 seconds for video dubbing, inline HTML strong-tag emphasis, word-level timestamps, and Chinese LaTeX formula reading. Meanwhile, qwen-audio-4-asr adds selectable far_field and near_field acoustic scenes, speaker diarization, dialect preservation, and visual context support. Alibaba also disclosed that part of Qwen-Audio-4's post-training ran on its in-house T-Head Zhenwu 810 AI accelerator, reaching 4.65 million tokens per card per hour.",
+  "why_it_matters": "Voice agents have been stuck in an awkward pricing and latency squeeze: full-duplex frontier APIs like OpenAI GPT-Live-1.2 ($0.05/min) and Google Gemini Live Duplex 1 ($0.09/min) make long-running support, coaching, and coding sessions expensive, while stitching separate ASR, LLM, and ElevenLabs TTS pipelines adds turn-taking lag. Qwen-Audio-4 attacks both bottlenecks at once by putting full-duplex Live ($0.039/min active, $0.0195/min standby), high-Elo TTS ($0.02 per 1K characters), and 153-language ASR ($0.108/hour) under one API roof at roughly 22% to 75% below Western incumbents' list rates.\n\nJust as important is separating verified independent benchmarks from vendor claims. The strongest third-party proof sits on qwen-audio-4-tts: on Artificial Analysis blind human-preference boards, it reaches 1,274 Elo on Controlled Voice cloning (US/UK English), beating MOSS-TTS-2.0-Pro-Preview (1,245) and Eleven v4 (1,159), while scoring 1,370 Elo (+/- 18) on Provider Voice—essentially tied with its own 3.1 predecessor at 1,366. By contrast, Live's headline claim of winning 5 of 6 Full-Duplex-Bench metrics over GPT-Live-1.2 and SeedDuplex is self-reported with no published per-metric breakdown, and ASR's 42.2% lower error rate across 16 major languages is measured against Alibaba's previous generation rather than external rivals.\n\nFinally, the Zhenwu 810 post-training disclosure underscores a broader infrastructure shift across Chinese AI labs: production frontier audio models are now being post-trained on domestic silicon without stalling release cadence—mirroring Alibaba's rapid year-end rollout of Qwen-Image-3.5 just a day earlier.",
+  "comparison": {
+    "title": "Qwen-Audio-4 vs. OpenAI GPT-Live-1.2, Google Gemini Live Duplex 1 & ElevenLabs",
+    "headers": [
+      "Capability / Metric",
+      "Alibaba Qwen-Audio-4",
+      "OpenAI GPT-Live-1.2",
+      "Google Gemini Live Duplex 1",
+      "ElevenLabs Eleven v4 / Scribe v3"
+    ],
+    "rows": [
+      [
+        "Model Scope",
+        "Live voice, ASR, TTS (3 APIs)",
+        "Full-duplex Live voice & video",
+        "Full-duplex Live voice & video",
+        "Standalone TTS & ASR"
+      ],
+      [
+        "Access & Weights",
+        "Hosted API only (no open weights)",
+        "Hosted API only",
+        "Hosted API only",
+        "Hosted API only"
+      ],
+      [
+        "Live Modalities",
+        "Text & audio (64K max input)",
+        "Text, audio & live video",
+        "Audio & live video",
+        "Not applicable"
+      ],
+      [
+        "Language Coverage",
+        "ASR: 153 langs | TTS: 138 langs + 24 dialects",
+        "Not disclosed on model page",
+        "Optimized for English",
+        "90+ languages each"
+      ],
+      [
+        "Live Pricing (Active / Standby)",
+        "$0.039/min active | $0.0195/min standby",
+        "$0.05/min active | $0.02/min standby",
+        "$0.09/min active | $0.02/min standby (WebRTC)",
+        "Not applicable"
+      ],
+      [
+        "TTS & ASR List Pricing",
+        "TTS: $0.02/1K chars | ASR: $0.108/hr",
+        "Not applicable",
+        "Not applicable",
+        "TTS: $0.08/1K chars | ASR: $0.20/hr"
+      ],
+      [
+        "Cloning Benchmark (AA Controlled Voice)",
+        "1,274 Elo (#1, US/UK English)",
+        "Not applicable",
+        "Not applicable",
+        "1,159 Elo (Eleven v4)"
+      ]
+    ]
+  },
+  "builder_takeaway": "Use qwen-audio-4-tts immediately if you need multilingual dubbing or high-similarity voice cloning at a quarter of ElevenLabs' list rate—especially for video workflows that benefit from exact duration targeting, inline strong-tag emphasis, and separate speaker_timbre plus speaker_prosody controls. For voice-driven coding or customer-support agents where users routinely stay silent between turns, qwen-audio-4-live's client delegation mode lets you keep your own agent orchestrator in charge of tool calls while Standby mode trims idle streaming bills to $0.0195/min.\n\nSkip Qwen-Audio-4 if you require live camera or screen-sharing input (GPT-Live-1.2 and Gemini Live Duplex 1 still own multimodal video calls), need on-device or self-hosted privacy (open-weight alternatives like Telegram's Apache-2.0 TinyASR are far better fits for local ASR), or transcribe long recordings without chunking, since qwen-audio-4-asr enforces a 5-minute file cap and bills full audio duration including silence. Always lock Standby settings in your initial session.update payload and budget separately for background reasoning model tokens.",
+  "quick_start": {
+    "label": "Synthesize speech with qwen-audio-4-tts using the DashScope Python SDK (or mix cloned timbre + prosody via HTTP)",
+    "language": "python",
+    "code": "import os\nimport dashscope\n\n# Requires DASHSCOPE_API_KEY from Alibaba Cloud Model Studio (Singapore or Beijing)\nclient = dashscope.Client(\n    api_key=os.environ[\"DASHSCOPE_API_KEY\"],\n    region=\"ap-southeast-1\",  # or \"cn-beijing\"\n)\n\nwith open(\"output.mp3\", \"wb\") as audio_file:\n    with client.audio.tts.connect(\n        model=\"qwen-audio-4-tts\",\n        voice=\"longanhuan_v4\",\n        format=\"mp3\",\n        sample_rate=24000,\n        word_timestamp_enabled=True,\n    ) as session:\n        session.send_text(\"The release ships on <strong>Friday</strong> with 138 supported languages.\")\n        for chunk in session.iter_audio():\n            audio_file.write(chunk)\n\n# For cloned voices over HTTP, combine voice A's timbre with voice B's prosody:\n# {\"voice\": \"voice_A\", \"speaker_timbre\": \"voice_A\", \"speaker_prosody\": \"voice_B\", \"speech_mode\": \"similarity\"}"
+  },
+  "resources": [
+    {
+      "label": "Primary Docs: qwen-audio-4-live (Alibaba Cloud Model Studio)",
+      "url": "https://help.aliyun.com/en/model-studio/qwen-audio-4-live"
+    },
+    {
+      "label": "Primary Docs: Qwen-Audio-TTS HTTP API (Timbre, Prosody & Duration)",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-tts-http-api"
+    },
+    {
+      "label": "Primary Docs: Qwen-Audio-ASR HTTP API (Diarization & Acoustic Scene)",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-asr-http-api"
+    },
+    {
+      "label": "Independent Analysis: MarkTechPost (Benchmarks, Pricing & Competitor Table)",
+      "url": "https://www.marktechpost.com/2026/12/31/qwen-audio-4-live-asr-tts/"
+    },
+    {
+      "label": "Independent Coverage: TechNode (Zhenwu AI Chips & Domestic Pricing)",
+      "url": "https://technode.com/2026/12/30/alibaba-launches-qwen-audio-4-models-trained-partly-on-its-own-ai-chips/"
+    },
+    {
+      "label": "Related on TechPulse Wire: OpenAI Ships GPT-Live-1.2 Full-Duplex Video & Voice API",
+      "url": "https://subb7.github.io/techpulse-wire/posts/openai-gpt-live-1-2-full-duplex-video-voice-api.html"
+    },
+    {
+      "label": "Related on TechPulse Wire: Telegram Relicenses TinyASR (34 MB, 75 Languages) to Apache 2.0",
+      "url": "https://subb7.github.io/techpulse-wire/posts/telegram-tinyasr-apache-2-34mb-on-device-speech-recognition-75-languages.html"
+    },
+    {
+      "label": "Related on TechPulse Wire: Alibaba Launches Qwen-Image-3.5 at $0.012/1K",
+      "url": "https://subb7.github.io/techpulse-wire/posts/alibaba-qwen-image-3-5-100-round-edit-chains-rgba-pricing-benchmarks.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Are Qwen-Audio-4 model weights open source or available on Hugging Face?",
+      "a": "No. Unlike Alibaba's open-weight Qwen4 text models, Qwen-Audio-4 Live, ASR, and TTS are hosted API-only services on Alibaba Cloud Model Studio and QwenCloud, with no downloadable weights for local GPU inference."
+    },
+    {
+      "q": "How does Qwen-Audio-4-Live pricing compare to OpenAI GPT-Live-1.2?",
+      "a": "Qwen-Audio-4-Live costs $0.039 per active minute ($0.00065/sec) and $0.0195/min in Standby mode internationally (starting at RMB 0.18/min in China), compared to $0.05/min active and $0.02/min standby for OpenAI GPT-Live-1.2. However, GPT-Live-1.2 supports live video input while Qwen-Audio-4-Live is text and audio only, and any background reasoning model invoked by Qwen-Audio-4-Live is billed separately."
+    },
+    {
+      "q": "How reliable are Qwen-Audio-4's benchmark claims?",
+      "a": "Independent blind human evaluations on Artificial Analysis verify qwen-audio-4-tts at #1 on Controlled Voice cloning (1,274 Elo vs. Eleven v4's 1,159) and #1 on Provider Voice (1,370 Elo +/- 18, a near-tie with its 1,366 predecessor). By contrast, Live's 5-of-6 Full-Duplex-Bench lead and ASR's 42.2% relative error reduction are vendor-reported without published per-metric breakdowns or external rival baselines."
+    },
+    {
+      "q": "What are the main technical limits to watch for in production?",
+      "a": "qwen-audio-4-asr caps input files at 5 minutes and bills on total audio duration including silence, so long recordings must be VAD-chunked before upload. On qwen-audio-4-live, Standby mode parameters are locked in the first session.update event, audio must continue streaming to stay connected, and only speech wakes an idle session."
+    }
+  ]
+}
