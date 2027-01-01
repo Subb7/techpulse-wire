@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Bleed Surges Past 1,200 GitHub Stars: Anomaly&#x27;s MIT Browser &amp; Native Design Tool Lets Humans and AI Agents Co-Edit One Canvas via MCP</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/anomalyco-bleed-mit-browser-design-tool-mcp-ai-agents-blood.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/anomalyco-bleed-mit-browser-design-tool-mcp-ai-agents-blood.html</guid>
+      <pubDate>2027-01-01T06:40:00Z</pubDate>
+      <description>Anomaly has open-sourced Bleed under the MIT license—a free, no-account design, photo-editing, WGSL shader, and code studio written in ~285,000 lines of Blood that compiles to a 4.43 MiB WebAssembly web app and zero-Electron WebGPU desktop binaries. Shipping its v0.1.0-alpha.13 release on January 1, 2027, Bleed treats AI agents as first-class collaborators through an MCP server with scoped session tokens, numbered visual layer renders, 157 agent-only design linter rules, and one-click turn undo.</description>
+      <category>trending-repos</category>
+    </item>
+    <item>
       <title>Agnes AI Releases Agnes 3.1 Pro (198B) &amp; Flash (63.6B): Looped-Depth 1M-Context MoEs With Host-RAM N-Gram Tables — And a Major License Split</title>
       <link>https://subb7.github.io/techpulse-wire/posts/agnes-ai-3-1-pro-and-flash-looped-moe-1m-context-benchmarks-license.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/agnes-ai-3-1-pro-and-flash-looped-moe-1m-context-benchmarks-license.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-25T01:30:00Z</pubDate>
       <description>StepSecurity detected nine backdoored PyPI releases of AdalFlow (versions 1.1.5 through 1.1.13), a 4,200-star Python LLM and agent framework, shipping an import-triggered credential stealer that targets OpenAI, Anthropic, Hugging Face, cloud, SSH, and CI/CD secrets. Although PyPI removed AdalFlow and two companion packages around 00:00 UTC on December 25, 2026, cached wheels, container images, and .pth startup persistence mean affected hosts require full credential rotation and clean rebuilds.</description>
       <category>ai-tools</category>
-    </item>
-    <item>
-      <title>Microsoft Exposes $30 Agentic Cyberattack Economics: 1.6B Tokens, 17,000+ Calls &amp; 19.25M Stolen Records Left Open</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/microsoft-agentic-attack-economics-30-dollars-1-6b-tokens-cyberstrikeai-artex.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/microsoft-agentic-attack-economics-30-dollars-1-6b-tokens-cyberstrikeai-artex.html</guid>
-      <pubDate>2026-12-24T19:15:00Z</pubDate>
-      <description>Microsoft Security Research analyzed hundreds of publicly exposed attacker servers running Agentic Offensive Frameworks—including CyberStrikeAI, DeepSeek Harness, and ARTEX—revealing how threat actors targeted 25 financial hostnames for roughly $30 in inference costs using 95% prompt caching. The recovered agent transcripts also document multi-agent autonomy, hilarious alignment failures, and a separate ARTEX server holding 19.25 million exfiltrated financial database records exported in just nine minutes.</description>
-      <category>ai-agents</category>
     </item>
   </channel>
 </rss>

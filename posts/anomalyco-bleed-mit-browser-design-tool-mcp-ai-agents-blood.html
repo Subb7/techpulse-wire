@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Bleed Surges Past 1,200 GitHub Stars: Anomaly&#39;s MIT Browser &amp; Native Design Tool Lets Humans and AI Agents Co-Edit One Canvas via MCP — TechPulse Wire</title>
+  <meta name="description" content="Anomaly has open-sourced Bleed under the MIT license—a free, no-account design, photo-editing, WGSL shader, and code studio written in ~285,000 lines of Blood that compiles to a 4.43 MiB WebAssembly web app and zero-Electron WebGPU desktop binaries. Shipping its v0.1.0-alpha.13 release on January 1, 2027, Bleed treats AI agents as first-class collaborators through an MCP server with scoped session tokens, numbered visual layer renders, 157 agent-only design linter rules, and one-click turn undo." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/anomalyco-bleed-mit-browser-design-tool-mcp-ai-agents-blood.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Bleed Surges Past 1,200 GitHub Stars: Anomaly&#39;s MIT Browser &amp; Native Design Tool Lets Humans and AI Agents Co-Edit One Canvas via MCP" />
+  <meta property="og:description" content="Anomaly has open-sourced Bleed under the MIT license—a free, no-account design, photo-editing, WGSL shader, and code studio written in ~285,000 lines of Blood that compiles to a 4.43 MiB WebAssembly web app and zero-Electron WebGPU desktop binaries. Shipping its v0.1.0-alpha.13 release on January 1, 2027, Bleed treats AI agents as first-class collaborators through an MCP server with scoped session tokens, numbered visual layer renders, 157 agent-only design linter rules, and one-click turn undo." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/anomalyco-bleed-mit-browser-design-tool-mcp-ai-agents-blood.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Bleed Surges Past 1,200 GitHub Stars: Anomaly's MIT Browser & Native Design Tool Lets Humans and AI Agents Co-Edit One Canvas via MCP",
+  "description": "Anomaly has open-sourced Bleed under the MIT license—a free, no-account design, photo-editing, WGSL shader, and code studio written in ~285,000 lines of Blood that compiles to a 4.43 MiB WebAssembly web app and zero-Electron WebGPU desktop binaries. Shipping its v0.1.0-alpha.13 release on January 1, 2027, Bleed treats AI agents as first-class collaborators through an MCP server with scoped session tokens, numbered visual layer renders, 157 agent-only design linter rules, and one-click turn undo.",
+  "datePublished": "2027-01-01T06:40:00Z",
+  "dateModified": "2027-01-01T06:40:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/anomalyco-bleed-mit-browser-design-tool-mcp-ai-agents-blood.html"
+  },
+  "articleSection": "Trending Repos",
+  "keywords": "MCP Design Tool, WebGPU & Blood, Open Source",
+  "citation": "https://github.com/anomalyco/bleed"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Bleed really free, and can it open existing Figma or Photoshop files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Bleed is released under the MIT license, requires no user account, and stores files locally in browser storage, plain-text project folders, or .bleed files. It opens .fig, .psd, .svg, HTML, images, and .bleed files, and exports layered PSD, SVG, PDF, PNG, JPG, and WebP."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the privacy difference between hosted bleed.build/mcp and local bleed mcp?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When you run bleed mcp locally from the CLI or desktop bundle, the encryption key inside your bdp_ session code stays on your machine and requests remain end-to-end encrypted. If you pass that code to the hosted https://bleed.build/mcp endpoint instead, the hosted server performs encryption in memory and can read agent requests as they pass through."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Bleed prevent AI agents from breaking a designer's layout?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bleed enforces three guardrails for agent sessions: time-boxed permissions (read, comment, or edit for 15 minutes to 24 hours), 157 automated design-linter rules that validate agent actions without applying to human users, and one-click undo that rolls back an entire agent turn at once."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Bleed's README list 83 document tools while its agent skill lists 105?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The top-level README reflects the initial launch summary (83 document tools, 7 project tools, 325 RPC commands). Following the rapid alpha updates through v0.1.0-alpha.13—which added pro photo layer styles, ICC color management, and GPU brush controls—the bundled skills/bleed-design/SKILL.md documents the expanded live surface of 105 document MCP tools (112 total with 7 project tools) and 483 RPC commands."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#trending-repos">Trending Repos</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #ef4444">Trending Repos</span>
+      <span class="badge video-badge">★ Open Source</span>
+      <span class="meta-dot">Jan 01, 2027 · 6 min read</span>
+    </div>
+
+    <h1>Bleed Surges Past 1,200 GitHub Stars: Anomaly&#39;s MIT Browser &amp; Native Design Tool Lets Humans and AI Agents Co-Edit One Canvas via MCP</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/anomalyco-bleed-mit-browser-design-tool-mcp-ai-agents-blood.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Anomaly has open-sourced Bleed under the MIT license—a free, no-account design, photo-editing, WGSL shader, and code studio written in ~285,000 lines of Blood that compiles to a 4.43 MiB WebAssembly web app and zero-Electron WebGPU desktop binaries. Shipping its v0.1.0-alpha.13 release on January 1, 2027, Bleed treats AI agents as first-class collaborators through an MCP server with scoped session tokens, numbered visual layer renders, 157 agent-only design linter rules, and one-click turn undo.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>The Release:</strong> Anomaly released Bleed (anomalyco/bleed) under the MIT license on December 29, 2026, crossing 1,226 GitHub stars and 70 forks as it shipped v0.1.0-alpha.13 on January 1, 2027 with a major pro-photo, ICC color-management, and brush-studio update.</li>
+        
+        <li><strong>Four Workflows, One 4.43 MiB Canvas:</strong> Written ~88% in the Blood programming language (~285k lines), Bleed combines UI layout (auto layout, CSS Grid, Morph prototypes), non-destructive photo editing (52 adjustments, 10 stackable layer styles, 16/32-bit float, CMYK/Lab), 14 built-in + custom WGSL GPU shaders, and bi-directional HTML/CSS/Tailwind/React/SwiftUI code tools in a 4.43 MiB Brotli-compressed WebAssembly editor.</li>
+        
+        <li><strong>Native AI Agent Co-Editing via MCP:</strong> Agents connect via hosted HTTP MCP (bleed.build/mcp) or local headless bleed mcp using time-limited bdp_ tokens (read, comment, or edit for 15 minutes to 24 hours). The API exposes numbered layer renders, one-click full-turn undo, 157 agent-only design rules, and—as of v0.1.0-alpha.13—105 document MCP tools (112 total with 7 project tools) and 483 RPC commands.</li>
+        
+        <li><strong>Local-First &amp; Git-Diffable:</strong> Bleed requires no account, sets no cookies or client telemetry, opens .fig, .psd, .svg, HTML, and .bleed files, exports layered PSD/SVG/PDF, and unpacks projects into plain-text folders you can diff and commit in Git.</li>
+        
+        <li><strong>Watch Out For:</strong> Desktop builds (v0.1.0-alpha.13) are early alpha with unsigned Windows/Linux binaries, no Windows browser-mode CLI renderer yet (falls back to CPU), and relay-only desktop live rooms. Also, using hosted bleed.build/mcp lets the server decrypt agent requests in memory—use local bleed mcp for strict end-to-end encryption—and external GitHub pull requests are turned off.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Two days after open-sourcing Bleed on December 29, 2026, Anomaly—the same team behind the Blood programming language and the viral code-first 3D studio Bloodshot—has pushed the repository past 1,226 GitHub stars and shipped its thirteenth public desktop alpha, v0.1.0-alpha.13, on January 1, 2027. Built from roughly 285,000 lines of Blood (~88% of the codebase), Bleed compiles the same engine to a 4.43 MiB Brotli-compressed WebAssembly web editor at bleed.build/app (using WebGPU with a WebGL2 fallback and an offline service worker) and to native macOS (Apple silicon), Windows (x64), and Linux (x64) desktop binaries powered by Dawn WebGPU with zero Electron or bundled webview overhead.
+
+Unlike traditional cloud-locked design suites, Bleed collapses four creative surfaces onto a single local-first canvas: vector/UI design (auto layout, CSS Grid, components, variable modes, live booleans, and Morph prototypes), raster photo editing (52 non-destructive adjustments and filters, 3D LUTs, GPU background removal via U2-Net and BiRefNet weights, plus v0.1.0-alpha.13&#39;s 10 stackable layer styles, 16-bit and 32-bit float surfaces, Lab/CMYK ICC v2/v4 color management, and stylus-aware GPU brush studio), live WGSL shaders (14 built-in fills plus custom WGSL with automatic parameter sliders), and bi-directional code (exporting CSS, HTML, Tailwind, React, SwiftUI, Blood, or W3C DTCG tokens and converting HTML/CSS/Tailwind back into editable layers).
+
+What has accelerated adoption among AI engineers is Bleed&#39;s built-in Model Context Protocol (MCP) architecture. Users click Agents -&gt; Connect agent in the editor to mint a scoped bdp_ token granting read, comment, or edit permissions for 15 minutes to 24 hours (default 4 hours). While the top-level README summarizes the initial launch surface at 83 document tools, 7 project tools, and 325 RPC commands, the v0.1.0-alpha.13 agent skill specification (skills/bleed-design/SKILL.md) documents an expanded live API of 105 document MCP tools (112 total including 7 project tools) and 483 RPC commands, paired with 157 automated design-linter rules that validate agent output without interrupting human designers.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>For the past two years, connecting coding agents like Claude Code or Codex to UI and marketing design tools has been clumsy: either agents generate raw HTML/CSS blind without a real vector/raster canvas, or they rely on brittle read-only plugins bolted onto proprietary cloud tools like Figma. Bleed flips that contract by designing the file format, renderer, and permission model for human-agent co-editing from day one.
+
+Three architectural choices stand out for builders. First, numbered layer renders—where Bleed outputs a preview tagging every element with an explicit ID and bounding box—give vision-capable agents deterministic spatial grounding instead of forcing them to guess pixel coordinates. Second, one-click turn undo and 157 agent-only lint rules create a practical human-in-the-loop safety net: an agent can iterate on a poster, landing page, or app mock, get automatically checked against layout and typography rules, and be rolled back cleanly in a single action if the direction misses. Third, the bleed unpack and bleed pack CLI commands turn binary .bleed design files into plain-text folders, letting design assets live alongside application code in Git with reviewable diffs, CI renders, and zero SaaS seat fees.
+
+The release also underscores Anomaly&#39;s broader bet on Blood as a systems language for agent-native media software—following Bloodshot and Blood Browser—showing that sub-5 MiB WebAssembly + native WebGPU apps can rival heavy browser-based suites while remaining self-hostable via a single Docker container.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Bleed (v0.1.0-alpha.13) vs. Mainstream Design &amp; Photo Tools for AI Agent Workflows <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Dimension</th><th>Bleed (anomalyco/bleed)</th><th>Figma</th><th>Penpot</th><th>Adobe Photoshop</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>License &amp; Account</td><td>MIT open source; free, no account required</td><td>Proprietary SaaS; account &amp; paid seats for teams</td><td>MPL-2.0 open source; account required (self-hostable)</td><td>Proprietary subscription; Adobe account required</td></tr>
+            
+            <tr><td>Canvas Scope</td><td>UI layout + pro photo (52 filters, 16/32-bit, CMYK) + live WGSL shaders + code on 1 canvas</td><td>Vector UI layout, prototyping &amp; Dev Mode (limited raster/shaders)</td><td>Vector UI layout, CSS Grid/Flexbox &amp; prototyping</td><td>Industry-standard raster photo &amp; print (no UI code/CSS Grid)</td></tr>
+            
+            <tr><td>AI Agent / MCP Surface</td><td>Native MCP (hosted or local E2E bleed mcp); up to 112 tools, 483 RPC cmds, 157 lint rules, numbered renders</td><td>Official &amp; community MCP servers focused mostly on design-to-code reads</td><td>Community plugins/MCP bridges; no native agent-turn undo or linter</td><td>Proprietary Firefly generative tools; limited third-party agent RPC</td></tr>
+            
+            <tr><td>Local-First &amp; Git Workflow</td><td>Local files, offline PWA, bleed unpack/pack plain-text folders, 5 E2E sharing modes</td><td>Cloud-first proprietary format; .fig export only</td><td>Server database + .penpot export</td><td>Local .psd files; binary diffs only</td></tr>
+            
+            <tr><td>Maturity &amp; Caveats</td><td>Early desktop alpha (unsigned Win/Linux, CPU fallback on Win CLI); external PRs disabled</td><td>Production-proven enterprise standard &amp; vast plugin ecosystem</td><td>Mature open-source UI design tool with active community PRs</td><td>Production-proven print &amp; photography industry standard</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>If you want to test agent-driven UI or graphic design without paying for SaaS seats or leaking client assets to a cloud database, start with two paths depending on your privacy posture. For rapid prototyping, add https://bleed.build/mcp to your MCP client (Claude Code, Cursor, or OpenCode), open bleed.build/app, and mint a short-lived edit token under Agents -&gt; Connect agent—keeping in mind that hosted MCP decrypts requests in server memory. For confidential client work, CI visual regression pipelines, or offline automation, install the native desktop alpha or self-host via Docker and run bleed mcp locally so the bdp_ encryption key never leaves your machine. Keep regular backups of important .bleed files (or unpack them into Git) while desktop builds remain in alpha, and note that Bleed imports existing .fig and .psd files directly so you can benchmark it against real production assets in minutes.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Connect Bleed to Any MCP Client, Self-Host via Docker, or Run Local Headless CLI Workflows</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Add Bleed&#39;s hosted MCP server to your MCP client config (e.g., Claude Code / Cursor):
+# {
+#   &#34;mcpServers&#34;: {
+#     &#34;bleed&#34;: { &#34;type&#34;: &#34;http&#34;, &#34;url&#34;: &#34;https://bleed.build/mcp&#34; }
+#   }
+# }
+# Then in bleed.build/app: Agents -&gt; Connect agent -&gt; pass the bdp_... code to project_connect.
+
+# 2. Or self-host Bleed locally with Docker (verifies pinned Blood &amp; cutout hashes):
+git clone https://github.com/anomalyco/bleed.git
+cd bleed
+docker build -t bleed .
+docker run --rm -p 127.0.0.1:48995:48995 bleed
+# Open http://localhost:48995/app
+
+# 3. Local headless CLI &amp; end-to-end encrypted MCP (included in desktop alpha or source build):
+bleed new poster.bleed --sample showcase
+bleed --file poster.bleed render -o look.png
+bleed --file poster.bleed unpack --out poster-git
+bleed mcp</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>Is Bleed really free, and can it open existing Figma or Photoshop files?</h3>
+          <p>Yes. Bleed is released under the MIT license, requires no user account, and stores files locally in browser storage, plain-text project folders, or .bleed files. It opens .fig, .psd, .svg, HTML, images, and .bleed files, and exports layered PSD, SVG, PDF, PNG, JPG, and WebP.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What is the privacy difference between hosted bleed.build/mcp and local bleed mcp?</h3>
+          <p>When you run bleed mcp locally from the CLI or desktop bundle, the encryption key inside your bdp_ session code stays on your machine and requests remain end-to-end encrypted. If you pass that code to the hosted https://bleed.build/mcp endpoint instead, the hosted server performs encryption in memory and can read agent requests as they pass through.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How does Bleed prevent AI agents from breaking a designer&#39;s layout?</h3>
+          <p>Bleed enforces three guardrails for agent sessions: time-boxed permissions (read, comment, or edit for 15 minutes to 24 hours), 157 automated design-linter rules that validate agent actions without applying to human users, and one-click undo that rolls back an entire agent turn at once.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Why does Bleed&#39;s README list 83 document tools while its agent skill lists 105?</h3>
+          <p>The top-level README reflects the initial launch summary (83 document tools, 7 project tools, 325 RPC commands). Following the rapid alpha updates through v0.1.0-alpha.13—which added pro photo layer styles, ICC color management, and GPU brush controls—the bundled skills/bleed-design/SKILL.md documents the expanded live surface of 105 document MCP tools (112 total with 7 project tools) and 483 RPC commands.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#MCP Design Tool</span><span class="tag">#WebGPU &amp; Blood</span><span class="tag">#Open Source</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://github.com/anomalyco/bleed" target="_blank" rel="noopener">GitHub — anomalyco/bleed</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="agnes-ai-3-1-pro-and-flash-looped-moe-1m-context-benchmarks-license.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Agnes AI Releases Agnes 3.1 Pro (198B) &amp; Flash (63.6B): Looped-Depth 1M-Context MoEs With Host-RAM N-Gram Tables — And a Major License Split</span>
+          <span class="related-meta">Jan 01, 2027 · 7 min read</span>
+        </a>
+        
+        <a class="related-card" href="wet-pixels-mit-ai-agent-skill-pixel-art-godot-4-8-real-time-lighting.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">Wet Pixels Hits 3,583 GitHub Stars in 25 Hours: MIT AI Agent Skill Turns 2D Pixel Art Into Real-Time Lit Godot 4.8 Objects</span>
+          <span class="related-meta">Dec 31, 2026 · 7 min read</span>
+        </a>
+        
+        <a class="related-card" href="alibaba-qwen-audio-4-live-asr-tts-pricing-benchmarks-zhenwu-810.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Alibaba Releases Qwen-Audio-4 Live, ASR &amp; TTS: $0.039/Min Full-Duplex Voice, #1 Cloning Elo &amp; Zhenwu 810 Post-Training</span>
+          <span class="related-meta">Dec 31, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://github.com/anomalyco/bleed" target="_blank" rel="noopener">GitHub — anomalyco/bleed (MIT Source Code &amp; Documentation) ↗</a></li>
+          
+          <li><a href="https://github.com/anomalyco/bleed/releases/tag/v0.1.0-alpha.13" target="_blank" rel="noopener">GitHub Release — Bleed v0.1.0-alpha.13 (Desktop Alpha &amp; Pro Photo Update) ↗</a></li>
+          
+          <li><a href="https://bleed.build/" target="_blank" rel="noopener">Bleed Official Web Editor &amp; Agent Docs (bleed.build) ↗</a></li>
+          
+          <li><a href="https://octet.design/journal/bleed-design-tool-open-source-browser-editor/" target="_blank" rel="noopener">Octet Design Journal — Independent Review of Bleed&#39;s Agent Co-Editing Architecture ↗</a></li>
+          
+          <li><a href="https://xerj.org/science/bleed-browser-design-tool-mcp-setup" target="_blank" rel="noopener">XERJ — Independent Breakdown of Bleed&#39;s MCP Setup &amp; Sharing Modes ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/anomalyco-bloodshot-mit-code-first-film-studio-blood-coding-agents.html" target="_blank" rel="noopener">TechPulse Wire — Bloodshot: Anomaly&#39;s MIT Code-First Film Studio in Blood ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/context-dev-blood-browser-26mb-headless-browser-mcp-playwright-chromium.html" target="_blank" rel="noopener">TechPulse Wire — Blood Browser: 26 MB MIT Headless Browser With Built-In MCP ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/wet-pixels-mit-ai-agent-skill-pixel-art-godot-4-8-real-time-lighting.html" target="_blank" rel="noopener">TechPulse Wire — Wet Pixels: MIT AI Agent Skill for Real-Time Lit Pixel Art in Godot 4.8 ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
