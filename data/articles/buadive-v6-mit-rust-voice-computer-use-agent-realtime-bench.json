@@ -1,0 +1,143 @@
+{
+  "id": "buadive-v6-mit-rust-voice-computer-use-agent-realtime-bench",
+  "slug": "buadive-v6-mit-rust-voice-computer-use-agent-realtime-bench",
+  "category": "ai-agents",
+  "source_type": "github",
+  "title": "BUA Dive v6.0.1 Ships MIT Rust Voice-Steered Computer-Use Agent: 9/10 on Local Realtime-Bench 1.5, 36-62 ms Full-Page Reads & Zero Extra Subscription",
+  "summary": "Developer Ali Sharjeel has released BUA Dive v6.0.0 and v6.0.1 under the MIT license—an open-source Rust computer-use agent for Windows, macOS, and Linux (1,543 GitHub stars, 239 forks) that lets users steer desktop tasks by voice mid-run using local Cohere Transcribe 2 Nano speech recognition and existing ChatGPT, Claude Code, Antigravity, Cursor, or local Ollama subscriptions. Packing over 300 commits since v5, v6 lifts local Realtime-Bench 1.5 web-task accuracy from 3/10 to 9/10 (1.72 s median between actions) through accessibility-first whole-page reads, screen-diff waits, and action read-back checks.",
+  "tags": [
+    "Computer-Use Agent",
+    "Rust & Voice AI",
+    "Open Source"
+  ],
+  "source_name": "GitHub — AliSharjeell/BUADive",
+  "source_url": "https://github.com/AliSharjeell/BUADive",
+  "published_at": "2027-01-01T13:32:00Z",
+  "display_date": "Jan 1, 2027",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "The Release",
+      "text": "BUA Dive v6.0.0 and v6.0.1 shipped on January 1, 2027 under the MIT license (1,543 GitHub stars, 239 forks), adding over 300 commits since v5.0.0 and a same-day macOS permission-reset hotfix in v6.0.1."
+    },
+    {
+      "label": "Local Realtime-Bench Jump",
+      "text": "In the maintainer's local single-PC runs on the 10 timed web tasks of Realtime-Bench 1.5 (GPT-6.1 Terra, reasoning off), v6 improved from 3/10 partway through development to 9/10 at 1.72 s median time between actions (missing only an air-traffic-control task), while Claude Sonnet 5.6 via Claude Code passed 7/10."
+    },
+    {
+      "label": "Accessibility-First Speed & Verification",
+      "text": "Instead of burning model turns on blind scrolling or polling, v6 reads full off-screen Chrome pages in 36-62 ms (up to 160 controls), watches local screen text/values for changes, verifies checkbox and send outcomes before claiming success, and enforces explicit confirmation before sending, buying, or deleting."
+    },
+    {
+      "label": "BYO Subscription & On-Device Voice",
+      "text": "BUA Dive adds no extra subscription fee: it plugs into existing ChatGPT (Codex), Claude Code, Antigravity, Cursor, OpenCode, Grok, Kiro, and Pi logins, direct OpenAI/Anthropic/Gemini keys, or local Ollama/LM Studio models, paired with on-device Cohere Transcribe 2 Nano (~320 MiB, 14 languages) or TinyASR speech recognition."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "Windows and macOS installers are not code-signed or notarized yet (triggering SmartScreen/Gatekeeper warnings and macOS accessibility re-grants on updates), v6.0.1 release assets currently bundle macOS arm64 and Windows x64 only (Linux users build from source via Cargo), the 9/10 Realtime-Bench result is an author-run local test rather than an audited leaderboard entry, and voice isolation is experimental—not a security boundary."
+    }
+  ],
+  "what_happened": "On January 1, 2027, developer Ali Sharjeel released BUA Dive v6.0.0—followed hours later by v6.0.1 (a macOS first-launch permission-reset fix in PR #157)—pushing the MIT-licensed Rust computer-use agent past 1,543 GitHub stars and 239 forks. Positioned as a free, cross-platform alternative to subscription-gated voice desktop agents like OpenAI Skydive, BUA Dive lets users speak tasks aloud, interrupt or redirect an active run mid-sentence (for example, saying 'actually, make it about ownership' or 'scratch that'), and watch every action through a live notch overlay, cursor indicator, and exportable step timeline.\n\nSpanning more than 300 commits since v5.0.0, v6 focuses heavily on reliability and eliminating wasted model turns. First, event-driven waits now track screen text and values locally against what the model last saw—ignoring running clocks, countdowns, and focus shifts—fixing a failure mode where an earlier test run burned roughly 90 model turns in 150 seconds waiting for a single reply. Second, BUA Dive now reads entire off-screen Chrome pages in 36 to 62 milliseconds (exposing up to 160 controls plus off-screen dialog names via the accessibility tree before falling back to pixels). Third, v6 adds post-action verification: checkbox toggles are read back, message sends require new on-screen evidence rather than blind retries, explicit 'don't send' or 'don't press Enter' constraints are enforced, and a summary admitting failure is no longer logged as a pass.\n\nOn the 10 timed web tasks of Realtime-Bench 1.5, the maintainer reports that v6 jumped from 3 of 10 partway through development to 9 of 10 with GPT-6.1 Terra (reasoning off) at a 1.72-second median (3.17-second mean) between actions, missing only an air-traffic-control task; Claude Sonnet 5.6 routed through Claude Code passed 7 of 10. The release notes explicitly qualify these numbers as local single-Windows-PC development runs with a fixed seed and one attempt per task rather than an official leaderboard submission.",
+  "why_it_matters": "Most open-source computer-use agents fail in daily desktop work for two mundane reasons: latency spirals when every wait or scroll costs a multimodal round-trip, and users refuse to pay a second monthly subscription on top of Claude Code, ChatGPT, or Cursor. BUA Dive attacks both bottlenecks at the systems layer by moving speech recognition, accessibility-tree parsing, screen-change detection, and simple OS commands into a compiled Rust binary.\n\nBecause voice recognition runs locally via Cohere Transcribe 2 Nano (14 languages, ~320 MiB) or TinyASR, spoken corrections stay on-device and arrive fast enough to steer an active task without stopping the session. Meanwhile, Windows installs default to 'Keep my mouse free' mode—operating through native accessibility controls without hijacking the user's pointer—and OS-native credential storage (Windows Credential Manager, macOS Keychain, Linux Secret Service) plus automatic password-manager avoidance set a stronger baseline than ad-hoc Python screenshot scripts.\n\nFor teams watching the real-time computer-use race alongside OpenAI Skydive, macOS-only Freefall, and Carnegie Mellon's FlashCUA, BUA Dive v6 shows how much accuracy can be gained purely in the harness: going from 3/10 to 9/10 on Realtime-Bench 1.5 without retraining the underlying frontier model.",
+  "comparison": {
+    "title": "BUA Dive v6.0.1 vs. Leading Real-Time & Open-Source Computer-Use Agents",
+    "headers": [
+      "Dimension",
+      "BUA Dive v6.0.1",
+      "OpenAI Skydive",
+      "Freefall",
+      "CMU FlashCUA"
+    ],
+    "rows": [
+      [
+        "License & Cost",
+        "MIT open source; free (BYO subscription, API key, or local LLM)",
+        "Proprietary; requires paid ChatGPT subscription",
+        "Open source; BYO model / MCP setup",
+        "Apache-2.0 open source; BYO open-weight VLM & GPU"
+      ],
+      [
+        "OS Support",
+        "Windows x64, macOS 14+ (Apple Silicon), Linux x64/arm64 (source build for v6.0.1)",
+        "macOS (initial launch focus)",
+        "macOS only",
+        "Linux / cross-platform serving stack"
+      ],
+      [
+        "Voice & Mid-Task Steering",
+        "Built-in local ASR (Cohere Transcribe 2 Nano / TinyASR); live mid-run voice steering & task queue",
+        "Native cloud real-time voice + screen control",
+        "Voice / MCP desktop control for macOS",
+        "No built-in voice layer; focused on ~100 ms VLM inference"
+      ],
+      [
+        "Execution & Speed Strategy",
+        "Rust binary, 36-62 ms full-page accessibility reads, local screen-diff waits, action read-back checks",
+        "End-to-end cloud multimodal agent (GPT-6.1 Terra)",
+        "macOS accessibility + MCP tool calls",
+        "Custom low-latency serving & networking stack for off-the-shelf VLMs"
+      ],
+      [
+        "Primary Caveat",
+        "Unsigned Win/macOS binaries; author-run local benchmarks; Linux binary not in v6.0.1 assets",
+        "Closed-source, vendor-locked, usage-metered",
+        "Single-OS (macOS) scope",
+        "Research prototype; authors warn untrained stack is not production-ready"
+      ]
+    ]
+  },
+  "builder_takeaway": "If you already pay for ChatGPT (Codex), Claude Code, Antigravity, Cursor, or run local vision-capable models on Ollama/LM Studio, BUA Dive v6.0.1 is worth testing on non-critical desktop workflows first. On Windows x64 or macOS 14+ (Apple Silicon), grab the prebuilt installer from GitHub Releases, expect an unsigned-app OS prompt on first launch, and install the ~320 MiB Cohere Transcribe 2 Nano voice pack if you want offline voice steering. On Linux, clone the repo and compile with Cargo (making sure GTK and AT-SPI packages from docs/linux.md are installed). Keep confirmation prompts enabled for destructive actions (send, buy, delete), and avoid relying on the experimental speaker-filter feature as an authentication control.",
+  "quick_start": {
+    "label": "Build & Launch BUA Dive v6.0.1 From Source (Linux / Cross-Platform Rust) or Inspect CLI",
+    "language": "bash",
+    "code": "# 1. Clone BUA Dive (MIT) and build the release binary with Cargo\ngit clone https://github.com/AliSharjeell/BUADive.git\ncd BUADive\ncargo build --release --locked -p buadive-app\n\n# 2. On Linux, run the bundled installer (installs ~/.local/bin/buadive) and start the GUI\n./scripts/install-linux.sh\n~/.local/bin/buadive gui\n\n# 3. Windows x64 & macOS 14+ (Apple Silicon) users can download prebuilt v6.0.1 installers:\n#    https://github.com/AliSharjeell/BUADive/releases/tag/v6.0.1\n#    - Windows: BUA-Dive-Setup.exe (installs to %LOCALAPPDATA%\\Programs\\BUA Dive)\n#    - macOS:   BUA-Dive-macOS-arm64.dmg (enable Accessibility & Screen Recording)\n#    Press Alt+Shift+Space to talk, Alt+Shift+L for Dive Lens, Esc to stop."
+  },
+  "resources": [
+    {
+      "label": "GitHub — AliSharjeell/BUADive (MIT Source Code & Documentation)",
+      "url": "https://github.com/AliSharjeell/BUADive"
+    },
+    {
+      "label": "GitHub Release — BUA Dive v6.0.1 (Windows & macOS Installers + Hotfix)",
+      "url": "https://github.com/AliSharjeell/BUADive/releases/tag/v6.0.1"
+    },
+    {
+      "label": "GitHub Release — BUA Dive v6.0.0 (Full Changelog & Realtime-Bench 1.5 Results)",
+      "url": "https://github.com/AliSharjeell/BUADive/releases/tag/v6.0.0"
+    },
+    {
+      "label": "Open Source Alternatives — Independent Overview of BUADive's Architecture",
+      "url": "https://www.opensourcealternatives.to/item/buadive"
+    },
+    {
+      "label": "TechPulse Wire — OpenAI Skydive: Real-Time Voice Computer Use on macOS",
+      "url": "https://subb7.github.io/techpulse-wire/posts/openai-skydive-real-time-voice-computer-use-macos-gpt-6-1-terra.html"
+    },
+    {
+      "label": "TechPulse Wire — CMU FlashCUA: ~100 ms Open-Source Real-Time Computer Use",
+      "url": "https://subb7.github.io/techpulse-wire/posts/cmu-flashcua-open-source-100ms-real-time-computer-use-vlms-skydive.html"
+    },
+    {
+      "label": "TechPulse Wire — Cohere Transcribe 2 Nano: Open-Weight Multilingual ASR",
+      "url": "https://subb7.github.io/techpulse-wire/posts/cohere-transcribe-2-nano-open-weight-asr-timestamps-vllm.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does BUA Dive require a separate subscription or send my voice to the cloud?",
+      "a": "No. BUA Dive is MIT-licensed and free to run with no added subscription or per-task fee. Speech recognition runs locally on your computer using Cohere Transcribe 2 Nano (14 languages) or TinyASR, while planning uses your existing ChatGPT (Codex), Claude Code, Antigravity, Cursor, OpenCode, Grok, Kiro, or Pi login, direct API keys, or local Ollama/LM Studio models."
+    },
+    {
+      "q": "How did BUA Dive v6 jump from 3/10 to 9/10 on Realtime-Bench 1.5?",
+      "a": "Across more than 300 commits, v6 added local screen-change waits (eliminating wasted polling turns), 36-62 ms full-page off-screen Chrome reads via the accessibility tree, and post-action verification for checkboxes and message sends. Note that the 9/10 GPT-6.1 Terra and 7/10 Claude Sonnet 5.6 results are author-run local single-PC tests rather than audited leaderboard submissions."
+    },
+    {
+      "q": "Why do Windows and macOS show security warnings when installing BUA Dive v6.0.1?",
+      "a": "The prebuilt Windows installer (BUA-Dive-Setup.exe) and macOS disk image (BUA-Dive-macOS-arm64.dmg) are not code-signed or notarized with a commercial Developer ID yet. On macOS, you must approve first launch under Privacy & Security and re-grant Accessibility and Screen Recording permissions after unsigned updates—which v6.0.1 helps reset cleanly."
+    },
+    {
+      "q": "Can I use BUA Dive without letting it take over my mouse cursor?",
+      "a": "Yes on Windows: new Windows installs enable 'Keep my mouse free' by default so BUA Dive interacts through native accessibility controls without moving your pointer. You only need to turn it off in Settings -> Controls for freehand drawing, dragging, or games."
+    }
+  ]
+}
