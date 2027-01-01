@@ -1,4 +1,23 @@
 User-agent: *
 Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
 Sitemap: https://subb7.github.io/techpulse-wire/sitemap.xml
-# last-deploy: 2027-01-01T06:40:00Z
+# last-deploy: 2027-01-01T13:32:00Z
