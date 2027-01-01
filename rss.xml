@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Arcee AI Releases Neo-Flash-Base (426B Looped MoE) &amp; Neo-Lite-Base (206B, 65T Tokens): OpenMDW-1.1 Weights, 512K Context &amp; Prepacked NVFP4/MXFP8 EP4</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/arcee-ai-neo-flash-and-neo-lite-open-moe-65t-tokens-looped-depth.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/arcee-ai-neo-flash-and-neo-lite-open-moe-65t-tokens-looped-depth.html</guid>
+      <pubDate>2027-01-01T19:00:00Z</pubDate>
+      <description>Arcee AI has launched its second-generation Neo family on Hugging Face under the OpenMDW-1.1 license, shipping open weights for Neo-Flash-Base (426B total, 7.04B active per pass, 96 effective layers via 3x middle-layer looping) and Neo-Lite-Base (206B total, 4.07B active, trained on 65 trillion tokens). Both ultra-sparse MoE checkpoints support 512K context windows and ship with both BF16 and prepacked EP4 (NVFP4/MXFP8) vLLM weights—though both are raw base models awaiting Arcee&#x27;s upcoming post-trained chat releases.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>BUA Dive v6.0.1 Ships MIT Rust Voice-Steered Computer-Use Agent: 9/10 on Local Realtime-Bench 1.5, 36-62 ms Full-Page Reads &amp; Zero Extra Subscription</title>
       <link>https://subb7.github.io/techpulse-wire/posts/buadive-v6-mit-rust-voice-computer-use-agent-realtime-bench.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/buadive-v6-mit-rust-voice-computer-use-agent-realtime-bench.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-25T13:15:00Z</pubDate>
       <description>Meta and Carnegie Mellon University have released Memor v1.0 alpha—a 6B-parameter spatial foundation model trained purely on camera poses and 3D geometry across 365 million images—alongside 41.5 GB of weights on Hugging Face and inference code on GitHub. By encoding multi-view RGB frames once into shared SceneMemory tokens, lightweight task decoders can run 3D reconstruction, 4D point tracking, 3D language grounding, and robot navigation without re-encoding the scene or touching the frozen backbone.</description>
       <category>ai-models</category>
-    </item>
-    <item>
-      <title>yetone Open-Sources Alma Under MIT: Go + Swift + Kotlin Agent Harness &amp; Mobile GUI for Claude Code, Codex, and Pi Hits 2,645 Stars</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/yetone-alma-mit-open-source-ai-agent-harness-herdr-gui-mobile.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/yetone-alma-mit-open-source-ai-agent-harness-herdr-gui-mobile.html</guid>
-      <pubDate>2026-12-25T06:55:00Z</pubDate>
-      <description>Independent developer yetone (creator of avante.nvim) has open-sourced the entire full-stack Alma codebase under the MIT License, surging past 2,645 GitHub stars and 449 forks in under 19 hours on December 24–25, 2026. Rebuilt off Electron onto Go + MyGo for desktop alongside native SwiftUI iOS, Kotlin Android, and an end-to-end encrypted relay server, Alma turns local herdr coding agents—including Claude Code, Codex, pi, Antigravity, and OpenCode—into mobile-accessible chat threads with live remote screen control.</description>
-      <category>trending-repos</category>
     </item>
   </channel>
 </rss>
