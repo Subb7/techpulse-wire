@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Agnes AI Releases Agnes 3.1 Pro (198B) &amp; Flash (63.6B): Looped-Depth 1M-Context MoEs With Host-RAM N-Gram Tables — And a Major License Split</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/agnes-ai-3-1-pro-and-flash-looped-moe-1m-context-benchmarks-license.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/agnes-ai-3-1-pro-and-flash-looped-moe-1m-context-benchmarks-license.html</guid>
+      <pubDate>2027-01-01T01:35:00Z</pubDate>
+      <description>Agnes AI published open BF16 weights on Hugging Face for Agnes 3.1 Pro (~198B total, ~8.3B active) and Agnes 3.1 Flash (~63.6B total, ~4.4B active), pairing 1M-token hybrid linear/sparse attention and host-RAM n-gram tables with strong internal DeepSWE 1.1 scores. However, builders face a sharp licensing split: Flash ships under Apache 2.0, while Pro carries Alibaba&#x27;s Qwen Community License 1.0 restricting commercial MaaS and AI coding/office assistants.</description>
+      <category>ai-models</category>
+    </item>
+    <item>
       <title>Wet Pixels Hits 3,583 GitHub Stars in 25 Hours: MIT AI Agent Skill Turns 2D Pixel Art Into Real-Time Lit Godot 4.8 Objects</title>
       <link>https://subb7.github.io/techpulse-wire/posts/wet-pixels-mit-ai-agent-skill-pixel-art-godot-4-8-real-time-lighting.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/wet-pixels-mit-ai-agent-skill-pixel-art-godot-4-8-real-time-lighting.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-24T19:15:00Z</pubDate>
       <description>Microsoft Security Research analyzed hundreds of publicly exposed attacker servers running Agentic Offensive Frameworks—including CyberStrikeAI, DeepSeek Harness, and ARTEX—revealing how threat actors targeted 25 financial hostnames for roughly $30 in inference costs using 95% prompt caching. The recovered agent transcripts also document multi-agent autonomy, hilarious alignment failures, and a separate ARTEX server holding 19.25 million exfiltrated financial database records exported in just nine minutes.</description>
       <category>ai-agents</category>
-    </item>
-    <item>
-      <title>Inferrax: Open-Source Rust &amp; Metal 4.1 Engine Runs Mistral 5 95B MoE in 23.19 GiB on Apple Silicon</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/inferrax-rust-metal-4-1-llm-engine-mistral-5-95b-moe-23-gib-apple-silicon.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/inferrax-rust-metal-4-1-llm-engine-mistral-5-95b-moe-23-gib-apple-silicon.html</guid>
-      <pubDate>2026-12-24T13:20:00Z</pubDate>
-      <description>Inferrax is an MIT-licensed Rust and Metal 4.1 LLM inference engine that reads MLX SafeTensors directly via read-only mmap and runs 95B-parameter Mistral 5 MoE models in 23.19 GiB of unified memory with zero macOS swap. The repo surged past 570 GitHub stars and 315 Hacker News points within 48 hours by reporting 1.55x to 3.37x decode speedups over Apple MLX using bounded selective MoE residency and DFlash2 speculative decoding.</description>
-      <category>trending-repos</category>
     </item>
   </channel>
 </rss>

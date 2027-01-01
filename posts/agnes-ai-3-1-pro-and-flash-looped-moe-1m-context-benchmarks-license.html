@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Agnes AI Releases Agnes 3.1 Pro (198B) &amp; Flash (63.6B): Looped-Depth 1M-Context MoEs With Host-RAM N-Gram Tables — And a Major License Split — TechPulse Wire</title>
+  <meta name="description" content="Agnes AI published open BF16 weights on Hugging Face for Agnes 3.1 Pro (~198B total, ~8.3B active) and Agnes 3.1 Flash (~63.6B total, ~4.4B active), pairing 1M-token hybrid linear/sparse attention and host-RAM n-gram tables with strong internal DeepSWE 1.1 scores. However, builders face a sharp licensing split: Flash ships under Apache 2.0, while Pro carries Alibaba&#39;s Qwen Community License 1.0 restricting commercial MaaS and AI coding/office assistants." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/agnes-ai-3-1-pro-and-flash-looped-moe-1m-context-benchmarks-license.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Agnes AI Releases Agnes 3.1 Pro (198B) &amp; Flash (63.6B): Looped-Depth 1M-Context MoEs With Host-RAM N-Gram Tables — And a Major License Split" />
+  <meta property="og:description" content="Agnes AI published open BF16 weights on Hugging Face for Agnes 3.1 Pro (~198B total, ~8.3B active) and Agnes 3.1 Flash (~63.6B total, ~4.4B active), pairing 1M-token hybrid linear/sparse attention and host-RAM n-gram tables with strong internal DeepSWE 1.1 scores. However, builders face a sharp licensing split: Flash ships under Apache 2.0, while Pro carries Alibaba&#39;s Qwen Community License 1.0 restricting commercial MaaS and AI coding/office assistants." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/agnes-ai-3-1-pro-and-flash-looped-moe-1m-context-benchmarks-license.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Agnes AI Releases Agnes 3.1 Pro (198B) & Flash (63.6B): Looped-Depth 1M-Context MoEs With Host-RAM N-Gram Tables — And a Major License Split",
+  "description": "Agnes AI published open BF16 weights on Hugging Face for Agnes 3.1 Pro (~198B total, ~8.3B active) and Agnes 3.1 Flash (~63.6B total, ~4.4B active), pairing 1M-token hybrid linear/sparse attention and host-RAM n-gram tables with strong internal DeepSWE 1.1 scores. However, builders face a sharp licensing split: Flash ships under Apache 2.0, while Pro carries Alibaba's Qwen Community License 1.0 restricting commercial MaaS and AI coding/office assistants.",
+  "datePublished": "2027-01-01T01:35:00Z",
+  "dateModified": "2027-01-01T01:35:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/agnes-ai-3-1-pro-and-flash-looped-moe-1m-context-benchmarks-license.html"
+  },
+  "articleSection": "AI & Models",
+  "keywords": "Open Weights, MoE Models, 1M Context",
+  "citation": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I use Agnes 3.1 Pro or Agnes 3.1 Flash in a commercial AI coding product?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can use Agnes 3.1 Flash freely in commercial products, APIs, and coding assistants because it is released under the Apache 2.0 license. Agnes 3.1 Pro uses Alibaba's Qwen Community License 1.0, which allows internal use but explicitly requires a separate commercial license from Qwen if you run a Model-as-a-Service API or sell an independent AI coding or office productivity assistant."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do Agnes 3.1 Pro and Flash require extra host CPU RAM alongside GPU VRAM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both models offload massive lexical n-gram embedding tables to host memory—a 51B-parameter (20M-entry) table taking roughly 100 GB of host RAM in BF16 on Pro, and a 20B n-gram table on Flash. Keeping these lookup tables in system RAM via vLLM's engram CPU-offload configuration frees GPU VRAM for active MoE weights and long-context KV caches."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do Agnes 3.1 Pro's benchmarks hold up for terminal-based coding agents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "While Agnes 3.1 Pro reports a strong 79.6% internal score on DeepSWE 1.1, it finished last (6th of 6) on Terminal-Bench 4.1 at 50.8%, trailing Kimi K3.1 Pro (68.2%), Claude Opus 5.5 (66.4%), GPT-6.3 Astra (66.2%), and DeepSeek V4.1 Flash (61.1%). Teams building shell-heavy terminal agents should benchmark it on their own repositories before adopting it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What hardware is needed to self-host Agnes 3.1 Pro in BF16?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Agnes AI specifies roughly 345 GB of GPU memory before the KV cache—typically an 8x80 GB GPU node (TP8) or 4x180 GB GPUs (TP4)—plus around 100 GB of host RAM for the n-gram table and at least 400 GB of local storage. Expect 10 to 15 minutes for initial model loading on eight GPUs."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-models">AI &amp; Models</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #3b82f6">AI &amp; Models</span>
+      
+      <span class="meta-dot">Jan 01, 2027 · 7 min read</span>
+    </div>
+
+    <h1>Agnes AI Releases Agnes 3.1 Pro (198B) &amp; Flash (63.6B): Looped-Depth 1M-Context MoEs With Host-RAM N-Gram Tables — And a Major License Split</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/agnes-ai-3-1-pro-and-flash-looped-moe-1m-context-benchmarks-license.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Agnes AI published open BF16 weights on Hugging Face for Agnes 3.1 Pro (~198B total, ~8.3B active) and Agnes 3.1 Flash (~63.6B total, ~4.4B active), pairing 1M-token hybrid linear/sparse attention and host-RAM n-gram tables with strong internal DeepSWE 1.1 scores. However, builders face a sharp licensing split: Flash ships under Apache 2.0, while Pro carries Alibaba&#39;s Qwen Community License 1.0 restricting commercial MaaS and AI coding/office assistants.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>The Release:</strong> Agnes AI dropped BF16 weights for two multimodal 1M-context MoE models on Hugging Face on December 31, 2026: Agnes 3.1 Pro (~198B total / ~8.3B active) and Agnes 3.1 Flash (~63.6B total / ~4.4B active), both supporting text, images, video, native tool calling, and selectable reasoning effort.</li>
+        
+        <li><strong>Looped Depth &amp; Host-RAM N-Grams:</strong> Pro folds a looped-depth 56-layer design into a standard checkpoint and pairs 512 routed experts with a 51B-parameter (20M-entry) bigram/trigram table offloaded to host RAM (~100 GB in BF16); Flash uses 48 layers of Gated DeltaNet plus sparse attention with a 20B host-RAM n-gram table and a 0.9B multi-token prediction module.</li>
+        
+        <li><strong>Coding &amp; Office Highs:</strong> In Agnes AI&#39;s internal evaluations, Pro leads DeepSWE 1.1 at 79.6% (ahead of Kimi K3.1 Pro at 75.5% and Claude Opus 5.5 at 74.2%) and OfficeQA Pro v2 at 64.44%, while Flash leads its peer table on DeepSWE 1.1 (73.45%) and Terminal-Bench-Science v0.1.0 (14.90%).</li>
+        
+        <li><strong>Apache 2.0 vs. Qwen Community License:</strong> Agnes 3.1 Flash is permissively licensed under Apache 2.0, but Agnes 3.1 Pro uses Qwen Community License 1.0—free for internal use, yet requiring a separate commercial license from Qwen for Model-as-a-Service APIs or independent AI coding and office assistant products.</li>
+        
+        <li><strong>Watch Out For:</strong> All Agnes 3.1 scores are self-reported internal evaluations with no independent leaderboard audit yet; Pro finishes dead last (6/6) on Terminal-Bench 4.1 at 50.8% (vs. Kimi K3.1 Pro at 68.2%), Flash posts a -4.33 AA-Omniscience net score (28.02% non-hallucination rate), and Pro requires ~345 GB GPU VRAM plus ~100 GB host RAM and 10–15 minutes to load on 8 GPUs.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>On December 31, 2026, Singapore-based Agnes AI published two open-weight multimodal mixture-of-experts models on Hugging Face—Agnes-3.1-Pro and Agnes-3.1-Flash—alongside custom Transformers implementations, image and video processors, and pure-Python vLLM serving plugins. Both models accept text, image, and video inputs, output text with native tool calling, highlight English and Chinese, and enable adjustable reasoning effort (xhigh by default, plus medium, low, or off).
+
+Agnes 3.1 Pro totals roughly 198B parameters split across a ~147B language MoE (~8.3B activated per token across 512 routed experts with top-10 routing plus one shared expert), a 51B-parameter 20-million-entry bigram and trigram embedding table kept in host system RAM during inference, and a 0.45B 27-layer vision encoder. Its 56 text decoder layers incorporate a looped-depth architecture—re-applying middle layers per token with a damped residual update folded directly into the checkpoint—alongside 4-stream hyper-connections and groups of three linear-attention layers followed by one sparse-attention layer selecting a 2,048-token budget per query across a configured 1,000,000-token YaRN context. Agnes AI also highlights dedicated 3D training across full visual-understanding, code-generation, render-verification, and self-correction trajectories for browser-runnable 3D scenes.
+
+Agnes 3.1 Flash scales the same hybrid philosophy down to ~63.6B total parameters (127.2 GB / ~118.5 GiB across 37 BF16 Safetensors shards): a ~42B MoE language backbone (~4.4B active across 256 routed experts, top-8 plus one shared expert), a 20B host-RAM n-gram table, a 0.9B multi-token-prediction (MTP) module, and a 0.45B vision encoder across 48 decoder layers of 3x Gated DeltaNet and 1x sparse attention supporting a 1,048,576-token configured context.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>The Agnes 3.1 drop illustrates three converging trends in open-weight frontier engineering: ultra-sparse active parameter ratios (8.3B active out of 198B on Pro; 4.4B active out of 63.6B on Flash), offloading massive lexical n-gram lookup tables to cheap host CPU RAM via vLLM&#39;s engram CPU-offload path to preserve GPU VRAM for KV caches, and combining looped-depth computation with linear-plus-sparse attention to keep million-token inference tractable.
+
+Equally important for engineering teams is reading past the headline benchmarks and checking both weak spots and legal terms. In Agnes AI&#39;s internal snapshot, Agnes 3.1 Pro posts eye-catching numbers on DeepSWE 1.1 (79.6%), OfficeQA Pro v2 (64.44%), and GPQA-Diamond (94.42%), yet finishes last out of six models on Terminal-Bench 4.1 (50.8%, well behind Kimi K3.1 Pro&#39;s 68.2% and DeepSeek V4.1 Flash&#39;s 61.1%) and trails GPT-6.3 Astra (73.9%) and Claude Opus 5.5 (67.9%) on HLE-Diamond (40.7%). Meanwhile, Agnes 3.1 Flash beats Qwen4-35B-A3B and GLM-5.3 Flash on DeepSWE 1.1 (73.45% vs. 61.8% and 63.4%) and Terminal-Bench-Science v0.1.0 (14.90%), but records a high hallucination rate on AA-Omniscience v1.1 (28.02% non-hallucination rate and -4.33 net score vs. Qwen4-35B-A3B&#39;s 80.00% non-hallucination rate and +2.00 net score).
+
+Finally, the licensing divergence between the two siblings is a critical production filter. Agnes 3.1 Flash is released under standard Apache 2.0, making it immediately usable in commercial APIs and developer tools. Agnes 3.1 Pro, by contrast, is governed by Alibaba&#39;s Qwen Community License 1.0: internal enterprise use is permitted, but any organization operating a Model-as-a-Service API or an independent AI coding or office productivity assistant must obtain a separate commercial license from Qwen, and products exceeding 100 million monthly active users or $20 million in monthly revenue must prominently display the model name.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>Agnes 3.1 Pro &amp; Flash vs. Peer Models (Reported Model-Card &amp; Public Benchmarks) <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Dimension</th><th>Agnes 3.1 Pro</th><th>Agnes 3.1 Flash</th><th>Qwen4-35B-A3B</th><th>Kimi K3.1 Pro</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Total / Active Params</td><td>~198B (~147B LM + 51B n-gram) / ~8.3B active</td><td>~63.6B (~42B LM + 20B n-gram) / ~4.4B active</td><td>35B / ~3B active</td><td>Proprietary / hosted flagship</td></tr>
+            
+            <tr><td>Configured Context</td><td>1,000,000 tokens (YaRN 4x)</td><td>1,048,576 tokens</td><td>1,000,000 tokens</td><td>Long-context flagship</td></tr>
+            
+            <tr><td>DeepSWE 1.1 (Reported)</td><td>79.6% (self-tested)</td><td>73.45% (self-tested)</td><td>61.8% (AA Xhigh)</td><td>75.5% (public)</td></tr>
+            
+            <tr><td>GPQA-Diamond (Reported)</td><td>94.42% (self-tested)</td><td>85.86% (self-tested)</td><td>86.9% (AA Xhigh)</td><td>94.2% (public)</td></tr>
+            
+            <tr><td>Terminal-Bench 4.1</td><td>50.8% (6th of 6 in table)</td><td>27.87% (2nd of 5 in table)</td><td>21.7% (AA Xhigh)</td><td>68.2% (1st of 6 in table)</td></tr>
+            
+            <tr><td>BF16 Hardware &amp; RAM</td><td>~345 GB VRAM (8x80GB or 4x180GB) + ~100 GB RAM</td><td>127.2 GB payload (2x80GB TP2 demo) + host RAM</td><td>Single high-VRAM GPU / consumer edge</td><td>Hosted API</td></tr>
+            
+            <tr><td>License</td><td>Qwen Community License 1.0 (MaaS/Assistant restricted)</td><td>Apache 2.0 (permissive)</td><td>Open-weight (Apache 2.0)</td><td>Proprietary</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>For commercial SaaS, coding-assistant, or API-hosting teams, start with Agnes 3.1 Flash rather than Pro: its Apache 2.0 license clears legal blockers immediately, its 127.2 GB BF16 footprint serves on a two-GPU vLLM 0.36+ nightly node, and its 73.45% reported DeepSWE 1.1 score makes it a compelling open-weight candidate for repository-level software engineering. Pair Flash with grounded retrieval or verification tests if factuality matters, given its negative AA-Omniscience v1.1 net score.
+
+Only evaluate Agnes 3.1 Pro if your workload is strictly internal (or you plan to negotiate a Qwen commercial license), you already operate an 8x80 GB or 4x180 GB GPU node with at least 100 GB of spare host RAM and 400 GB of local storage, and your focus is software engineering, office documents, or browser-rendered 3D generation rather than shell-heavy terminal agents. In both repositories, inspect the bundled custom Python modeling, tokenizer, and vllm_plugin files before passing --trust-remote-code.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Serve Apache-2.0 Agnes 3.1 Flash on 2 GPUs (vLLM &gt;= 0.36 nightly) or Agnes 3.1 Pro on 8 GPUs (vLLM &gt;= 0.32)</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code># 1. Download Agnes 3.1 Flash (Apache 2.0) and inspect vllm_plugin/ before running
+hf download Agnes-AI/Agnes-3.1-Flash --local-dir ./Agnes-3.1-Flash
+cd ./Agnes-3.1-Flash
+
+# Serve Agnes 3.1 Flash on 2 GPUs (vLLM &gt;= 0.36 nightly)
+PYTHONPATH=&#34;$PWD/vllm_plugin${PYTHONPATH:+:$PYTHONPATH}&#34; CUDA_VISIBLE_DEVICES=0,1 \
+  vllm serve &#34;$PWD&#34; \
+  --served-model-name agnes-3.1-flash \
+  --tensor-parallel-size 2 \
+  --max-model-len 8192 \
+  --trust-remote-code \
+  --host 127.0.0.1 --port 8000
+
+# Optional: Serve Agnes 3.1 Pro (8x80GB GPUs + ~100GB host RAM, vLLM &gt;= 0.32)
+# PYTHONPATH=&#34;$PWD/vllm_plugin${PYTHONPATH:+:$PYTHONPATH}&#34; CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 \
+#   vllm serve &#34;$PWD&#34; \
+#   --served-model-name agnes-3.1-pro \
+#   --tensor-parallel-size 8 \
+#   --engram-config &#39;{&#34;cpu_offload&#34;:true}&#39; \
+#   --max-model-len 8192 \
+#   --trust-remote-code \
+#   --host 127.0.0.1 --port 8000</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>Can I use Agnes 3.1 Pro or Agnes 3.1 Flash in a commercial AI coding product?</h3>
+          <p>You can use Agnes 3.1 Flash freely in commercial products, APIs, and coding assistants because it is released under the Apache 2.0 license. Agnes 3.1 Pro uses Alibaba&#39;s Qwen Community License 1.0, which allows internal use but explicitly requires a separate commercial license from Qwen if you run a Model-as-a-Service API or sell an independent AI coding or office productivity assistant.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Why do Agnes 3.1 Pro and Flash require extra host CPU RAM alongside GPU VRAM?</h3>
+          <p>Both models offload massive lexical n-gram embedding tables to host memory—a 51B-parameter (20M-entry) table taking roughly 100 GB of host RAM in BF16 on Pro, and a 20B n-gram table on Flash. Keeping these lookup tables in system RAM via vLLM&#39;s engram CPU-offload configuration frees GPU VRAM for active MoE weights and long-context KV caches.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How do Agnes 3.1 Pro&#39;s benchmarks hold up for terminal-based coding agents?</h3>
+          <p>While Agnes 3.1 Pro reports a strong 79.6% internal score on DeepSWE 1.1, it finished last (6th of 6) on Terminal-Bench 4.1 at 50.8%, trailing Kimi K3.1 Pro (68.2%), Claude Opus 5.5 (66.4%), GPT-6.3 Astra (66.2%), and DeepSeek V4.1 Flash (61.1%). Teams building shell-heavy terminal agents should benchmark it on their own repositories before adopting it.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What hardware is needed to self-host Agnes 3.1 Pro in BF16?</h3>
+          <p>Agnes AI specifies roughly 345 GB of GPU memory before the KV cache—typically an 8x80 GB GPU node (TP8) or 4x180 GB GPUs (TP4)—plus around 100 GB of host RAM for the n-gram table and at least 400 GB of local storage. Expect 10 to 15 minutes for initial model loading on eight GPUs.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Open Weights</span><span class="tag">#MoE Models</span><span class="tag">#1M Context</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://huggingface.co/Agnes-AI/Agnes-3.1-Pro" target="_blank" rel="noopener">Hugging Face — Agnes-AI/Agnes-3.1-Pro &amp; Agnes-3.1-Flash</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="wet-pixels-mit-ai-agent-skill-pixel-art-godot-4-8-real-time-lighting.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">Wet Pixels Hits 3,583 GitHub Stars in 25 Hours: MIT AI Agent Skill Turns 2D Pixel Art Into Real-Time Lit Godot 4.8 Objects</span>
+          <span class="related-meta">Dec 31, 2026 · 7 min read</span>
+        </a>
+        
+        <a class="related-card" href="alibaba-qwen-audio-4-live-asr-tts-pricing-benchmarks-zhenwu-810.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Alibaba Releases Qwen-Audio-4 Live, ASR &amp; TTS: $0.039/Min Full-Duplex Voice, #1 Cloning Elo &amp; Zhenwu 810 Post-Training</span>
+          <span class="related-meta">Dec 31, 2026 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="tencent-cloud-cube-sandbox-1-0-preview-open-source-ai-agent-microvm-platform.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">Tencent Cloud Previews Cube Sandbox 1.0: Persistent MicroVM Workspaces, 60ms Cold Starts &amp; Cluster-Scale AI Agent Ops</span>
+          <span class="related-meta">Dec 31, 2026 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://huggingface.co/Agnes-AI/Agnes-3.1-Pro" target="_blank" rel="noopener">Hugging Face — Agnes-AI/Agnes-3.1-Pro (Primary Model Card &amp; Weights) ↗</a></li>
+          
+          <li><a href="https://huggingface.co/Agnes-AI/Agnes-3.1-Flash" target="_blank" rel="noopener">Hugging Face — Agnes-AI/Agnes-3.1-Flash (Primary Model Card &amp; Apache-2.0 Weights) ↗</a></li>
+          
+          <li><a href="https://huggingface.co/Agnes-AI/Agnes-3.1-Pro/blob/main/LICENSE" target="_blank" rel="noopener">Agnes 3.1 Pro License Text — Qwen Community License 1.0 ↗</a></li>
+          
+          <li><a href="https://theopenweights.com/news/agnes-3-1-pro-gaqm" target="_blank" rel="noopener">The Open Weights — Independent Breakdown of Agnes 3.1 Pro &amp; License Terms ↗</a></li>
+          
+          <li><a href="https://benchlm.ai/" target="_blank" rel="noopener">BenchLM — Confirmed Dec 31, 2026 Releases Tracker ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/simeronai-marlin-4b-apache-2-silent-reasoning-looped-llm-115-tok-s.html" target="_blank" rel="noopener">TechPulse Wire — SimeronAI Marlin-4B Open-Source Looped Reasoning Model ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/inclusionai-ling-3-3-flash-mit-560b-multimodal-moe-1m-context-csa.html" target="_blank" rel="noopener">TechPulse Wire — InclusionAI Ling-3.3-flash MIT 560B Multimodal MoE (1M Context) ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/alibaba-qwen4-35b-a3b-open-multimodal-moe-1m-context-on-device.html" target="_blank" rel="noopener">TechPulse Wire — Alibaba Qwen4-35B-A3B Open Multimodal 1M-Context MoE ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
