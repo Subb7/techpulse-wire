@@ -1,0 +1,139 @@
+{
+  "id": "arcee-ai-neo-flash-and-neo-lite-open-moe-65t-tokens-looped-depth",
+  "slug": "arcee-ai-neo-flash-and-neo-lite-open-moe-65t-tokens-looped-depth",
+  "category": "ai-models",
+  "source_type": "huggingface",
+  "title": "Arcee AI Releases Neo-Flash-Base (426B Looped MoE) & Neo-Lite-Base (206B, 65T Tokens): OpenMDW-1.1 Weights, 512K Context & Prepacked NVFP4/MXFP8 EP4",
+  "summary": "Arcee AI has launched its second-generation Neo family on Hugging Face under the OpenMDW-1.1 license, shipping open weights for Neo-Flash-Base (426B total, 7.04B active per pass, 96 effective layers via 3x middle-layer looping) and Neo-Lite-Base (206B total, 4.07B active, trained on 65 trillion tokens). Both ultra-sparse MoE checkpoints support 512K context windows and ship with both BF16 and prepacked EP4 (NVFP4/MXFP8) vLLM weights—though both are raw base models awaiting Arcee's upcoming post-trained chat releases.",
+  "tags": [
+    "Open-Weight MoE",
+    "Looped Transformers",
+    "512K Context"
+  ],
+  "source_name": "Hugging Face — arcee-ai/Neo-Flash-Base & Neo-Lite-Base",
+  "source_url": "https://huggingface.co/arcee-ai/Neo-Flash-Base",
+  "published_at": "2027-01-01T19:00:00Z",
+  "display_date": "Jan 1, 2027",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "The Release",
+      "text": "On January 1, 2027, Arcee AI published open weights on Hugging Face for Neo-Flash-Base (426B total) and Neo-Lite-Base (206B total) under the OpenMDW-1.1 license, opening the successor generation to its Trinity Large family."
+    },
+    {
+      "label": "Neo-Flash-Base (Looped 96-Layer MoE)",
+      "text": "Neo-Flash-Base runs 48 physical layers (576 routed + 1 shared expert, 4 routed active) through a 12 + 24x3 + 12 loop to reach 96 effective layers—activating 7.04B unique parameters per pass (13.19B weight activations including loops)—trained on 18T tokens (40% code, 512K mid-training) across 2,016 NVIDIA GB300 GPUs in ~19 days."
+    },
+    {
+      "label": "Neo-Lite-Base (65 Trillion Tokens)",
+      "text": "Neo-Lite-Base doubles Trinity Large's expert count to 512 routed + 1 shared expert (4.07B active per token, 40 layers, 512K context) and pushes pretraining duration to 65 trillion tokens using synthetic claim-ledger rephrasing and SMEBU load balancing."
+    },
+    {
+      "label": "Prepacked EP4 Serving Ready",
+      "text": "Alongside 852 GB (Neo-Flash) and 413 GB (Neo-Lite) BF16 weights, Arcee shipped prepacked 4-way expert-parallel checkpoints—340 GB (NVFP4 on looped layers 12-35, MXFP8 elsewhere) for Neo-Flash and 215 GB (MXFP8) for Neo-Lite—tested on vLLM and Transformers 5.27.1."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "Both releases are raw base checkpoints with no instruction tuning, chat template, or tool-calling fine-tuning yet; serving was validated on four NVIDIA GB300 GPUs at a 32K server limit; Uncheatable Eval and code-gauntlet gains over Trinity Large are vendor-reported pending independent reproduction; and weights use OpenMDW-1.1 rather than Apache 2.0."
+    }
+  ],
+  "what_happened": "On January 1, 2027, Arcee AI published the first two checkpoints of its second-generation Arcee Neo model family on Hugging Face: Neo-Flash-Base (426B parameters) and Neo-Lite-Base (206B parameters), both licensed under OpenMDW-1.1. Succeeding Arcee's first-generation Trinity Large (400B) line, the release pairs extreme Mixture-of-Experts sparsity with two distinct scaling bets: depth reuse via layer looping on Neo-Flash and ultra-long 65-trillion-token data duration on Neo-Lite.\n\nNeo-Flash-Base introduces the LoopedAfmoe2ForCausalLM architecture: 48 physical layers (2 dense, 46 MoE) with 576 routed experts and 1 shared expert per MoE layer (4 routed + 1 shared active, 144x sparsity). Each token traverses the first 12 layers once, loops through the middle 24 layers three times using shared weights blended by per-token learned gates, and finishes through the final 12 layers once—doubling effective depth to 96 layers (7.04B unique active parameters per pass, or 13.19B weight activations counting the two extra passes). Arcee pretrained Neo-Flash-Base on 15 trillion tokens at 64K context followed by 3 trillion tokens of mid-training at 512K context across 2,016 NVIDIA GB300 GPUs (28 NVL72 racks) in roughly 19 days, enabling layer looping for the final 7.5 trillion tokens and dedicating roughly 40% of the corpus to repository code, pull requests, and synthetic walkthroughs, balanced with Aleph Alpha's Exact Quantile Balancing (EQB).\n\nNeo-Lite-Base (AfmoeForCausalLM, 40 layers, 4 dense + 36 MoE) doubles Trinity Large's routed expert count from 256 to 512 while activating just 4.07B parameters per token across a 512K context window. Trained on 65 trillion tokens using synthetic data expansion and Soft-clamped Momentum Expert Bias Updates (SMEBU), Neo-Lite served as Arcee's data-duration stress test before the Neo-Flash pipeline. On Arcee's Uncheatable Eval (October split, bits per byte), both Neo models report lower code loss than Trinity Large, and Arcee reports Neo-Flash-Base outscoring Trinity Large by 5.16 points on its internal aggregated code suite (HumanEval+, MBPP+, Arcee MultiPL-E, DS-1000, CRUXEval-O) with roughly 24% less estimated compute.",
+  "why_it_matters": "Arcee Neo reinforces two major architectural trends converging in early-2027 open-weight releases: looped-depth Transformers and extreme MoE sparsity paired with native FP4/FP8 serving formats. Just hours after Agnes AI released its looped 198B/63.6B MoE checkpoints, Arcee's Neo-Flash-Base demonstrates that activating layer looping only during the final 7.5T tokens of an 18T-token run can stretch a 48-layer model to 96 effective layers without tripling weight memory—a huge win for memory-bandwidth-bound decoding.\n\nEqually notable for infrastructure teams is Arcee's operational transparency and deployment packaging. Rather than dumping an unquantized 852 GB BF16 checkpoint alone, Arcee published prepacked 4-way expert-parallel (EP4) checkpoints using mixed NVFP4 (on the heavily exercised looped middle layers 12-35) and MXFP8 (on non-looped routed experts), cutting Neo-Flash's download footprint by 60% to 340 GB for vLLM with FlashInfer TRT-LLM kernels. Meanwhile, Arcee's note that its 28-rack GB300 cluster averaged seven training-stopping outages per day—handled largely by an internal repair agent (Astromech) that cut mean recovery from 15 minutes to 2 minutes—underscores how tightly cluster automation now couples to frontier pretraining.\n\nFor open-source builders, the immediate value is as a clean, permissive (OpenMDW-1.1) 512K-context foundation for custom domain fine-tuning, coding post-training, and looped-inference benchmarking while waiting for Arcee's official post-trained Neo chat checkpoints and full technical report.",
+  "comparison": {
+    "title": "Arcee Neo-Flash-Base & Neo-Lite-Base vs. Recent Open-Weight 2027 MoE Releases",
+    "headers": [
+      "Dimension",
+      "Arcee Neo-Flash-Base",
+      "Arcee Neo-Lite-Base",
+      "Agnes 3.1 Flash",
+      "InclusionAI Ling-3.3-flash"
+    ],
+    "rows": [
+      [
+        "Total / Active Params",
+        "426B total / 7.04B per pass (13.19B looped activations)",
+        "206B total / 4.07B active per token",
+        "63.6B total / ~4.4B active (looped MoE)",
+        "560B total / 25B active MoE"
+      ],
+      [
+        "Architecture Highlight",
+        "48 physical -> 96 effective layers (middle 24 looped 3x); 576 routed + 1 shared; EQB balancing",
+        "40 layers; 512 routed + 1 shared (128x sparsity); SMEBU balancing",
+        "Looped-depth MoE with host-RAM n-gram tables",
+        "Compressed Sparse Attention (CSA) + native image/video"
+      ],
+      [
+        "Context & Training Scale",
+        "512K context; 18T tokens (40% code; 7.5T looped) on 2,016 GB300s",
+        "512K context; 65T tokens with synthetic claim-ledger expansion",
+        "1M context hybrid linear/sparse attention",
+        "1M context multimodal MoE"
+      ],
+      [
+        "Checkpoints & License",
+        "Base only; 852 GB BF16 or 340 GB EP4 (NVFP4/MXFP8); OpenMDW-1.1",
+        "Base only; 413 GB BF16 or 215 GB EP4 (MXFP8); OpenMDW-1.1",
+        "Post-trained BF16 weights; Apache 2.0 (Pro uses Qwen Community License)",
+        "Post-trained weights; MIT License"
+      ],
+      [
+        "Best Immediate Fit",
+        "Custom coding/long-context post-training & multi-GPU looped MoE research",
+        "High-throughput domain fine-tuning with 4B-class active compute",
+        "Ready-to-chat permissive Apache 2.0 looped MoE",
+        "Ready-to-deploy MIT multimodal 1M-context flagship"
+      ]
+    ]
+  },
+  "builder_takeaway": "Treat Neo-Flash-Base and Neo-Lite-Base strictly as base checkpoints for text completion, SFT, or RL post-training—do not feed them a chat template out of the box. If you have a 4-GPU Blackwell/Hopper-class node and want to benchmark looped-layer serving or fine-tune a 512K-context coding model under OpenMDW-1.1, pull the prepacked EP4 checkpoint (340 GB for Neo-Flash or 215 GB for Neo-Lite) with vLLM's afmoe2 Docker image to avoid the 852 GB BF16 footprint. Teams needing a drop-in chat or agent model today should wait for Arcee's upcoming post-trained Neo release—or compare against MIT/Apache-2.0 post-trained alternatives like Ling-3.3-flash or Agnes 3.1 Flash on your own eval harness first.",
+  "quick_start": {
+    "label": "Download & Serve Arcee Neo-Flash-Base (340 GB Prepacked EP4) via vLLM Docker",
+    "language": "bash",
+    "code": "# 1. Download only the 340 GB prepacked EP4 weights (NVFP4 looped layers + MXFP8 routed experts)\nhf download arcee-ai/Neo-Flash-Base --local-dir ./Neo-Flash-Base \\\n    --include \"prepacked/ep4/*\"\n\n# 2. Launch vLLM with 4-way expert parallelism & FlashInfer TRT-LLM MoE backend\ndocker run --rm --gpus all --ipc=host -p 127.0.0.1:8000:8000 \\\n    --mount type=bind,src=\"$PWD/Neo-Flash-Base/prepacked/ep4\",dst=/model,readonly \\\n    -e HF_HUB_OFFLINE=1 -e VLLM_USE_RUST_FRONTEND=0 -e VLLM_STRICT_QUANT_SCHEME=1 \\\n    -e FLASHINFER_NVFP4_4OVER6=1 \\\n    -e FLASHINFER_NVFP4_4OVER6_E4M3_USE_256=1 \\\n    -e FLASHINFER_NVFP4_4OVER6_ERR_MODE=MSE \\\n    -e FLASHINFER_NVFP4_4OVER6_ERR_USE_FAST_MATH=1 \\\n    -e FLASHINFER_DISABLE_FP4_QUANT_FAST_MATH=1 \\\n    vllm/vllm-openai:afmoe2 /model \\\n    --served-model-name arcee-ai/Neo-Flash-Base \\\n    --tensor-parallel-size 4 --enable-expert-parallel \\\n    --trust-remote-code --dtype bfloat16 --distributed-executor-backend mp \\\n    --load-format safetensors --safetensors-load-strategy lazy \\\n    --moe-backend flashinfer_trtllm --attention-backend TRITON_ATTN \\\n    --block-size 64 --kv-cache-dtype bfloat16 \\\n    --enable-prefix-caching --enable-chunked-prefill \\\n    --max-num-seqs 8 --max-num-batched-tokens 4096 --max-model-len 32768\n\n# 3. Query /v1/completions with a plain-text prompt (base model — no chat template)"
+  },
+  "resources": [
+    {
+      "label": "Hugging Face — arcee-ai/Neo-Flash-Base (Model Card, BF16 & EP4 Weights)",
+      "url": "https://huggingface.co/arcee-ai/Neo-Flash-Base"
+    },
+    {
+      "label": "Hugging Face — arcee-ai/Neo-Lite-Base (Model Card, 65T-Token MoE Weights)",
+      "url": "https://huggingface.co/arcee-ai/Neo-Lite-Base"
+    },
+    {
+      "label": "explainx.ai — Technical Breakdown of Arcee Neo-Flash & Neo-Lite (GB300 Stack & Eval Gauntlet)",
+      "url": "https://explainx.ai/blog/arcee-neo-flash-neo-lite-open-weights-65-trillion-tokens-january-2027"
+    },
+    {
+      "label": "TechPulse Wire — Agnes AI Releases Agnes 3.1 Pro & Flash Looped-Depth 1M-Context MoEs",
+      "url": "https://subb7.github.io/techpulse-wire/posts/agnes-ai-3-1-pro-and-flash-looped-moe-1m-context-benchmarks-license.html"
+    },
+    {
+      "label": "TechPulse Wire — InclusionAI Open-Sources Ling-3.3-flash (560B/25B MIT Multimodal MoE)",
+      "url": "https://subb7.github.io/techpulse-wire/posts/inclusionai-ling-3-3-flash-mit-560b-multimodal-moe-1m-context-csa.html"
+    },
+    {
+      "label": "TechPulse Wire — NVIDIA Nemotron-Labs Cascade-3 (OpenMDW-1.1 Hybrid Mamba-MoE)",
+      "url": "https://subb7.github.io/techpulse-wire/posts/nvidia-nemotron-labs-cascade-3-30b-a3b-open-agentic-coding-model.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Are Arcee Neo-Flash-Base and Neo-Lite-Base ready for chat or agent tool calling?",
+      "a": "No. Both January 1, 2027 checkpoints are raw pretrained base models meant for plain-text completion and custom fine-tuning without a chat template. Arcee AI states that post-trained Neo models and a full technical report are coming soon."
+    },
+    {
+      "q": "How does layer looping work in Neo-Flash-Base?",
+      "a": "Neo-Flash-Base has 48 physical layers (2 dense, 46 MoE). Each token passes through the first 12 layers once, the middle 24 layers three times using shared weights blended by a per-token learned gate, and the final 12 layers once—reaching 96 effective layers with 7.04B unique active parameters per pass (13.19B weight activations counting the two extra passes)."
+    },
+    {
+      "q": "What hardware is needed to run Neo-Flash-Base or Neo-Lite-Base?",
+      "a": "Full BF16 weights require 852 GB for Neo-Flash-Base and 413 GB for Neo-Lite-Base. Arcee also provides prepacked 4-way expert-parallel (EP4) checkpoints—340 GB (NVFP4 + MXFP8) for Neo-Flash and 215 GB (MXFP8) for Neo-Lite—which Arcee validated on four NVIDIA GB300 GPUs with vLLM at a 32,768-token server limit."
+    },
+    {
+      "q": "What license do Neo-Flash-Base and Neo-Lite-Base use?",
+      "a": "Both models are released under the OpenMDW License, version 1.1 (OpenMDW-1.1), not Apache 2.0 or MIT. Builders should review the LICENSE file in each Hugging Face repository before shipping commercial deployments."
+    }
+  ]
+}
