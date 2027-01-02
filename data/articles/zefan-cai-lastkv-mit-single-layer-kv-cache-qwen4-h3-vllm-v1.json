@@ -1,0 +1,147 @@
+{
+  "id": "zefan-cai-lastkv-mit-single-layer-kv-cache-qwen4-h3-vllm-v1",
+  "slug": "zefan-cai-lastkv-mit-single-layer-kv-cache-qwen4-h3-vllm-v1",
+  "category": "ai-tools",
+  "source_type": "github",
+  "title": "LastKV Open-Sources MIT Single-Layer KV Cache Toolkit & Checkpoints: 10x Smaller Global KV on Qwen4-35B, 1M Context on 1x H100 & 96.6% Video Cache Cut",
+  "summary": "Researcher Zefan Cai has open-sourced LastKV under the MIT license—a unified PyTorch and Triton library, post-training retrofit CLI, and opt-in vLLM V1 serving plugin that collapses multi-layer historical KV caches down to a single shared donor layer across LLMs, video diffusion, and 3D models. Paired with downloadable Hugging Face checkpoints for LastKV-Qwen4-Preview (10 global KV layers to 1, cutting BF16 global KV from 20 to 2 KiB/token) and 33.12B video model LastKV-H3 (50 layers to 1), the toolkit unlocks 1M-token single-H100 serving—while requiring post-training adaptation and showing a 2.9-point author-reported average accuracy tradeoff.",
+  "tags": [
+    "KV Cache",
+    "vLLM Serving",
+    "PyTorch Triton"
+  ],
+  "source_name": "GitHub (Zefan-Cai/LastKV), Hugging Face & Zeniteq",
+  "source_url": "https://github.com/Zefan-Cai/LastKV",
+  "published_at": "2027-01-02T00:55:00Z",
+  "display_date": "Jan 2, 2027",
+  "read_minutes": 6,
+  "tldr": [
+    {
+      "label": "The Release",
+      "text": "Zefan-Cai/LastKV (925 GitHub stars, 117 forks, MIT-licensed core code) ships a PyTorch + Triton library, a universal Hugging Face retrofit CLI (lastkv retrofit), an opt-in vLLM V1 overlay (vLLM 0.35.0 and 0.36.0), and four downloadable Hugging Face checkpoints spanning LLMs, video DiTs, and 3D novel-view synthesis."
+    },
+    {
+      "label": "How Single-Layer Shared KV Works",
+      "text": "Instead of storing persistent past KV history at every attention layer, LastKV processes context in chunks (such as 2,048 tokens): active chunks use per-layer attention, the immediately preceding boundary chunk blends local and shared history through a learned sigmoid gate, and all older chunks retire into one shared donor layer (L27 on Qwen4, layer 49 on H3)."
+    },
+    {
+      "label": "Qwen4-35B & H100 Serving Gains",
+      "text": "LastKV-Qwen4-Preview (Apache-2.0 weights) reduces Qwen4-35B-A3B global QSA KV cache 10.0x from 20.0 to 2.0 KiB/token in BF16 (1.0 KiB/token FP8), unlocking 1M-token BF16 single-stream serving on 1x H100 80GB at 117.37 tok/s (vs Full-KV OOM above 254K), 6.0x iso-SLO concurrency at 128K, and 2.0x max SLA concurrency on ninehills/llm-perf-bench lite5x."
+    },
+    {
+      "label": "Video DiT & 3D Checkpoints",
+      "text": "LastKV-H3 (33.12B, 50 layers, MIT weights, 66.28 GB download) cuts 60-second autoregressive video KV memory by 96.6% (216.1 GiB down to 7.34 GiB), while LastKV-NVS (184.8M, 24 layers to 1) delivers 24.0x KV compression for 3D scene synthesis."
+    },
+    {
+      "label": "Watch Out For",
+      "text": "LastKV is an architectural retrofit rather than a zero-shot inference toggle—converting other models requires post-training adaptation (<0.1% pretraining compute); dense attention stays O(T^2); the 90% Qwen4 memory cut applies to global KV cache rather than total GPU weight VRAM (~70 GB BF16); and author-reported scores average 62.0% vs 64.9% Full-KV across 16 benchmarks (-2.9 points) with independent third-party reproduction still pending."
+    }
+  ],
+  "what_happened": "Researcher Zefan Cai has open-sourced LastKV (Zefan-Cai/LastKV, 925 GitHub stars and 117 forks) under the MIT license, publishing a unified PyTorch and Triton library, post-training retrofit pipeline, and opt-in vLLM V1 serving plugin alongside four ready-to-run Hugging Face checkpoints. Updated on January 1, 2027 with ninehills/llm-perf-bench (lite5x) H100 serving comparisons, Qwen4 vLLM V1 golden boundary traces, and a zero-copy video history buffer, the release turns the \"Last Layer KV Cache is All You Need\" architecture into an inspectable engineering stack across language, video, and 3D models.\n\nStandard causal Transformers store a separate key-value history at every attention layer, multiplying long-context memory by model depth. LastKV changes that topology in chunks: within the active chunk (for example, 2,048 tokens on Qwen4), every layer runs ordinary causal attention over its own keys and values; the immediately preceding chunk keeps layer-specific KV for one transition window blended via a learned sigmoid gate; and all older chunks retire into a single shared historical KV cache produced by one designated donor layer. Zero-KV-overhead DualSubspaceAdapter projections allow every consumer layer to query that shared donor history without adding extra cache bytes.\n\nTwo headline checkpoints anchor the release. LastKV-Qwen4-Preview (Apache-2.0 weights derived from Qwen/Qwen4-35B-A3B) collapses Qwen4's 10 global QSA attention layers into a single donor layer at L27 while leaving its 30 GatedDeltaNet (GDN) recurrent layers intact—cutting global KV memory 10.0x from 20.0 KiB/token to 2.0 KiB/token in BF16 (1.0 KiB/token in FP8). On a single NVIDIA H100 80GB, the authors report 1M-token (1,048,000-token) BF16 single-stream decode at 117.37 tok/s (p99 inter-token latency 9.45 ms, where Full-KV hits OOM past 254K), 6.0x iso-SLO concurrency at 128K (6 streams vs 1 at p99 <= 60 ms), and 2.0x max SLA concurrency (C=16 vs C=8, +12.0% throughput, 2.87x lower TTFT P95) on the newly added ninehills/llm-perf-bench lite5x workload. Meanwhile, LastKV-H3 (33.12B parameters, 50 layers, MIT license, 66.28 GB across 15 safetensors shards) shares layer 49's cache across 49 consumer video DiT blocks, reducing 60-second video KV cache from 216.1 GiB to 7.34 GiB (-96.6%).\n\nIndependent coverage from Zeniteq on January 1, 2027 highlighted both the utility of shipping testable weights and the concrete tradeoffs buried beneath headline ratios: across 16 author-reported benchmarks, LastKV-Qwen4-Preview averages 62.0% versus 64.9% for the unmodified Qwen4-35B-A3B baseline (95.5% relative retention, or a 2.9-percentage-point absolute gap), while RULER 32K-128K All-6 sits at 94.3% vs 95.1% (and 94.79% vs 91.15% at 1M) and SWE-bench-Pro 1M records 62.75% vs 64.71%.",
+  "why_it_matters": "Long-context agent and multimodal serving in 2027 is increasingly bottlenecked by HBM capacity for concurrent sessions rather than raw compute. Most KV-cache compression libraries—including token eviction, head pruning, or quantization—operate as post-hoc inference approximations on frozen weights, which often degrade multi-hop retrieval or break automatic prefix caching (APC) when prompts resume mid-session.\n\nLastKV stakes out a distinct middle ground: it treats cross-layer KV sharing as a lightweight post-training architectural retrofit (<0.1% of original pretraining compute using Same-Weight Full-KV-to-1-KV Deep-Chunk KL distillation and optional OPD-RL) and pairs it with APC-safe sliding windows, optional pinned full-KV spans for mid-thread dynamic tool schemas (LASTKV_PIN_TOOL_SPANS=1), and orthogonal FP8/INT4 KV quantization stacking. Because short prompts under 2,048 tokens bypass donor attention natively, short-turn traffic pays zero LastKV overhead while long-context agent pools expand dramatically.\n\nCrucially, LastKV's own documentation and independent reviewers both clarify where the boundaries lie. Shrinking global KV by 10x does not shrink model weights (Qwen4-35B-A3B still requires ~70 GB BF16, ~35 GB FP8, or ~20 GB INT4 GPU-resident VRAM, plus ~41 GB host RAM for its n-gram table), nor does it turn quadratic O(T^2) attention into linear compute. Teams running single short prompts will see little gain; teams saturating HBM with dozens of 128K-to-1M coding agents or long-horizon video streams gain a concrete, open-source lever to benchmark directly against NVMe offloading and fast-weight KV alternatives.",
+  "comparison": {
+    "title": "LastKV vs. Other 2027 Open-Source Long-Context KV-Cache Strategies",
+    "headers": [
+      "Dimension",
+      "LastKV (Qwen4-Preview & vLLM V1)",
+      "HorizonKV v0.7.0 (ashhart/HKV)",
+      "Hybrid CLS-v2 (Symbolia)",
+      "Stock Full-KV (Qwen4-35B-A3B)"
+    ],
+    "rows": [
+      [
+        "Core Mechanism",
+        "Architectural 10L -> 1L donor-layer shared historical KV + learned boundary gate & DualSubspaceAdapter",
+        "Zero-retraining NVMe cold KV offloading + WHT 4/3-bit quantization & moment residuals",
+        "1-step TTT fast-weight prefill + fixed O(1) 27.19 MiB cold register",
+        "Full per-layer BF16/FP8 KV cache across all 10 global QSA layers"
+      ],
+      [
+        "Requires Retraining?",
+        "Yes (<0.1% pretraining compute to retrofit; pre-adapted Qwen4 & H3 checkpoints ready on HF)",
+        "No (zero-retraining inference library)",
+        "No pretraining (test-time fast-weight adaptation at prefill)",
+        "No (baseline model)"
+      ],
+      [
+        "Global KV Memory",
+        "2.0 KiB/tok BF16 (1.0 KiB/tok FP8); 10.0x global KV cut + ~36 MiB/seq O(1) local window",
+        "51.83 MiB active GPU KV at 1M tokens on Qwen4-35B (rest on NVMe)",
+        "27.19 MiB flat cold register from 4K to 128K tokens",
+        "20.0 KiB/tok BF16 (10.0 KiB/tok FP8); OOMs past 254K on 1x H100 BF16"
+      ],
+      [
+        "Accuracy / Caveats",
+        "Author-reported 62.0% vs 64.9% 16-bench avg (-2.9 pp); 94.3% vs 95.1% RULER 32K-128K; O(T^2) attention",
+        "Single-Mac M5 Max benchmark scope; CPU-bound GQA/MHA decode overhead",
+        "Early experimental repo; community skepticism on complex recall",
+        "100% baseline fidelity; severe HBM concurrency wall"
+      ],
+      [
+        "License & Stack",
+        "MIT code + Apache-2.0 vLLM V1 overlay & Qwen4 weights (PyTorch/Triton/CUDA)",
+        "MIT License (MLX & PyTorch/CUDA/MPS)",
+        "MITNC-1.0 (not OSI open source; PyTorch/Rust)",
+        "Apache-2.0 weights (vLLM / SGLang)"
+      ]
+    ]
+  },
+  "builder_takeaway": "Evaluate LastKV if you serve concurrent 128K-to-1M-token coding agents, document pipelines, or autoregressive video streams where HBM KV-cache exhaustion—not model weight size—is capping your batch size. Start by running the pre-adapted LastKV-Qwen4-Preview checkpoint through LastKV's reversible vLLM V1 overlay (lastkv-patch-vllm --apply --target auto) and testing your exact production prompts—especially multi-hop reasoning, strict formatting, and dynamic tool schemas (with LASTKV_PIN_TOOL_SPANS=1)—against stock Qwen4-35B-A3B to verify whether the 2.9-point average benchmark gap affects your workload. If you need a zero-retraining drop-in for arbitrary closed or unmodified models on local workstations, compare against NVMe offloading tools like HorizonKV instead.",
+  "quick_start": {
+    "label": "Install LastKV, Apply Reversible vLLM V1 Overlay & Serve LastKV-Qwen4-Preview",
+    "language": "bash",
+    "code": "# 1. Install the core PyTorch + Triton library and auto-detect vLLM 0.35.x / 0.36.0\npip install git+https://github.com/Zefan-Cai/LastKV.git\nlastkv-patch-vllm --apply --target auto\n\n# 2. Serve LastKV-Qwen4-Preview (10L -> 1L global KV; use TP=1 on 1x H100 80GB or TP=2+)\nvllm serve ZefanCai/LastKV-Qwen4-Preview --trust-remote-code --tensor-parallel-size 2\n\n# Optional: pin mid-conversation dynamic <tools>...</tools> spans in full KV\n# LASTKV_PIN_TOOL_SPANS=1 vllm serve ZefanCai/LastKV-Qwen4-Preview --trust-remote-code\n\n# 3. Run the 1-command vLLM V1 long-context & APC parity smoke test\npython -m lastkv.integrations.vllm.smoke --model ZefanCai/LastKV-Qwen4-Preview --tensor-parallel-size 2\n\n# 4. Inspect retrofit layer topology & KV savings on any Hugging Face CausalLM\nlastkv retrofit --model Qwen/Qwen3.5-4B --chunk-size 2048 --inspect\n\n# Revert byte-for-byte back to stock vLLM at any time\nlastkv-patch-vllm --revert"
+  },
+  "resources": [
+    {
+      "label": "GitHub — Zefan-Cai/LastKV (MIT PyTorch/Triton Library, Retrofit CLI & vLLM V1 Overlay)",
+      "url": "https://github.com/Zefan-Cai/LastKV"
+    },
+    {
+      "label": "Zefan Cai Technical Blog — Last Layer KV Cache is All You Need",
+      "url": "https://zefancai.com/en/blog/lastkv/"
+    },
+    {
+      "label": "Hugging Face — ZefanCai/LastKV-Qwen4-Preview (Apache-2.0 10L->1L Checkpoint)",
+      "url": "https://huggingface.co/ZefanCai/LastKV-Qwen4-Preview"
+    },
+    {
+      "label": "Hugging Face — ZefanCai/LastKV-H3 (MIT 33.12B Video DiT 50L->1L Checkpoint)",
+      "url": "https://huggingface.co/ZefanCai/LastKV-H3"
+    },
+    {
+      "label": "Zeniteq — Independent Analysis of LastKV Qwen4 and H3 Checkpoints & Tradeoffs",
+      "url": "https://www.zeniteq.com/news/lastkv-releases-qwen4-and-h3-checkpoints-akgzte"
+    },
+    {
+      "label": "TechPulse Wire — HorizonKV v0.7.0 Ships MIT NVMe KV-Cache Offloading With 238x Lower KL Error",
+      "url": "https://subb7.github.io/techpulse-wire/posts/ashhart-horizonkv-v0-7-0-mit-nvme-kv-cache-wht-moment-residuals.html"
+    },
+    {
+      "label": "TechPulse Wire — Hybrid CLS-v2 Surges Past 915 GitHub Stars: O(1) 27.19 MiB KV-Cache Register for Qwen4-35B",
+      "url": "https://subb7.github.io/techpulse-wire/posts/symbolia-hybrid-cls-v2-constant-memory-kv-cache-fast-weight-prefill-qwen4.html"
+    },
+    {
+      "label": "TechPulse Wire — Fermion Research Releases Neutrino-2 With Fermion-KV 131K Context in 6.3 GB RAM",
+      "url": "https://subb7.github.io/techpulse-wire/posts/fermion-research-neutrino-2-26b-reasoning-model-4-8gb-100-tok-s-fermion-kv.html"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does LastKV work as a zero-shot drop-in plugin on any existing model?",
+      "a": "No. LastKV is an architectural change, not a zero-shot inference toggle. Converting an existing pretrained model requires lightweight post-training adaptation (<0.1% of original pretraining compute using Deep-Chunk KL distillation and optional OPD-RL) so consumer layers learn to read the donor layer's shared KV cache. However, the four released Hugging Face checkpoints—including LastKV-Qwen4-Preview and LastKV-H3—run out of the box."
+    },
+    {
+      "q": "Does the 90% KV cache reduction on LastKV-Qwen4-Preview cut total GPU memory by 90%?",
+      "a": "No. The 90.0% (10.0x) reduction applies specifically to Qwen4-35B-A3B's global QSA attention KV cache (dropping from 20.0 to 2.0 KiB per token in BF16). Your GPU still holds the model's MoE weights (~70 GB in BF16, ~35 GB in FP8, or ~20 GB in INT4), fixed O(1) GatedDeltaNet recurrent state, and a small bounded local chunk scratchpad (~36 MiB per active sequence)."
+    },
+    {
+      "q": "How much accuracy does LastKV-Qwen4-Preview trade off compared to stock Qwen4-35B-A3B?",
+      "a": "Across 16 author-reported benchmarks, LastKV-Qwen4-Preview averages 62.0% versus 64.9% for the Full-KV baseline—95.5% relative retention, or a 2.9-percentage-point absolute drop. Long-context retrieval remains close (94.3% vs 95.1% on RULER 32K-128K All-6 and 94.79% vs 91.15% at 1M), while SWE-bench-Pro 1M sits at 62.75% vs 64.71%. Because these numbers are author-reported, teams should run task-specific evaluations before deploying."
+    },
+    {
+      "q": "What license covers LastKV code versus its downloadable weights?",
+      "a": "Core LastKV library code (lastkv/, examples/, benchmarks/, and tests/) is MIT-licensed, and opt-in vLLM overlay files retain upstream Apache-2.0 headers. Downloadable checkpoints inherit their upstream model licenses: LastKV-Qwen4-Preview weights are Apache-2.0 (derived from Qwen/Qwen4-35B-A3B), while LastKV-H3 weights are MIT-licensed."
+    }
+  ]
+}
