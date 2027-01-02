@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>River AI Releases River-1-Base (2.66T / 52.8B Active, 50.4x Sparsity): 4-Person, 60-Day Open-Weight Latent MoE Hits Hugging Face &amp; Vercel AI Gateway — TechPulse Wire</title>
+  <meta name="description" content="US startup River AI (co-founded by former xAI co-founder Igor Babuschkin) has released open BF16 weights for River-1-Base—a 2.66-trillion-parameter, 52.8B-active Latent Mixture-of-Experts base model with a native 1M-token context window—on Hugging Face alongside hosted access on Vercel AI Gateway ($0.50/$2.50 per 1M tokens, 50% off through January 8, 2027). Trained on 15.42T tokens in roughly 60 days by a four-person team on 2,304 NVIDIA GB300 GPUs using custom Rust/CUDA engine Cork and RuCCL collectives, it posts strong author-reported code gains over DeepSeek-V4-Pro-Base while demanding ~1.88 TB GPU HBM plus 469.3 GB host RAM for self-hosting and shipping strictly as an unaligned base checkpoint." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/river-ai-river-1-base-2-66t-open-weight-latent-moe-1m-context.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="River AI Releases River-1-Base (2.66T / 52.8B Active, 50.4x Sparsity): 4-Person, 60-Day Open-Weight Latent MoE Hits Hugging Face &amp; Vercel AI Gateway" />
+  <meta property="og:description" content="US startup River AI (co-founded by former xAI co-founder Igor Babuschkin) has released open BF16 weights for River-1-Base—a 2.66-trillion-parameter, 52.8B-active Latent Mixture-of-Experts base model with a native 1M-token context window—on Hugging Face alongside hosted access on Vercel AI Gateway ($0.50/$2.50 per 1M tokens, 50% off through January 8, 2027). Trained on 15.42T tokens in roughly 60 days by a four-person team on 2,304 NVIDIA GB300 GPUs using custom Rust/CUDA engine Cork and RuCCL collectives, it posts strong author-reported code gains over DeepSeek-V4-Pro-Base while demanding ~1.88 TB GPU HBM plus 469.3 GB host RAM for self-hosting and shipping strictly as an unaligned base checkpoint." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/river-ai-river-1-base-2-66t-open-weight-latent-moe-1m-context.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "River AI Releases River-1-Base (2.66T / 52.8B Active, 50.4x Sparsity): 4-Person, 60-Day Open-Weight Latent MoE Hits Hugging Face & Vercel AI Gateway",
+  "description": "US startup River AI (co-founded by former xAI co-founder Igor Babuschkin) has released open BF16 weights for River-1-Base—a 2.66-trillion-parameter, 52.8B-active Latent Mixture-of-Experts base model with a native 1M-token context window—on Hugging Face alongside hosted access on Vercel AI Gateway ($0.50/$2.50 per 1M tokens, 50% off through January 8, 2027). Trained on 15.42T tokens in roughly 60 days by a four-person team on 2,304 NVIDIA GB300 GPUs using custom Rust/CUDA engine Cork and RuCCL collectives, it posts strong author-reported code gains over DeepSeek-V4-Pro-Base while demanding ~1.88 TB GPU HBM plus 469.3 GB host RAM for self-hosting and shipping strictly as an unaligned base checkpoint.",
+  "datePublished": "2027-01-02T12:45:00Z",
+  "dateModified": "2027-01-02T12:45:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/river-ai-river-1-base-2-66t-open-weight-latent-moe-1m-context.html"
+  },
+  "articleSection": "AI & Models",
+  "keywords": "Open Weights, Latent MoE, 1M Context",
+  "citation": "https://huggingface.co/riverai-org/River-1-Base"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I use River-1-Base directly as a chatbot or coding agent out of the box?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. River-1-Base is strictly a raw pretrained base checkpoint with no instruction tuning, chat template, tool calling, vision, or reasoning mode. It performs raw text and code completion (requiring explicit BOS token ID 128000 for local evaluation) and is meant to be post-trained via SFT, RL, or distillation before production chat or agent deployment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What hardware is needed to self-host River-1-Base?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The BF16 checkpoint spans 254 safetensors shards totaling 4,957.64 GiB (5.32 TB) on disk. Even using River's selective NVFP4/MXFP8 evaluation contract across EP16, serving requires roughly 1.71 TiB (~1.88 TB) of GPU HBM plus 437.1 GiB (469.3 GB) of host CPU DRAM for the two Engram lookup tables at layers 1 and 30."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can developers try River-1-Base without a multi-node GPU cluster?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vercel AI Gateway hosts river/river-1-base at $0.50 per 1M input tokens, $2.50 per 1M output tokens, and $0.05 per 1M cached input tokens, with a 50% launch discount running through January 8, 2027. Be sure to set maxOutputTokens explicitly, as requests otherwise stop at 16 tokens."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the key restrictions in the River Open Model License?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "While the River Open Model License allows commercial use, modification, and fine-tuning, it is a custom license rather than Apache-2.0 or MIT. Most notably, any distributed derivative or fine-tuned model must keep 'River' in its name, and deployments must follow the license's redistribution and acceptable-use terms."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#ai-models">AI &amp; Models</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #3b82f6">AI &amp; Models</span>
+      
+      <span class="meta-dot">Jan 02, 2027 · 7 min read</span>
+    </div>
+
+    <h1>River AI Releases River-1-Base (2.66T / 52.8B Active, 50.4x Sparsity): 4-Person, 60-Day Open-Weight Latent MoE Hits Hugging Face &amp; Vercel AI Gateway</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/river-ai-river-1-base-2-66t-open-weight-latent-moe-1m-context.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">US startup River AI (co-founded by former xAI co-founder Igor Babuschkin) has released open BF16 weights for River-1-Base—a 2.66-trillion-parameter, 52.8B-active Latent Mixture-of-Experts base model with a native 1M-token context window—on Hugging Face alongside hosted access on Vercel AI Gateway ($0.50/$2.50 per 1M tokens, 50% off through January 8, 2027). Trained on 15.42T tokens in roughly 60 days by a four-person team on 2,304 NVIDIA GB300 GPUs using custom Rust/CUDA engine Cork and RuCCL collectives, it posts strong author-reported code gains over DeepSeek-V4-Pro-Base while demanding ~1.88 TB GPU HBM plus 469.3 GB host RAM for self-hosting and shipping strictly as an unaligned base checkpoint.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>The Release:</strong> River AI published full BF16 weights for River-1-Base (254 safetensors shards, 4,957.64 GiB / 5.32 TB on disk) on Hugging Face under the custom River Open Model License, and launched hosted completion access on Vercel AI Gateway (river/river-1-base at $0.50 input / $2.50 output per 1M tokens, 50% off through January 8, 2027).</li>
+        
+        <li><strong>50.4x Sparse Architecture:</strong> Across 62 Latent MoE layers (1,536 routed experts, top-16 active + 2 shared experts, 4-stream DS-mHC residuals, 3:1 local SWA GQA to global Projected MLA with 576 B/token FP8 KV cache), River-1-Base activates 52.8B parameters per token and offloads 234.7B Engram conditional-memory parameters (469.3 GB) to host CPU DRAM.</li>
+        
+        <li><strong>4-Person Rust/CUDA Training Stack:</strong> Trained on 15.42T tokens in ~60 days on 2,304 NVIDIA GB300 GPUs (estimated ~$7.5M single-run compute at $5.45/GPU-hr, excluding ablations), River&#39;s custom Rust/CUDA AOT engine Cork and budgeted RuCCL collectives sustained 57.3% BF16-equivalent MFU (57.7% peak) and 97.7% goodput with zero Python in the training loop.</li>
+        
+        <li><strong>Code &amp; Long-Context Edge:</strong> In River&#39;s own evaluations, River-1-Base reaches 59.91% on SWE-bench Verified Func versus 44.40% for DeepSeek-V4-Pro-Base (trained on 33T tokens) and records 0.1856 BPB on private new code versus 0.2071 for Kimi K3.1 Pro and 0.2413 for DeepSeek-V4 Base.</li>
+        
+        <li><strong>Watch Out For:</strong> River-1-Base is a raw pretrained base model with no instruction tuning, chat template, tool calling, or vision; self-hosting packed NVFP4/MXFP8 weights still requires ~1.88 TB GPU HBM (EP16) plus 469.3 GB host RAM; it trails DeepSeek-V4-Pro-Base on SimpleQA, TriviaQA, and non-English languages (and trails River-0-Base on raw HumanEval+); independent benchmark reproduction is pending; and the custom license requires distributed derivatives to carry &#39;River&#39; in their name.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>River AI—the US lab co-founded by former xAI co-founder Igor Babuschkin—has published the full open weights of River-1-Base on Hugging Face (riverai-org/River-1-Base, 465 likes) alongside a detailed technical announcement and immediate hosted availability on Vercel AI Gateway (river/river-1-base, priced at $0.50 per 1M input tokens, $2.50 per 1M output tokens, and $0.05 per 1M cached input tokens, with a 50% launch discount through January 8, 2027). The release also sparked a front-page Hacker News discussion exceeding 1,100 points where Babuschkin confirmed River is considering open-sourcing its custom RuCCL collective library.
+
+Architecturally, River-1-Base pushes Mixture-of-Experts sparsity to 50.4x: 2.66 trillion total parameters with 52.8 billion active non-embedding matmul parameters per token and a native 1,048,576-token context window. Every one of its 62 layers (hidden size 8,192) is a Latent MoE block (latent_dim=4096) routing each token to 16 of 1,536 routed experts plus 2 shared experts, trained with zero auxiliary load-balancing loss by updating expert selection biases from global FP32 load histograms while keeping Layer 0&#39;s router in FP32. Attention pairs 46 local sliding-window GQA layers (window 2,048) with 16 global Projected MLA layers (latent 512, 576 B/token FP8 KV cache), wrapped in 4-stream Doubly-Stochastic Hyper-Connections (DS-mHC), 4-tap causal short convolutions, and Gated RMSNorm. Layers 1 and 30 also host two massive Engram conditional-memory lookup tables totaling 234.7 billion parameters (437.1 GiB / 469.3 GB across two ~218.6 GiB shards) accessed via sparse row gathers from host CPU DRAM.
+
+Equally notable is the systems engineering behind the 15.42-trillion-token run (4.88 x 10^24 FLOPs, ramping from 16K to 262K before a 178B-token 1M-context cooldown). River states that a four-person team built the model and training stack in roughly 60 days on 2,304 NVIDIA GB300 NVL72 GPUs—estimating single-run compute at roughly $7.5 million at $5.45 per GPU-hour (explicitly excluding earlier ablation runs). Instead of Python orchestration and stock NCCL, the team wrote Cork—an ahead-of-time Rust compiler that lowers all 62 layers, optimizer updates, and collectives into static per-GPU CUDA graphs over a single pre-allocated memory arena—and RuCCL, a budgeted collective library capped to 1–16 thread blocks that delivered 1.30x faster cross-rack AllReduce and 1.92x lower latency than NCCL 2.29. Together they sustained 57.3% BF16-equivalent MFU (~4,000 tokens/GPU/s at 16K, 52.3% at 262K, 57.7% peak) and 97.7% steady-state goodput with ~500 ms snapshot reloads.
+
+In River&#39;s own benchmarks, River-1-Base targets code, math, STEM, and long documents—scoring 59.91% on SWE-bench Verified Func against 44.40% for DeepSeek-V4-Pro-Base (trained on 33T tokens) and achieving 0.1856 bits per byte on River&#39;s private new-code evaluation set versus 0.2071 for Kimi K3.1 Pro and 0.2413 for DeepSeek-V4 Base. Independent reviews from The Next Web and Developer&#39;s Digest on January 2, 2027 emphasized the caveats: no third party has independently reproduced the DeepSeek comparison yet, River-1-Base trails DeepSeek-V4-Pro-Base on factual trivia (SimpleQA, TriviaQA) and non-English languages, scores lower than River&#39;s earlier River-0-Base on raw HumanEval+ (64.63% vs 67.07%), and left 25.5% of SwiGLU units dormant across the first 20 layers.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>River-1-Base marks two important shifts in the 2027 open-weight ecosystem. First, it shows that a tiny US systems team can pretrain a frontier-scale 2.66T-parameter open-weight base model from scratch in two months by co-designing ultra-sparse Latent MoE architecture, host-RAM Engram lookup tables, and bare-metal Rust/CUDA training primitives—closing the efficiency gap with far larger labs.
+
+Second, River is intentionally shipping a raw foundation checkpoint for post-training specialists rather than a turnkey chatbot. That mirrors Arcee AI&#39;s January 1 base-model drops (Neo-Flash-Base and Neo-Lite-Base) and reflects how enterprise AI teams actually customize frontier weights in 2027: starting from a clean, high-capacity code and STEM base model and applying domain-specific SFT, asynchronous RL, or distillation into smaller deployable models.
+
+At the same time, builders should approach the &#39;open weights&#39; headline with clear hardware and licensing math. At 5.32 TB on disk in BF16 (254 shards) and ~1.88 TB of required GPU HBM even when packed into NVFP4/MXFP8 across EP16 (plus 469.3 GB host RAM for Engram tables), almost no individual developer can self-host River-1-Base locally. And while the River Open Model License permits commercial use and modification, it is a custom license—not Apache-2.0 or MIT—requiring every distributed derivative to keep &#39;River&#39; in its name alongside acceptable-use and redistribution terms.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>River-1-Base vs. Leading 2026–2027 Ultra-Sparse Open-Weight MoE Models <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Dimension</th><th>River-1-Base (River AI)</th><th>Neo-Flash-Base (Arcee AI)</th><th>Agnes 3.1 Pro (Agnes AI)</th><th>Ling-3.3-flash (InclusionAI)</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>Total / Active Params</td><td>2.66T total / 52.8B active (50.4x sparsity)</td><td>426B total / 7.04B active (looped depth)</td><td>~198B total / ~8.3B active</td><td>560B total / 25B active</td></tr>
+            
+            <tr><td>Model Stage</td><td>Raw pretrained base (no chat/tools)</td><td>Raw pretrained base (chat pending)</td><td>Post-trained chat / coding model</td><td>Post-trained multimodal MoE</td></tr>
+            
+            <tr><td>Native Context</td><td>1M tokens (1,048,576)</td><td>512K tokens</td><td>1M tokens</td><td>1M tokens</td></tr>
+            
+            <tr><td>Host-RAM Memory</td><td>234.7B Engram tables (469.3 GB host DRAM)</td><td>Standard GPU MoE (EP4 prepacked)</td><td>Host-RAM n-gram tables</td><td>Compressed Sparse Attention (CSA)</td></tr>
+            
+            <tr><td>Disk / GPU Footprint</td><td>5.32 TB BF16 / ~1.88 TB NVFP4+MXFP8 (EP16)</td><td>Prepacked NVFP4/MXFP8 EP4 for vLLM</td><td>Open BF16 weights on Hugging Face</td><td>SGLang &amp; vLLM nightly ready</td></tr>
+            
+            <tr><td>License</td><td>River Open Model License (name requirement)</td><td>OpenMDW-1.1</td><td>Qwen Community License 1.0 (Pro)</td><td>MIT License</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>Do not try to drop River-1-Base directly into a chat or tool-calling agent loop—it is a pure raw completion base checkpoint. If you want to test its code, math, or long-document completion quality today without provisioning a 1.88 TB HBM cluster, call river/river-1-base through Vercel AI Gateway during the 50% launch discount (through January 8, 2027) and always pass an explicit maxOutputTokens value so generation does not stop at 16 tokens. For teams building custom domain models via SFT, RL, or distillation, review the River Open Model License naming clause before distributing derivatives, and pin layers.1.engram and layers.30.engram to CPU DRAM if self-hosting.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Call River-1-Base via Vercel AI Gateway (Node.js / TypeScript with Vercel AI SDK)</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code>// Install: pnpm add ai
+// Set AI_GATEWAY_API_KEY in your environment
+import { generateText } from &#39;ai&#39;;
+
+async function main() {
+  const result = await generateText({
+    model: &#39;river/river-1-base&#39;,
+    // Base model: use raw document or code completion prompts
+    prompt: &#39;def merge_intervals(intervals: list[list[int]]) -&gt; list[list[int]]:\n    &#39;,
+    maxOutputTokens: 256,
+    temperature: 0.2,
+  });
+
+  console.log(result.text);
+}
+
+main().catch(console.error);</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>Can I use River-1-Base directly as a chatbot or coding agent out of the box?</h3>
+          <p>No. River-1-Base is strictly a raw pretrained base checkpoint with no instruction tuning, chat template, tool calling, vision, or reasoning mode. It performs raw text and code completion (requiring explicit BOS token ID 128000 for local evaluation) and is meant to be post-trained via SFT, RL, or distillation before production chat or agent deployment.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What hardware is needed to self-host River-1-Base?</h3>
+          <p>The BF16 checkpoint spans 254 safetensors shards totaling 4,957.64 GiB (5.32 TB) on disk. Even using River&#39;s selective NVFP4/MXFP8 evaluation contract across EP16, serving requires roughly 1.71 TiB (~1.88 TB) of GPU HBM plus 437.1 GiB (469.3 GB) of host CPU DRAM for the two Engram lookup tables at layers 1 and 30.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>How can developers try River-1-Base without a multi-node GPU cluster?</h3>
+          <p>Vercel AI Gateway hosts river/river-1-base at $0.50 per 1M input tokens, $2.50 per 1M output tokens, and $0.05 per 1M cached input tokens, with a 50% launch discount running through January 8, 2027. Be sure to set maxOutputTokens explicitly, as requests otherwise stop at 16 tokens.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What are the key restrictions in the River Open Model License?</h3>
+          <p>While the River Open Model License allows commercial use, modification, and fine-tuning, it is a custom license rather than Apache-2.0 or MIT. Most notably, any distributed derivative or fine-tuned model must keep &#39;River&#39; in its name, and deployments must follow the license&#39;s redistribution and acceptable-use terms.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Open Weights</span><span class="tag">#Latent MoE</span><span class="tag">#1M Context</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://huggingface.co/riverai-org/River-1-Base" target="_blank" rel="noopener">River AI, Hugging Face, Vercel AI Gateway, The Next Web &amp; Developer&#39;s Digest</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="accio-org-skycua-apache-2-dual-speed-computer-use-agent-vllm.html">
+          <span class="related-cat" style="color: #ef4444">Trending Repos</span>
+          <span class="related-title">Accio-org/SkyCUA Surges Past 1,300 Stars: Apache-2.0 Dual-Speed Computer-Use Agent Cuts Model Time 4.33x &amp; Hits 62.77% on WebArena-282</span>
+          <span class="related-meta">Jan 02, 2027 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="zefan-cai-lastkv-mit-single-layer-kv-cache-qwen4-h3-vllm-v1.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">LastKV Open-Sources MIT Single-Layer KV Cache Toolkit &amp; Checkpoints: 10x Smaller Global KV on Qwen4-35B, 1M Context on 1x H100 &amp; 96.6% Video Cache Cut</span>
+          <span class="related-meta">Jan 02, 2027 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="arcee-ai-neo-flash-and-neo-lite-open-moe-65t-tokens-looped-depth.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Arcee AI Releases Neo-Flash-Base (426B Looped MoE) &amp; Neo-Lite-Base (206B, 65T Tokens): OpenMDW-1.1 Weights, 512K Context &amp; Prepacked NVFP4/MXFP8 EP4</span>
+          <span class="related-meta">Jan 01, 2027 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://huggingface.co/riverai-org/River-1-Base" target="_blank" rel="noopener">Hugging Face Weights &amp; Model Card: riverai-org/River-1-Base ↗</a></li>
+          
+          <li><a href="https://river.ai/river-1-base" target="_blank" rel="noopener">Official Technical Blog: Introducing River-1-Base (River AI) ↗</a></li>
+          
+          <li><a href="https://vercel.com/changelog/river-1-base-now-available-on-ai-gateway" target="_blank" rel="noopener">Vercel AI Gateway Changelog: River-1-Base Availability &amp; 50% Off Launch ↗</a></li>
+          
+          <li><a href="https://vercel.com/ai-gateway/models/river/river-1-base" target="_blank" rel="noopener">Vercel AI Gateway Model Page: river/river-1-base Pricing &amp; Playground ↗</a></li>
+          
+          <li><a href="https://thenextweb.com/news/river-1-base-open-model-four-people-7-5-million" target="_blank" rel="noopener">Independent Coverage: The Next Web on River-1-Base Training Cost &amp; Benchmarks ↗</a></li>
+          
+          <li><a href="https://www.developersdigest.tech/blog/river-1-base-hardware-license-2027" target="_blank" rel="noopener">Independent Analysis: Developer&#39;s Digest on River-1-Base Hardware &amp; License ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/arcee-ai-neo-flash-and-neo-lite-open-moe-65t-tokens-looped-depth.html" target="_blank" rel="noopener">Related on TechPulse Wire: Arcee AI Neo-Flash-Base &amp; Neo-Lite-Base Open MoE ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/agnes-ai-3-1-pro-and-flash-looped-moe-1m-context-benchmarks-license.html" target="_blank" rel="noopener">Related on TechPulse Wire: Agnes 3.1 Pro &amp; Flash 1M-Context MoEs With Host-RAM Tables ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/inclusionai-ling-3-3-flash-mit-560b-multimodal-moe-1m-context-csa.html" target="_blank" rel="noopener">Related on TechPulse Wire: InclusionAI Ling-3.3-flash MIT 560B Multimodal MoE ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
