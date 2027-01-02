@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>LastKV Open-Sources MIT Single-Layer KV Cache Toolkit &amp; Checkpoints: 10x Smaller Global KV on Qwen4-35B, 1M Context on 1x H100 &amp; 96.6% Video Cache Cut</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/zefan-cai-lastkv-mit-single-layer-kv-cache-qwen4-h3-vllm-v1.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/zefan-cai-lastkv-mit-single-layer-kv-cache-qwen4-h3-vllm-v1.html</guid>
+      <pubDate>2027-01-02T00:55:00Z</pubDate>
+      <description>Researcher Zefan Cai has open-sourced LastKV under the MIT license—a unified PyTorch and Triton library, post-training retrofit CLI, and opt-in vLLM V1 serving plugin that collapses multi-layer historical KV caches down to a single shared donor layer across LLMs, video diffusion, and 3D models. Paired with downloadable Hugging Face checkpoints for LastKV-Qwen4-Preview (10 global KV layers to 1, cutting BF16 global KV from 20 to 2 KiB/token) and 33.12B video model LastKV-H3 (50 layers to 1), the toolkit unlocks 1M-token single-H100 serving—while requiring post-training adaptation and showing a 2.9-point author-reported average accuracy tradeoff.</description>
+      <category>ai-tools</category>
+    </item>
+    <item>
       <title>Arcee AI Releases Neo-Flash-Base (426B Looped MoE) &amp; Neo-Lite-Base (206B, 65T Tokens): OpenMDW-1.1 Weights, 512K Context &amp; Prepacked NVFP4/MXFP8 EP4</title>
       <link>https://subb7.github.io/techpulse-wire/posts/arcee-ai-neo-flash-and-neo-lite-open-moe-65t-tokens-looped-depth.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/arcee-ai-neo-flash-and-neo-lite-open-moe-65t-tokens-looped-depth.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-25T18:55:00Z</pubDate>
       <description>Cultured Code has launched official Model Context Protocol (MCP) support in Things 3.26 (public beta), pairing a full read/write local Mac binary (thingscli mcp) for Claude Code, Codex CLI, Claude Desktop, and ChatGPT Desktop with a write-only Things Cloud MCP endpoint for mobile AI apps and background agents like ChatGPT&#x27;s Dot. By splitting full local database access from write-only cloud data entry—and warning against unsafe third-party database hacks—Things introduces a practical least-privilege MCP blueprint for personal productivity apps.</description>
       <category>ai-agents</category>
-    </item>
-    <item>
-      <title>Meta &amp; CMU Release Memor (6B): One Frozen Scene Memory Decodes 3D Reconstruction, 4D Tracking, Language Grounding &amp; Robot Navigation</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/meta-cmu-memor-6b-spatial-intelligence-model-frozen-scene-memory-five-tasks.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/meta-cmu-memor-6b-spatial-intelligence-model-frozen-scene-memory-five-tasks.html</guid>
-      <pubDate>2026-12-25T13:15:00Z</pubDate>
-      <description>Meta and Carnegie Mellon University have released Memor v1.0 alpha—a 6B-parameter spatial foundation model trained purely on camera poses and 3D geometry across 365 million images—alongside 41.5 GB of weights on Hugging Face and inference code on GitHub. By encoding multi-view RGB frames once into shared SceneMemory tokens, lightweight task decoders can run 3D reconstruction, 4D point tracking, 3D language grounding, and robot navigation without re-encoding the scene or touching the frozen backbone.</description>
-      <category>ai-models</category>
     </item>
   </channel>
 </rss>
