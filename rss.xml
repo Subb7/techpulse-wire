@@ -5,6 +5,14 @@
     <link>https://subb7.github.io/techpulse-wire</link>
     <description>Concise, verified briefings for developers and builders — covering frontier releases, agentic workflows, and fast-rising GitHub projects.</description>
     <item>
+      <title>Accio-org/SkyCUA Surges Past 1,300 Stars: Apache-2.0 Dual-Speed Computer-Use Agent Cuts Model Time 4.33x &amp; Hits 62.77% on WebArena-282</title>
+      <link>https://subb7.github.io/techpulse-wire/posts/accio-org-skycua-apache-2-dual-speed-computer-use-agent-vllm.html</link>
+      <guid>https://subb7.github.io/techpulse-wire/posts/accio-org-skycua-apache-2-dual-speed-computer-use-agent-vllm.html</guid>
+      <pubDate>2027-01-02T07:25:00Z</pubDate>
+      <description>Alibaba&#x27;s Accio team has open-sourced SkyCUA (Accio-org/SkyCUA, 1,305 GitHub stars, Apache-2.0) alongside the SkyCUA-27B checkpoint on Qwen3.8-27B, training dataset SkyCUA-Data, and a unified vLLM serving engine. By attaching lightweight LoRA adapters and eight learned thinking slots to a single frozen vision-language backbone, SkyCUA predicts routine GUI clicks in one forward pass while switching back to explicit reasoning when uncertain—cutting author-reported model time 4.04x to 4.34x across OSWorld-50, WebArena-282, and ScaleWoB-162, though logic-heavy WebGames-22 and Skydive-Arena Visual-3 still show clear limits and 9B weights remain unreleased.</description>
+      <category>trending-repos</category>
+    </item>
+    <item>
       <title>LastKV Open-Sources MIT Single-Layer KV Cache Toolkit &amp; Checkpoints: 10x Smaller Global KV on Qwen4-35B, 1M Context on 1x H100 &amp; 96.6% Video Cache Cut</title>
       <link>https://subb7.github.io/techpulse-wire/posts/zefan-cai-lastkv-mit-single-layer-kv-cache-qwen4-h3-vllm-v1.html</link>
       <guid>https://subb7.github.io/techpulse-wire/posts/zefan-cai-lastkv-mit-single-layer-kv-cache-qwen4-h3-vllm-v1.html</guid>
@@ -235,14 +243,6 @@
       <pubDate>2026-12-26T01:28:00Z</pubDate>
       <description>Symbolia-Assurance/hybrid-cls-v2 has crossed 916 GitHub stars and 87 forks in roughly 24 hours after publishing a PyTorch and pure-std Rust implementation that compresses long-context LLM state into a flat 27.19 MiB cold register from 4k to 128k tokens on Qwen4-35B-A3B. Pairing 1-step test-time training (TTT) fast weights with a bounded episodic token cache and a fail-closed SPILL boundary, the release has drawn both AlphaSignal coverage and sharp r/LocalLLaMA skepticism—while becoming one of the first trending AI repos to adopt the MIT + NO CLAUDE (MITNC-1.0) license.</description>
       <category>trending-repos</category>
-    </item>
-    <item>
-      <title>Things 3.26 Ships Dual MCP Servers (Public Beta): Full-Access Local thingscli for Claude Code &amp; Codex, Plus Write-Only Cloud MCP</title>
-      <link>https://subb7.github.io/techpulse-wire/posts/cultured-code-things-3-26-dual-mcp-servers-local-thingscli-write-only-cloud.html</link>
-      <guid>https://subb7.github.io/techpulse-wire/posts/cultured-code-things-3-26-dual-mcp-servers-local-thingscli-write-only-cloud.html</guid>
-      <pubDate>2026-12-25T18:55:00Z</pubDate>
-      <description>Cultured Code has launched official Model Context Protocol (MCP) support in Things 3.26 (public beta), pairing a full read/write local Mac binary (thingscli mcp) for Claude Code, Codex CLI, Claude Desktop, and ChatGPT Desktop with a write-only Things Cloud MCP endpoint for mobile AI apps and background agents like ChatGPT&#x27;s Dot. By splitting full local database access from write-only cloud data entry—and warning against unsafe third-party database hacks—Things introduces a practical least-privilege MCP blueprint for personal productivity apps.</description>
-      <category>ai-agents</category>
     </item>
   </channel>
 </rss>

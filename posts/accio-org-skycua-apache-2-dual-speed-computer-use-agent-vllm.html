@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXMNNGXP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="T7UCh2yocWcrAO7tminUyYXYKM-CrC05VhOILXjSwwk" />
+  <title>Accio-org/SkyCUA Surges Past 1,300 Stars: Apache-2.0 Dual-Speed Computer-Use Agent Cuts Model Time 4.33x &amp; Hits 62.77% on WebArena-282 — TechPulse Wire</title>
+  <meta name="description" content="Alibaba&#39;s Accio team has open-sourced SkyCUA (Accio-org/SkyCUA, 1,305 GitHub stars, Apache-2.0) alongside the SkyCUA-27B checkpoint on Qwen3.8-27B, training dataset SkyCUA-Data, and a unified vLLM serving engine. By attaching lightweight LoRA adapters and eight learned thinking slots to a single frozen vision-language backbone, SkyCUA predicts routine GUI clicks in one forward pass while switching back to explicit reasoning when uncertain—cutting author-reported model time 4.04x to 4.34x across OSWorld-50, WebArena-282, and ScaleWoB-162, though logic-heavy WebGames-22 and Skydive-Arena Visual-3 still show clear limits and 9B weights remain unreleased." />
+  <link rel="canonical" href="https://subb7.github.io/techpulse-wire/posts/accio-org-skycua-apache-2-dual-speed-computer-use-agent-vllm.html" />
+  <meta property="og:site_name" content="TechPulse Wire" />
+  <meta property="og:title" content="Accio-org/SkyCUA Surges Past 1,300 Stars: Apache-2.0 Dual-Speed Computer-Use Agent Cuts Model Time 4.33x &amp; Hits 62.77% on WebArena-282" />
+  <meta property="og:description" content="Alibaba&#39;s Accio team has open-sourced SkyCUA (Accio-org/SkyCUA, 1,305 GitHub stars, Apache-2.0) alongside the SkyCUA-27B checkpoint on Qwen3.8-27B, training dataset SkyCUA-Data, and a unified vLLM serving engine. By attaching lightweight LoRA adapters and eight learned thinking slots to a single frozen vision-language backbone, SkyCUA predicts routine GUI clicks in one forward pass while switching back to explicit reasoning when uncertain—cutting author-reported model time 4.04x to 4.34x across OSWorld-50, WebArena-282, and ScaleWoB-162, though logic-heavy WebGames-22 and Skydive-Arena Visual-3 still show clear limits and 9B weights remain unreleased." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://subb7.github.io/techpulse-wire/posts/accio-org-skycua-apache-2-dual-speed-computer-use-agent-vllm.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="TechPulse Wire RSS" href="../rss.xml" />
+  <link rel="stylesheet" href="../static/style.css" />
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Accio-org/SkyCUA Surges Past 1,300 Stars: Apache-2.0 Dual-Speed Computer-Use Agent Cuts Model Time 4.33x & Hits 62.77% on WebArena-282",
+  "description": "Alibaba's Accio team has open-sourced SkyCUA (Accio-org/SkyCUA, 1,305 GitHub stars, Apache-2.0) alongside the SkyCUA-27B checkpoint on Qwen3.8-27B, training dataset SkyCUA-Data, and a unified vLLM serving engine. By attaching lightweight LoRA adapters and eight learned thinking slots to a single frozen vision-language backbone, SkyCUA predicts routine GUI clicks in one forward pass while switching back to explicit reasoning when uncertain—cutting author-reported model time 4.04x to 4.34x across OSWorld-50, WebArena-282, and ScaleWoB-162, though logic-heavy WebGames-22 and Skydive-Arena Visual-3 still show clear limits and 9B weights remain unreleased.",
+  "datePublished": "2027-01-02T07:25:00Z",
+  "dateModified": "2027-01-02T07:25:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TechPulse Wire Editorial Desk",
+    "url": "https://subb7.github.io/techpulse-wire/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechPulse Wire",
+    "url": "https://subb7.github.io/techpulse-wire/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://subb7.github.io/techpulse-wire/posts/accio-org-skycua-apache-2-dual-speed-computer-use-agent-vllm.html"
+  },
+  "articleSection": "Trending Repos",
+  "keywords": "Computer Use, Trending Repo, vLLM Serving",
+  "citation": "https://github.com/Accio-org/SkyCUA"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Accio-org/SkyCUA and how does its dual-speed architecture work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SkyCUA is an Apache-2.0 open-source computer-use agent framework from Alibaba's Accio team that keeps a single vision-language backbone frozen and adds lightweight LoRA adapters plus eight learned thinking slots. Routine GUI clicks run in one forward pass on the fast path using internalized slow-teacher representations, while difficult steps switch the adapters off to invoke full native reasoning and pass a short plan back."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are both SkyCUA-27B and SkyCUA-9B weights available to download right now?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As of January 2, 2027, only the SkyCUA-27B checkpoint (built on Qwen3.8-27B) and the SkyCUA-Data dataset are published on Hugging Face under Apache-2.0, alongside community GGUF, MLX, and NVFP4 quantizations. The SkyCUA-9B checkpoint (built on UI-Venus-2-9B) is benchmarked in the paper and README but its weights have not yet been released."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does SkyCUA beat native reasoning and OpenAI Skydive, and where does it fall short?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In author-reported evaluations, SkyCUA-27B beats native Qwen3.8-27B on OSWorld-50 (65.62%, +8.00 pp), WebArena-282 (62.77%, +8.51 pp), and ScaleWoB-162 (84.57%, +6.79 pp) while cutting model time 4.04x to 4.34x, and outpaces Skydive on Click Grid, Aim Trainer, and Marsh Shot. However, it trails native reasoning on logic-heavy WebGames-22 (-9.09 pp at 27B) and lags OpenAI Skydive sharply on Skydive-Arena Visual-3 (45.0 for 27B and 76.7 for 9B vs 807.3)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What hardware and runtime are needed to self-host SkyCUA-27B?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The official unified vLLM serving engine requires Linux x86-64, Python 3.12, uv, and a CUDA build toolchain, with first launch compiling kernels before /readyz reports ready. Teams running concurrent sessions can split fast and slow workers across separate GPUs via --fast 0 --slow 1, or fall back to --backend transformers for lightweight single-image inference."
+      }
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <div id="progress-bar" class="progress-bar"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TP</span>
+        <span>TechPulse Wire</span>
+      </a>
+      <nav class="pillar-nav" aria-label="Coverage pillars">
+        
+        <a class="nav-link" href="../index.html#ai-models" data-nav-filter="ai-models">AI &amp; Models</a>
+        
+        <a class="nav-link" href="../index.html#ai-tools" data-nav-filter="ai-tools">AI Tools</a>
+        
+        <a class="nav-link" href="../index.html#ai-agents" data-nav-filter="ai-agents">Agents &amp; Automation</a>
+        
+        <a class="nav-link" href="../index.html#trending-repos" data-nav-filter="trending-repos">Trending Repos</a>
+        
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="../about.html">About</a>
+        <button id="theme-toggle" class="pill-btn" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+<div class="article-layout">
+  <article class="article-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <a href="../index.html#trending-repos">Trending Repos</a>
+    </nav>
+
+    <div class="article-header-meta">
+      <span class="badge" style="background: #ef4444">Trending Repos</span>
+      <span class="badge video-badge">★ Open Source</span>
+      <span class="meta-dot">Jan 02, 2027 · 6 min read</span>
+    </div>
+
+    <h1>Accio-org/SkyCUA Surges Past 1,300 Stars: Apache-2.0 Dual-Speed Computer-Use Agent Cuts Model Time 4.33x &amp; Hits 62.77% on WebArena-282</h1>
+
+    <div class="byline-bar">
+      <div class="byline-row">
+        <span>By <strong>TechPulse Wire Editorial Desk</strong></span>
+        <span>·</span>
+        <a href="../about.html">Editorial Standards</a>
+      </div>
+      <button id="copy-link-btn" class="pill-btn share-btn" type="button" data-url="https://subb7.github.io/techpulse-wire/posts/accio-org-skycua-apache-2-dual-speed-computer-use-agent-vllm.html">Copy Link</button>
+    </div>
+
+    <p class="article-lead">Alibaba&#39;s Accio team has open-sourced SkyCUA (Accio-org/SkyCUA, 1,305 GitHub stars, Apache-2.0) alongside the SkyCUA-27B checkpoint on Qwen3.8-27B, training dataset SkyCUA-Data, and a unified vLLM serving engine. By attaching lightweight LoRA adapters and eight learned thinking slots to a single frozen vision-language backbone, SkyCUA predicts routine GUI clicks in one forward pass while switching back to explicit reasoning when uncertain—cutting author-reported model time 4.04x to 4.34x across OSWorld-50, WebArena-282, and ScaleWoB-162, though logic-heavy WebGames-22 and Skydive-Arena Visual-3 still show clear limits and 9B weights remain unreleased.</p>
+
+    
+    <section class="tldr-card" id="tldr" aria-label="TL;DR">
+      <div class="tldr-title">TL;DR</div>
+      <ul class="tldr-list">
+        
+        <li><strong>The Release:</strong> Accio-org/SkyCUA (1,305 GitHub stars, 84 forks, Apache-2.0 license) ships full training, evaluation, and serving code plus Hugging Face weights for SkyCUA-27B (Qwen3.8-27B backbone) and SkyCUA-Data, backed by arXiv:2612.48821 (#3 Paper of the Day on Hugging Face).</li>
+        
+        <li><strong>Dual-Speed Shared Backbone:</strong> Rather than deploying two separate models, SkyCUA freezes the base VLM and attaches lightweight LoRA adapters plus eight learned thinking slots: routine clicks execute in a single forward pass via distilled slow-teacher hidden states, while hard steps turn adapters off to invoke full native reasoning and pass a short plan back.</li>
+        
+        <li><strong>Multi-Step &amp; Reflex Gains:</strong> Author-reported SkyCUA-27B scores reach 65.62% on OSWorld-50 (+8.00 pp, 4.04x faster model time), 62.77% on WebArena-282 (+8.51 pp, 4.09x faster), and 84.57% on ScaleWoB-162 (+6.79 pp, 4.34x faster), while SkyCUA-9B hits 558 clicks/min on Click Grid (3.65x OpenAI Skydive) and 208.3 ms/target on Aim Trainer.</li>
+        
+        <li><strong>Unified vLLM &amp; Split Workers:</strong> The bundled skycua-serve runtime shares one resident backbone between fast and slow paths on Linux CUDA via vLLM (or split GPU workers via --fast 0 --slow 1), combining a visual-feature LRU cache with CUDA Graphs to trim 80-to-99-step replay latency by up to 3.56x.</li>
+        
+        <li><strong>Watch Out For:</strong> Only SkyCUA-27B weights are published so far (SkyCUA-9B weights are not yet live on Hugging Face); logic-heavy WebGames-22 drops -9.09 pp at 27B vs native reasoning; Skydive-Arena Visual-3 trails OpenAI Skydive sharply (45.0 for 27B and 76.7 for 9B vs 807.3); and all benchmark numbers are author-reported model time pending independent reproduction.</li>
+        
+      </ul>
+    </section>
+    
+
+    
+
+    <section class="section-block" id="what-happened">
+      <h2>What Happened <a class="anchor-link" href="#what-happened" aria-label="Link to What Happened">#</a></h2>
+      <p>Alibaba&#39;s Accio team and collaborators have open-sourced SkyCUA (Accio-org/SkyCUA, 1,305 GitHub stars and 84 forks as of January 2, 2027) under the Apache-2.0 license, pairing the arXiv:2612.48821 research paper with a complete training pipeline, evaluation harness, unified vLLM serving engine, the SkyCUA-27B checkpoint on Hugging Face (built on Qwen3.8-27B across 18 backbone shards plus policy weights), and the SkyCUA-Data training dataset. Within 48 hours of release, community quantizations in GGUF (maternion/SkyCUA-27B-UD-GGUF), MLX 4-bit and 8-bit, and NVFP4 also landed on Hugging Face.
+
+Conventional vision-language computer-use agents decode a full chain-of-thought rationale and click coordinates token by token before every action, pushing step latency from 555 ms to over 6.7 seconds. Simply disabling explicit reasoning destroys reliability—dropping Qwen3.8-27B on WebArena-282 from 54.26% down to 40.78%. SkyCUA bridges that gap without maintaining two separate models in VRAM. It freezes every weight of the base vision-language model and attaches lightweight LoRA adapters alongside eight learned thinking slots. On the fast path, those modules predict an action and exact spatial coordinates in a single forward pass; on uncertain or strategic turns, the adapters switch off so the unmodified backbone runs full native reasoning and hands a short plan back to subsequent fast actions.
+
+The model is trained through a four-stage curriculum anchored by Stage 3 reasoning internalization: a frozen slow teacher reads a full rationale and produces a pre-action hidden state target, training the fast action slot to match that latent decision representation without generating rationale tokens at inference time. At runtime, the unified vLLM engine (skycua-serve --backend vllm) reuses unchanged screenshot embeddings across turns through a visual-feature LRU cache paired with CUDA Graphs—cutting latency on 80-to-99-step replay histories by an additional 3.38x on 9B and 3.56x on 27B with identical predictions.
+
+Across four interactive multi-step benchmarks reported in the paper and repository README, SkyCUA-27B improves task completion over native Qwen3.8-27B on desktop, web, and mobile web while slashing model time by an average of 4.33x: OSWorld-50 rises from 57.62% to 65.62% (+8.00 pp, 307.1s down to 75.9s, 4.04x speedup), WebArena-282 climbs from 54.26% to 62.77% (+8.51 pp, 134.0s down to 32.8s, 4.09x), and ScaleWoB-162 increases from 77.78% to 84.57% (+6.79 pp, 35.74s down to 8.23s, 4.34x). On reactive tasks against OpenAI&#39;s Skydive reference numbers, SkyCUA-27B reaches 262 clicks per minute on 16x16 Click Grid (1.71x vs 153 CPM), 315.3 ms on Aim Trainer (1.60x vs 504 ms), and 1.84s on 24 FPS Marsh Shot (5.91x vs 10.88s), while the smaller SkyCUA-9B (UI-Venus-2-9B backbone) hits 558 CPM with a 100% hit rate (3.65x), 208.3 ms on Aim Trainer (2.42x), and 1.25s on Marsh Shot (8.70x).
+
+Independent technical coverage from AI Weekly and Xiaohu.ai on December 31, 2026 and January 1, 2027 highlighted the release&#39;s clear boundaries alongside its speedups. On logic-heavy WebGames-22, native reasoning beats SkyCUA at both scales (63.64% vs 54.55% at 27B, a -9.09 pp drop; 45.45% vs 40.91% at 9B, -4.54 pp). On Skydive-Arena&#39;s Visual-3 benchmark, OpenAI&#39;s Skydive leads at 807.3 while SkyCUA-9B scores 76.7 and SkyCUA-27B scores 45.0, and the 27B checkpoint scores 0.03 on Bounce Catch where 9B matches Skydive at 1.00.</p>
+    </section>
+
+    <section class="section-block" id="why-it-matters">
+      <h2>Why It Matters <a class="anchor-link" href="#why-it-matters" aria-label="Link to Why It Matters">#</a></h2>
+      <p>Real-time GUI automation has become one of the sharpest battlegrounds in open-source AI agents following OpenAI&#39;s Skydive release. Most open-source alternatives either wrap fast reflex policies that struggle on multi-step desktop workflows or run slow chain-of-thought VLMs that feel unusable for interactive browser and desktop sessions.
+
+SkyCUA&#39;s single-backbone dual-speed architecture offers a practical blueprint for production agent serving. Because the fast policy lives inside lightweight LoRA adapters and eight thinking slots on top of a frozen Qwen3.8-27B backbone, teams do not have to pay double GPU memory to co-locate a separate fast router model and slow planner model. Better still, the repository ships production-oriented serving primitives out of the box: a /readyz health endpoint, a unified single-GPU vLLM backend, split --fast and --slow GPU workers for concurrent sessions, a fallback Transformers backend, and a checksum verification script (tools/verify_model.py).
+
+For agent builders evaluating SkyCUA today, two engineering realities stand out. First, only the 27B checkpoint is downloadable right now—meaning anyone targeting lightweight local machines or chasing the 558 CPM / 208.3 ms reflex numbers reported for SkyCUA-9B will either need to wait for the 9B weights or test community 4-bit/GGUF quantizations of the 27B bundle. Second, because fast-path confidence routing can misroute subtle, irreversible UI steps, production deployments should gate destructive actions (payments, deletions, form submissions) behind explicit slow-path checks or human confirmation rather than relying purely on fast-path confidence.</p>
+    </section>
+
+    
+    <section class="section-block" id="comparison">
+      <h2>SkyCUA vs. 2027 Real-Time Computer-Use Agents <a class="anchor-link" href="#comparison" aria-label="Link to Comparison">#</a></h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Dimension</th><th>SkyCUA-27B / 9B (Accio-org)</th><th>FlashCUA (CMU)</th><th>BuaDive v6</th><th>OpenAI Skydive</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr><td>License &amp; Weights</td><td>Apache-2.0 code + SkyCUA-27B &amp; SkyCUA-Data on HF (9B weights pending)</td><td>Open-source 100ms real-time CUA VLM stack</td><td>MIT-licensed Rust voice computer-use harness</td><td>Proprietary commercial macOS product</td></tr>
+            
+            <tr><td>Core Architecture</td><td>Single frozen VLM (Qwen3.8-27B / UI-Venus-2-9B) + LoRA fast path &amp; 8 thinking slots</td><td>Dedicated low-latency real-time CUA VLM</td><td>Rust voice-to-desktop orchestration harness</td><td>Closed GPT-6.1 Terra real-time voice CUA</td></tr>
+            
+            <tr><td>Desktop / Web Accuracy</td><td>OSWorld-50 65.62%, WebArena-282 62.77%, ScaleWoB-162 84.57% (27B, author-reported)</td><td>Targets sub-100ms reactive GUI control</td><td>Depends on connected LLM/VLM backend</td><td>Leads Skydive-Arena Visual-3 (807.3 vs 45.0-76.7)</td></tr>
+            
+            <tr><td>Reflex Speed</td><td>262 CPM (27B) / 558 CPM (9B) on Click Grid; 208.3 ms Aim Trainer (9B)</td><td>Sub-100ms class action latency</td><td>Real-time voice + Rust native execution</td><td>153 CPM Click Grid; 504 ms Aim Trainer (ref)</td></tr>
+            
+            <tr><td>Serving Stack</td><td>Unified vLLM + split GPU workers + visual-feature LRU cache &amp; CUDA Graphs</td><td>Custom local VLM serving</td><td>Single Rust binary + provider APIs</td><td>Managed cloud + macOS native client</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <section class="section-block" id="how-to-use">
+      <h2>How Builders Can Use It <a class="anchor-link" href="#how-to-use" aria-label="Link to How Builders Can Use It">#</a></h2>
+      <p>If you are building self-hosted browser or desktop automation agents that feel sluggish under chain-of-thought VLMs, clone Accio-org/SkyCUA on a Linux x86-64 CUDA host and benchmark SkyCUA-27B against your own multi-step workflows using tools/evaluate_dynamic.py in --mode dual versus --mode native. Keep the first-run kernel compilation time in mind, verify shards with tools/verify_model.py, isolate unfamiliar desktop tasks inside a sandbox VM, and pair SkyCUA&#39;s fast path with explicit confirmation gates before irreversible clicks—while avoiding it on pure puzzle/logic UI tasks where native reasoning still wins by 9 percentage points.</p>
+      
+      <div class="code-box">
+        <div class="code-header">
+          <span>Serve SkyCUA-27B locally with the unified vLLM engine (Linux x86-64 CUDA + Python 3.12)</span>
+          <button class="copy-code-btn" type="button">Copy</button>
+        </div>
+        <pre><code>git clone https://github.com/Accio-org/SkyCUA.git
+cd SkyCUA
+uv venv --python 3.12
+source .venv/bin/activate
+uv pip install -r requirements-vllm.txt
+
+export MODEL=&#34;$PWD/models/SkyCUA-27B&#34;
+hf download Accio-Lab/SkyCUA-27B --local-dir &#34;$MODEL&#34;
+python tools/verify_model.py &#34;$MODEL&#34;
+skycua-serve --model &#34;$MODEL&#34; --backend vllm
+
+# In a second terminal once /readyz returns ready:true:
+curl -fsS --retry 90 --retry-delay 5 http://127.0.0.1:8000/readyz
+python examples/predict.py screen.png &#34;Open the formatting menu&#34;</code></pre>
+      </div>
+      
+    </section>
+
+    
+    <section class="section-block faq-section" id="key-questions" aria-label="Key Questions">
+      <h2>Key Questions <a class="anchor-link" href="#key-questions" aria-label="Link to Key Questions">#</a></h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <h3>What is Accio-org/SkyCUA and how does its dual-speed architecture work?</h3>
+          <p>SkyCUA is an Apache-2.0 open-source computer-use agent framework from Alibaba&#39;s Accio team that keeps a single vision-language backbone frozen and adds lightweight LoRA adapters plus eight learned thinking slots. Routine GUI clicks run in one forward pass on the fast path using internalized slow-teacher representations, while difficult steps switch the adapters off to invoke full native reasoning and pass a short plan back.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Are both SkyCUA-27B and SkyCUA-9B weights available to download right now?</h3>
+          <p>As of January 2, 2027, only the SkyCUA-27B checkpoint (built on Qwen3.8-27B) and the SkyCUA-Data dataset are published on Hugging Face under Apache-2.0, alongside community GGUF, MLX, and NVFP4 quantizations. The SkyCUA-9B checkpoint (built on UI-Venus-2-9B) is benchmarked in the paper and README but its weights have not yet been released.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>Where does SkyCUA beat native reasoning and OpenAI Skydive, and where does it fall short?</h3>
+          <p>In author-reported evaluations, SkyCUA-27B beats native Qwen3.8-27B on OSWorld-50 (65.62%, +8.00 pp), WebArena-282 (62.77%, +8.51 pp), and ScaleWoB-162 (84.57%, +6.79 pp) while cutting model time 4.04x to 4.34x, and outpaces Skydive on Click Grid, Aim Trainer, and Marsh Shot. However, it trails native reasoning on logic-heavy WebGames-22 (-9.09 pp at 27B) and lags OpenAI Skydive sharply on Skydive-Arena Visual-3 (45.0 for 27B and 76.7 for 9B vs 807.3).</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3>What hardware and runtime are needed to self-host SkyCUA-27B?</h3>
+          <p>The official unified vLLM serving engine requires Linux x86-64, Python 3.12, uv, and a CUDA build toolchain, with first launch compiling kernels before /readyz reports ready. Teams running concurrent sessions can split fast and slow workers across separate GPUs via --fast 0 --slow 1, or fall back to --backend transformers for lightweight single-image inference.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <div class="tags" style="margin-top:22px;"><span class="tag">#Computer Use</span><span class="tag">#Trending Repo</span><span class="tag">#vLLM Serving</span></div>
+
+    <div class="fact-box">
+      <strong>Verified Primary Source:</strong>
+      <a href="https://github.com/Accio-org/SkyCUA" target="_blank" rel="noopener">GitHub (Accio-org/SkyCUA), arXiv, Hugging Face, AI Weekly &amp; Xiaohu.ai</a>
+    </div>
+
+    
+    <section class="related-section" aria-label="Related Briefings">
+      <h2>Related Briefings</h2>
+      <div class="related-grid">
+        
+        <a class="related-card" href="zefan-cai-lastkv-mit-single-layer-kv-cache-qwen4-h3-vllm-v1.html">
+          <span class="related-cat" style="color: #8b5cf6">AI Tools</span>
+          <span class="related-title">LastKV Open-Sources MIT Single-Layer KV Cache Toolkit &amp; Checkpoints: 10x Smaller Global KV on Qwen4-35B, 1M Context on 1x H100 &amp; 96.6% Video Cache Cut</span>
+          <span class="related-meta">Jan 02, 2027 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="arcee-ai-neo-flash-and-neo-lite-open-moe-65t-tokens-looped-depth.html">
+          <span class="related-cat" style="color: #3b82f6">AI &amp; Models</span>
+          <span class="related-title">Arcee AI Releases Neo-Flash-Base (426B Looped MoE) &amp; Neo-Lite-Base (206B, 65T Tokens): OpenMDW-1.1 Weights, 512K Context &amp; Prepacked NVFP4/MXFP8 EP4</span>
+          <span class="related-meta">Jan 01, 2027 · 6 min read</span>
+        </a>
+        
+        <a class="related-card" href="buadive-v6-mit-rust-voice-computer-use-agent-realtime-bench.html">
+          <span class="related-cat" style="color: #14b8a6">Agents &amp; Automation</span>
+          <span class="related-title">BUA Dive v6.0.1 Ships MIT Rust Voice-Steered Computer-Use Agent: 9/10 on Local Realtime-Bench 1.5, 36-62 ms Full-Page Reads &amp; Zero Extra Subscription</span>
+          <span class="related-meta">Jan 01, 2027 · 6 min read</span>
+        </a>
+        
+      </div>
+    </section>
+    
+
+    <p style="margin-top:26px;"><a href="../index.html">← Back to all briefings</a></p>
+  </article>
+
+  <aside class="article-rail" aria-label="Article navigation and resources">
+    <div class="rail-sticky">
+      <div class="rail-card">
+        <div class="rail-heading">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#what-happened">What Happened</a></li>
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#how-to-use">How Builders Can Use It</a></li>
+          <li><a href="#key-questions">Key Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="rail-card">
+        <div class="rail-heading">Direct Links</div>
+        <ul class="resource-list">
+          
+          <li><a href="https://github.com/Accio-org/SkyCUA" target="_blank" rel="noopener">GitHub Repository: Accio-org/SkyCUA (Apache-2.0) ↗</a></li>
+          
+          <li><a href="https://huggingface.co/Accio-Lab/SkyCUA-27B" target="_blank" rel="noopener">Hugging Face Model: Accio-Lab/SkyCUA-27B ↗</a></li>
+          
+          <li><a href="https://huggingface.co/datasets/Accio-Lab/SkyCUA-Data" target="_blank" rel="noopener">Hugging Face Dataset: Accio-Lab/SkyCUA-Data ↗</a></li>
+          
+          <li><a href="https://arxiv.org/abs/2612.48821" target="_blank" rel="noopener">arXiv Paper: SkyCUA: Towards Real-Time Computer-Use Agents (arXiv:2612.48821) ↗</a></li>
+          
+          <li><a href="https://aiweekly.co/alerts/alibaba-sjtu-skycua-lifts-webarena-282-to-6277-at-27b" target="_blank" rel="noopener">Independent Analysis: AI Weekly on SkyCUA-27B Benchmarks &amp; Limits ↗</a></li>
+          
+          <li><a href="https://xiaohu.ai/en/article/alibaba-skycua/" target="_blank" rel="noopener">Independent Deep-Dive: Xiaohu.ai on SkyCUA Dual-Speed Architecture ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/cmu-flashcua-open-source-100ms-real-time-computer-use-vlms-skydive.html" target="_blank" rel="noopener">Related on TechPulse Wire: CMU FlashCUA 100ms Real-Time Computer-Use VLMs ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/buadive-v6-mit-rust-voice-computer-use-agent-realtime-bench.html" target="_blank" rel="noopener">Related on TechPulse Wire: BuaDive v6 MIT Rust Voice Computer-Use Agent ↗</a></li>
+          
+          <li><a href="https://subb7.github.io/techpulse-wire/posts/openai-skydive-real-time-voice-computer-use-macos-gpt-6-1-terra.html" target="_blank" rel="noopener">Related on TechPulse Wire: OpenAI Skydive Real-Time Voice Computer Use on macOS ↗</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 TechPulse Wire · Verified AI &amp; Builder Briefings</div>
+      <div>
+        <a href="../about.html">About</a> ·
+        <a href="../privacy.html">Privacy</a> ·
+        <a href="../contact.html">Contact</a> ·
+        <a href="../disclaimer.html">Disclaimer</a> ·
+        <a href="../llms.txt">llms.txt</a> ·
+        <a href="../rss.xml">RSS</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/app.js"></script>
+</body>
+</html>
